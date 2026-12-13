@@ -1,0 +1,34 @@
+# deps / build
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+# env + secrets
+.env*
+!.env.example
+.vercel/
+# research + raw data (never in git)
+_research/
+raw/
+data-raw/
+pipeline/raw/
+pipeline/cache/
+*.pdf
+*.PDF
+*.parquet
+*.duckdb
+# test output
+test-results/
+playwright-report/
+blob-report/
+# misc
+.DS_Store
+.claude/worktrees/
