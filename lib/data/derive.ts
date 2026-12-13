@@ -107,12 +107,3 @@ export function searchIndex(data: DataSet): SearchItem[] {
   ];
   return items.sort((a, b) => byName(a.name, b.name));
 }
-
-/** Findings whose language is not required by the 15% data, or required pairs with no finding. Publisher must fail on these. */
-export function consistencyProblems(data: DataSet): string[] {
-  const problems: string[] = [];
-  for (const f of data.findings) {
-    if (!requiredLanguages(data, f.districtCds).includes(f.language)) problems.push(`finding for ${f.districtCds} ${f.language} but no school is at 15%`);
-  }
-  return problems;
-}

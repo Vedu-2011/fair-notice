@@ -7,6 +7,7 @@
     "languageDetected": "English",
     "schoolYear": "2026-27",
     "url": "https://example.org/sample/sample-valley/annual-notice-en.pdf",
+    "format": "pdf",
     "foundVia": "district-page",
     "checkedAt": "2026-12-12T15:00:00-08:00",
     "pdf": {
@@ -25,6 +26,7 @@
     "languageDetected": "Spanish",
     "schoolYear": "2026-27",
     "url": "https://example.org/sample/sample-valley/annual-notice-es.pdf",
+    "format": "pdf",
     "foundVia": "district-page",
     "checkedAt": "2026-12-12T15:00:00-08:00",
     "pdf": {
@@ -43,6 +45,7 @@
     "languageDetected": "English",
     "schoolYear": "2026-27",
     "url": "https://example.org/sample/example-hills/annual-notice.pdf",
+    "format": "pdf",
     "foundVia": "district-page",
     "checkedAt": "2026-12-12T15:00:00-08:00",
     "pdf": {
@@ -61,6 +64,7 @@
     "languageDetected": "Chinese (Simplified)",
     "schoolYear": "2026-27",
     "url": "https://example.org/sample/example-hills/annual-notice-zh.pdf",
+    "format": "pdf",
     "foundVia": "district-page",
     "checkedAt": "2026-12-12T15:00:00-08:00",
     "pdf": {
@@ -79,6 +83,7 @@
     "languageDetected": "Spanish",
     "schoolYear": "2026-27",
     "url": "https://example.org/sample/example-hills/annual-notice-es.pdf",
+    "format": "pdf",
     "foundVia": "district-page",
     "checkedAt": "2026-12-12T15:00:00-08:00",
     "pdf": {
@@ -97,6 +102,7 @@
     "languageDetected": "English",
     "schoolYear": "2026-27",
     "url": "https://example.org/sample/demo-ridge/notice.html",
+    "format": "html",
     "foundVia": "site-search",
     "checkedAt": "2026-12-12T15:00:00-08:00",
     "pdf": null
@@ -109,6 +115,7 @@
     "languageDetected": "Spanish",
     "schoolYear": "2025-26",
     "url": "https://example.org/sample/demo-ridge/notice-es.pdf",
+    "format": "pdf",
     "foundVia": "district-page",
     "checkedAt": "2026-12-12T15:00:00-08:00",
     "pdf": {

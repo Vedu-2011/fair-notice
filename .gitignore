@@ -32,3 +32,4 @@ blob-report/
 # misc
 .DS_Store
 .claude/worktrees/
+.vercel

@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 vi.mock("server-only", () => ({}));
 const { readDataSet } = await import("@/lib/data/load");
-const { consistencyProblems, districtView, requiredLanguages, summary, searchIndex } = await import("@/lib/data/derive");
+const { districtView, requiredLanguages, summary, searchIndex } = await import("@/lib/data/derive");
 
 const data = readDataSet(join(process.cwd(), "public-data/sample"));
 
@@ -11,10 +11,6 @@ describe("public-data/sample", () => {
   it("passes the zod contracts and says it is made up", () => {
     expect(data.manifest.madeUp).toBe(true);
     expect(data.districts.every((d) => d.cds.startsWith("99"))).toBe(true);
-  });
-
-  it("has a finding only where a school is at 15% or more", () => {
-    expect(consistencyProblems(data)).toEqual([]);
   });
 
   it("owes a language when any one school is at 15%, even if the district total is lower", () => {

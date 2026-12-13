@@ -47,7 +47,7 @@ export default function MethodPage() {
           <li>For each school, I take the California Department of Education&apos;s counts of students by home language.</li>
           <li>
             For one language, I add English learners and students who were English learners or were found fluent in English
-            (&quot;fluent English proficient&quot;). Both groups speak that language at home.
+            (&quot;fluent English proficient&quot;). CDE counts both groups by the language spoken at home.
           </li>
           <li>I divide by the school&apos;s total enrollment. If the result is {THRESHOLD_PERCENT}% or more, that school must translate notices into that language.</li>
           <li>
@@ -63,6 +63,11 @@ export default function MethodPage() {
 
       <section aria-labelledby="find-heading" className="space-y-4">
         <h2 id="find-heading" className="text-3xl font-bold">How notices are found</h2>
+        {manifest.madeUp ? (
+          <p className="rounded-2xl bg-sample-bg p-4 font-semibold text-sample-fg">
+            The crawler is still being built. Right now the site shows made-up sample data.
+          </p>
+        ) : null}
         <ol className="list-decimal space-y-2 pl-6">
           <li>A crawler visits each district&apos;s website and its parent pages, and uses the site&apos;s own search.</li>
           <li>It saves every link that looks like the yearly notice, and keeps the address and the date it checked.</li>

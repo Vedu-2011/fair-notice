@@ -12,7 +12,7 @@ export function PdfChecks({ pdf }: { pdf: PdfCheck }) {
   return (
     <div className="space-y-2">
       <p className="font-semibold">
-        {ready ? "A screen reader can read this PDF." : "A screen reader probably cannot read this PDF."} ({pdf.pages} pages)
+        {ready ? "This PDF passes the basic screen reader checks." : "A screen reader probably cannot read this PDF."} ({pdf.pages} {pdf.pages === 1 ? "page" : "pages"})
       </p>
       <ul className="space-y-1">
         {ROWS.map((r) => (

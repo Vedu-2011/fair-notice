@@ -18,3 +18,19 @@ export const SourceRef = z.object({
   year: SchoolYear,
 });
 export type SourceRef = z.infer<typeof SourceRef>;
+
+/**
+ * CDE counts spoken languages; notices are written. These spoken languages share one written language.
+ * Anything not listed is written under its own name. Add pairs here only with a source.
+ */
+const WRITTEN_LANGUAGE: Record<string, string> = {
+  Mandarin: "Chinese",
+  Cantonese: "Chinese",
+  "Mandarin (Putonghua)": "Chinese",
+  "Chinese (Simplified)": "Chinese",
+  "Chinese (Traditional)": "Chinese",
+};
+
+export function writtenLanguage(language: string): string {
+  return WRITTEN_LANGUAGE[language.trim()] ?? language.trim();
+}

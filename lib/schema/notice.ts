@@ -29,11 +29,13 @@ export const Notice = z.object({
   languageDetected: z.string().min(1).nullable(),
   schoolYear: SchoolYear.nullable(),
   url: Url,
+  /** "pdf" or a web page ("html"). */
+  format: z.enum(["pdf", "html"]),
   foundVia: FoundVia,
   checkedAt: IsoDateTime,
-  /** null when the notice is a web page, not a PDF, or the PDF could not be opened. */
+  /** PDF checks. null for a web page, or for a PDF that could not be opened. */
   pdf: PdfCheck.nullable(),
-});
+}).refine((n) => n.format === "pdf" || n.pdf === null, { path: ["pdf"], message: "a web page has no PDF checks" });
 export type Notice = z.infer<typeof Notice>;
 
 /** A screen reader can read a PDF only if it has real text and tags. */

@@ -7,7 +7,7 @@ import { getData } from "@/lib/data/load";
 import { districtView, noticeLanguage, type RequiredLanguage } from "@/lib/data/derive";
 import { formatDate, formatNumber, formatPercent } from "@/lib/content/format";
 import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
-import type { Notice } from "@/lib/schema";
+import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 
 export function generateStaticParams() {
   return getData().districts.map((d) => ({ cds: d.cds }));
@@ -19,18 +19,31 @@ export async function generateMetadata({ params }: PageProps<"/district/[cds]">)
   return { title: d ? d.name : "District not found" };
 }
 
+const KIND_LABEL: Record<Notice["kind"], string> = {
+  "annual-parent-rights": "yearly parent rights notice",
+  handbook: "family handbook",
+  "uniform-complaint": "complaint procedures notice",
+  other: "document",
+};
+
 function NoticeItem({ notice }: { notice: Notice }) {
   const lang = noticeLanguage(notice) ?? "Unknown language";
   return (
     <li className="space-y-2 rounded-2xl bg-muted p-4">
       <p>
         <a href={notice.url} className="font-semibold text-primary underline" rel="noopener noreferrer">
-          {lang} notice{notice.schoolYear ? `, ${notice.schoolYear}` : ""}
-          {notice.pdf ? " (PDF)" : " (web page)"}
+          {lang} {KIND_LABEL[notice.kind]}{notice.schoolYear ? `, ${notice.schoolYear}` : ""}
+          {notice.format === "pdf" ? " (PDF)" : " (web page)"}
         </a>
       </p>
       <p className="text-muted-foreground">Checked {formatDate(notice.checkedAt)}</p>
-      {notice.pdf ? <PdfChecks pdf={notice.pdf} /> : <p>This notice is a web page, so the PDF checks do not apply.</p>}
+      {notice.pdf ? (
+        <PdfChecks pdf={notice.pdf} />
+      ) : notice.format === "pdf" ? (
+        <p className="font-semibold">This PDF could not be opened, so I could not check it for screen readers.</p>
+      ) : (
+        <p>This notice is a web page, so the PDF checks do not apply.</p>
+      )}
     </li>
   );
 }
@@ -44,7 +57,7 @@ function LanguageCard({ r }: { r: RequiredLanguage }) {
         <VerdictBadge verdict={r.finding?.verdict ?? null} className="text-lg" />
       </div>
       <p>
-        Required because {r.schools.length === 1 ? "1 school is" : `${r.schools.length} schools are`} at 15% or more
+        Required because {r.schools.length === 1 ? "1 school is" : `${r.schools.length} schools are`} at {THRESHOLD_PERCENT}% or more
         {top ? ` (highest: ${top.school.name}, ${formatPercent(top.need.percent)})` : ""}.
       </p>
       {r.finding ? <p className="text-lg">{r.finding.reason}</p> : <p>This language has not been checked yet.</p>}
@@ -62,7 +75,7 @@ function LanguageCard({ r }: { r: RequiredLanguage }) {
         </div>
       ) : null}
       <details className="rounded-2xl bg-muted p-4">
-        <summary className="cursor-pointer font-semibold">Schools at 15% or more for {r.language}</summary>
+        <summary className="cursor-pointer font-semibold">Schools at {THRESHOLD_PERCENT}% or more for {r.language}</summary>
         <ul className="mt-3 space-y-1">
           {r.schools.map(({ school, need }) => (
             <li key={school.cds}>
@@ -96,8 +109,8 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         <h2 id="langs-heading" className="text-3xl font-bold">Languages the law requires</h2>
         {required.length === 0 ? (
           <p className="rounded-3xl bg-card p-6 text-xl shadow-sm">
-            No school in this district reached 15% for one language other than English in {data.manifest.languageDataYear}, so the
-            15% rule does not require translated notices here.
+            No school in this district reached {THRESHOLD_PERCENT}% for one language other than English in {data.manifest.languageDataYear}, so the
+            {THRESHOLD_PERCENT}% rule does not require translated notices here.
           </p>
         ) : (
           <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} />)}</ul>

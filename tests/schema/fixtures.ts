@@ -33,6 +33,7 @@ export const notice = {
   languageDetected: "Spanish",
   schoolYear: "2026-27",
   url: "https://example.org/notice-es.pdf",
+  format: "pdf" as const,
   foundVia: "district-page" as const,
   checkedAt: "2026-12-12T16:00:00-08:00",
   pdf: { tagged: true, hasText: true, langSet: true, titleSet: false, pages: 24 },

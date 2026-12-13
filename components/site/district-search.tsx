@@ -32,7 +32,7 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         className="w-full rounded-xl border-2 border-input bg-card px-4 py-3 text-xl shadow-sm"
-        placeholder="For example: Sample Valley"
+        placeholder={items[0] ? `For example: ${items[0].name}` : undefined}
       />
       <p aria-live="polite" className="text-lg">
         {q ? (matches.length === 0 ? "No matches. Try a shorter part of the name." : `${matches.length} ${matches.length === 1 ? "match" : "matches"}${matches.length > MAX_RESULTS ? `, showing the first ${MAX_RESULTS}` : ""}.`) : ""}

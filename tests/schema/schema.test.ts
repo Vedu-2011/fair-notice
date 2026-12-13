@@ -60,6 +60,44 @@ describe("schema: invalid records are rejected", () => {
     expect(DataSet.safeParse({ manifest, districts: [district], schools: [school], languageNeeds: [need], notices: [notice], findings: [bad] }).success).toBe(false);
   });
 
+  const full = { manifest, districts: [district], schools: [school], languageNeeds: [need], notices: [notice], findings: [finding] };
+
+  it("rejects a finding for a language no school reaches 15% in", () => {
+    const r = DataSet.safeParse({ ...full, findings: [{ ...finding, language: "Tagalog", verdict: "Can't tell", evidence: [] }] });
+    expect(r.success).toBe(false);
+  });
+
+  it('rejects "Found" backed by a notice in another language', () => {
+    const r = DataSet.safeParse({ ...full, notices: [{ ...notice, languageClaimed: "Korean", languageDetected: "Korean" }] });
+    expect(r.success).toBe(false);
+  });
+
+  it('rejects "Found" backed by a handbook instead of the annual notice', () => {
+    expect(DataSet.safeParse({ ...full, notices: [{ ...notice, kind: "handbook" }] }).success).toBe(false);
+  });
+
+  it('accepts a Chinese notice for a Mandarin requirement', () => {
+    const r = DataSet.safeParse({
+      ...full,
+      languageNeeds: [{ ...need, language: "Mandarin" }],
+      notices: [{ ...notice, languageClaimed: "Chinese", languageDetected: "Chinese (Simplified)" }],
+      findings: [{ ...finding, language: "Mandarin" }],
+    });
+    expect(r.success).toBe(true);
+  });
+
+  it("rejects a school language row for a school that is not in the data", () => {
+    expect(DataSet.safeParse({ ...full, schools: [] }).success).toBe(false);
+  });
+
+  it("rejects duplicate language rows", () => {
+    expect(DataSet.safeParse({ ...full, languageNeeds: [need, need] }).success).toBe(false);
+  });
+
+  it("rejects PDF checks on a web page", () => {
+    expect(Notice.safeParse({ ...notice, format: "html" }).success).toBe(false);
+  });
+
   it("rejects two findings for the same district and language", () => {
     const r = DataSet.safeParse({ manifest, districts: [district], schools: [], languageNeeds: [], notices: [notice], findings: [finding, finding] });
     expect(r.success).toBe(false);

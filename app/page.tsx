@@ -3,13 +3,14 @@ import { DistrictSearch } from "@/components/site/district-search";
 import { getData } from "@/lib/data/load";
 import { searchIndex, summary } from "@/lib/data/derive";
 import { formatNumber, plural } from "@/lib/content/format";
+import { THRESHOLD_PERCENT } from "@/lib/schema";
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="flex flex-col-reverse rounded-2xl bg-card p-5 shadow-sm">
-      <dt className="mt-1 text-lg text-muted-foreground">{label}</dt>
-      <dd className="text-4xl font-bold">{value}</dd>
-    </div>
+    <li className="rounded-2xl bg-card p-5 shadow-sm">
+      <p className="text-4xl font-bold">{value}</p>
+      <p className="mt-1 text-lg text-muted-foreground">{label}</p>
+    </li>
   );
 }
 
@@ -22,7 +23,7 @@ export default function HomePage() {
     <div className="space-y-12">
       <section className="space-y-4">
         <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
-          When 15% of a school&apos;s families speak one language, California law says parent notices must be in that language too.
+          When {THRESHOLD_PERCENT}% of a school&apos;s families speak one language, California law says parent notices must be in that language too.
           Fair Notice checks whether districts post them.
         </h1>
         <p className="max-w-3xl text-xl">
@@ -38,14 +39,14 @@ export default function HomePage() {
 
       <section aria-labelledby="numbers-heading" className="space-y-4">
         <h2 id="numbers-heading" className="text-3xl font-bold">What the check found so far</h2>
-        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Stat value={formatNumber(s.districtsOwingALanguage)} label={`of ${plural(s.districts, "district", "districts")} have a school at 15% or more for a language`} />
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Stat value={formatNumber(s.districtsOwingALanguage)} label={`of ${plural(s.districts, "district", "districts")} have a school at ${THRESHOLD_PERCENT}% or more for a language`} />
           <Stat value={formatNumber(s.requiredPairs)} label="district and language pairs where a translated notice is required" />
           <Stat value={formatNumber(s.verdicts.Found)} label="found posted online in that language" />
           <Stat value={formatNumber(s.verdicts["Not found online"])} label="not found online in that language" />
           <Stat value={formatNumber(s.verdicts["Can't tell"])} label="can't tell (site blocked or unreadable)" />
-          <Stat value={`${formatNumber(s.pdfsScreenReaderReady)} of ${formatNumber(s.pdfsChecked)}`} label="posted PDFs a screen reader can read" />
-        </dl>
+          <Stat value={`${formatNumber(s.pdfsScreenReaderReady)} of ${formatNumber(s.pdfsChecked)}`} label="posted PDFs that pass the basic screen reader checks" />
+        </ul>
         {s.notChecked > 0 ? <p>{plural(s.notChecked, "pair is", "pairs are")} not checked yet.</p> : null}
       </section>
 

@@ -61,7 +61,7 @@ for (const d of districtsIn) {
 const pdf = (tagged, hasText, langSet, titleSet, pages) => ({ tagged, hasText, langSet, titleSet, pages });
 const notice = (id, n, lang, url, pdfCheck, extra = {}) => ({
   id, districtCds: dCds(n), kind: "annual-parent-rights", languageClaimed: lang, languageDetected: lang,
-  schoolYear: "2026-27", url: `https://example.org/sample/${url}`, foundVia: "district-page", checkedAt: CHECKED,
+  schoolYear: "2026-27", url: `https://example.org/sample/${url}`, format: url.endsWith(".pdf") ? "pdf" : "html", foundVia: "district-page", checkedAt: CHECKED,
   pdf: pdfCheck, ...extra,
 });
 const notices = [
