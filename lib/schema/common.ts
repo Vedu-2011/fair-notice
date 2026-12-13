@@ -1,0 +1,20 @@
+import { z } from "zod";
+
+/** CDS code: 2-digit county + 5-digit district + 7-digit school. Districts end in 0000000. */
+export const CdsCode = z.string().regex(/^\d{14}$/, "CDS code must be 14 digits");
+
+/** School year like "2025-26". */
+export const SchoolYear = z
+  .string()
+  .regex(/^\d{4}-\d{2}$/, 'School year must look like "2025-26"')
+  .refine((v) => (Number(v.slice(0, 4)) + 1) % 100 === Number(v.slice(5)), "School year must be two years in a row");
+
+export const IsoDateTime = z.iso.datetime({ offset: true });
+export const Url = z.url({ protocol: /^https?$/ });
+
+/** Where a number came from: the file name and the school year it describes. */
+export const SourceRef = z.object({
+  file: z.string().min(1),
+  year: SchoolYear,
+});
+export type SourceRef = z.infer<typeof SourceRef>;
