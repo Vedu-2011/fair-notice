@@ -1,0 +1,102 @@
+[
+  {
+    "cds": "99000019900001",
+    "districtCds": "99000010000000",
+    "name": "Sample Valley Elementary",
+    "enrollment": 420,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000019900002",
+    "districtCds": "99000010000000",
+    "name": "Sample Valley Middle",
+    "enrollment": 610,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000019900003",
+    "districtCds": "99000010000000",
+    "name": "Sample Valley High",
+    "enrollment": 980,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000029900001",
+    "districtCds": "99000020000000",
+    "name": "Example Hills Primary",
+    "enrollment": 350,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000029900002",
+    "districtCds": "99000020000000",
+    "name": "Example Hills Upper",
+    "enrollment": 390,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000039900001",
+    "districtCds": "99000030000000",
+    "name": "Placeholder Bay Elementary",
+    "enrollment": 300,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000039900002",
+    "districtCds": "99000030000000",
+    "name": "Placeholder Bay High",
+    "enrollment": 700,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000049900001",
+    "districtCds": "99000040000000",
+    "name": "Demo Ridge Elementary",
+    "enrollment": 500,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000049900002",
+    "districtCds": "99000040000000",
+    "name": "Demo Ridge High",
+    "enrollment": 820,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  },
+  {
+    "cds": "99000059900001",
+    "districtCds": "99000050000000",
+    "name": "Mockingbird Flats School",
+    "enrollment": 260,
+    "source": {
+      "file": "sample-enrollment",
+      "year": "2025-26"
+    }
+  }
+]

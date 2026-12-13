@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sv-en",
+    "districtCds": "99000010000000",
+    "kind": "annual-parent-rights",
+    "languageClaimed": "English",
+    "languageDetected": "English",
+    "schoolYear": "2026-27",
+    "url": "https://example.org/sample/sample-valley/annual-notice-en.pdf",
+    "foundVia": "district-page",
+    "checkedAt": "2026-12-12T15:00:00-08:00",
+    "pdf": {
+      "tagged": true,
+      "hasText": true,
+      "langSet": true,
+      "titleSet": true,
+      "pages": 32
+    }
+  },
+  {
+    "id": "sv-es",
+    "districtCds": "99000010000000",
+    "kind": "annual-parent-rights",
+    "languageClaimed": "Spanish",
+    "languageDetected": "Spanish",
+    "schoolYear": "2026-27",
+    "url": "https://example.org/sample/sample-valley/annual-notice-es.pdf",
+    "foundVia": "district-page",
+    "checkedAt": "2026-12-12T15:00:00-08:00",
+    "pdf": {
+      "tagged": false,
+      "hasText": false,
+      "langSet": false,
+      "titleSet": false,
+      "pages": 34
+    }
+  },
+  {
+    "id": "eh-en",
+    "districtCds": "99000020000000",
+    "kind": "annual-parent-rights",
+    "languageClaimed": "English",
+    "languageDetected": "English",
+    "schoolYear": "2026-27",
+    "url": "https://example.org/sample/example-hills/annual-notice.pdf",
+    "foundVia": "district-page",
+    "checkedAt": "2026-12-12T15:00:00-08:00",
+    "pdf": {
+      "tagged": true,
+      "hasText": true,
+      "langSet": true,
+      "titleSet": false,
+      "pages": 20
+    }
+  },
+  {
+    "id": "eh-zh",
+    "districtCds": "99000020000000",
+    "kind": "annual-parent-rights",
+    "languageClaimed": "Chinese",
+    "languageDetected": "Chinese (Simplified)",
+    "schoolYear": "2026-27",
+    "url": "https://example.org/sample/example-hills/annual-notice-zh.pdf",
+    "foundVia": "district-page",
+    "checkedAt": "2026-12-12T15:00:00-08:00",
+    "pdf": {
+      "tagged": true,
+      "hasText": true,
+      "langSet": true,
+      "titleSet": true,
+      "pages": 22
+    }
+  },
+  {
+    "id": "eh-es",
+    "districtCds": "99000020000000",
+    "kind": "annual-parent-rights",
+    "languageClaimed": "Spanish",
+    "languageDetected": "Spanish",
+    "schoolYear": "2026-27",
+    "url": "https://example.org/sample/example-hills/annual-notice-es.pdf",
+    "foundVia": "district-page",
+    "checkedAt": "2026-12-12T15:00:00-08:00",
+    "pdf": {
+      "tagged": false,
+      "hasText": true,
+      "langSet": false,
+      "titleSet": false,
+      "pages": 21
+    }
+  },
+  {
+    "id": "dr-en",
+    "districtCds": "99000040000000",
+    "kind": "annual-parent-rights",
+    "languageClaimed": "English",
+    "languageDetected": "English",
+    "schoolYear": "2026-27",
+    "url": "https://example.org/sample/demo-ridge/notice.html",
+    "foundVia": "site-search",
+    "checkedAt": "2026-12-12T15:00:00-08:00",
+    "pdf": null
+  },
+  {
+    "id": "dr-es",
+    "districtCds": "99000040000000",
+    "kind": "annual-parent-rights",
+    "languageClaimed": "Spanish",
+    "languageDetected": "Spanish",
+    "schoolYear": "2025-26",
+    "url": "https://example.org/sample/demo-ridge/notice-es.pdf",
+    "foundVia": "district-page",
+    "checkedAt": "2026-12-12T15:00:00-08:00",
+    "pdf": {
+      "tagged": true,
+      "hasText": true,
+      "langSet": false,
+      "titleSet": true,
+      "pages": 40
+    }
+  }
+]

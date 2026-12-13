@@ -1,0 +1,101 @@
+[
+  {
+    "districtCds": "99000010000000",
+    "language": "Spanish",
+    "verdict": "Found",
+    "reason": "A 2026-27 Spanish annual notice is posted on the district's parent rights page.",
+    "evidence": [
+      {
+        "kind": "notice",
+        "noticeId": "sv-es",
+        "url": "https://example.org/sample/sample-valley/annual-notice-es.pdf",
+        "text": "Spanish annual notice, 2026-27"
+      }
+    ]
+  },
+  {
+    "districtCds": "99000010000000",
+    "language": "Vietnamese",
+    "verdict": "Not found online",
+    "reason": "The parent rights page and the site search showed English and Spanish only.",
+    "evidence": [
+      {
+        "kind": "page-checked",
+        "url": "https://example.org/sample/sample-valley/parent-rights",
+        "text": "District parent rights page"
+      },
+      {
+        "kind": "page-checked",
+        "url": "https://example.org/sample/sample-valley/search?q=thong+bao",
+        "text": "Site search for the Vietnamese title"
+      }
+    ]
+  },
+  {
+    "districtCds": "99000020000000",
+    "language": "Mandarin",
+    "verdict": "Found",
+    "reason": "A 2026-27 Chinese annual notice is posted next to the English one.",
+    "evidence": [
+      {
+        "kind": "notice",
+        "noticeId": "eh-zh",
+        "url": "https://example.org/sample/example-hills/annual-notice-zh.pdf",
+        "text": "Chinese (Simplified) annual notice, 2026-27"
+      }
+    ]
+  },
+  {
+    "districtCds": "99000020000000",
+    "language": "Spanish",
+    "verdict": "Found",
+    "reason": "A 2026-27 Spanish annual notice is posted next to the English one.",
+    "evidence": [
+      {
+        "kind": "notice",
+        "noticeId": "eh-es",
+        "url": "https://example.org/sample/example-hills/annual-notice-es.pdf",
+        "text": "Spanish annual notice, 2026-27"
+      }
+    ]
+  },
+  {
+    "districtCds": "99000030000000",
+    "language": "Hmong",
+    "verdict": "Can't tell",
+    "reason": "The district website blocked the checker, so nothing could be read.",
+    "evidence": [
+      {
+        "kind": "note",
+        "text": "Site returned a bot check page on every try."
+      }
+    ]
+  },
+  {
+    "districtCds": "99000040000000",
+    "language": "Spanish",
+    "verdict": "Found",
+    "reason": "A Spanish annual notice is posted, but it is the 2025-26 edition, not 2026-27.",
+    "evidence": [
+      {
+        "kind": "notice",
+        "noticeId": "dr-es",
+        "url": "https://example.org/sample/demo-ridge/notice-es.pdf",
+        "text": "Spanish annual notice, 2025-26"
+      }
+    ]
+  },
+  {
+    "districtCds": "99000040000000",
+    "language": "Punjabi",
+    "verdict": "Not found online",
+    "reason": "No Punjabi version on the notice page or in a site search.",
+    "evidence": [
+      {
+        "kind": "page-checked",
+        "url": "https://example.org/sample/demo-ridge/notices",
+        "text": "District notices page"
+      }
+    ]
+  }
+]

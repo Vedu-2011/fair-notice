@@ -1,0 +1,31 @@
+import "server-only";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { DATA_FILES, DataSet, DataSetName } from "@/lib/schema";
+
+/** FN_DATA=sample|live picks the folder under public-data/. Default: sample. */
+export function dataSetName(): DataSetName {
+  const parsed = DataSetName.safeParse(process.env.FN_DATA ?? "sample");
+  if (!parsed.success) throw new Error(`FN_DATA must be "sample" or "live" (got "${process.env.FN_DATA}")`);
+  return parsed.data;
+}
+
+export function readDataSet(dir: string): DataSet {
+  const read = (file: string) => JSON.parse(readFileSync(join(dir, file), "utf8"));
+  return DataSet.parse({
+    manifest: read(DATA_FILES.manifest),
+    districts: read(DATA_FILES.districts),
+    schools: read(DATA_FILES.schools),
+    languageNeeds: read(DATA_FILES.languageNeeds),
+    notices: read(DATA_FILES.notices),
+    findings: read(DATA_FILES.findings),
+  });
+}
+
+let cached: DataSet | null = null;
+
+/** The published data set, read once and checked against the zod contracts. */
+export function getData(): DataSet {
+  if (!cached) cached = readDataSet(join(process.cwd(), "public-data", dataSetName()));
+  return cached;
+}

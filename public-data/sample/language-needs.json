@@ -1,0 +1,452 @@
+[
+  {
+    "level": "school",
+    "cds": "99000019900001",
+    "districtCds": "99000010000000",
+    "language": "Spanish",
+    "el": 70,
+    "fep": 30,
+    "enrollment": 420,
+    "percent": 23.81,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000019900001",
+    "districtCds": "99000010000000",
+    "language": "Vietnamese",
+    "el": 40,
+    "fep": 30,
+    "enrollment": 420,
+    "percent": 16.67,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000019900002",
+    "districtCds": "99000010000000",
+    "language": "Spanish",
+    "el": 60,
+    "fep": 45,
+    "enrollment": 610,
+    "percent": 17.21,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000019900002",
+    "districtCds": "99000010000000",
+    "language": "Vietnamese",
+    "el": 30,
+    "fep": 20,
+    "enrollment": 610,
+    "percent": 8.2,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000019900003",
+    "districtCds": "99000010000000",
+    "language": "Spanish",
+    "el": 80,
+    "fep": 50,
+    "enrollment": 980,
+    "percent": 13.27,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000019900003",
+    "districtCds": "99000010000000",
+    "language": "Vietnamese",
+    "el": 40,
+    "fep": 35,
+    "enrollment": 980,
+    "percent": 7.65,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000010000000",
+    "districtCds": "99000010000000",
+    "language": "Spanish",
+    "el": 210,
+    "fep": 125,
+    "enrollment": 2010,
+    "percent": 16.67,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000010000000",
+    "districtCds": "99000010000000",
+    "language": "Vietnamese",
+    "el": 110,
+    "fep": 85,
+    "enrollment": 2010,
+    "percent": 9.7,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000029900001",
+    "districtCds": "99000020000000",
+    "language": "Mandarin",
+    "el": 40,
+    "fep": 25,
+    "enrollment": 350,
+    "percent": 18.57,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000029900001",
+    "districtCds": "99000020000000",
+    "language": "Spanish",
+    "el": 35,
+    "fep": 20,
+    "enrollment": 350,
+    "percent": 15.71,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000029900002",
+    "districtCds": "99000020000000",
+    "language": "Mandarin",
+    "el": 30,
+    "fep": 20,
+    "enrollment": 390,
+    "percent": 12.82,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000029900002",
+    "districtCds": "99000020000000",
+    "language": "Spanish",
+    "el": 25,
+    "fep": 15,
+    "enrollment": 390,
+    "percent": 10.26,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000020000000",
+    "districtCds": "99000020000000",
+    "language": "Mandarin",
+    "el": 70,
+    "fep": 45,
+    "enrollment": 740,
+    "percent": 15.54,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000020000000",
+    "districtCds": "99000020000000",
+    "language": "Spanish",
+    "el": 60,
+    "fep": 35,
+    "enrollment": 740,
+    "percent": 12.84,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000039900001",
+    "districtCds": "99000030000000",
+    "language": "Hmong",
+    "el": 35,
+    "fep": 20,
+    "enrollment": 300,
+    "percent": 18.33,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000039900001",
+    "districtCds": "99000030000000",
+    "language": "Spanish",
+    "el": 20,
+    "fep": 10,
+    "enrollment": 300,
+    "percent": 10,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000039900002",
+    "districtCds": "99000030000000",
+    "language": "Hmong",
+    "el": 50,
+    "fep": 40,
+    "enrollment": 700,
+    "percent": 12.86,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000039900002",
+    "districtCds": "99000030000000",
+    "language": "Spanish",
+    "el": 30,
+    "fep": 25,
+    "enrollment": 700,
+    "percent": 7.86,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000030000000",
+    "districtCds": "99000030000000",
+    "language": "Hmong",
+    "el": 85,
+    "fep": 60,
+    "enrollment": 1000,
+    "percent": 14.5,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000030000000",
+    "districtCds": "99000030000000",
+    "language": "Spanish",
+    "el": 50,
+    "fep": 35,
+    "enrollment": 1000,
+    "percent": 8.5,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000049900001",
+    "districtCds": "99000040000000",
+    "language": "Spanish",
+    "el": 90,
+    "fep": 40,
+    "enrollment": 500,
+    "percent": 26,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000049900001",
+    "districtCds": "99000040000000",
+    "language": "Punjabi",
+    "el": 50,
+    "fep": 30,
+    "enrollment": 500,
+    "percent": 16,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000049900002",
+    "districtCds": "99000040000000",
+    "language": "Spanish",
+    "el": 110,
+    "fep": 70,
+    "enrollment": 820,
+    "percent": 21.95,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000049900002",
+    "districtCds": "99000040000000",
+    "language": "Punjabi",
+    "el": 40,
+    "fep": 30,
+    "enrollment": 820,
+    "percent": 8.54,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000040000000",
+    "districtCds": "99000040000000",
+    "language": "Spanish",
+    "el": 200,
+    "fep": 110,
+    "enrollment": 1320,
+    "percent": 23.48,
+    "meetsThreshold": true,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000040000000",
+    "districtCds": "99000040000000",
+    "language": "Punjabi",
+    "el": 90,
+    "fep": 60,
+    "enrollment": 1320,
+    "percent": 11.36,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000059900001",
+    "districtCds": "99000050000000",
+    "language": "Spanish",
+    "el": 15,
+    "fep": 10,
+    "enrollment": 260,
+    "percent": 9.62,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "school",
+    "cds": "99000059900001",
+    "districtCds": "99000050000000",
+    "language": "Tagalog",
+    "el": 8,
+    "fep": 5,
+    "enrollment": 260,
+    "percent": 5,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000050000000",
+    "districtCds": "99000050000000",
+    "language": "Spanish",
+    "el": 15,
+    "fep": 10,
+    "enrollment": 260,
+    "percent": 9.62,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  },
+  {
+    "level": "district",
+    "cds": "99000050000000",
+    "districtCds": "99000050000000",
+    "language": "Tagalog",
+    "el": 8,
+    "fep": 5,
+    "enrollment": 260,
+    "percent": 5,
+    "meetsThreshold": false,
+    "source": {
+      "file": "sample-language-counts",
+      "year": "2025-26"
+    }
+  }
+]

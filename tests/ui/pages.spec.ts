@@ -1,0 +1,75 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const PAGES = ["/", "/district/99000010000000", "/district/99000050000000", "/method"];
+const SIZES = [
+  { name: "phone", width: 375, height: 812 },
+  { name: "desktop", width: 1440, height: 900 },
+];
+const FOOTER = "Posting online is not the only way a district can send notices.";
+
+for (const size of SIZES) {
+  for (const path of PAGES) {
+    test(`${path} at ${size.width}px: axe has 0 serious/critical, one h1, footer note, no sideways scroll`, async ({ page }) => {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("footer")).toContainText(FOOTER);
+      await expect(page.locator("footer")).toContainText("Data published");
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+}
+
+test("200% zoom at 1280px (= 640px wide) keeps everything on screen", async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 800 });
+  for (const path of PAGES) {
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});
+
+test("keyboard only: skip link, search, open a district", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+  await page.getByLabel("Find a school district or school").focus();
+  await page.keyboard.type("valley high");
+  await expect(page.getByText("1 match.")).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: /Sample Valley High/ })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/district\/99000010000000$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sample Valley Unified");
+});
+
+test("district page shows verdicts, PDF checks and the parent box", async ({ page }) => {
+  await page.goto("/district/99000010000000");
+  await expect(page.getByRole("heading", { name: "Spanish", level: 3 })).toBeVisible();
+  await expect(page.getByText("Not found online", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("A screen reader probably cannot read this PDF.", { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What a parent can do" })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(/illegal|noncompliant|violat/i);
+});
+
+test("home numbers are computed and the sample banner shows", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("note")).toContainText("Made-up sample data");
+  await expect(page.getByText("of 5 districts have a school at 15% or more")).toBeVisible();
+});
+
+// With Cache Components the shell streams first, so the status stays 200; Next adds noindex instead (docs: loading.md "Status codes").
+test("unknown district gives a friendly not-found page", async ({ page }) => {
+  await page.goto("/district/12345678901234");
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
+});

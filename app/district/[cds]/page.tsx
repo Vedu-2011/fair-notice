@@ -1,0 +1,133 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { VerdictBadge } from "@/components/site/verdict-badge";
+import { PdfChecks } from "@/components/site/pdf-checks";
+import { getData } from "@/lib/data/load";
+import { districtView, noticeLanguage, type RequiredLanguage } from "@/lib/data/derive";
+import { formatDate, formatNumber, formatPercent } from "@/lib/content/format";
+import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
+import type { Notice } from "@/lib/schema";
+
+export function generateStaticParams() {
+  return getData().districts.map((d) => ({ cds: d.cds }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/district/[cds]">): Promise<Metadata> {
+  const { cds } = await params;
+  const d = getData().districts.find((x) => x.cds === cds);
+  return { title: d ? d.name : "District not found" };
+}
+
+function NoticeItem({ notice }: { notice: Notice }) {
+  const lang = noticeLanguage(notice) ?? "Unknown language";
+  return (
+    <li className="space-y-2 rounded-2xl bg-muted p-4">
+      <p>
+        <a href={notice.url} className="font-semibold text-primary underline" rel="noopener noreferrer">
+          {lang} notice{notice.schoolYear ? `, ${notice.schoolYear}` : ""}
+          {notice.pdf ? " (PDF)" : " (web page)"}
+        </a>
+      </p>
+      <p className="text-muted-foreground">Checked {formatDate(notice.checkedAt)}</p>
+      {notice.pdf ? <PdfChecks pdf={notice.pdf} /> : <p>This notice is a web page, so the PDF checks do not apply.</p>}
+    </li>
+  );
+}
+
+function LanguageCard({ r }: { r: RequiredLanguage }) {
+  const top = r.schools[0];
+  return (
+    <li className="space-y-4 rounded-3xl bg-card p-6 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-2xl font-bold">{r.language}</h3>
+        <VerdictBadge verdict={r.finding?.verdict ?? null} className="text-lg" />
+      </div>
+      <p>
+        Required because {r.schools.length === 1 ? "1 school is" : `${r.schools.length} schools are`} at 15% or more
+        {top ? ` (highest: ${top.school.name}, ${formatPercent(top.need.percent)})` : ""}.
+      </p>
+      {r.finding ? <p className="text-lg">{r.finding.reason}</p> : <p>This language has not been checked yet.</p>}
+      {r.notices.length > 0 ? (
+        <ul className="space-y-3">{r.notices.map((n) => <NoticeItem key={n.id} notice={n} />)}</ul>
+      ) : null}
+      {r.finding && r.finding.evidence.some((e) => e.kind !== "notice") ? (
+        <div>
+          <h4 className="font-semibold">What was checked</h4>
+          <ul className="list-disc space-y-1 pl-6">
+            {r.finding.evidence.filter((e) => e.kind !== "notice").map((e, i) => (
+              <li key={i}>{e.url ? <a href={e.url} className="text-primary underline" rel="noopener noreferrer">{e.text}</a> : e.text}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <details className="rounded-2xl bg-muted p-4">
+        <summary className="cursor-pointer font-semibold">Schools at 15% or more for {r.language}</summary>
+        <ul className="mt-3 space-y-1">
+          {r.schools.map(({ school, need }) => (
+            <li key={school.cds}>
+              {school.name}: {formatPercent(need.percent)} ({formatNumber(need.el + need.fep)} of {formatNumber(need.enrollment)} students)
+            </li>
+          ))}
+        </ul>
+      </details>
+    </li>
+  );
+}
+
+export default async function DistrictPage({ params }: PageProps<"/district/[cds]">) {
+  const { cds } = await params;
+  const data = getData();
+  const view = districtView(data, cds);
+  if (!view) notFound();
+  const { district, required, englishNotices, otherNotices } = view;
+
+  return (
+    <div className="space-y-10">
+      <p><Link href="/" className="text-primary underline">Back to search</Link></p>
+      <section className="space-y-2">
+        <h1 className="text-4xl font-bold sm:text-5xl">{district.name}</h1>
+        <p className="text-xl text-muted-foreground">
+          {district.county} · {formatNumber(district.enrollment)} students ({district.source.year})
+        </p>
+      </section>
+
+      <section aria-labelledby="langs-heading" className="space-y-4">
+        <h2 id="langs-heading" className="text-3xl font-bold">Languages the law requires</h2>
+        {required.length === 0 ? (
+          <p className="rounded-3xl bg-card p-6 text-xl shadow-sm">
+            No school in this district reached 15% for one language other than English in {data.manifest.languageDataYear}, so the
+            15% rule does not require translated notices here.
+          </p>
+        ) : (
+          <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} />)}</ul>
+        )}
+      </section>
+
+      {englishNotices.length + otherNotices.length > 0 ? (
+        <section aria-labelledby="other-heading" className="space-y-4">
+          <h2 id="other-heading" className="text-3xl font-bold">Other versions found</h2>
+          <ul className="space-y-3">{[...englishNotices, ...otherNotices].map((n) => <NoticeItem key={n.id} notice={n} />)}</ul>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="meaning-heading" className="space-y-3 rounded-3xl bg-accent p-6 sm:p-8">
+        <h2 id="meaning-heading" className="text-3xl font-bold">What this means</h2>
+        <ul className="list-disc space-y-2 pl-6">
+          <li><strong>Found</strong>: a notice in that language is posted on the district&apos;s website.</li>
+          <li><strong>Not found online</strong>: I looked on the pages listed and did not find one. It may still be sent home on paper or by app.</li>
+          <li><strong>Can&apos;t tell</strong>: the site blocked the check, or the file could not be read.</li>
+        </ul>
+        <h3 className="pt-2 text-2xl font-bold">What a parent can do</h3>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>Ask the school office for the yearly notice of parent rights in your language. You can answer it in English or in your language.</li>
+          <li>If a file does not work with your screen reader, ask the district for a version that does.</li>
+        </ul>
+      </section>
+
+      <p className="rounded-3xl bg-secondary p-6 text-xl font-semibold">
+        {NOT_THE_WHOLE_STORY} A district may hand out or mail notices, or send them by app. This page only shows what is posted on its website.
+      </p>
+    </div>
+  );
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "set": "sample",
+  "madeUp": true,
+  "publishedAt": "2026-12-12T16:30:00-08:00",
+  "languageDataYear": "2025-26",
+  "checkedFrom": "2026-12-12T15:00:00-08:00",
+  "checkedTo": "2026-12-12T15:00:00-08:00",
+  "sources": [
+    {
+      "name": "Made-up sample data for building the site",
+      "file": "scripts/sample/make-sample.mjs",
+      "year": "2025-26"
+    }
+  ]
+}
