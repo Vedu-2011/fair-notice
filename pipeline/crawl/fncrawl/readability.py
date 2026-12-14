@@ -69,14 +69,17 @@ def readability_for(local_pdf: str | None, language: str | None) -> dict | None:
     p = Path(local_pdf)
     if not p.exists(): return None
     CACHE.mkdir(parents=True, exist_ok=True)
-    cp = CACHE / f"{p.stem}.{(language or 'none').lower()}.json"
-    if cp.exists(): return json.loads(cp.read_text())
+    cp = CACHE / f"{p.stem}.{(language or 'none').lower()}.{METHOD}.{MIN_WORDS}-{LONG_SENTENCE_WORDS}.json"
+    if cp.exists():
+        try: return json.loads(cp.read_text())
+        except ValueError: pass                      # truncated by an interrupted run: measure again
     try:
         text, pages = pdf_full_text(p)
-    except Exception as e:
-        return None
-    r = measure_text(text, pages, language)
-    cp.write_text(json.dumps(r))
+        r = measure_text(text, pages, language)
+    except Exception:
+        return None                                   # an odd PDF must not stop the whole export
+    tmp = cp.with_suffix(".tmp")
+    tmp.write_text(json.dumps(r)); tmp.replace(cp)
     return r
 
 def to_contract(r: dict | None) -> dict | None:
