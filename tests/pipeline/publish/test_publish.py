@@ -75,7 +75,7 @@ def test_access_only_publishes_no_language_data(crawl, tmp_path):
     s = m["summary"]
     assert "pairsRequired" not in s and m["languageDataYear"] is None
     assert s["districtsCrawled"] == 3
-    assert s["districtsWithCurrentNotice"] == 2  # Alpha and Beta; Gamma only has a handbook
+    assert s["districtsWithCurrentNotice"] == 3  # Gamma counts: a 2026-27 handbook not known to lack the notice
     assert s["pdfsChecked"] == 5  # a-zh dropped for robots, html has none
     assert s["pdfChecksDroppedForRobots"] == 1
     assert s["pdfsTagged"] == 5 and s["pdfUaPass"] == 0
