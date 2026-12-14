@@ -6,6 +6,7 @@ from .paths import ROOT
 from .pick import district_docs, best_per_language, RELEVANT, CURRENT, robots_mode
 from .ailabel import load_labels
 from .names import LANG_NAMES
+from .readability import readability_for, to_contract
 
 TZ = dt.timezone(dt.timedelta(hours=-8))   # Pacific standard time in December
 
@@ -53,6 +54,9 @@ def district_rows(cds, labels, mode=None):
         if n["format"] not in ("pdf", "html"): n["format"] = "html"
         if n["format"] == "html": n["pdf"] = None
         if r.get("robots_skipped"): n["pdf"] = None; n["checkSkipped"] = "robots"
+        elif n["format"] == "pdf" and r.get("local_pdf"):
+            rd = to_contract(readability_for(r["local_pdf"], det))
+            if rd: n["readability"] = rd
         notices.append(n)
         extras.append(dict(id=nid, cds=cds, languages=[iso_name(x) for x in (r.get("languages") or [])], languageVerdict=verdict,
                            bestFor=[iso_name(x) for x in best_ids.get(id(r), [])], containsNotice=bool(r.get("contains_notice")),

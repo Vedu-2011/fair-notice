@@ -25,6 +25,21 @@ export type PdfCheck = z.infer<typeof PdfCheck>;
 export const CheckSkipped = z.enum(["robots"]);
 export type CheckSkipped = z.infer<typeof CheckSkipped>;
 
+/**
+ * How hard the document is to read, measured from the PDF text (no new fetches).
+ * fkGrade: English only (Flesch-Kincaid US grade). fhScore: Spanish only (Fernandez-Huerta, higher = easier).
+ * longSentencePct: share of sentences over 25 words (English, Spanish). null = not measurable; `method` says why.
+ */
+export const Readability = z.object({
+  pages: z.number().int().nonnegative(),
+  words: z.number().int().nonnegative(),
+  fkGrade: z.number().nullable(),
+  longSentencePct: z.number().min(0).max(100).nullable(),
+  fhScore: z.number().nullable().optional(),
+  method: z.string().min(1),
+});
+export type Readability = z.infer<typeof Readability>;
+
 /** Which labels on a notice came from an AI model (code still decides every verdict). */
 export const AI_FIELDS = ["kind", "language", "schoolYear", "containsNotice"] as const;
 export const AiUsed = z.object({
@@ -56,6 +71,8 @@ export const Notice = z.object({
   containsNotice: z.boolean().nullable().optional(),
   /** null or missing = no AI label used. */
   aiUsed: AiUsed.nullable().optional(),
+  /** Reading difficulty. Missing = not measured (web page, or a file we did not open). */
+  readability: Readability.nullable().optional(),
 })
   .refine((n) => n.format === "pdf" || n.pdf === null, { path: ["pdf"], message: "a web page has no PDF checks" })
   .refine((n) => !n.checkSkipped || n.pdf === null, { path: ["pdf"], message: "a skipped document has no PDF checks" });
