@@ -104,7 +104,7 @@ def test_full_mode_verdicts(crawl, raw, tmp_path):
     verdicts = {(f["districtCds"], f["language"]): f["verdict"] for f in read(out, "findings")}
     assert verdicts == {
         (D1, "Spanish"): "Found",
-        (D1, "Mandarin"): "Can't tell",  # the Chinese notice was skipped for robots.txt, so it never counts
+        (D1, "Chinese"): "Can't tell",  # the Chinese notice was skipped for robots.txt, so it never counts
         (D2, "Spanish"): "Can't tell",  # only a 2022-23 Spanish copy
         (D3, "Vietnamese"): "Can't tell",  # site not verified, no current notice
     }
@@ -125,8 +125,35 @@ def test_not_found_online_needs_a_current_english_notice(crawl, raw, tmp_path):
     assert f["verdict"] == "Not found online" and f["evidence"][0]["kind"] == "page-checked"
 
 
+def test_findings_and_needs_use_the_written_language(crawl, raw, tmp_path):
+    out = tmp_path / "out"
+    p.build(crawl, raw, out)
+    assert {n["language"] for n in read(out, "language-needs")} == {"Spanish", "Chinese", "Vietnamese"}
+    assert {f["language"] for f in read(out, "findings")} == {"Spanish", "Chinese", "Vietnamese"}
+
+
+def test_two_cde_labels_of_one_written_language_add_up_at_a_school():
+    base = {"school": "S", "district": "d", "cds_code": "01000010100001", "lc": "x", "enrollment": 200,
+            "count_unknown": False, "charter": False, "tiny_enrollment": False, "percent": "0"}
+    rows = p.merge_pairs([{**base, "language": "Mandarin Chinese (Putonghua, Guoyu)", "el": 20, "fep": 20},
+                          {**base, "language": "Yue Chinese (Cantonese)", "el": 10, "fep": 0}])
+    assert [(r["language"], r["el"], r["fep"], r["percent"]) for r in rows] == [("Chinese", 30, 20, "25.0000")]
+
+
+def test_student_counts_follow_the_verdicts(crawl, raw, tmp_path):
+    m = p.build(crawl, raw, tmp_path / "out")
+    s = m["summary"]
+    # Alpha Spanish 20 EL (Found); Alpha Chinese 15 + 9 + 6 FEP = 30 (Can't tell); Beta Spanish 15; Gamma Vietnamese 15
+    assert s["studentsInFoundPairs"] == 20 and s["studentsInCantTellPairs"] == 60 and s["studentsInNotFoundPairs"] == 0
+    assert s["studentsInRequiredPairs"] == 80
+    assert s["districtsOwingALanguage"] == 3 and s["schoolsAt15Percent"] == 4
+
+
 def test_written_language_map():
     assert p.written("Cantonese") == "Chinese" and p.written("Filipino") == "Tagalog" and p.written("Hmong") == "Hmong"
+    assert p.written("Spanish; Castilian") == "Spanish" and p.written("Mandarin Chinese (Putonghua, Guoyu)") == "Chinese"
+    assert p.written("Yue Chinese (Cantonese)") == "Chinese" and p.written("Panjabi; Punjabi") == "Punjabi"
+    assert p.written("Persian (Farsi)") == "Farsi" and p.written("Armenian") == "Armenian"
 
 
 def test_unlabeled_current_notice_blocks_not_found(crawl, raw, tmp_path):
@@ -155,3 +182,14 @@ def test_manifest_summary_is_flat_numbers(crawl, raw, tmp_path):
     m = p.build(crawl, raw, tmp_path / "out")
     assert all(isinstance(v, (int, float)) for v in m["summary"].values())
     assert m["ai"]["labeled"] == 0 and "summarySources" in m
+
+
+def test_written_map_equals_the_sites_map():
+    """publish.py WRITTEN and lib/schema/common.ts WRITTEN_LANGUAGE must be the same table."""
+    import re
+    ts = (Path(__file__).resolve().parents[3] / "lib" / "schema" / "common.ts").read_text()
+    body = ts[ts.index("const WRITTEN_LANGUAGE"):]
+    body = body[:body.index("};")]
+    pairs = re.findall(r'^\s*(?:"([^"]+)"|([A-Za-z]+)):\s*"([^"]+)",', body, flags=re.M)
+    site = {(a or b): c for a, b, c in pairs}
+    assert site == p.WRITTEN

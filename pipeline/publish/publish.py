@@ -20,7 +20,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "threshold"))
+sys.path.insert(0, str(HERE))
 import threshold as engine  # noqa: E402
+import vera_rules  # noqa: E402
 
 DATA = Path.home() / "Hackathons" / "_data" / "fairnotice"
 CURRENT_YEARS = ("2026-27", "2025-26")
@@ -29,12 +31,19 @@ LANGUAGE_YEAR = "2025-26"  # school year the engine reads from the CDE files
 ENGLISH = "English"
 AI_MODEL = "claude-haiku (headless, subscription)"  # labels the language only; code decides every verdict
 
-# Spoken (CDE) -> written. Same idea as writtenLanguage() in lib/schema/common.ts; the site's copy wins
-# when the two differ (see docs/RULES.md). Filipino is counted by CDE; notices are written in Tagalog.
+# Spoken (CDE) -> written. Same table as WRITTEN_LANGUAGE in lib/schema/common.ts (a test keeps the two equal).
+# Keys are CDE's own labels from elsch25.txt / fepsch25.txt, plus short names the crawler may use. A label that is
+# not listed is written under its own name. The whole map is listed in docs/SOURCES.md.
 WRITTEN = {
+    "Spanish; Castilian": "Spanish",
     "Mandarin": "Chinese", "Cantonese": "Chinese", "Mandarin (Putonghua)": "Chinese",
+    "Mandarin Chinese (Putonghua, Guoyu)": "Chinese", "Yue Chinese (Cantonese)": "Chinese",
+    "Chinese (Other Chinese languages)": "Chinese",
     "Chinese (Simplified)": "Chinese", "Chinese (Traditional)": "Chinese",
-    "Filipino": "Tagalog", "Filipino (Pilipino or Tagalog)": "Tagalog", "Pilipino": "Tagalog",
+    "Filipino": "Tagalog", "Filipino (Pilipino or Tagalog)": "Tagalog", "Pilipino": "Tagalog", "Filipino; Pilipino": "Tagalog",
+    "Panjabi; Punjabi": "Punjabi", "Persian (Farsi)": "Farsi", "Pushto; Pashto": "Pashto",
+    "Khmer, Central Khmer": "Khmer", "Hmong; Mong": "Hmong", "Haitian; Haitian Creole": "Haitian Creole",
+    "Otomian languages (Mixteco)": "Mixteco",
 }
 
 
@@ -108,6 +117,7 @@ def clean_notice(row):
         "schoolYear": row.get("schoolYear") or None, "url": row["url"], "format": row["format"],
         "foundVia": row["foundVia"], "checkedAt": row["checkedAt"], "pdf": pdf,
         **({"checkSkipped": "robots"} if row.get("_skipped") else {}),
+        **({"readability": row["readability"]} if row.get("readability") and not row.get("_skipped") and pdf else {}),
         **({"containsNotice": extra["containsNotice"]} if isinstance(extra.get("containsNotice"), bool) else {}),
         **({"aiUsed": {"model": AI_MODEL, "fields": ["language"]}} if extra.get("aiUsed") else {}),
     }
@@ -128,14 +138,23 @@ def counts_as_annual(n):
     return kind_ok and n["schoolYear"] in CURRENT_YEARS
 
 
-def required_by_district(pairs):
-    """{district cds: {CDE language label: [school pairs]}}"""
-    out = defaultdict(lambda: defaultdict(list))
+def merge_pairs(pairs):
+    """One row per (school, written language). Two CDE labels with one written language (Mandarin + Cantonese at the
+    same school) add up; each one was already at 15% on its own, so the sum is too. Pairs with a hidden count are dropped."""
+    merged = {}
     for p in pairs:
-        if p["count_unknown"] == "" or p["el"] == "" or p["fep"] == "":
+        if p["count_unknown"]:
             continue
-        out[cds14(p["cds_code"][:7])][written(p["language"])].append(p)
-    return out
+        key = (p["cds_code"], written(p["language"]))
+        row = merged.get(key)
+        if row is None:
+            merged[key] = {**p, "language": key[1], "el": int(p["el"]), "fep": int(p["fep"])}
+        else:
+            row["el"] += int(p["el"])
+            row["fep"] += int(p["fep"])
+    for row in merged.values():
+        row["percent"] = f"{100 * (row['el'] + row['fep']) / row['enrollment']:.4f}"
+    return [merged[k] for k in sorted(merged)]
 
 
 def make_finding(cds, language, district, notices):
@@ -164,6 +183,15 @@ def make_finding(cds, language, district, notices):
                           "text": "District website checked by the crawler."}]}
 
 
+def load_rules(crawl_dir):
+    """Most common failed PDF/UA rules among the annual notices (pipeline/publish/vera_rules.py). None if not run."""
+    cache = Path(crawl_dir).parent / "vera_rules.json"
+    if not cache.is_file():
+        return None
+    files = vera_rules.hero_files(crawl_dir)
+    return vera_rules.top_rules(files, json.loads(cache.read_text(encoding="utf-8")))
+
+
 def build(crawl_dir, raw_dir, out_dir, now=None):
     crawl_dir, raw_dir, out_dir = Path(crawl_dir), Path(raw_dir), Path(out_dir)
     crawl_dir = crawl_source(crawl_dir)
@@ -181,36 +209,33 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
     sources.append({"name": "NCES district list + crawl districts table", "file": f"{dist_file.name} ({file_year(dist_file)})", "year": DISTRICT_YEAR})
     sources.append({"name": "Fair Notice crawl: notices", "file": f"{Path(notices_file).parent.name}/{Path(notices_file).name} ({file_year(notices_file)})", "year": CURRENT_YEARS[1]})
     skipped_unknown = 0
+    engine_totals = None
+    rules = load_rules(crawl_dir)
     if full:
         school_info = engine.school_enrollment(enroll)
         pairs = engine.compute_school_pairs(school_info, engine.language_counts(el, "TOTAL_EL"),
                                             engine.language_counts(fep, "TOTAL"))
         skipped_unknown = sum(1 for p in pairs if p["count_unknown"])
-        engine_rows = [{**p, "el": str(p["el"]), "fep": str(p["fep"])} for p in pairs]
-        required = required_by_district(engine_rows)
-        for p in engine_rows:
-            if p["count_unknown"]:
-                continue
+        school_codes, uncrawled = set(), []
+        for p in merge_pairs(pairs):
             d = cds14(p["cds_code"][:7])
             if d not in districts:
+                uncrawled.append(p)
                 continue
-            if not any(s["cds"] == p["cds_code"] for s in schools):
+            if p["cds_code"] not in school_codes:
+                school_codes.add(p["cds_code"])
                 schools.append({"cds": p["cds_code"], "districtCds": d, "name": p["school"], "enrollment": p["enrollment"],
                                 "source": {"file": "cdenroll2526.txt", "year": LANGUAGE_YEAR}})
             needs.append({"level": "school", "cds": p["cds_code"], "districtCds": d, "language": p["language"],
-                          "el": int(p["el"]), "fep": int(p["fep"]), "enrollment": p["enrollment"],
+                          "el": p["el"], "fep": p["fep"], "enrollment": p["enrollment"],
                           "percent": round(float(p["percent"]), 2), "meetsThreshold": True,
                           "source": {"file": "elsch25.txt + fepsch25.txt", "year": LANGUAGE_YEAR}})
-        for cds, langs in required.items():
-            if cds not in districts:
-                continue
-            published = {}
-            for n in needs:
-                if n["districtCds"] == cds:
-                    published.setdefault(written(n["language"]), n["language"])
-            for wl in sorted(langs):
-                if wl in published:  # one finding per written language; the CDE label of its first school row
-                    findings.append(make_finding(cds, published[wl], districts[cds], by_district[cds]))
+        for cds, language in sorted({(n["districtCds"], n["language"]) for n in needs}):
+            findings.append(make_finding(cds, language, districts[cds], by_district[cds]))
+        engine_totals = {"schoolPairsStatewide": len(merge_pairs(pairs)),
+                         "districtsStatewide": len({cds14(p["cds_code"][:7]) for p in pairs}),
+                         "schoolPairsInUncrawledDistricts": len(uncrawled),
+                         "districtsNotCrawled": len({cds14(p["cds_code"][:7]) for p in uncrawled})}
         for name, f in (("CDE enrollment (Census Day)", enroll), ("CDE English learners by school", el), ("CDE FEP students by school", fep)):
             sources.append({"name": name, "file": f"{f.name} ({file_year(f)})", "year": LANGUAGE_YEAR})
     dist_rows = [{"cds": c, "name": d["name"], "county": d["county"], "enrollment": d["enrollment"],
@@ -219,7 +244,7 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
 
     now = now or datetime.now().astimezone().isoformat(timespec="seconds")
     stamps = sorted(n["checkedAt"] for n in notices) or [now]
-    detail = summarize(districts, notices, findings, needs, full, sources, nulled, skipped_unknown)
+    detail = summarize(districts, notices, findings, needs, full, sources, nulled, skipped_unknown, engine_totals, rules)
     flat = flatten(detail)
     manifest = {
         "version": 1, "set": "live", "madeUp": False, "publishedAt": now,
@@ -234,7 +259,7 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
     if not full:
         manifest["note"] = "The CDE language files are not downloaded yet, so no language needs or findings are published."
     files = {"manifest": manifest, "districts": dist_rows, "schools": schools, "language-needs": needs,
-             "notices": notices, "findings": findings}
+             "notices": notices, "findings": findings, **({"pdfua-rules": rules} if rules else {})}
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, body in files.items():
         (out_dir / f"{name}.json").write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -259,7 +284,7 @@ def pct(a, b):
     return round(100 * a / b, 1) if b else None
 
 
-def summarize(districts, notices, findings, needs, full, sources, nulled, skipped_unknown):
+def summarize(districts, notices, findings, needs, full, sources, nulled, skipped_unknown, engine_totals, rules):
     src = {s["name"]: s["file"] for s in sources}
     crawl, notes = src["NCES district list + crawl districts table"], src["Fair Notice crawl: notices"]
     pdfs = [n["pdf"] for n in notices if n["pdf"]]
@@ -287,6 +312,18 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
         "heroSkippedRobots": {"value": sum(1 for n in rights if n.get("checkSkipped")), "source": notes},
         "documentsNotOpenedForRobots": {"value": sum(1 for n in notices if n.get("checkSkipped")), "source": notes},
     }
+    # Reading level of the English annual notices that could be measured (Flesch-Kincaid grade, from the PDF's own text).
+    grades = sorted(n["readability"]["fkGrade"] for n in rights if n.get("readability") and n["readability"].get("fkGrade") is not None
+                    and notice_language(n) == ENGLISH)
+    if grades:
+        mid = len(grades) // 2
+        s["readabilityEnglishMeasured"] = {"value": len(grades), "source": notes}
+        s["readabilityMedianGrade"] = {"value": round(grades[mid] if len(grades) % 2 else (grades[mid - 1] + grades[mid]) / 2, 1), "source": notes}
+        s["readabilityAbove8thGradePercent"] = {"value": pct(sum(1 for g in grades if g > 8), len(grades)), "source": notes}
+    if rules and rules["rules"]:
+        s["pdfUaRulesTested"] = {"value": rules["tested"], "source": "vera_rules.json (veraPDF rerun on the same files)"}
+        for r in rules["rules"]:
+            s[f"pdfUaTopRule{r['rank']}Pdfs"] = {"value": r["pdfsFailing"], "source": "vera_rules.json (veraPDF rerun on the same files)"}
     if spot:
         s["spotlightPages"] = {"value": spot["pdf"]["pages"], "source": notes}
         s["spotlightFailedRules"] = {"value": spot["pdf"]["verapdf"]["failedRules"], "source": notes}
@@ -308,7 +345,19 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
             "foundRateNonSpanishPercent": {"value": rate(non_es), "source": notes},
             "foundRateSpanishPercent": {"value": rate(es), "source": notes},
             "schoolLanguageRowsWithSuppressedCounts": {"value": skipped_unknown, "source": cde},
+            "districtsOwingALanguage": {"value": len({f["districtCds"] for f in findings}), "source": cde},
+            "schoolLanguagePairs": {"value": len(needs), "source": cde},
+            "schoolsAt15Percent": {"value": len({n["cds"] for n in needs}), "source": cde},
         })
+        students = Counter()
+        owed = {(f["districtCds"], f["language"]): f["verdict"] for f in findings}
+        for n in needs:
+            students[owed[(n["districtCds"], n["language"])]] += n["el"] + n["fep"]
+        for label, key in (("Found", "studentsInFoundPairs"), ("Not found online", "studentsInNotFoundPairs"), ("Can't tell", "studentsInCantTellPairs")):
+            s[key] = {"value": students[label], "source": cde}
+        s["studentsInRequiredPairs"] = {"value": sum(students.values()), "source": cde}
+        for key, value in (engine_totals or {}).items():
+            s[key] = {"value": value, "source": cde}
     return s
 
 
