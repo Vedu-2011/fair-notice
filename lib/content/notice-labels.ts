@@ -8,22 +8,22 @@ export const KIND_LABEL: Record<Notice["kind"], string> = {
 };
 
 const AI_FIELD_LABEL: Record<string, string> = {
-  kind: "what kind of document it is",
-  language: "its language",
-  schoolYear: "its school year",
-  containsNotice: "whether it holds the parent rights notice",
+  kind: "kind of document",
+  language: "language",
+  schoolYear: "school year",
+  containsNotice: "answer on whether it holds the parent rights notice",
 };
 
-/** Plain note for a file with AI-suggested labels: which labels, and which ones code could check. */
+const joinList = (items: string[]) => (items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+
+/** Short plain note for a file with AI-suggested labels. The model name is on the "How it works" page, not on every file. */
 export function aiNote(n: Pick<Notice, "aiUsed">): string | null {
   if (!n.aiUsed) return null;
-  const fields = n.aiUsed.fields.map((f) => AI_FIELD_LABEL[f] ?? f);
-  const list = fields.length === 1 ? fields[0] : `${fields.slice(0, -1).join(", ")} and ${fields.at(-1)}`;
-  const onlyLanguage = n.aiUsed.fields.every((f) => f === "language");
-  const after = onlyLanguage
-    ? "Code checked it against the text and made the final call."
-    : n.aiUsed.fields.includes("language")
-      ? "Code checked the language against the text. The other labels are the AI's answer."
-      : "Code had nothing to check this against, so it is the AI's answer.";
-  return `An AI model (${n.aiUsed.model}) suggested ${list}. ${after}`;
+  const fields = n.aiUsed.fields;
+  if (fields.every((f) => f === "language")) return "Language suggested by an AI helper. Code checked it against the text.";
+  const others = joinList(fields.filter((f) => f !== "language").map((f) => AI_FIELD_LABEL[f] ?? f));
+  if (fields.includes("language")) {
+    return `Language suggested by an AI helper and checked by code. The ${others} come from the AI helper only.`;
+  }
+  return `The ${others} come from an AI helper. Code could not check them.`;
 }

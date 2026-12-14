@@ -14,9 +14,18 @@ export type AccessFacts = {
   districtsWithCurrentNotice: number;
 };
 
+/** Extra numbers that explain the PDF/UA result. Always counted from the rows. */
+export type AccessDetail = {
+  /** Checked PDFs with no title set. */
+  untitled: number;
+  /** Middle number of failed PDF/UA rules among the PDFs that failed it (null when none were tested). */
+  typicalFailedRules: number | null;
+};
+
 const isParentRights = (n: Notice) => n.kind === "annual-parent-rights";
 
-export function accessFacts(data: DataSet): AccessFacts {
+/** Counted from the published rows. Used by the tests as the independent recount of the manifest. */
+export function countAccessFacts(data: DataSet): AccessFacts {
   const rights = data.notices.filter(isParentRights);
   const pdfs = rights.flatMap((n) => (n.pdf ? [n.pdf] : []));
   const tested = pdfs.filter((p) => p.verapdf);
@@ -27,6 +36,37 @@ export function accessFacts(data: DataSet): AccessFacts {
     pdfUaPassed: tested.filter((p) => p.verapdf?.passed).length,
     skippedRobots: rights.filter((n) => n.checkSkipped === "robots").length,
     districtsWithCurrentNotice: new Set(data.notices.filter(countsAsAnnualNotice).map((n) => n.districtCds)).size,
+  };
+}
+
+const MANIFEST_KEYS = {
+  pdfsChecked: "heroPdfsChecked",
+  tagged: "heroPdfsTagged",
+  pdfUaTested: "heroPdfUaTested",
+  pdfUaPassed: "heroPdfUaPassed",
+  skippedRobots: "heroSkippedRobots",
+  districtsWithCurrentNotice: "districtsWithCurrentNotice",
+} as const satisfies Record<keyof AccessFacts, string>;
+
+/**
+ * The home page facts. The publish step writes them into manifest.summary; the page reads them from there so the
+ * site and the published numbers cannot drift apart. A data set without those keys (the sample) is counted from the rows.
+ */
+export function accessFacts(data: DataSet): AccessFacts {
+  const summary = data.manifest.summary;
+  const keys = Object.entries(MANIFEST_KEYS) as [keyof AccessFacts, string][];
+  if (summary && keys.every(([, k]) => typeof summary[k] === "number")) {
+    return Object.fromEntries(keys.map(([field, k]) => [field, summary[k]])) as AccessFacts;
+  }
+  return countAccessFacts(data);
+}
+
+export function accessDetail(data: DataSet): AccessDetail {
+  const pdfs = data.notices.filter(isParentRights).flatMap((n) => (n.pdf ? [n.pdf] : []));
+  const failed = pdfs.flatMap((p) => (p.verapdf && !p.verapdf.passed ? [p.verapdf.failedRules] : [])).sort((a, b) => a - b);
+  return {
+    untitled: pdfs.filter((p) => !p.titleSet).length,
+    typicalFailedRules: failed.length ? failed[Math.floor((failed.length - 1) / 2)] : null,
   };
 }
 

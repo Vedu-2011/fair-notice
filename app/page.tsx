@@ -2,7 +2,7 @@ import Link from "next/link";
 import { DistrictSearch } from "@/components/site/district-search";
 import { getData } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
-import { accessFacts, languageFacts } from "@/lib/data/facts";
+import { accessDetail, accessFacts, languageFacts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { THRESHOLD_PERCENT, type District } from "@/lib/schema";
 
@@ -26,13 +26,14 @@ function byCounty(districts: District[]): [string, District[]][] {
 export default function HomePage() {
   const data = getData();
   const access = accessFacts(data);
+  const detail = accessDetail(data);
   const lang = languageFacts(data);
   const items = searchIndex(data);
   const counties = byCounty(data.districts);
   const readerBig =
     access.pdfUaTested > 0
-      ? `${formatNumber(access.pdfUaPassed)} of ${formatNumber(access.pdfUaTested)} parent rights PDFs pass the full screen reader standard (PDF/UA).`
-      : `${formatNumber(access.tagged)} of ${formatNumber(access.pdfsChecked)} parent rights PDFs have the basic tags a screen reader needs.`;
+      ? `${formatNumber(access.pdfUaPassed)} of ${formatNumber(access.pdfUaTested)} yearly parent rights PDFs pass the full test for screen readers (PDF/UA).`
+      : `${formatNumber(access.tagged)} of ${formatNumber(access.pdfsChecked)} yearly parent rights PDFs have the basic tags a screen reader needs.`;
 
   return (
     <div className="space-y-12">
@@ -47,23 +48,37 @@ export default function HomePage() {
         </p>
       </section>
 
+      <div className="rounded-3xl bg-accent p-6 sm:p-8">
+        <DistrictSearch items={items} />
+      </div>
+
       <section aria-labelledby="facts-heading" className="space-y-4">
         <h2 id="facts-heading" className="sr-only">What the check found</h2>
         <ul className="grid gap-5 lg:grid-cols-2">
           <Fact id="fact-reader" big={readerBig}>
             {access.pdfUaTested > 0 ? (
-              <p>
-                {formatNumber(access.tagged)} of {formatNumber(access.pdfsChecked)} have the basic tags a screen reader needs to read
-                them in order.
-                {access.pdfUaTested < access.pdfsChecked
-                  ? ` ${formatNumber(access.pdfsChecked - access.pdfUaTested)} were not run through the full test.`
-                  : ""}
-              </p>
+              <>
+                <p>
+                  {formatNumber(access.tagged)} of {formatNumber(access.pdfsChecked)} have tags, which let a screen reader read them in
+                  order.
+                  {access.pdfUaTested < access.pdfsChecked
+                    ? ` ${formatNumber(access.pdfsChecked - access.pdfUaTested)} were not run through the full test.`
+                    : ""}
+                </p>
+                <p>
+                  {access.pdfUaPassed === 0 ? "Why none pass" : "Why most do not pass"}: the full test has many small rules.
+                  {detail.typicalFailedRules !== null ? ` A typical file breaks ${formatNumber(detail.typicalFailedRules)} of them.` : ""}
+                  {` ${formatNumber(detail.untitled)} of ${formatNumber(access.pdfsChecked)} have no title, so a screen reader reads out the file name.`}
+                </p>
+              </>
             ) : (
               <p>The full screen reader test (PDF/UA) has not been run on this data yet.</p>
             )}
             {access.skippedRobots > 0 ? (
-              <p>{plural(access.skippedRobots, "more PDF was", "more PDFs were")} not checked: the site asked robots not to download it.</p>
+              <p>
+                {plural(access.skippedRobots, "more yearly notice was", "more yearly notices were")} not opened: the district&apos;s
+                website asked automated tools not to download {access.skippedRobots === 1 ? "it" : "them"}.
+              </p>
             ) : null}
           </Fact>
           {lang ? (
@@ -79,7 +94,7 @@ export default function HomePage() {
               <p>&quot;Found&quot; means a 2026-27 or 2025-26 notice. Each district page shows which year.</p>
             </Fact>
           ) : (
-            <Fact id="fact-language" big={`${formatNumber(access.districtsWithCurrentNotice)} of ${formatNumber(data.districts.length)} districts have a 2025-26 or 2026-27 parent rights notice I could find online.`}>
+            <Fact id="fact-language" big={`${formatNumber(access.districtsWithCurrentNotice)} of ${formatNumber(data.districts.length)} districts have a 2025-26 or 2026-27 yearly parent rights notice I could find online.`}>
               <p>
                 Which languages each district owes comes from the state&apos;s yearly count of the languages students speak. Those
                 counts are not loaded into this version yet, so this page does not say which translations are missing.
@@ -87,16 +102,16 @@ export default function HomePage() {
             </Fact>
           )}
         </ul>
+        <p className="max-w-3xl text-lg text-muted-foreground">
+          These numbers count only the yearly parent rights notice.{" "}
+          <Link href="/method#counts-heading" className="text-primary underline">How it works</Link> shows how they fit with every
+          other file I checked.
+        </p>
         <p className="max-w-3xl text-xl">
           Why it matters: a blind parent&apos;s screen reader turns an untagged PDF into a jumble or silence, and a parent who
           doesn&apos;t read English can&apos;t use an English-only notice. Either way, they may never learn the rights the notice is
           there to explain.
         </p>
-      </section>
-
-      <section aria-labelledby="search-heading" className="rounded-3xl bg-accent p-6 sm:p-8">
-        <h2 id="search-heading" className="sr-only">Search</h2>
-        <DistrictSearch items={items} />
       </section>
 
       <section aria-labelledby="all-heading" className="space-y-4">

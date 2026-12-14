@@ -9,7 +9,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main">
           <ul className="flex gap-6 text-lg">
-            <li><Link href="/" className="underline-offset-4 hover:underline">Search</Link></li>
+            <li><Link href="/" className="underline-offset-4 hover:underline">Find a district</Link></li>
             <li><Link href="/method" className="underline-offset-4 hover:underline">How it works</Link></li>
           </ul>
         </nav>

@@ -113,6 +113,9 @@ def clean_notice(row):
     }
 
 
+SPOTLIGHT_CDS = "30736500000000"  # Irvine Unified, the district the demo video opens on
+
+
 def notice_language(n):
     return n["languageDetected"] or n["languageClaimed"]
 
@@ -265,6 +268,9 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
     rpdfs = [n["pdf"] for n in rights if n["pdf"]]
     rtested = [p for p in rpdfs if p.get("verapdf")]
     current_districts = {n["districtCds"] for n in notices if counts_as_annual(n)}
+    # The demo opens on one real district (named in docs/SCRIPT.md); its numbers are published so the script can cite them.
+    spot = next((n for n in notices if n["districtCds"] == SPOTLIGHT_CDS and n["kind"] == "annual-parent-rights"
+                 and n["pdf"] and n["schoolYear"] == CURRENT_YEARS[0]), None)
     s = {
         "districtsCrawled": {"value": len(districts), "source": crawl},
         "districtsWithCurrentNotice": {"value": len(current_districts), "source": notes},
@@ -281,6 +287,9 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
         "heroSkippedRobots": {"value": sum(1 for n in rights if n.get("checkSkipped")), "source": notes},
         "documentsNotOpenedForRobots": {"value": sum(1 for n in notices if n.get("checkSkipped")), "source": notes},
     }
+    if spot:
+        s["spotlightPages"] = {"value": spot["pdf"]["pages"], "source": notes}
+        s["spotlightFailedRules"] = {"value": spot["pdf"]["verapdf"]["failedRules"], "source": notes}
     if full:
         verdicts = Counter(f["verdict"] for f in findings)
         by_lang = defaultdict(Counter)

@@ -1,19 +1,16 @@
-import { screenReaderReady, type PdfCheck } from "@/lib/schema";
+import type { PdfCheck } from "@/lib/schema";
 
 const ROWS: { key: "tagged" | "hasText" | "langSet" | "titleSet"; label: string }[] = [
-  { key: "hasText", label: "Has real text (not just a picture of pages)" },
+  { key: "hasText", label: "Has real text (not just pictures of pages)" },
   { key: "tagged", label: "Has tags that tell a screen reader the reading order" },
   { key: "langSet", label: "Says which language it is in" },
   { key: "titleSet", label: "Has a title" },
 ];
 
+/** The four simple checks, and the strict PDF/UA test in one line. The summary sentence lives next to the file link. */
 export function PdfChecks({ pdf }: { pdf: PdfCheck }) {
-  const ready = screenReaderReady(pdf);
   return (
     <div className="space-y-2">
-      <p className="font-semibold">
-        {ready ? "This PDF passes the basic screen reader checks." : "A screen reader probably cannot read this PDF."} ({pdf.pages} {pdf.pages === 1 ? "page" : "pages"})
-      </p>
       <ul className="space-y-1">
         {ROWS.map((r) => (
           <li key={r.key} className="flex gap-2">
@@ -27,7 +24,7 @@ export function PdfChecks({ pdf }: { pdf: PdfCheck }) {
       </ul>
       {pdf.verapdf ? (
         <p>
-          PDF/UA test ({pdf.verapdf.profile}): {pdf.verapdf.passed ? "passed" : `did not pass, ${pdf.verapdf.failedRules} rules failed`}
+          Strict test (PDF/UA): {pdf.verapdf.passed ? "passed" : `not passed, ${pdf.verapdf.failedRules} ${pdf.verapdf.failedRules === 1 ? "rule" : "rules"} broken`}.
         </p>
       ) : null}
     </div>
