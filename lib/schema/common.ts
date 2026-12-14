@@ -24,15 +24,27 @@ export type SourceRef = z.infer<typeof SourceRef>;
  * Anything not listed is written under its own name. Add pairs here only with a source.
  */
 const WRITTEN_LANGUAGE: Record<string, string> = {
+  "Spanish; Castilian": "Spanish",
   Mandarin: "Chinese",
   Cantonese: "Chinese",
   "Mandarin (Putonghua)": "Chinese",
+  "Mandarin Chinese (Putonghua, Guoyu)": "Chinese",
+  "Yue Chinese (Cantonese)": "Chinese",
+  "Chinese (Other Chinese languages)": "Chinese",
   "Chinese (Simplified)": "Chinese",
   "Chinese (Traditional)": "Chinese",
   // CDE counts Filipino; notices are written in Tagalog (same pairs as WRITTEN in pipeline/publish/publish.py).
   Filipino: "Tagalog",
   "Filipino (Pilipino or Tagalog)": "Tagalog",
   Pilipino: "Tagalog",
+  "Filipino; Pilipino": "Tagalog",
+  "Panjabi; Punjabi": "Punjabi",
+  "Persian (Farsi)": "Farsi",
+  "Pushto; Pashto": "Pashto",
+  "Khmer, Central Khmer": "Khmer",
+  "Hmong; Mong": "Hmong",
+  "Haitian; Haitian Creole": "Haitian Creole",
+  "Otomian languages (Mixteco)": "Mixteco",
 };
 
 export function writtenLanguage(language: string): string {

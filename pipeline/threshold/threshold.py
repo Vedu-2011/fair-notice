@@ -17,6 +17,8 @@ TINY_ENROLLMENT = 50  # schools below this stay in the output but are flagged
 EXCLUDED_LANGUAGES = {
     "", "english", "total", "all languages", "other", "all other",
     "unknown", "all other languages", "other non-english languages",
+    # CDE catch-all buckets that are not one language (EC 48985 says "a single primary language").
+    "uncoded languages (other non-english languages)", "undetermined", "multiple languages",
 }
 ENROLL_FIELDS = (
     "ACADEMICYEAR", "AGGREGATELEVEL", "REPORTINGCATEGORY", "COUNTYCODE",
