@@ -92,3 +92,34 @@ def test_bad_robots_mode_stops_the_run():
     finally:
         os.environ.pop("ROBOTS_MODE")
         importlib.reload(fetch)
+
+
+def test_unreachable_robots_txt_means_nothing_is_fetched(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch, "HOST_DELAY", 0)
+    monkeypatch.setattr(fetch, "ROBOTS_MODE", "honor")
+    hits = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        hits.append(request.url.path)
+        return httpx.Response(503, text="down") if request.url.path == "/robots.txt" else httpx.Response(200, text="<html>hi</html>")
+
+    f = Fetcher(concurrency=2, cache_dir=tmp_path)
+    f.client = httpx.AsyncClient(transport=httpx.MockTransport(handler), follow_redirects=True)
+    r = run(f, "https://d.example/parents")
+    assert r.robots_blocked and "/parents" not in hits
+
+
+def test_redirect_into_a_disallowed_path_drops_the_body(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch, "HOST_DELAY", 0)
+    monkeypatch.setattr(fetch, "ROBOTS_MODE", "honor")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        p = request.url.path
+        if p == "/robots.txt": return httpx.Response(200, text=ROBOTS)
+        if p == "/ok": return httpx.Response(302, headers={"location": "/private/x"})
+        return httpx.Response(200, text="<html>secret</html>", headers={"content-type": "text/html"})
+
+    f = Fetcher(concurrency=2, cache_dir=tmp_path)
+    f.client = httpx.AsyncClient(transport=httpx.MockTransport(handler), follow_redirects=True)
+    r = run(f, "https://d.example/ok")
+    assert r.robots_blocked and r.path is None

@@ -51,7 +51,9 @@ class BrowserFetcher(Fetcher):
     async def render(self, url: str) -> tuple[str, str]:
         page = await self.ctx.new_page()
         try:
-            await page.goto(url, wait_until="domcontentloaded", timeout=PAGE_TIMEOUT_MS)
+            resp = await page.goto(url, wait_until="domcontentloaded", timeout=PAGE_TIMEOUT_MS)
+            if resp is not None and resp.status >= 400: raise RuntimeError(f"http {resp.status}")     # an error page is not a page read
+            if page.url != url and not await self.robots_ok(page.url): raise RuntimeError("redirected to a page robots.txt disallows")
             try: await page.wait_for_load_state("networkidle", timeout=IDLE_WAIT_MS)
             except Exception: pass     # chatty sites never go idle; what is drawn so far is enough
             return await page.content(), page.url
@@ -167,7 +169,7 @@ async def run(limit: int = 0, only: set | None = None, conc: int = 6):
         sem = asyncio.Semaphore(conc)
         async def one(cds):
             outp = OUT_B / f"{cds}.json"
-            if outp.exists(): return
+            if outp.exists() and json.loads(outp.read_text()).get("complete"): return     # a half-written or crashed file is redone
             d = rows[cds]; res = dict(cds=cds, name=d["name"], site_url=d["site_url"], pages_fetched=0, error="", visited=[], candidates=[])
             try:
                 if cds in pl["few"] and d["site_verified"] == "yes":
@@ -179,6 +181,7 @@ async def run(limit: int = 0, only: set | None = None, conc: int = 6):
                     extra += drive_candidates(fu, entries)
                 have = {c["url"] for c in res["candidates"]}
                 res["candidates"] += [c for c in extra if c["url"] not in have]
+                res["complete"] = True
             except Exception as e:
                 res["error"] = f"browser crash {type(e).__name__}: {str(e)[:80]}"
             outp.write_text(json.dumps(res))

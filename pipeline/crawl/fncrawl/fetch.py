@@ -95,12 +95,14 @@ class Fetcher:
                 r = await self.get(base + "/robots.txt", _robots=True)
                 if r.status == 200: rp.parse(r.text().splitlines())
                 elif 400 <= r.status < 500: rp.parse([])       # no robots = allowed
-                else: rp = None                                 # 5xx / error -> treat as allowed but note
+                else: rp = None                                 # 5xx: robots.txt exists but can't be read
             except Exception:
-                rp = None
+                rp = None                                       # timeout / network error
             self.robots[base] = rp
         rp = self.robots[base]
-        return True if rp is None else rp.can_fetch(UA, url)
+        # RFC 9309: a robots.txt that can't be reached means "assume everything is disallowed". Only the comparison mode (ROBOTS_MODE=all) fetches anyway.
+        if rp is None: return ROBOTS_MODE == "all"
+        return rp.can_fetch(UA, url)
 
     async def get(self, url: str, *, is_doc: bool | None = None, _robots: bool = False, refresh: bool = False) -> Resp:
         url = url.split("#")[0]
@@ -117,7 +119,8 @@ class Fetcher:
                         m.get("error", ""), True, m.get("robots_override", False), m.get("robots_blocked", False))
         doc = DOC_EXT.search(url) is not None if is_doc is None else is_doc
         override = False
-        if not _robots and not await self.robots_ok(url):
+        # The file actually requested can be a different URL (a Drive "view" link becomes a "uc?export=download" link): both must be allowed.
+        if not _robots and not (await self.robots_ok(url) and await self.robots_ok(gdrive_direct(url))):
             if doc and ROBOTS_MODE == "all": override = True
             else:
                 return self._save(url, meta_p, body_p, url, 0, "", None, "blocked by robots.txt", blocked=True)
@@ -143,6 +146,10 @@ class Fetcher:
                         except httpx.HTTPError as e2:
                             err = f"ssl: {type(e2).__name__}"
                     await asyncio.sleep(1.5 * (attempt + 1))
+            # A redirect can land on another host or path. If robots.txt there says no, drop the body.
+            if data is not None and final != url and not _robots and not await self.robots_ok(final):
+                if ROBOTS_MODE == "all" and doc: override = True
+                else: return self._save(url, meta_p, body_p, url, 0, "", None, "redirected to a page robots.txt disallows", blocked=True)
             return self._save(url, meta_p, body_p, final, status, ctype, data, err, override)
 
     async def _stream(self, client, url, doc):

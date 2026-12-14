@@ -10,7 +10,7 @@ Verdicts are only **Found**, **Not found online** and **Can't tell**. "Not found
 - Start: the 966 districts that have a website I could verify (43 more are in the list but have no verified site, so they are not in this run).
 - For each district: its home page and its `sitemap.xml`, then links, best-looking first (words like "annual notice", "parent rights", "handbook", a language name, a year). Up to 3 clicks deep and 60 pages per district.
 - Documents (PDF, web page, Google Doc/Drive file, Word file) are downloaded only when their link or name looks like a notice or handbook.
-- Google Drive **folder** pages and about 80 district sites that show a blank page until JavaScript runs get a second pass in a headless Chrome (`pipeline/crawl/fncrawl/browser.py`). Same rules as below. It found 322 more candidate links in 37 of those 81 districts.
+- Google Drive **folder** pages and about 80 district sites that show a blank page until JavaScript runs get a second pass in a headless Chrome (`pipeline/crawl/fncrawl/browser.py`). Same robots.txt rule and the same one-second wait per page load (see the note under "Being polite"). It found 322 more candidate links in 37 of those 81 districts.
 
 ## What the code decides (not the AI)
 
@@ -22,7 +22,7 @@ Verdicts are only **Found**, **Not found online** and **Can't tell**. "Not found
 ## Being polite (rules the crawler follows)
 
 - It says who it is: `FairNoticeResearch/0.1 (student project)`.
-- One request per second per website, never faster. Browser page loads follow the same one-per-second rule.
+- One request per second per website, never faster. In the browser pass each page load waits its one second, but the images, scripts and data calls a page makes while drawing itself are not spaced out (images, fonts and media are blocked to keep that small).
 - Every download is saved on disk, so a re-run never asks the same site twice.
 - Nothing is logged in to. No forms are filled in. Only public pages.
 
@@ -40,6 +40,8 @@ Because those files can't be opened, I can't check their language or text, so th
 | Documents listed | 4296 | 4427 |
 | of those, file not opened (robots) | 1971 | 0 |
 
+Three more rules, added after the self-review: (1) if a site's robots.txt can't be read at all (server error or timeout), nothing on that site is fetched, as RFC 9309 says; (2) a link that redirects to a page robots.txt disallows is dropped, and for Google Drive both the "view" link and the real download link must be allowed; (3) a file robots.txt blocked is never sent to the AI labeler. 543 hosts had an unreadable robots.txt in the Dec 12 crawl (those pages were read before rule 1 existed); none of the 4,296 published documents is hosted on one of them. Old pages read from such hosts may still show up as link evidence.
+
 One technical note: Python's built-in robots parser uses the first matching rule, while Google's uses the longest matching rule. For a few sites with overlapping rules the two could disagree. I use Python's parser.
 
 ## The AI labels
@@ -51,8 +53,8 @@ One technical note: Python's built-in robots parser uses the first matching rule
 
 ## Checks I ran
 
-- `pytest tests/pipeline/crawl`: 56 tests pass (classification, language filter, picking the best document, robots handling, AI fallback, export, browser pass).
-- `npx tsx pipeline/crawl/validate-zod.ts`: every row of `notices.jsonl` is checked with the real `Notice` contract from `lib/schema`. Result: 0 bad rows of 4,296.
+- `pytest tests/pipeline/crawl`: 58 tests pass (classification, language filter, picking the best document, robots handling, AI fallback, export, browser pass).
+- `npx tsx pipeline/crawl/validate-zod.ts`: every row of `notices.jsonl` is checked with the real `Notice` contract from `lib/schema`. Result: 0 bad rows of 4,296 (an earlier run before the browser pass said 4,186).
 - validate-20: the crawl compared with my hand check of 20 districts. With robots honored, **10 of 20** districts agree on every cell. The drop is mostly from robots: Alhambra and Glendale (for example) post their 2026-27 handbooks on file hosts whose robots.txt blocks downloads, so the language is **Can't tell**. With robots not honored (comparison only) it is **17 of 20**. The other 3: Fremont and Pasadena (the crawl found a newer or extra file the hand check missed) and Los Angeles. San Francisco matches in both.
 
 ## Known gaps
