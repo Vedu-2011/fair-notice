@@ -63,8 +63,19 @@ test("district page shows verdicts, PDF checks and the parent box", async ({ pag
   await expect(page.getByRole("heading", { name: "Spanish", level: 3 })).toBeVisible();
   await expect(page.getByText("Not found online", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("A screen reader probably cannot read this PDF.", { exact: false }).first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "What a parent can do" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/illegal|noncompliant|violat/i);
+});
+
+test("hear it: side by side, measured vs explained, robots note", async ({ page }) => {
+  await page.goto("/district/99000010000000");
+  await expect(page.getByRole("heading", { name: "Hear it: what a screen reader gets" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Harder to hear" })).toBeVisible();
+  await expect(page.getByText("Measured: No real text (pages are pictures)")).toBeVisible();
+  await expect(page.getByText("Measured: Tagged")).toBeVisible();
+  await page.goto("/district/99000040000000");
+  await expect(page.getByText("From another district").first()).toBeVisible();
+  await page.goto("/district/99000030000000");
+  await expect(page.getByText("Not checked: the site asked robots not to download it")).toBeVisible();
 });
 
 test("home numbers are computed and the sample banner shows", async ({ page }) => {

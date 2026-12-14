@@ -7,6 +7,9 @@ import { getData } from "@/lib/data/load";
 import { districtView, noticeLanguage, type RequiredLanguage } from "@/lib/data/derive";
 import { formatDate, formatNumber, formatPercent } from "@/lib/content/format";
 import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
+import { aiNote, KIND_LABEL } from "@/lib/content/notice-labels";
+import { HearIt } from "@/components/district/hear-it";
+import { hearItPair } from "@/lib/data/hear-it";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 
 export function generateStaticParams() {
@@ -19,12 +22,6 @@ export async function generateMetadata({ params }: PageProps<"/district/[cds]">)
   return { title: d ? d.name : "District not found" };
 }
 
-const KIND_LABEL: Record<Notice["kind"], string> = {
-  "annual-parent-rights": "yearly parent rights notice",
-  handbook: "family handbook",
-  "uniform-complaint": "complaint procedures notice",
-  other: "document",
-};
 
 function NoticeItem({ notice }: { notice: Notice }) {
   const lang = noticeLanguage(notice) ?? "Unknown language";
@@ -37,8 +34,11 @@ function NoticeItem({ notice }: { notice: Notice }) {
         </a>
       </p>
       <p className="text-muted-foreground">Checked {formatDate(notice.checkedAt)}</p>
+      {aiNote(notice) ? <p className="text-muted-foreground">{aiNote(notice)}</p> : null}
       {notice.pdf ? (
         <PdfChecks pdf={notice.pdf} />
+      ) : notice.checkSkipped === "robots" ? (
+        <p className="font-semibold">Not checked: the site asked robots not to download it, so I did not.</p>
       ) : notice.format === "pdf" ? (
         <p className="font-semibold">This PDF could not be opened, so I could not check it for screen readers.</p>
       ) : (
@@ -88,12 +88,35 @@ function LanguageCard({ r }: { r: RequiredLanguage }) {
   );
 }
 
+const KIND_ORDER: Notice["kind"][] = ["annual-parent-rights", "handbook", "uniform-complaint", "other"];
+const byKind = (a: Notice, b: Notice) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.id.localeCompare(b.id);
+
+function RequiredSection({ required, year }: { required: RequiredLanguage[]; year: string | null }) {
+  return (
+    <section aria-labelledby="langs-heading" className="space-y-4">
+      <h2 id="langs-heading" className="text-3xl font-bold">Languages the law requires</h2>
+      {required.length === 0 ? (
+        <p className="rounded-3xl bg-card p-6 text-xl shadow-sm">
+          No school in this district reached {THRESHOLD_PERCENT}% for one language other than English in {year}, so the{" "}
+          {THRESHOLD_PERCENT}% rule does not require translated notices here.
+        </p>
+      ) : (
+        <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} />)}</ul>
+      )}
+    </section>
+  );
+}
+
 export default async function DistrictPage({ params }: PageProps<"/district/[cds]">) {
   const { cds } = await params;
   const data = getData();
   const view = districtView(data, cds);
   if (!view) notFound();
   const { district, required, englishNotices, otherNotices } = view;
+  const pending = data.manifest.languageData === "pending";
+  const pair = hearItPair(data, cds);
+  const allNotices = data.notices.filter((n) => n.districtCds === cds).sort(byKind);
+  const rest = [...englishNotices, ...otherNotices].sort(byKind);
 
   return (
     <div className="space-y-10">
@@ -105,36 +128,38 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         </p>
       </section>
 
-      <section aria-labelledby="langs-heading" className="space-y-4">
-        <h2 id="langs-heading" className="text-3xl font-bold">Languages the law requires</h2>
-        {required.length === 0 ? (
-          <p className="rounded-3xl bg-card p-6 text-xl shadow-sm">
-            No school in this district reached {THRESHOLD_PERCENT}% for one language other than English in {data.manifest.languageDataYear}, so the
-            {THRESHOLD_PERCENT}% rule does not require translated notices here.
+      {pending ? (
+        <section aria-labelledby="docs-heading" className="space-y-4">
+          <h2 id="docs-heading" className="text-3xl font-bold">Parent notices found on the district website</h2>
+          <p className="max-w-3xl">
+            Which languages this district must translate into comes from the state&apos;s count of the languages its students speak.
+            Those counts are not loaded into this version yet, so this page lists what I found and how each file works with a screen reader.
           </p>
-        ) : (
-          <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} />)}</ul>
-        )}
-      </section>
+          {allNotices.length === 0 ? (
+            <p className="rounded-3xl bg-card p-6 text-xl shadow-sm">I did not find a parent notice on this district&apos;s website.</p>
+          ) : (
+            <ul className="space-y-3">{allNotices.map((n) => <NoticeItem key={n.id} notice={n} />)}</ul>
+          )}
+        </section>
+      ) : (
+        <RequiredSection required={required} year={data.manifest.languageDataYear} />
+      )}
 
-      {englishNotices.length + otherNotices.length > 0 ? (
+      {pair ? <HearIt pair={pair} /> : null}
+
+      {!pending && rest.length > 0 ? (
         <section aria-labelledby="other-heading" className="space-y-4">
           <h2 id="other-heading" className="text-3xl font-bold">Other versions found</h2>
-          <ul className="space-y-3">{[...englishNotices, ...otherNotices].map((n) => <NoticeItem key={n.id} notice={n} />)}</ul>
+          <ul className="space-y-3">{rest.map((n) => <NoticeItem key={n.id} notice={n} />)}</ul>
         </section>
       ) : null}
 
       <section aria-labelledby="meaning-heading" className="space-y-3 rounded-3xl bg-accent p-6 sm:p-8">
         <h2 id="meaning-heading" className="text-3xl font-bold">What this means</h2>
         <ul className="list-disc space-y-2 pl-6">
-          <li><strong>Found</strong>: a notice in that language is posted on the district&apos;s website.</li>
+          <li><strong>Found</strong>: a 2026-27 or 2025-26 notice in that language is posted on the district&apos;s website. The year is shown next to it.</li>
           <li><strong>Not found online</strong>: I looked on the pages listed and did not find one. It may still be sent home on paper or by app.</li>
-          <li><strong>Can&apos;t tell</strong>: the site blocked the check, or the file could not be read.</li>
-        </ul>
-        <h3 className="pt-2 text-2xl font-bold">What a parent can do</h3>
-        <ul className="list-disc space-y-2 pl-6">
-          <li>Ask the school office for the yearly notice of parent rights in your language. You can answer it in English or in your language.</li>
-          <li>If a file does not work with your screen reader, ask the district for a version that does.</li>
+          <li><strong>Can&apos;t tell</strong>: the site blocked the check, the file could not be read, or only an older notice was posted.</li>
         </ul>
       </section>
 
