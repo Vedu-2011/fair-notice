@@ -38,10 +38,22 @@ test("live 200% zoom (640px wide) keeps everything on screen", async ({ page }) 
   }
 });
 
-test("live home shows the pending-mode facts", async ({ page }) => {
+test("live home shows the language facts that match the manifest", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#fact-reader")).toContainText(/\d+ of \d+ yearly parent rights PDFs pass the full test for screen readers/);
-  await expect(page.locator("#fact-language")).toContainText(/\d+ of \d+ districts have a 2025-26 or 2026-27 yearly parent rights notice/);
+  const lang = page.locator("#fact-language");
+  if ((await lang.innerText()).includes("required languages")) {
+    // FULL mode: the big number is "found of required" and both sides of the Spanish split are shown.
+    await expect(lang).toContainText(/[\d,]+ of [\d,]+ required languages: notice found online\./);
+    const main = page.locator("main");
+    await expect(main).toContainText(/Spanish\s*\d+%/);
+    await expect(main).toContainText(/Every other language\s*\d+%/);
+    await page.getByRole("link", { name: "See each language" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("By language");
+    await expect(page.getByRole("table").first()).toContainText("Spanish");
+  } else {
+    await expect(lang).toContainText(/\d+ of \d+ districts have a 2025-26 or 2026-27 yearly parent rights notice/);
+  }
 });
 
 test("live keyboard only: skip link, search by city, open a district", async ({ page }) => {
