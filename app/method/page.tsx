@@ -187,6 +187,20 @@ export default function MethodPage() {
         </p>
       </section>
 
+      <section aria-labelledby="reading-heading" className="space-y-4">
+        <h2 id="reading-heading" className="text-3xl font-bold">How hard the words are to read</h2>
+        <p>
+          For each PDF I opened, I count its pages and words from the file&apos;s own text. For English files I also work out a US school
+          grade with the Flesch-Kincaid formula, which looks at sentence length and syllables per word. Grade 13 and up is college-level
+          text. For Spanish files I use the Fernández-Huerta score instead: a number from 0 to 100 where higher is easier. It is not a
+          grade, so I don&apos;t show it as one. Other languages get pages only.
+        </p>
+        <p>
+          These formulas are rough. Legal words are long, so legal text scores high, and the score covers the whole file, forms
+          included. Read it as &quot;how this compares to a short letter home&quot;, not as an exact grade.
+        </p>
+      </section>
+
       <section aria-labelledby="limits-heading" className="space-y-4">
         <h2 id="limits-heading" className="text-3xl font-bold">What this check cannot see</h2>
         <ul className="list-disc space-y-2 pl-6">

@@ -157,3 +157,11 @@ test("/languages: each language, which districts, by county", async ({ page }) =
   await page.getByRole("link", { name: "Sample Valley Unified" }).click();
   await expect(page).toHaveURL(/\/district\/99000010000000$/);
 });
+
+test("reading level shows in plain words; Spanish gets a score, not a grade", async ({ page }) => {
+  await page.goto("/district/99000020000000");
+  const answer = page.getByRole("region", { name: "What I found" });
+  await expect(answer).toContainText("20 pages, reads at about grade 12.");
+  await expect(answer).toContainText("21 pages, has a Spanish reading ease score of 54 out of 100 (higher is easier).");
+  await expect(page.locator("main")).not.toContainText(/grade 8|most adults/);
+});

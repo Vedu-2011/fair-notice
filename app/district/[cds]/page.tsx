@@ -13,6 +13,7 @@ import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
 import { RequestBox } from "@/components/district/request-box";
 import { lettersFor } from "@/lib/content/request-letters";
+import { readingLine } from "@/lib/content/readability";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 
@@ -165,6 +166,7 @@ function AnswerBox({ notices, required, pending, year }: { notices: Notice[]; re
                   <AccessBadge status={r.status} />
                 </p>
                 <p>{statusSentence(r.notice)}</p>
+                {readingLine(r.notice) ? <p>{readingLine(r.notice)}</p> : null}
               </li>
             ))}
           </ul>
