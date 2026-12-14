@@ -15,6 +15,18 @@ function Fact({ id, big, children }: { id: string; big: string; children: React.
   );
 }
 
+function SplitStat({ label, found, required }: { label: string; found: number; required: number }) {
+  return (
+    <div className="rounded-2xl bg-muted p-4">
+      <dt className="font-semibold">{label}</dt>
+      <dd className="text-2xl font-bold">
+        {required > 0 ? `${Math.round((found / required) * 100)}%` : "None owed"}
+        <span className="block text-base font-normal">{formatNumber(found)} of {formatNumber(required)} found</span>
+      </dd>
+    </div>
+  );
+}
+
 function byCounty(districts: District[]): [string, District[]][] {
   const groups = new Map<string, District[]>();
   for (const d of districts) groups.set(d.county, [...(groups.get(d.county) ?? []), d]);
@@ -82,16 +94,18 @@ export default function HomePage() {
             ) : null}
           </Fact>
           {lang ? (
-            <Fact id="fact-language" big={`${formatNumber(lang.found)} of ${formatNumber(lang.required)} required translations were found online.`}>
+            <Fact id="fact-language" big={`${formatNumber(lang.found)} of ${formatNumber(lang.required)} required languages: notice found online.`}>
               <p>
-                {formatNumber(lang.notFound)} not found online · {formatNumber(lang.cantTell)} can&apos;t tell
-                {lang.notChecked > 0 ? ` · ${formatNumber(lang.notChecked)} not checked yet` : ""}.
+                Counted per district: a district that owes Spanish and Vietnamese counts as 2. {formatNumber(lang.notFound)} not found
+                online · {formatNumber(lang.cantTell)} can&apos;t tell{lang.notChecked > 0 ? ` · ${formatNumber(lang.notChecked)} not checked yet` : ""}.
               </p>
+              <dl className="grid grid-cols-2 gap-3">
+                <SplitStat label="Spanish" found={lang.spanish.found} required={lang.spanish.required} />
+                <SplitStat label="Every other language" found={lang.otherThanSpanish.found} required={lang.otherThanSpanish.required} />
+              </dl>
               <p>
-                Spanish: {formatNumber(lang.spanish.found)} of {formatNumber(lang.spanish.required)} found. Every other language:{" "}
-                {formatNumber(lang.otherThanSpanish.found)} of {formatNumber(lang.otherThanSpanish.required)} found.
+                &quot;Found&quot; means a 2026-27 or 2025-26 notice. <Link href="/languages" className="text-primary underline">See each language</Link>
               </p>
-              <p>&quot;Found&quot; means a 2026-27 or 2025-26 notice. Each district page shows which year.</p>
             </Fact>
           ) : (
             <Fact id="fact-language" big={`${formatNumber(access.districtsWithCurrentNotice)} of ${formatNumber(data.districts.length)} districts have a 2025-26 or 2026-27 yearly parent rights notice I could find online.`}>

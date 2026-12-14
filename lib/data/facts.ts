@@ -1,6 +1,6 @@
 // The two home-page facts, counted from the published rows (never typed).
 import { countsAsAnnualNotice, type DataSet, type Notice } from "@/lib/schema";
-import { requiredLanguages } from "./derive";
+import { findingFor, requiredLanguages } from "./derive";
 
 export type AccessFacts = {
   /** Annual parent rights notices that are PDFs and were opened and checked. */
@@ -87,10 +87,9 @@ export function languageFacts(data: DataSet): LanguageFacts | null {
     required: 0, found: 0, notFound: 0, cantTell: 0, notChecked: 0,
     spanish: { required: 0, found: 0 }, otherThanSpanish: { required: 0, found: 0 },
   };
-  const byKey = new Map(data.findings.map((x) => [`${x.districtCds}|${x.language}`, x]));
   for (const d of data.districts) {
     for (const language of requiredLanguages(data, d.cds)) {
-      const verdict = byKey.get(`${d.cds}|${language}`)?.verdict;
+      const verdict = findingFor(data.findings, d.cds, language)?.verdict;
       const group = language === "Spanish" ? f.spanish : f.otherThanSpanish;
       f.required++;
       group.required++;

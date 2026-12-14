@@ -8,8 +8,9 @@ export function SiteHeader() {
           Fair Notice
         </Link>
         <nav aria-label="Main">
-          <ul className="flex gap-6 text-lg">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 text-lg">
             <li><Link href="/" className="underline-offset-4 hover:underline">Find a district</Link></li>
+            <li><Link href="/languages" className="underline-offset-4 hover:underline">By language</Link></li>
             <li><Link href="/method" className="underline-offset-4 hover:underline">How it works</Link></li>
           </ul>
         </nav>
