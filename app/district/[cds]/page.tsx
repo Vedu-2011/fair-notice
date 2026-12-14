@@ -10,6 +10,9 @@ import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { aiNote, KIND_LABEL } from "@/lib/content/notice-labels";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
+import { RequestBox } from "@/components/district/request-box";
+import { lettersFor } from "@/lib/content/request-letters";
+import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 
 export function generateStaticParams() {
@@ -117,6 +120,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
   const pair = hearItPair(data, cds);
   const allNotices = data.notices.filter((n) => n.districtCds === cds).sort(byKind);
   const rest = [...englishNotices, ...otherNotices].sort(byKind);
+  const letters = lettersFor(required.map((r) => r.language));
 
   return (
     <div className="space-y-10">
@@ -154,7 +158,19 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         </section>
       ) : null}
 
-      <section aria-labelledby="meaning-heading" className="space-y-3 rounded-3xl bg-accent p-6 sm:p-8">
+      <section aria-labelledby="do-heading" className="space-y-4 rounded-3xl bg-accent p-6 sm:p-8">
+        <h2 id="do-heading" className="text-3xl font-bold">What you can do</h2>
+        <p className="max-w-3xl">
+          Ask the district for the notice in your language and in a form your screen reader can read. Here is a short request you can copy
+          and send to the school office or the district. It cites{" "}
+          <a href={EC_48985.url} className="text-primary underline" rel="noopener noreferrer">{EC_48985.cite}</a> and{" "}
+          <a href={CCR_11316.url} className="text-primary underline" rel="noopener noreferrer">{CCR_11316.cite}</a>. You can answer any
+          notice in English or in your language.
+        </p>
+        <RequestBox districtName={district.name} required={letters.required} other={letters.other} missing={letters.missing} />
+      </section>
+
+      <section aria-labelledby="meaning-heading" className="space-y-3 rounded-3xl bg-muted p-6 sm:p-8">
         <h2 id="meaning-heading" className="text-3xl font-bold">What this means</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li><strong>Found</strong>: a 2026-27 or 2025-26 notice in that language is posted on the district&apos;s website. The year is shown next to it.</li>

@@ -78,6 +78,21 @@ test("hear it: side by side, measured vs explained, robots note", async ({ page 
   await expect(page.getByText("Not checked: the site asked robots not to download it")).toBeVisible();
 });
 
+test("what you can do: request in required languages, lang attribute, copy", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/district/99000010000000");
+  await expect(page.getByRole("heading", { name: "What you can do" })).toBeVisible();
+  const select = page.getByLabel("Language of the request");
+  await expect(select).toHaveValue("es");
+  await select.selectOption("vi");
+  await expect(page.locator('[lang="vi"]')).toContainText("Sample Valley Unified");
+  await expect(page.getByText("Machine-translated. Code checked")).toBeVisible();
+  await page.getByRole("button", { name: "Copy the request" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain("48985");
+});
+
 test("home numbers are computed and the sample banner shows", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("note")).toContainText("Made-up sample data");
