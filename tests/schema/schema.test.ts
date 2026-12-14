@@ -72,8 +72,8 @@ describe("schema: invalid records are rejected", () => {
     expect(r.success).toBe(false);
   });
 
-  it('rejects "Found" backed by a handbook instead of the annual notice', () => {
-    expect(DataSet.safeParse({ ...full, notices: [{ ...notice, kind: "handbook" }] }).success).toBe(false);
+  it('rejects "Found" backed by a complaint form instead of the annual notice', () => {
+    expect(DataSet.safeParse({ ...full, notices: [{ ...notice, kind: "uniform-complaint" }] }).success).toBe(false);
   });
 
   it('accepts a Chinese notice for a Mandarin requirement', () => {

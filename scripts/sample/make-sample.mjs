@@ -58,20 +58,24 @@ for (const d of districtsIn) {
   }
 }
 
-const pdf = (tagged, hasText, langSet, titleSet, pages) => ({ tagged, hasText, langSet, titleSet, pages });
+const vera = (passed, failedRules) => ({ profile: "PDF/UA-1", passed, failedRules });
+const pdf = (tagged, hasText, langSet, titleSet, pages, verapdf) => ({ tagged, hasText, langSet, titleSet, pages, ...(verapdf ? { verapdf } : {}) });
 const notice = (id, n, lang, url, pdfCheck, extra = {}) => ({
   id, districtCds: dCds(n), kind: "annual-parent-rights", languageClaimed: lang, languageDetected: lang,
   schoolYear: "2026-27", url: `https://example.org/sample/${url}`, format: url.endsWith(".pdf") ? "pdf" : "html", foundVia: "district-page", checkedAt: CHECKED,
   pdf: pdfCheck, ...extra,
 });
 const notices = [
-  notice("sv-en", 1, "English", "sample-valley/annual-notice-en.pdf", pdf(true, true, true, true, 32)),
-  notice("sv-es", 1, "Spanish", "sample-valley/annual-notice-es.pdf", pdf(false, false, false, false, 34)),
-  notice("eh-en", 2, "English", "example-hills/annual-notice.pdf", pdf(true, true, true, false, 20)),
-  notice("eh-zh", 2, "Mandarin", "example-hills/annual-notice-zh.pdf", pdf(true, true, true, true, 22), { languageClaimed: "Chinese", languageDetected: "Chinese (Simplified)" }),
-  notice("eh-es", 2, "Spanish", "example-hills/annual-notice-es.pdf", pdf(false, true, false, false, 21)),
+  notice("sv-en", 1, "English", "sample-valley/annual-notice-en.pdf", pdf(true, true, true, true, 32, vera(true, 0))),
+  notice("sv-es", 1, "Spanish", "sample-valley/annual-notice-es.pdf", pdf(false, false, false, false, 34, vera(false, 9))),
+  notice("eh-en", 2, "English", "example-hills/annual-notice.pdf", pdf(true, true, true, false, 20, vera(false, 3))),
+  notice("eh-zh", 2, "Mandarin", "example-hills/annual-notice-zh.pdf", pdf(true, true, true, true, 22, vera(false, 2)),
+    { languageClaimed: "Chinese", languageDetected: "Chinese (Simplified)", aiUsed: { model: "claude-haiku (sample)", fields: ["language"] } }),
+  notice("eh-es", 2, "Spanish", "example-hills/annual-notice-es.pdf", pdf(false, true, false, false, 21, vera(false, 7))),
   notice("dr-en", 4, "English", "demo-ridge/notice.html", null, { foundVia: "site-search" }),
-  notice("dr-es", 4, "Spanish", "demo-ridge/notice-es.pdf", pdf(true, true, false, true, 40), { schoolYear: "2025-26" }),
+  notice("dr-es", 4, "Spanish", "demo-ridge/notice-es.pdf", pdf(true, true, false, true, 40, vera(false, 4)), { schoolYear: "2025-26" }),
+  notice("pb-en", 3, "English", "placeholder-bay/handbook-2026-27.pdf", null,
+    { kind: "handbook", checkSkipped: "robots", containsNotice: null }),
 ];
 
 const page = (url, text) => ({ kind: "page-checked", url: `https://example.org/sample/${url}`, text });
@@ -95,9 +99,10 @@ const findings = [
 ];
 
 const manifest = {
-  version: 1, set: "sample", madeUp: true, publishedAt: "2026-12-12T16:30:00-08:00", languageDataYear: YEAR,
+  version: 1, set: "sample", madeUp: true, publishedAt: "2026-12-12T16:30:00-08:00", languageData: "full", languageDataYear: YEAR,
   checkedFrom: CHECKED, checkedTo: CHECKED,
   sources: [{ name: "Made-up sample data for building the site", file: "scripts/sample/make-sample.mjs", year: YEAR }],
+  ai: { model: "claude-haiku (sample)", labeled: 1, overriddenByCode: 0, note: "Made-up sample count." },
 };
 
 mkdirSync(OUT, { recursive: true });
