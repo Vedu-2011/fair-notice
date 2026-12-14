@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test.skip(!!process.env.FN_LIVE, "sample-data checks: run against an FN_DATA=sample server");
+
 const PAGES = ["/", "/district/99000010000000", "/district/99000050000000", "/method"];
 const SIZES = [
   { name: "phone", width: 375, height: 812 },
