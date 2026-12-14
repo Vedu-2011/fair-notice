@@ -93,6 +93,15 @@ test("what you can do: request in required languages, lang attribute, copy", asy
   expect(copied).toContain("48985");
 });
 
+test("method shows counts, AI section, robots rule and the 48980 point", async ({ page }) => {
+  await page.goto("/method");
+  await expect(page.getByRole("heading", { name: "Where AI helps, and where code decides" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Robots rule" })).toBeVisible();
+  await expect(page.getByText("1 file is marked that way.", { exact: false })).toBeVisible();
+  await expect(page.getByText("§ 48980 itself says nothing about translation", { exact: false })).toBeVisible();
+  await expect(page.getByText("1 document has at least one AI-suggested label", { exact: false })).toBeVisible();
+});
+
 test("home numbers are computed and the sample banner shows", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("note")).toContainText("Made-up sample data");

@@ -2,6 +2,16 @@ import type { Metadata } from "next";
 import { CCR_11316, EC_48985, NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { THRESHOLD_PERCENT } from "@/lib/schema";
 import { getData } from "@/lib/data/load";
+import { methodCounts } from "@/lib/data/facts";
+import { formatNumber, plural } from "@/lib/content/format";
+import { REQUEST_LETTERS } from "@/lib/content/request-letters";
+
+const AI_FIELD_TEXT: Record<string, string> = {
+  kind: "what kind of document it is",
+  language: "its language",
+  schoolYear: "its school year",
+  containsNotice: "whether a handbook holds the parent rights notice",
+};
 
 export const metadata: Metadata = { title: "How it works" };
 
@@ -18,7 +28,10 @@ function Quote({ text, cite, url, note }: { text: string; cite: string; url: str
 }
 
 export default function MethodPage() {
-  const { manifest } = getData();
+  const data = getData();
+  const { manifest } = data;
+  const c = methodCounts(data);
+  const fields = Object.entries(c.aiByField).sort((a, b) => b[1] - a[1]);
   return (
     <div className="space-y-12">
       <section className="space-y-3">
@@ -37,7 +50,9 @@ export default function MethodPage() {
         <Quote text={CCR_11316.text} cite={CCR_11316.cite} url={CCR_11316.url} note={`History: ${CCR_11316.history}`} />
         <p>
           The notice I look for is the yearly notification of parent rights that every district sends at the start of the school
-          year (Education Code § 48980). Families get it, so it is one of the notices § 48985 covers.
+          year (Education Code § 48980). § 48980 itself says nothing about translation. The translation duty comes from § 48985(a) and
+          5 CCR § 11316: the yearly notice is sent to every family, so where a school is at {THRESHOLD_PERCENT}%, it is one of the notices
+          that must also be in that language.
         </p>
       </section>
 
@@ -58,7 +73,14 @@ export default function MethodPage() {
         <p className="rounded-2xl bg-muted p-4 font-mono text-base">
           (English learners + fluent English proficient) ÷ enrollment × 100 ≥ {THRESHOLD_PERCENT}
         </p>
-        <p>The counts come from the {manifest.languageDataYear} school year. The law uses the year before the notice goes out.</p>
+        {manifest.languageDataYear ? (
+          <p>The counts come from the {manifest.languageDataYear} school year. The law uses the year before the notice goes out.</p>
+        ) : (
+          <p className="rounded-2xl bg-muted p-4">
+            The state&apos;s language counts are not loaded into this version yet. Until they are, the site shows the screen reader
+            checks only and does not say which translations a district owes.
+          </p>
+        )}
       </section>
 
       <section aria-labelledby="find-heading" className="space-y-4">
@@ -71,9 +93,59 @@ export default function MethodPage() {
         <ol className="list-decimal space-y-2 pl-6">
           <li>A crawler visits each district&apos;s website and its parent pages, and uses the site&apos;s own search.</li>
           <li>It saves every link that looks like the yearly notice, and keeps the address and the date it checked.</li>
-          <li>Code reads the file and finds its language. When code cannot tell which notice, language or year a file is, a small AI model suggests an answer, and that answer is logged.</li>
-          <li>Code then decides one of three answers for each required language: <strong>Found</strong>, <strong>Not found online</strong> or <strong>Can&apos;t tell</strong>.</li>
+          <li>Code reads the file and finds its language and school year. When code cannot tell, a small AI model suggests an answer (see below).</li>
+          <li>
+            Code then decides one of three answers for each required language: <strong>Found</strong> (a 2026-27 or 2025-26 notice in
+            that language), <strong>Not found online</strong> or <strong>Can&apos;t tell</strong>.
+          </li>
         </ol>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          <li className="rounded-2xl bg-card p-4 shadow-sm"><strong className="text-2xl">{formatNumber(c.districts)}</strong> districts in this data set</li>
+          <li className="rounded-2xl bg-card p-4 shadow-sm"><strong className="text-2xl">{formatNumber(c.districtsWithDocuments)}</strong> with at least one parent notice found</li>
+          <li className="rounded-2xl bg-card p-4 shadow-sm"><strong className="text-2xl">{formatNumber(c.documents)}</strong> notices and handbooks found</li>
+          <li className="rounded-2xl bg-card p-4 shadow-sm"><strong className="text-2xl">{formatNumber(c.pdfsChecked)}</strong> PDFs opened and checked</li>
+        </ul>
+        <h3 className="pt-2 text-2xl font-bold">Robots rule</h3>
+        <p>
+          Some websites have a robots.txt file that asks automated programs not to download certain files. I follow it. A file it
+          covers is still listed, with the link text and the page it was on, but it is marked &quot;Not checked: the site asked robots
+          not to download it.&quot; {c.skippedRobots > 0 ? `${plural(c.skippedRobots, "file is", "files are")} marked that way.` : "No file in this data set is marked that way."}{" "}
+          The crawler also waits between requests to the same site.
+        </p>
+      </section>
+
+      <section aria-labelledby="ai-heading" className="space-y-4">
+        <h2 id="ai-heading" className="text-3xl font-bold">Where AI helps, and where code decides</h2>
+        <p>
+          AI never decides a verdict. When code cannot tell what a file is from its name, link text and first page, a small AI model
+          suggests a label. The suggestion is logged with the file, and code then checks it against what it can measure (for example, the
+          language of the text) before using it.
+        </p>
+        {c.aiLabeled > 0 ? (
+          <>
+            <p>
+              In this data set, {plural(c.aiLabeled, "document has", "documents have")} at least one AI-suggested label
+              {c.aiModels.length > 0 ? ` (model: ${c.aiModels.join(", ")})` : ""}. Each such file says so on its district page.
+            </p>
+            <ul className="list-disc space-y-1 pl-6">
+              {fields.map(([f, n]) => <li key={f}>{AI_FIELD_TEXT[f] ?? f}: {formatNumber(n)}</li>)}
+            </ul>
+          </>
+        ) : (
+          <p>No document in this data set has an AI-suggested label.</p>
+        )}
+        {manifest.ai ? (
+          <p>
+            The labeling run used {manifest.ai.model} on {plural(manifest.ai.labeled, "item", "items")}
+            {manifest.ai.overriddenByCode !== undefined ? `; code overrode ${formatNumber(manifest.ai.overriddenByCode)} of its labels` : ""}.
+            {manifest.ai.note ? ` ${manifest.ai.note}` : ""}
+          </p>
+        ) : null}
+        <p>
+          The parent request on each district page was written in English and machine-translated into{" "}
+          {REQUEST_LETTERS.filter((l) => l.machineTranslated).length} languages. Code checks that each version is in the right
+          language. No person has checked the wording, and each version says so.
+        </p>
       </section>
 
       <section aria-labelledby="pdf-heading" className="space-y-4">
@@ -81,11 +153,15 @@ export default function MethodPage() {
         <p>For every notice that is a PDF, I check four things:</p>
         <ul className="list-disc space-y-2 pl-6">
           <li>It has real text, not just pictures of pages.</li>
-          <li>It has tags, which tell a screen reader what to read and in what order.</li>
+          <li>It is tagged: it is marked as tagged and has a structure tree, which tells a screen reader what to read and in what order. I count only files that have both.</li>
           <li>It says which language it is in, so the screen reader uses the right voice.</li>
           <li>It has a title.</li>
         </ul>
-        <p>A PDF counts as readable by a screen reader only if it has both real text and tags.</p>
+        <p>A PDF passes the basic screen reader checks only if it has both real text and tags.</p>
+        <p>
+          Then a stricter test: veraPDF, a free, open-source checker, tests each PDF against PDF/UA-1, the international standard for
+          accessible PDFs. A file passes only if it breaks none of the rules veraPDF can test by machine. This is the number on the home page.
+        </p>
       </section>
 
       <section aria-labelledby="limits-heading" className="space-y-4">
@@ -96,6 +172,9 @@ export default function MethodPage() {
           <li>Some sites block automated checks. Those show as &quot;Can&apos;t tell&quot;.</li>
           <li>The {THRESHOLD_PERCENT}% list uses last year&apos;s counts. A school near {THRESHOLD_PERCENT}% can move above or below it.</li>
           <li>Passing the four PDF checks does not prove a file is fully accessible. Failing them means a screen reader will likely struggle.</li>
+          <li>Even veraPDF cannot check everything PDF/UA asks for, such as whether alt text is accurate. A person still has to read the file for that.</li>
+          <li>Files covered by a site&apos;s robots.txt are not downloaded, so their screen reader checks are missing.</li>
+          <li>A notice older than 2025-26 does not count as Found. A district may have a newer one I did not find.</li>
         </ul>
       </section>
     </div>

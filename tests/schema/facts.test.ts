@@ -29,3 +29,15 @@ describe("home facts on the sample set", () => {
     expect(languageFacts(pending)).toBeNull();
   });
 });
+
+describe("method counts", () => {
+  it("counts documents, PDFs, robots skips and AI labels from the rows", async () => {
+    const { methodCounts } = await import("@/lib/data/facts");
+    const m = methodCounts(sample);
+    expect(m.documents).toBe(sample.notices.length);
+    expect(m.pdfsChecked).toBe(sample.notices.filter((n) => n.pdf).length);
+    expect(m.skippedRobots).toBe(1);
+    expect(m.aiLabeled).toBe(1);
+    expect(m.aiByField).toEqual({ language: 1 });
+  });
+});

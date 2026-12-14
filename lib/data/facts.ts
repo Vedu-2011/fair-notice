@@ -62,3 +62,31 @@ export function languageFacts(data: DataSet): LanguageFacts | null {
   }
   return f;
 }
+
+export type MethodCounts = {
+  districts: number;
+  districtsWithDocuments: number;
+  documents: number;
+  pdfsChecked: number;
+  skippedRobots: number;
+  /** Documents where an AI model suggested at least one label. */
+  aiLabeled: number;
+  aiByField: Record<string, number>;
+  aiModels: string[];
+};
+
+export function methodCounts(data: DataSet): MethodCounts {
+  const ai = data.notices.flatMap((n) => (n.aiUsed ? [n.aiUsed] : []));
+  const aiByField: Record<string, number> = {};
+  for (const a of ai) for (const f of a.fields) aiByField[f] = (aiByField[f] ?? 0) + 1;
+  return {
+    districts: data.districts.length,
+    districtsWithDocuments: new Set(data.notices.map((n) => n.districtCds)).size,
+    documents: data.notices.length,
+    pdfsChecked: data.notices.filter((n) => n.pdf).length,
+    skippedRobots: data.notices.filter((n) => n.checkSkipped === "robots").length,
+    aiLabeled: ai.length,
+    aiByField,
+    aiModels: [...new Set(ai.map((a) => a.model))].sort(),
+  };
+}
