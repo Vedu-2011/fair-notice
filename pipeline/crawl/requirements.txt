@@ -1,0 +1,9 @@
+# Python 3.11. Install into a venv outside git, e.g. $FN_DATA_DIR/crawl/.venv
+httpx
+selectolax
+pymupdf
+pikepdf
+lingua-language-detector
+pytest
+playwright   # only for fncrawl/browser.py (Google Drive folders and JavaScript-only sites)
+# veraPDF (Java) is a separate install: brew install verapdf
