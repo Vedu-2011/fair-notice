@@ -6,15 +6,19 @@ import { NoticeItem } from "@/components/district/notice-item";
 import { AccessBadge } from "@/components/site/access-badge";
 import { getData } from "@/lib/data/load";
 import { districtView, type RequiredLanguage } from "@/lib/data/derive";
-import { districtAnswer, groupNotices, linkText, NO_LANGUAGE, statusSentence } from "@/lib/data/notice-view";
+import { accessStatus, districtAnswer, groupNotices, linkText, NO_LANGUAGE, statusSentence } from "@/lib/data/notice-view";
 import { formatNumber, formatPercent, plural } from "@/lib/content/format";
 import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
 import { RequestBox } from "@/components/district/request-box";
 import { lettersFor } from "@/lib/content/request-letters";
+import { readingLine } from "@/lib/content/readability";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
+
+/** Safe id for a language name ("Chinese (Simplified)" -> "chinese-simplified"). */
+const slug = (language: string) => language.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function generateStaticParams() {
   return getData().districts.map((d) => ({ cds: d.cds }));
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/district/[cds]">)
 function LanguageCard({ r }: { r: RequiredLanguage }) {
   const top = r.schools[0];
   return (
-    <li id={`lang-${r.language}`} className="space-y-4 rounded-3xl bg-card p-6 shadow-sm">
+    <li id={`lang-${slug(r.language)}`} className="space-y-4 rounded-3xl bg-card p-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-2xl font-bold">{r.language}</h3>
         <VerdictBadge verdict={r.finding?.verdict ?? null} className="text-lg" />
@@ -38,6 +42,7 @@ function LanguageCard({ r }: { r: RequiredLanguage }) {
       <p>
         Required because {r.schools.length === 1 ? "1 school is" : `${r.schools.length} schools are`} at {THRESHOLD_PERCENT}% or more
         {top ? ` (highest: ${top.school.name}, ${formatPercent(top.need.percent)})` : ""}.
+        {r.spoken.some((x) => x !== r.language) ? ` The state counts it as ${r.spoken.join(" and ")}; the notice is written in ${r.language}.` : ""}
       </p>
       {r.finding ? <p className="text-lg">{r.finding.reason}</p> : <p>This language has not been checked yet.</p>}
       {r.notices.length > 0 ? (
@@ -58,7 +63,8 @@ function LanguageCard({ r }: { r: RequiredLanguage }) {
         <ul className="mt-3 space-y-1">
           {r.schools.map(({ school, need }) => (
             <li key={school.cds}>
-              {school.name}: {formatPercent(need.percent)} ({formatNumber(need.el + need.fep)} of {formatNumber(need.enrollment)} students)
+              {school.name}: {formatPercent(need.percent)} ({formatNumber(need.el + need.fep)} of {formatNumber(need.enrollment)} students
+              {r.spoken.length > 1 ? ` speak ${need.language}` : ""})
             </li>
           ))}
         </ul>
@@ -67,22 +73,85 @@ function LanguageCard({ r }: { r: RequiredLanguage }) {
   );
 }
 
-function AnswerBox({ notices, required, pending }: { notices: Notice[]; required: RequiredLanguage[]; pending: boolean }) {
+/** The newest file behind a "Found" verdict: a 2026-27 copy beats 2025-26. */
+function bestEvidence(r: RequiredLanguage): Notice | null {
+  return [...r.notices].sort((a, b) => (b.schoolYear ?? "").localeCompare(a.schoolYear ?? "") || a.id.localeCompare(b.id))[0] ?? null;
+}
+
+function schoolsLine(r: RequiredLanguage): string {
+  const shown = r.schools.slice(0, 3).map(({ school, need }) => `${school.name} ${formatPercent(need.percent)}`);
+  const more = r.schools.length - shown.length;
+  return shown.join("; ") + (more > 0 ? `; and ${plural(more, "more school", "more schools")}` : "");
+}
+
+/** "Languages this district must use": one row per required language, answer first. */
+function LanguageTable({ required, year }: { required: RequiredLanguage[]; year: string | null }) {
+  const th = "px-4 py-3 text-left align-top";
+  return (
+    <div className="space-y-3">
+      <h3 id="must-use-heading" className="text-2xl font-bold">Languages this district must use</h3>
+      <p>
+        Each language has at least one school where {THRESHOLD_PERCENT}% or more of students speak it{year ? ` (state counts for ${year})` : ""}.
+      </p>
+      <div role="region" aria-labelledby="must-use-heading" tabIndex={0} className="overflow-x-auto rounded-2xl bg-muted focus-visible:outline-3">
+        <table className="w-full min-w-[44rem] text-lg">
+          <thead>
+            <tr>
+              <th scope="col" className={th}>Language</th>
+              <th scope="col" className={th}>Notice posted online?</th>
+              <th scope="col" className={th}>Schools at {THRESHOLD_PERCENT}% or more</th>
+              <th scope="col" className={th}>The file</th>
+              <th scope="col" className={th}>Can a screen reader read it?</th>
+            </tr>
+          </thead>
+          <tbody>
+            {required.map((r) => {
+              const n = bestEvidence(r);
+              return (
+                <tr key={r.language} className="odd:bg-card">
+                  <th scope="row" className={`${th} font-semibold`}>
+                    <a href={`#lang-${slug(r.language)}`} className="text-primary underline">{r.language}</a>
+                  </th>
+                  <td className={th}><VerdictBadge verdict={r.finding?.verdict ?? null} className="whitespace-nowrap" /></td>
+                  <td className={th}>{schoolsLine(r)}</td>
+                  <td className={th}>
+                    {n ? (
+                      <a href={n.url} className="text-primary underline" rel="noopener noreferrer">{linkText(n)}</a>
+                    ) : (
+                      <span className="text-muted-foreground">None found</span>
+                    )}
+                  </td>
+                  <td className={th}>{n ? <AccessBadge status={accessStatus(n)} className="whitespace-nowrap" /> : <span className="text-muted-foreground">No file</span>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function AnswerBox({ notices, required, pending, year }: { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null }) {
   const { rows, notOpened } = districtAnswer(notices);
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
+  const found = required.filter((r) => r.finding?.verdict === "Found").length;
   return (
     <section aria-labelledby="answer-heading" className="space-y-4 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
       <h2 id="answer-heading" className="text-3xl font-bold">What I found</h2>
       {!pending && required.length > 0 ? (
-        <ul className="space-y-3">
-          {required.map((r) => (
-            <li key={r.language} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xl">
-              <strong>{r.language}</strong>
-              <VerdictBadge verdict={r.finding?.verdict ?? null} />
-              <a href={`#lang-${r.language}`} className="text-primary underline">See details</a>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="text-2xl font-semibold">
+            {formatNumber(found)} of {plural(required.length, "required language", "required languages")}: notice found online.
+          </p>
+          <LanguageTable required={required} year={year} />
+        </>
+      ) : null}
+      {!pending && required.length === 0 ? (
+        <p className="text-xl">
+          No school here reached {THRESHOLD_PERCENT}% for one language other than English{year ? ` in ${year}` : ""}, so the law does not
+          require translated notices in this district.
+        </p>
       ) : null}
       {rows.length > 0 ? (
         <>
@@ -97,6 +166,7 @@ function AnswerBox({ notices, required, pending }: { notices: Notice[]; required
                   <AccessBadge status={r.status} />
                 </p>
                 <p>{statusSentence(r.notice)}</p>
+                {readingLine(r.notice) ? <p>{readingLine(r.notice)}</p> : null}
               </li>
             ))}
           </ul>
@@ -144,18 +214,11 @@ function FileList({ notices, heading, headingId, openLabel }: { notices: Notice[
   );
 }
 
-function RequiredSection({ required, year }: { required: RequiredLanguage[]; year: string | null }) {
+function RequiredSection({ required }: { required: RequiredLanguage[] }) {
   return (
     <section aria-labelledby="langs-heading" className="space-y-4">
-      <h2 id="langs-heading" className="text-3xl font-bold">Languages the law requires</h2>
-      {required.length === 0 ? (
-        <p className="rounded-3xl bg-card p-6 text-xl shadow-sm">
-          No school in this district reached {THRESHOLD_PERCENT}% for one language other than English in {year}, so the{" "}
-          {THRESHOLD_PERCENT}% rule does not require translated notices here.
-        </p>
-      ) : (
-        <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} />)}</ul>
-      )}
+      <h2 id="langs-heading" className="text-3xl font-bold">Each required language, in detail</h2>
+      <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} />)}</ul>
     </section>
   );
 }
@@ -182,7 +245,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         </p>
       </section>
 
-      <AnswerBox notices={districtNotices} required={required} pending={pending} />
+      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} />
 
       {pending ? (
         <FileList
@@ -193,7 +256,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         />
       ) : (
         <>
-          <RequiredSection required={required} year={data.manifest.languageDataYear} />
+          {required.length > 0 ? <RequiredSection required={required} /> : null}
           {rest.length > 0 ? (
             <FileList notices={rest} heading="Other versions found" headingId="other-heading" openLabel="Handbooks, other documents and older files" />
           ) : null}

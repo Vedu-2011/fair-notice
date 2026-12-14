@@ -21,6 +21,13 @@
         "passed": true,
         "failedRules": 0
       }
+    },
+    "readability": {
+      "pages": 32,
+      "words": 11800,
+      "fkGrade": 14.6,
+      "longSentencePct": 41.2,
+      "method": "sample: Flesch-Kincaid grade"
     }
   },
   {
@@ -69,6 +76,13 @@
         "passed": false,
         "failedRules": 3
       }
+    },
+    "readability": {
+      "pages": 20,
+      "words": 7400,
+      "fkGrade": 12.3,
+      "longSentencePct": 30.5,
+      "method": "sample: Flesch-Kincaid grade"
     }
   },
   {
@@ -123,6 +137,14 @@
         "passed": false,
         "failedRules": 7
       }
+    },
+    "readability": {
+      "pages": 21,
+      "words": 8100,
+      "fkGrade": null,
+      "longSentencePct": 37.9,
+      "fhScore": 54.2,
+      "method": "sample: Fernandez-Huerta"
     }
   },
   {

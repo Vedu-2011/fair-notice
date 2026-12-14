@@ -33,7 +33,7 @@ describe("public-data/sample", () => {
 
   it("builds a district view with the notices for each language", () => {
     const v = districtView(data, "99000020000000");
-    expect(v?.required.map((r) => r.language)).toEqual(["Mandarin", "Spanish"]);
+    expect(v?.required.map((r) => r.language)).toEqual(["Chinese", "Spanish"]);
     expect(v?.required[0].notices.map((n) => n.id)).toEqual(["eh-zh"]);
     expect(v?.englishNotices.map((n) => n.id)).toEqual(["eh-en"]);
     expect(districtView(data, "99999990000000")).toBeNull();
