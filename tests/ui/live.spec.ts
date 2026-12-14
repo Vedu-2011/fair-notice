@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // Runs only against a server started with FN_DATA=live (set FN_LIVE=1 when running Playwright).
 test.skip(!process.env.FN_LIVE, "live-data checks: run with FN_LIVE=1 against an FN_DATA=live server");
 
-const PAGES = ["/", "/district/17640140000000", "/district/19647330000000", "/district/01611270000000", "/method"];
+const PAGES = ["/", "/district/17640140000000", "/district/19647330000000", "/district/01611270000000", "/method", "/languages"];
 const SIZES = [
   { width: 375, height: 812 },
   { width: 1440, height: 900 },
