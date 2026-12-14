@@ -29,6 +29,10 @@ export default function HomePage() {
   const lang = languageFacts(data);
   const items = searchIndex(data);
   const counties = byCounty(data.districts);
+  const readerBig =
+    access.pdfUaTested > 0
+      ? `${formatNumber(access.pdfUaPassed)} of ${formatNumber(access.pdfUaTested)} parent rights PDFs pass the full screen reader standard (PDF/UA).`
+      : `${formatNumber(access.tagged)} of ${formatNumber(access.pdfsChecked)} parent rights PDFs have the basic tags a screen reader needs.`;
 
   return (
     <div className="space-y-12">
@@ -46,11 +50,18 @@ export default function HomePage() {
       <section aria-labelledby="facts-heading" className="space-y-4">
         <h2 id="facts-heading" className="sr-only">What the check found</h2>
         <ul className="grid gap-5 lg:grid-cols-2">
-          <Fact id="fact-reader" big={`${formatNumber(access.pdfUaPassed)} of ${formatNumber(access.pdfUaTested)} parent rights PDFs pass the full screen reader standard (PDF/UA).`}>
-            <p>
-              {formatNumber(access.tagged)} of {formatNumber(access.pdfsChecked)} have the basic tags a screen reader needs to read
-              them in order.
-            </p>
+          <Fact id="fact-reader" big={readerBig}>
+            {access.pdfUaTested > 0 ? (
+              <p>
+                {formatNumber(access.tagged)} of {formatNumber(access.pdfsChecked)} have the basic tags a screen reader needs to read
+                them in order.
+                {access.pdfUaTested < access.pdfsChecked
+                  ? ` ${formatNumber(access.pdfsChecked - access.pdfUaTested)} were not run through the full test.`
+                  : ""}
+              </p>
+            ) : (
+              <p>The full screen reader test (PDF/UA) has not been run on this data yet.</p>
+            )}
             {access.skippedRobots > 0 ? (
               <p>{plural(access.skippedRobots, "more PDF was", "more PDFs were")} not checked: the site asked robots not to download it.</p>
             ) : null}
@@ -65,6 +76,7 @@ export default function HomePage() {
                 Spanish: {formatNumber(lang.spanish.found)} of {formatNumber(lang.spanish.required)} found. Every other language:{" "}
                 {formatNumber(lang.otherThanSpanish.found)} of {formatNumber(lang.otherThanSpanish.required)} found.
               </p>
+              <p>&quot;Found&quot; means a 2026-27 or 2025-26 notice. Each district page shows which year.</p>
             </Fact>
           ) : (
             <Fact id="fact-language" big={`${formatNumber(access.districtsWithCurrentNotice)} of ${formatNumber(data.districts.length)} districts have a 2025-26 or 2026-27 parent rights notice I could find online.`}>

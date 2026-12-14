@@ -117,9 +117,11 @@ export default function MethodPage() {
       <section aria-labelledby="ai-heading" className="space-y-4">
         <h2 id="ai-heading" className="text-3xl font-bold">Where AI helps, and where code decides</h2>
         <p>
-          AI never decides a verdict. When code cannot tell what a file is from its name, link text and first page, a small AI model
-          suggests a label. The suggestion is logged with the file, and code then checks it against what it can measure (for example, the
-          language of the text) before using it.
+          Verdicts are worked out by code, but AI labels can feed into them. When code cannot tell what a file is from its name, link
+          text and first page, a small AI model suggests a label. The suggestion is logged with the file. For language, code checks the
+          suggestion against the text itself and wins when they disagree. For the other labels (what kind of file it is, its school year,
+          and whether a handbook holds the notice) code has nothing to measure them against, so it uses the AI&apos;s answer, and the
+          district page says so next to that file.
         </p>
         {c.aiLabeled > 0 ? (
           <>

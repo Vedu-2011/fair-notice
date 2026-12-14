@@ -291,7 +291,7 @@ Kuv tus menyuam lub tsev kawm ntawv:`,
 ];
 
 export function fillLetter(letter: RequestLetter, districtName: string): string {
-  return letter.body.replaceAll("{district}", districtName);
+  return letter.body.replaceAll("{district}", () => districtName);
 }
 
 /** Letters for one district: required languages first (when known), then English and Spanish, then the rest. */

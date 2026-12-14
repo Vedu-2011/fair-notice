@@ -32,6 +32,7 @@ describe("notice: robots, AI labels, handbooks", () => {
     expect(countsAsAnnualNotice({ ...notice, kind: "handbook" })).toBe(true);
     expect(countsAsAnnualNotice({ ...notice, kind: "handbook", containsNotice: false })).toBe(false);
     expect(countsAsAnnualNotice({ ...notice, kind: "uniform-complaint" })).toBe(false);
+    expect(countsAsAnnualNotice({ ...notice, checkSkipped: "robots" })).toBe(false);
   });
 });
 

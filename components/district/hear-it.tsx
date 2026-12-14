@@ -16,7 +16,7 @@ function lines(n: CheckedNotice): Line[] {
   if (!p.hasText) {
     out.push({ measured: "No real text (pages are pictures)", heard: "Says nothing, or \"blank\", on every page. There are no words to read." });
   } else if (p.tagged) {
-    out.push({ measured: "Tagged", heard: "Reads in the order the author set, and the listener can jump from heading to heading." });
+    out.push({ measured: "Tagged", heard: "Reads in the order the author set. (Whether it has headings to jump between is not measured.)" });
   } else {
     out.push({
       measured: "Not tagged",

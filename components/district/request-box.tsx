@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { fillLetter, type RequestLetter } from "@/lib/content/request-letters";
 
 type Props = { districtName: string; required: RequestLetter[]; other: RequestLetter[]; missing: string[] };
@@ -18,6 +18,8 @@ export function RequestBox({ districtName, required, other, missing }: Props) {
   const [lang, setLang] = useState(all[0]?.lang ?? "en");
   const [status, setStatus] = useState("");
   const selectId = useId();
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const letter = all.find((l) => l.lang === lang) ?? all[0];
   if (!letter) return null;
   const text = `${letter.subject}\n\n${fillLetter(letter, districtName)}`;
@@ -30,7 +32,8 @@ export function RequestBox({ districtName, required, other, missing }: Props) {
     } catch {
       setStatus("Copying did not work here. Select the text below and copy it yourself.");
     }
-    window.setTimeout(() => setStatus(""), COPIED_MS);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus(""), COPIED_MS);
   }
 
   return (

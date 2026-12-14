@@ -61,8 +61,12 @@ export const Notice = z.object({
   .refine((n) => !n.checkSkipped || n.pdf === null, { path: ["pdf"], message: "a skipped document has no PDF checks" });
 export type Notice = z.infer<typeof Notice>;
 
-/** Can this notice stand for "the annual notice is posted"? Annual notice, or a handbook not known to lack it, for a counted year. */
-export function countsAsAnnualNotice(n: Pick<Notice, "kind" | "schoolYear" | "containsNotice">): boolean {
+/**
+ * Can this notice stand for "the annual notice is posted"? Annual notice, or a handbook not known to lack it,
+ * for a counted year. A document skipped for robots.txt was never opened, so it never counts.
+ */
+export function countsAsAnnualNotice(n: Pick<Notice, "kind" | "schoolYear" | "containsNotice" | "checkSkipped">): boolean {
+  if (n.checkSkipped) return false;
   const kindOk = n.kind === "annual-parent-rights" || (n.kind === "handbook" && n.containsNotice !== false);
   return kindOk && !!n.schoolYear && (FOUND_SCHOOL_YEARS as readonly string[]).includes(n.schoolYear);
 }
