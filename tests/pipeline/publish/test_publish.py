@@ -73,12 +73,12 @@ def test_access_only_publishes_no_language_data(crawl, tmp_path):
     assert read(out, "findings") == [] and read(out, "language-needs") == [] and read(out, "schools") == []
     assert len(read(out, "districts")) == 3  # the uncrawled district is not published
     s = m["summary"]
-    assert "pairsRequired" not in s
-    assert s["districtsCrawled"]["value"] == 3
-    assert s["districtsWithCurrentNotice"]["value"] == 2  # Alpha and Beta; Gamma only has a handbook
-    assert s["pdfsChecked"]["value"] == 5  # a-zh dropped for robots, html has none
-    assert s["pdfChecksDroppedForRobots"]["value"] == 1
-    assert s["pdfsTagged"]["value"] == 5 and s["pdfUaPass"]["value"] == 0
+    assert "pairsRequired" not in s and m["languageDataYear"] is None
+    assert s["districtsCrawled"] == 3
+    assert s["districtsWithCurrentNotice"] == 2  # Alpha and Beta; Gamma only has a handbook
+    assert s["pdfsChecked"] == 5  # a-zh dropped for robots, html has none
+    assert s["pdfChecksDroppedForRobots"] == 1
+    assert s["pdfsTagged"] == 5 and s["pdfUaPass"] == 0
 
 
 def test_robots_override_rows_lose_their_pdf_checks(crawl, tmp_path):
@@ -90,6 +90,7 @@ def test_robots_override_rows_lose_their_pdf_checks(crawl, tmp_path):
 
 def test_honored_export_is_preferred(crawl, tmp_path):
     (crawl / "out-honor").mkdir()
+    (crawl / "out-honor" / "districts.csv").write_text((crawl / "districts.csv").read_text())
     (crawl / "out-honor" / "notices.jsonl").write_text(json.dumps(notice("only", D1, "English")) + "\n")
     out = tmp_path / "out"
     p.build(crawl, tmp_path / "nothing", out)
@@ -99,7 +100,7 @@ def test_honored_export_is_preferred(crawl, tmp_path):
 def test_full_mode_verdicts(crawl, raw, tmp_path):
     out = tmp_path / "out"
     m = p.build(crawl, raw, out)
-    assert (m["mode"], m["languageData"]) == ("FULL", "ready")
+    assert (m["mode"], m["languageData"]) == ("FULL", "full")
     verdicts = {(f["districtCds"], f["language"]): f["verdict"] for f in read(out, "findings")}
     assert verdicts == {
         (D1, "Spanish"): "Found",
@@ -110,8 +111,8 @@ def test_full_mode_verdicts(crawl, raw, tmp_path):
     needs = read(out, "language-needs")
     assert any(n["percent"] == 15.0 and n["meetsThreshold"] for n in needs)
     s = m["summary"]
-    assert s["pairsRequired"]["value"] == 4 and s["found"]["value"] == 2 and s["cantTell"]["value"] == 2
-    assert s["foundRateSpanishPercent"]["value"] == 50.0 and s["foundRateNonSpanishPercent"]["value"] == 50.0
+    assert s["pairsRequired"] == 4 and s["found"] == 2 and s["cantTell"] == 2
+    assert s["foundRateSpanishPercent"] == 50.0 and s["foundRateNonSpanishPercent"] == 50.0
 
 
 def test_not_found_online_needs_a_current_english_notice(crawl, raw, tmp_path):
@@ -126,3 +127,31 @@ def test_not_found_online_needs_a_current_english_notice(crawl, raw, tmp_path):
 
 def test_written_language_map():
     assert p.written("Cantonese") == "Chinese" and p.written("Filipino") == "Tagalog" and p.written("Hmong") == "Hmong"
+
+
+def test_unlabeled_current_notice_blocks_not_found(crawl, raw, tmp_path):
+    rows = [json.loads(x) for x in (crawl / "notices.jsonl").read_text().splitlines()]
+    for r in rows:
+        if r["id"] == "a-es":
+            r["languageDetected"] = None
+            r["languageClaimed"] = "Spanish"  # link label only: not enough for Found
+    (crawl / "notices.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    out = tmp_path / "out"
+    p.build(crawl, raw, out)
+    f = next(f for f in read(out, "findings") if f["districtCds"] == D1 and f["language"] == "Spanish")
+    assert f["verdict"] == "Can't tell"
+
+
+def test_two_spoken_languages_with_one_written_language_give_one_finding(crawl, raw, tmp_path):
+    with (raw / "elsch25.txt").open("a") as h:
+        h.write("\t".join(["01000010100001", "d", "s", "c", "04", "Cantonese", "30"]) + "\n")
+    out = tmp_path / "out"
+    p.build(crawl, raw, out)
+    chinese = [f for f in read(out, "findings") if f["districtCds"] == D1 and p.written(f["language"]) == "Chinese"]
+    assert len(chinese) == 1
+
+
+def test_manifest_summary_is_flat_numbers(crawl, raw, tmp_path):
+    m = p.build(crawl, raw, tmp_path / "out")
+    assert all(isinstance(v, (int, float)) for v in m["summary"].values())
+    assert m["ai"]["labeled"] == 0 and "summarySources" in m

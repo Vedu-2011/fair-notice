@@ -27,6 +27,7 @@ CURRENT_YEARS = ("2026-27", "2025-26")
 DISTRICT_YEAR = "2024-25"  # NCES CCD 2024-25 district list (how_found = nces_ccd_2425)
 LANGUAGE_YEAR = "2025-26"  # school year the engine reads from the CDE files
 ENGLISH = "English"
+AI_MODEL = "claude-haiku (headless, subscription)"  # labels the language only; code decides every verdict
 
 # Spoken (CDE) -> written. Same idea as writtenLanguage() in lib/schema/common.ts; the site's copy wins
 # when the two differ (see docs/RULES.md). Filipino is counted by CDE; notices are written in Tagalog.
@@ -68,23 +69,30 @@ def load_districts(path):
     return out
 
 
-def load_notices(crawl_dir):
-    """Honor robots.txt: use out-honor/ if it exists, else null the PDF checks of robotsOverride rows."""
-    honored = Path(crawl_dir) / "out-honor" / "notices.jsonl"
-    if honored.is_file():
-        return read_jsonl(honored), str(honored), 0
-    rows = read_jsonl(Path(crawl_dir) / "notices.jsonl")
-    extra = Path(crawl_dir) / "notices.extra.jsonl"
-    overridden = {x["id"] for x in read_jsonl(extra) if x.get("robotsOverride")} if extra.is_file() else set()
+def crawl_source(crawl_dir):
+    """The honor-robots export if it exists (planner rule), else the plain crawl folder."""
+    honored = Path(crawl_dir) / "out-honor"
+    return honored if (honored / "notices.jsonl").is_file() else Path(crawl_dir)
+
+
+def load_notices(source_dir):
+    """Rows whose robots.txt said no keep their link evidence but never carry PDF checks."""
+    rows = read_jsonl(Path(source_dir) / "notices.jsonl")
+    extra = Path(source_dir) / "notices.extra.jsonl"
+    extras = {x["id"]: x for x in read_jsonl(extra)} if extra.is_file() else {}
     nulled = 0
     for row in rows:
-        if row["id"] in overridden and row.get("pdf") is not None:
-            row["pdf"] = None
-            nulled += 1
-    return rows, str(Path(crawl_dir) / "notices.jsonl"), nulled
+        row["_extra"] = extras.get(row["id"], {})
+        if row["_extra"].get("robotsOverride"):
+            row["_skipped"] = True
+            if row.get("pdf") is not None:
+                row["pdf"] = None
+                nulled += 1
+    return rows, str(Path(source_dir) / "notices.jsonl"), nulled
 
 
 def clean_notice(row):
+    extra = row.get("_extra", {})
     pdf = row.get("pdf") if row["format"] == "pdf" else None
     if pdf:
         pdf = {k: pdf[k] for k in ("tagged", "hasText", "langSet", "titleSet", "pages") if k in pdf}
@@ -99,11 +107,20 @@ def clean_notice(row):
         "languageDetected": row.get("languageDetected") or None,
         "schoolYear": row.get("schoolYear") or None, "url": row["url"], "format": row["format"],
         "foundVia": row["foundVia"], "checkedAt": row["checkedAt"], "pdf": pdf,
+        **({"checkSkipped": "robots"} if row.get("_skipped") else {}),
+        **({"containsNotice": extra["containsNotice"]} if isinstance(extra.get("containsNotice"), bool) else {}),
+        **({"aiUsed": {"model": AI_MODEL, "fields": ["language"]}} if extra.get("aiUsed") else {}),
     }
 
 
 def notice_language(n):
     return n["languageDetected"] or n["languageClaimed"]
+
+
+def counts_as_annual(n):
+    """Mirror of countsAsAnnualNotice() in lib/schema/notice.ts."""
+    kind_ok = n["kind"] == "annual-parent-rights" or (n["kind"] == "handbook" and n.get("containsNotice") is not False)
+    return kind_ok and n["schoolYear"] in CURRENT_YEARS
 
 
 def required_by_district(pairs):
@@ -112,13 +129,14 @@ def required_by_district(pairs):
     for p in pairs:
         if p["count_unknown"] == "" or p["el"] == "" or p["fep"] == "":
             continue
-        out[cds14(p["cds_code"][:7])][p["language"]].append(p)
+        out[cds14(p["cds_code"][:7])][written(p["language"])].append(p)
     return out
 
 
 def make_finding(cds, language, district, notices):
-    current_annual = [n for n in notices if n["kind"] == "annual-parent-rights" and n["schoolYear"] in CURRENT_YEARS]
-    match = [n for n in current_annual if notice_language(n) and written(notice_language(n)) == written(language)]
+    current_annual = [n for n in notices if counts_as_annual(n)]
+    # "Found" trusts the detected language only; a link label alone is not enough.
+    match = [n for n in current_annual if n["languageDetected"] and written(n["languageDetected"]) == written(language)]
     if match:
         keep = sorted(match, key=lambda n: (n["schoolYear"] != CURRENT_YEARS[0], n["id"]))[:3]
         return {"districtCds": cds, "language": language, "verdict": "Found",
@@ -127,9 +145,11 @@ def make_finding(cds, language, district, notices):
                               "text": f"{written(language)} notice, school year {n['schoolYear']}"} for n in keep]}
     older = [n for n in notices if n["kind"] == "annual-parent-rights" and notice_language(n)
              and written(notice_language(n)) == written(language)]
+    unlabeled = [n for n in current_annual if not n["languageDetected"]]
     has_english = any(notice_language(n) == ENGLISH for n in current_annual)
-    if older or not has_english or not district["site_verified"]:
-        why = ("A copy in this language was found, but not for the current school year." if older else
+    if older or unlabeled or not has_english or not district["site_verified"]:
+        why = ("A copy in this language was found, but not for the current school year or not clearly labeled." if older else
+               "A current notice was found whose language could not be read, so it cannot say about this one." if unlabeled else
                "My crawler did not find a current notice in any language, so it cannot say about this one.")
         return {"districtCds": cds, "language": language, "verdict": "Can't tell", "reason": why,
                 "evidence": [{"kind": "note", "text": why}]}
@@ -141,6 +161,7 @@ def make_finding(cds, language, district, notices):
 
 def build(crawl_dir, raw_dir, out_dir, now=None):
     crawl_dir, raw_dir, out_dir = Path(crawl_dir), Path(raw_dir), Path(out_dir)
+    crawl_dir = crawl_source(crawl_dir)
     districts = load_districts(crawl_dir / "districts.csv")
     raw_notices, notices_file, nulled = load_notices(crawl_dir)
     notices = [clean_notice(r) for r in raw_notices if r["districtCds"] in districts]
@@ -153,7 +174,7 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
     schools, needs, findings, sources = [], [], [], []
     dist_file = crawl_dir / "districts.csv"
     sources.append({"name": "NCES district list + crawl districts table", "file": f"{dist_file.name} ({file_year(dist_file)})", "year": DISTRICT_YEAR})
-    sources.append({"name": "Fair Notice crawl: notices", "file": f"{Path(notices_file).name} ({file_year(notices_file)})", "year": CURRENT_YEARS[1]})
+    sources.append({"name": "Fair Notice crawl: notices", "file": f"{Path(notices_file).parent.name}/{Path(notices_file).name} ({file_year(notices_file)})", "year": CURRENT_YEARS[1]})
     skipped_unknown = 0
     if full:
         school_info = engine.school_enrollment(enroll)
@@ -178,33 +199,55 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
         for cds, langs in required.items():
             if cds not in districts:
                 continue
-            for language in sorted(langs):
-                findings.append(make_finding(cds, language, districts[cds], by_district[cds]))
+            published = {}
+            for n in needs:
+                if n["districtCds"] == cds:
+                    published.setdefault(written(n["language"]), n["language"])
+            for wl in sorted(langs):
+                if wl in published:  # one finding per written language; the CDE label of its first school row
+                    findings.append(make_finding(cds, published[wl], districts[cds], by_district[cds]))
         for name, f in (("CDE enrollment (Census Day)", enroll), ("CDE English learners by school", el), ("CDE FEP students by school", fep)):
             sources.append({"name": name, "file": f"{f.name} ({file_year(f)})", "year": LANGUAGE_YEAR})
     dist_rows = [{"cds": c, "name": d["name"], "county": d["county"], "enrollment": d["enrollment"],
                   "source": {"file": "NCES CCD district list via crawl districts.csv", "year": DISTRICT_YEAR}}
                  for c, d in sorted(districts.items())]
 
-    stamps = sorted(n["checkedAt"] for n in notices)
     now = now or datetime.now().astimezone().isoformat(timespec="seconds")
+    stamps = sorted(n["checkedAt"] for n in notices) or [now]
+    detail = summarize(districts, notices, findings, needs, full, sources, nulled, skipped_unknown)
+    flat = flatten(detail)
     manifest = {
         "version": 1, "set": "live", "madeUp": False, "publishedAt": now,
-        "languageDataYear": LANGUAGE_YEAR if full else DISTRICT_YEAR,
+        "languageDataYear": LANGUAGE_YEAR if full else None,
         "checkedFrom": stamps[0], "checkedTo": stamps[-1], "sources": sources,
         "mode": "FULL" if full else "ACCESS-ONLY",
-        "languageData": "ready" if full else "pending",
-        "summary": summarize(districts, notices, findings, needs, full, sources, nulled, skipped_unknown),
+        "languageData": "full" if full else "pending",
+        "ai": {"model": AI_MODEL, "labeled": sum(1 for n in notices if n.get("aiUsed")), "note": "language labels only"},
+        "summary": flat,
+        "summarySources": detail,
     }
     if not full:
-        manifest["note"] = ("languageDataYear is the year of the district list, not language counts: "
-                            "the CDE files are not downloaded yet, so no language needs or findings are published.")
+        manifest["note"] = "The CDE language files are not downloaded yet, so no language needs or findings are published."
     files = {"manifest": manifest, "districts": dist_rows, "schools": schools, "language-needs": needs,
              "notices": notices, "findings": findings}
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, body in files.items():
         (out_dir / f"{name}.json").write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return manifest
+
+
+def flatten(detail):
+    """Manifest summary must be name -> number (lib/schema). Nested counts become 'name.key'; nulls are left out."""
+    flat = {}
+    for key, item in detail.items():
+        value = item["value"]
+        if isinstance(value, dict):
+            for lang, counts in value.items():
+                for verdict, n in counts.items():
+                    flat[f"{key}.{lang}.{verdict}"] = n
+        elif value is not None:
+            flat[key] = value
+    return flat
 
 
 def pct(a, b):
@@ -215,17 +258,17 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
     src = {s["name"]: s["file"] for s in sources}
     crawl, notes = src["NCES district list + crawl districts table"], src["Fair Notice crawl: notices"]
     pdfs = [n["pdf"] for n in notices if n["pdf"]]
-    current_districts = {n["districtCds"] for n in notices
-                         if n["kind"] == "annual-parent-rights" and n["schoolYear"] in CURRENT_YEARS}
+    current_districts = {n["districtCds"] for n in notices if counts_as_annual(n)}
     s = {
         "districtsCrawled": {"value": len(districts), "source": crawl},
         "districtsWithCurrentNotice": {"value": len(current_districts), "source": notes},
         "pdfsChecked": {"value": len(pdfs), "source": notes},
-        "pdfsTagged": {"value": sum(p["tagged"] for p in pdfs), "source": notes},
-        "pdfsTaggedPercent": {"value": pct(sum(p["tagged"] for p in pdfs), len(pdfs)), "source": notes},
+        "pdfsTagged": {"value": sum(bool(p.get("tagged")) for p in pdfs), "source": notes},
+        "pdfsTaggedPercent": {"value": pct(sum(bool(p.get("tagged")) for p in pdfs), len(pdfs)), "source": notes},
         "pdfUaPass": {"value": sum(1 for p in pdfs if p.get("verapdf", {}).get("passed")), "source": notes},
         "pdfUaChecked": {"value": sum(1 for p in pdfs if p.get("verapdf")), "source": notes},
         "pdfChecksDroppedForRobots": {"value": nulled, "source": notes},
+        "documentsNotOpenedForRobots": {"value": sum(1 for n in notices if n.get("checkSkipped")), "source": notes},
     }
     if full:
         verdicts = Counter(f["verdict"] for f in findings)
