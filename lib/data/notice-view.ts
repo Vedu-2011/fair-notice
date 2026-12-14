@@ -29,6 +29,7 @@ export function statusSentence(n: Notice): string {
     case "readable":
       return "A screen reader can read it in order, and it passes the full accessibility test (PDF/UA).";
     case "partly": {
+      if (!n.pdf?.verapdf) return "A screen reader can read it in order. I did not run the full accessibility test (PDF/UA) on this file.";
       const failed = n.pdf?.verapdf?.failedRules;
       return `A screen reader can read it in order, but it does not pass the full accessibility test (PDF/UA)${failed ? `: ${failed} ${failed === 1 ? "rule" : "rules"} broken` : ""}.`;
     }

@@ -6,7 +6,7 @@ import { NoticeItem } from "@/components/district/notice-item";
 import { AccessBadge } from "@/components/site/access-badge";
 import { getData } from "@/lib/data/load";
 import { districtView, type RequiredLanguage } from "@/lib/data/derive";
-import { districtAnswer, groupNotices, linkText, statusSentence } from "@/lib/data/notice-view";
+import { districtAnswer, groupNotices, linkText, NO_LANGUAGE, statusSentence } from "@/lib/data/notice-view";
 import { formatNumber, formatPercent, plural } from "@/lib/content/format";
 import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { HearIt } from "@/components/district/hear-it";
@@ -69,6 +69,7 @@ function LanguageCard({ r }: { r: RequiredLanguage }) {
 
 function AnswerBox({ notices, required, pending }: { notices: Notice[]; required: RequiredLanguage[]; pending: boolean }) {
   const { rows, notOpened } = districtAnswer(notices);
+  const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
   return (
     <section aria-labelledby="answer-heading" className="space-y-4 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
       <h2 id="answer-heading" className="text-3xl font-bold">What I found</h2>
@@ -86,7 +87,7 @@ function AnswerBox({ notices, required, pending }: { notices: Notice[]; required
       {rows.length > 0 ? (
         <>
           <p className="text-xl">
-            Yearly parent rights notice for 2026-27 or 2025-26, found on this district&apos;s website in {plural(rows.length, "language", "languages")}:
+            Yearly parent rights notice for 2026-27 or 2025-26, found on this district&apos;s website{namedLanguages > 0 ? ` in ${plural(namedLanguages, "language", "languages")}` : ""}:
           </p>
           <ul className="space-y-3">
             {rows.map((r) => (
@@ -128,6 +129,7 @@ function AnswerBox({ notices, required, pending }: { notices: Notice[]; required
 
 function FileList({ notices, heading, headingId, openLabel }: { notices: Notice[]; heading: string; headingId: string; openLabel: string }) {
   const { current, more } = groupNotices(notices);
+  if (current.length === 0 && more.length === 0) return null;
   return (
     <section aria-labelledby={headingId} className="space-y-4">
       <h2 id={headingId} className="text-3xl font-bold">{heading}</h2>
@@ -216,7 +218,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         <h2 id="meaning-heading" className="text-3xl font-bold">What the words mean</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li><strong>Readable</strong>: a screen reader can read the file in order, and it passes the strict PDF/UA test.</li>
-          <li><strong>Partly readable</strong>: a screen reader can read it in order, but it breaks some PDF/UA rules.</li>
+          <li><strong>Partly readable</strong>: a screen reader can read it in order, but it does not pass the full PDF/UA test, or I did not run that test on it.</li>
           <li><strong>Not readable</strong>: the pages are pictures, or the file has no tags, so a screen reader has to guess.</li>
           <li><strong>Not checked</strong>: I did not open the file, or could not.</li>
           {pending ? null : (

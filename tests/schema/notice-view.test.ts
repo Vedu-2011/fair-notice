@@ -24,6 +24,10 @@ describe("accessStatus", () => {
     const partly = make("b", { pdf: pdf({ tagged: true, hasText: true, verapdf: { profile: "PDF/UA-1", passed: false, failedRules: 4 } }) });
     expect(statusSentence(partly)).toContain("in order, but it does not pass");
     expect(statusSentence(partly)).not.toMatch(/probably cannot/);
+    const untested = make("c", { pdf: pdf({ tagged: true, hasText: true }) });
+    expect(accessStatus(untested)).toBe("partly");
+    expect(statusSentence(untested)).toContain("did not run the full accessibility test");
+    expect(statusSentence(untested)).not.toMatch(/does not pass/);
   });
 });
 

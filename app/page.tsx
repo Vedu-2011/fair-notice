@@ -66,7 +66,7 @@ export default function HomePage() {
                     : ""}
                 </p>
                 <p>
-                  Why none pass: the full test has many small rules.
+                  {access.pdfUaPassed === 0 ? "Why none pass" : "Why most do not pass"}: the full test has many small rules.
                   {detail.typicalFailedRules !== null ? ` A typical file breaks ${formatNumber(detail.typicalFailedRules)} of them.` : ""}
                   {` ${formatNumber(detail.untitled)} of ${formatNumber(access.pdfsChecked)} have no title, so a screen reader reads out the file name.`}
                 </p>
