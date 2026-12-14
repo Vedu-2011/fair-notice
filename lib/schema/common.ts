@@ -29,6 +29,10 @@ const WRITTEN_LANGUAGE: Record<string, string> = {
   "Mandarin (Putonghua)": "Chinese",
   "Chinese (Simplified)": "Chinese",
   "Chinese (Traditional)": "Chinese",
+  // CDE counts Filipino; notices are written in Tagalog (same pairs as WRITTEN in pipeline/publish/publish.py).
+  Filipino: "Tagalog",
+  "Filipino (Pilipino or Tagalog)": "Tagalog",
+  Pilipino: "Tagalog",
 };
 
 export function writtenLanguage(language: string): string {
