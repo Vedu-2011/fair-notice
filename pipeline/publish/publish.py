@@ -119,6 +119,8 @@ def notice_language(n):
 
 def counts_as_annual(n):
     """Mirror of countsAsAnnualNotice() in lib/schema/notice.ts."""
+    if n.get("checkSkipped"):
+        return False  # never opened (robots.txt), so it never counts
     kind_ok = n["kind"] == "annual-parent-rights" or (n["kind"] == "handbook" and n.get("containsNotice") is not False)
     return kind_ok and n["schoolYear"] in CURRENT_YEARS
 
@@ -258,6 +260,10 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
     src = {s["name"]: s["file"] for s in sources}
     crawl, notes = src["NCES district list + crawl districts table"], src["Fair Notice crawl: notices"]
     pdfs = [n["pdf"] for n in notices if n["pdf"]]
+    # Hero facts: exactly what lib/data/facts.ts accessFacts() shows (annual parent rights notices only).
+    rights = [n for n in notices if n["kind"] == "annual-parent-rights"]
+    rpdfs = [n["pdf"] for n in rights if n["pdf"]]
+    rtested = [p for p in rpdfs if p.get("verapdf")]
     current_districts = {n["districtCds"] for n in notices if counts_as_annual(n)}
     s = {
         "districtsCrawled": {"value": len(districts), "source": crawl},
@@ -268,6 +274,11 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
         "pdfUaPass": {"value": sum(1 for p in pdfs if p.get("verapdf", {}).get("passed")), "source": notes},
         "pdfUaChecked": {"value": sum(1 for p in pdfs if p.get("verapdf")), "source": notes},
         "pdfChecksDroppedForRobots": {"value": nulled, "source": notes},
+        "heroPdfsChecked": {"value": len(rpdfs), "source": notes},
+        "heroPdfsTagged": {"value": sum(bool(p.get("tagged")) for p in rpdfs), "source": notes},
+        "heroPdfUaTested": {"value": len(rtested), "source": notes},
+        "heroPdfUaPassed": {"value": sum(1 for p in rtested if p["verapdf"].get("passed")), "source": notes},
+        "heroSkippedRobots": {"value": sum(1 for n in rights if n.get("checkSkipped")), "source": notes},
         "documentsNotOpenedForRobots": {"value": sum(1 for n in notices if n.get("checkSkipped")), "source": notes},
     }
     if full:
