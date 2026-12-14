@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "set": "live",
+ "madeUp": false,
+ "publishedAt": "2026-12-13T16:08:53-08:00",
+ "languageDataYear": "2024-25",
+ "checkedFrom": "2026-12-12T16:50:43-08:00",
+ "checkedTo": "2026-12-12T18:34:48-08:00",
+ "sources": [
+  {
+   "name": "NCES district list + crawl districts table",
+   "file": "districts.csv (2026-12-12)",
+   "year": "2024-25"
+  },
+  {
+   "name": "Fair Notice crawl: notices",
+   "file": "notices.jsonl (2026-12-12)",
+   "year": "2025-26"
+  }
+ ],
+ "mode": "ACCESS-ONLY",
+ "languageData": "pending",
+ "summary": {
+  "districtsCrawled": {
+   "value": 966,
+   "source": "districts.csv (2026-12-12)"
+  },
+  "districtsWithCurrentNotice": {
+   "value": 266,
+   "source": "notices.jsonl (2026-12-12)"
+  },
+  "pdfsChecked": {
+   "value": 1903,
+   "source": "notices.jsonl (2026-12-12)"
+  },
+  "pdfsTagged": {
+   "value": 1327,
+   "source": "notices.jsonl (2026-12-12)"
+  },
+  "pdfsTaggedPercent": {
+   "value": 69.7,
+   "source": "notices.jsonl (2026-12-12)"
+  },
+  "pdfUaPass": {
+   "value": 6,
+   "source": "notices.jsonl (2026-12-12)"
+  },
+  "pdfUaChecked": {
+   "value": 1903,
+   "source": "notices.jsonl (2026-12-12)"
+  },
+  "pdfChecksDroppedForRobots": {
+   "value": 2068,
+   "source": "notices.jsonl (2026-12-12)"
+  }
+ },
+ "note": "languageDataYear is the year of the district list, not language counts: the CDE files are not downloaded yet, so no language needs or findings are published."
+}
