@@ -101,7 +101,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
       <section className="space-y-2">
         <h1 className="text-4xl font-bold sm:text-5xl">{district.name}</h1>
         <p className="text-xl text-muted-foreground">
-          {district.county} · {formatNumber(district.enrollment)} students ({district.source.year})
+          {district.city ? `${district.city}, ` : ""}{district.county} County · {formatNumber(district.enrollment)} students ({district.source.year})
         </p>
       </section>
 

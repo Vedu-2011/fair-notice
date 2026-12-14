@@ -42,7 +42,7 @@ test("keyboard only: skip link, search, open a district", async ({ page }) => {
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.getByLabel("Find a school district or school").focus();
+  await page.getByLabel("Find your school district").focus();
   await page.keyboard.type("valley high");
   await expect(page.getByText("1 match.")).toBeVisible();
   await page.keyboard.press("Tab");
@@ -50,6 +50,12 @@ test("keyboard only: skip link, search, open a district", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/district\/99000010000000$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sample Valley Unified");
+});
+
+test("search finds a district by city", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Find your school district").fill("exampleville");
+  await expect(page.getByRole("link", { name: /Example Hills Elementary/ }).first()).toBeVisible();
 });
 
 test("district page shows verdicts, PDF checks and the parent box", async ({ page }) => {
@@ -64,7 +70,8 @@ test("district page shows verdicts, PDF checks and the parent box", async ({ pag
 test("home numbers are computed and the sample banner shows", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("note")).toContainText("Made-up sample data");
-  await expect(page.getByText("of 5 districts have a school at 15% or more")).toBeVisible();
+  await expect(page.locator("#fact-reader")).toHaveText("1 of 6 parent rights PDFs pass the full screen reader standard (PDF/UA).");
+  await expect(page.locator("#fact-language")).toHaveText("4 of 7 required translations were found online.");
 });
 
 // With Cache Components the shell streams first, so the status stays 200; Next adds noindex instead (docs: loading.md "Status codes").

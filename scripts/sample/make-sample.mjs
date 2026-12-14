@@ -9,24 +9,24 @@ const CHECKED = "2026-12-12T15:00:00-08:00";
 const src = (file) => ({ file, year: YEAR });
 
 const districtsIn = [
-  { n: 1, name: "Sample Valley Unified", schools: [
+  { n: 1, city: "Sampleton", name: "Sample Valley Unified", schools: [
     ["Sample Valley Elementary", 420, { Spanish: [70, 30], Vietnamese: [40, 30] }],
     ["Sample Valley Middle", 610, { Spanish: [60, 45], Vietnamese: [30, 20] }],
     ["Sample Valley High", 980, { Spanish: [80, 50], Vietnamese: [40, 35] }],
   ] },
-  { n: 2, name: "Example Hills Elementary", schools: [
+  { n: 2, city: "Exampleville", name: "Example Hills Elementary", schools: [
     ["Example Hills Primary", 350, { Mandarin: [40, 25], Spanish: [35, 20] }],
     ["Example Hills Upper", 390, { Mandarin: [30, 20], Spanish: [25, 15] }],
   ] },
-  { n: 3, name: "Placeholder Bay Unified", schools: [
+  { n: 3, city: "Placeholder Bay", name: "Placeholder Bay Unified", schools: [
     ["Placeholder Bay Elementary", 300, { Hmong: [35, 20], Spanish: [20, 10] }],
     ["Placeholder Bay High", 700, { Hmong: [50, 40], Spanish: [30, 25] }],
   ] },
-  { n: 4, name: "Demo Ridge Joint Unified", schools: [
+  { n: 4, city: "Demo Ridge", name: "Demo Ridge Joint Unified", schools: [
     ["Demo Ridge Elementary", 500, { Spanish: [90, 40], Punjabi: [50, 30] }],
     ["Demo Ridge High", 820, { Spanish: [110, 70], Punjabi: [40, 30] }],
   ] },
-  { n: 5, name: "Mockingbird Flats School District", schools: [
+  { n: 5, city: "Mockingbird Flats", name: "Mockingbird Flats School District", schools: [
     ["Mockingbird Flats School", 260, { Spanish: [15, 10], Tagalog: [8, 5] }],
   ] },
 ];
@@ -51,7 +51,7 @@ for (const d of districtsIn) {
         percent: pct(el, fep, enr), meetsThreshold: meets(el, fep, enr), source: src("sample-language-counts") });
     }
   });
-  districts.push({ cds, name: d.name, county: "Sample County", enrollment, source: src("sample-enrollment") });
+  districts.push({ cds, name: d.name, county: "Sample", city: d.city, enrollment, source: src("sample-enrollment") });
   for (const [language, [el, fep]] of Object.entries(totals)) {
     languageNeeds.push({ level: "district", cds, districtCds: cds, language, el, fep, enrollment,
       percent: pct(el, fep, enrollment), meetsThreshold: meets(el, fep, enrollment), source: src("sample-language-counts") });

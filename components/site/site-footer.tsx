@@ -13,7 +13,11 @@ export function SiteFooter({ manifest }: { manifest: Manifest }) {
         <p className="font-semibold">{NOT_THE_WHOLE_STORY}</p>
         <dl className="grid gap-x-8 gap-y-1 sm:grid-cols-[auto_1fr]">
           <dt className="text-muted-foreground">Language counts</dt>
-          <dd>{manifest.madeUp ? "Made-up numbers" : "California Department of Education"}, {manifest.languageDataYear} school year</dd>
+          <dd>
+            {manifest.languageDataYear
+              ? `${manifest.madeUp ? "Made-up numbers" : "California Department of Education"}, ${manifest.languageDataYear} school year`
+              : "Not loaded yet"}
+          </dd>
           <dt className="text-muted-foreground">District websites checked</dt>
           <dd>{checked}</dd>
           <dt className="text-muted-foreground">Data published</dt>
