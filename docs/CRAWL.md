@@ -66,3 +66,45 @@ One technical note: Python's built-in robots parser uses the first matching rule
 - San Leandro and a few other JavaScript sites showed no notice links even in the browser pass.
 - The Notice contract has no field for `checkSkipped` yet. The crawl writes it; the app's reader ignores it. Adding it is a change in `lib/schema` (not part of this job).
 - Language and kind come from reading one document at a time. A web page that holds the notice as plain text counts as a page, not a PDF.
+
+## Can a parent read it? (readability, added Dec 13)
+
+For every document the crawler opened (a PDF it downloaded; web pages and robots-skipped files get nothing), the export now adds a
+`readability` block, measured from the PDF's own text. No new downloads.
+
+| Field | Meaning |
+|---|---|
+| `pages`, `words` | size of the document (all languages) |
+| `fkGrade` | English only. Flesch-Kincaid US school grade, from `textstat` 0.7.13 (pinned) |
+| `fhScore` | Spanish only. Fernández-Huerta, 0-100, higher is easier. Not comparable to a grade |
+| `longSentencePct` | English and Spanish. Share of sentences over 25 words |
+| `method` | what was done, or why it could not be (scan, too little text, other language) |
+
+Other languages get pages and words only. Under 100 words, or no text layer, gives no grade (the reason is in `method`).
+
+Known limits: a "sentence" ends at . ! or ?, so bullet lists with no full stops count as one long sentence and push the long-sentence
+share up. Flesch-Kincaid is built for plain prose; legal text with long words scores high. Read it as "much harder than a parent
+letter", not as an exact grade. It measures the whole file, which for a handbook includes forms and policy text, not only the notice.
+
+### Hand check (5 English annual notices, random pick, one 8-sentence paragraph each)
+
+I read each paragraph, then compared `textstat` with a second calculation using the same formula and my own rough syllable counter
+(vowel groups). Direction agrees on all five; the size differs by 0.5 to 4 grades because my counter is crude and eight sentences is a
+small sample. The whole-document grade is a better number than any one paragraph.
+
+| Document (short) | Pages | Paragraph: textstat | Paragraph: my count | Whole document |
+|---|---|---|---|---|
+| McKinney-Vento rights poster | 1 | 11.7 | 15.1 | 12.0 |
+| Palo Alto annual notice | 30 | 10.7 | 11.4 | 13.8 |
+| Blochman annual notification | 24 | 9.9 | 13.2 | 14.1 |
+| Cajon Valley notice update | 2 | 15.1 | 18.1 | 15.6 |
+| Google Drive notice (English learner program) | 4 | 13.2 | 12.3 | 15.3 |
+
+Paragraphs with legal citations, lists and form text read harder or easier than the whole file, which is why the paragraph numbers
+wander. Every paragraph I read was ordinary legal or administrative prose, so grades from 10 to 16 look right.
+
+### Result on the published export (out-honor, 4,296 rows)
+
+1,996 documents opened and measured. English annual notices: 449 measured, median 29 pages; 254 gradable, median grade 15.3,
+92.5% above grade 12. Handbooks: 742 measured, median 33 pages; 550 gradable, median grade 13.6, 78.7% above grade 12.
+108 documents have no text layer (scans) and 15 have too little text.
