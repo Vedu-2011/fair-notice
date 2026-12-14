@@ -72,7 +72,7 @@ a test fails if the two differ. Short names such as "Mandarin" are what the craw
 
 Choices I made, so they can be checked:
 - All the "Chinese" labels (Mandarin, Cantonese, other) become one written language, Chinese, because district notices say "Chinese" and do not split
-  Traditional and Simplified in a way the crawler can read. Two CDE labels at one school (Mandarin and Cantonese) add up; each was already at 15% alone.
+  Traditional and Simplified in a way the crawler can read. Two CDE labels at one school (Mandarin and Cantonese) add up only when each one is already at 15% alone. I follow the law's wording ("a single primary language"): a school where Mandarin is 10% and Cantonese is 8% is NOT counted, even though together they would pass 15%. A merged-first count would add about 54 more school-Chinese pairs. That is a judgment call, so I chose the narrower, literal reading.
 - Filipino is counted by CDE; notices are written in Tagalog.
 - Not mapped on purpose (kept under CDE's own name): Taishanese, Taiwanese and Chaozhou (spoken Chinese varieties, but I did not want to guess
   which written Chinese a district posts), "Philippine languages" and "Mayan languages" (CDE family labels).

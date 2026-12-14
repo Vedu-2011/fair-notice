@@ -33,7 +33,7 @@ Code makes the call, and every AI label is marked on the page. I built all of th
 
 ## 4. Language results (1:40 – 2:05) (FULL; the manifest says FULL since Dec 14)
 [SHOT 9a: home page language numbers]
-"Across California, [m:pairsRequired] district-and-language pairs are required. For [m:found] I found a posted notice. For
+"In the districts I crawled, [m:pairsRequired] district-and-language pairs are required. For [m:found] I found a posted notice. For
 [m:notFoundOnline] I did not, and for [m:cantTell] I can't tell. I only say Not found online when I could read the district's
 current English notice. Spanish was Found [m:foundRateSpanishPercent] percent of the time. Every other language, [m:foundRateNonSpanishPercent] percent.
 In the not-found pairs, [m:studentsInNotFoundPairs] students speak that language."

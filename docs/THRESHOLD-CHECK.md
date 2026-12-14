@@ -26,9 +26,9 @@ year is not checked a second way.)
 | Statewide English learners (all languages, all grades) | 925,907 |
 | Statewide FEP students | 1,158,834 |
 | Schools with Census Day enrollment | 9,946 |
-| School-language pairs at 15% or more (EL + FEP, one non-English language, over Census Day enrollment) | 6,546 |
+| School-language pairs at 15% or more (EL + FEP, one non-English language, over Census Day enrollment; CDE labels, before any labels are merged into one written language) | 6,546 |
 | Schools with at least one such language | 6,370 |
-| Districts with at least one such language | 706 |
+| Districts with at least one such language | 713 |
 | District-language rows | 825 |
 | Different languages (CDE labels) | 25 |
 | Pairs where a count was hidden by CDE | 0 |
