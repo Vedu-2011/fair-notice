@@ -1,6 +1,6 @@
 # DEVPOST DRAFT — Fair Notice (one project, entered in Ryze Hacks 2026 and Hack4Service AccessHack)
 Numbers are tagged with m: and a manifest key in square brackets and proved by `npm run script:check` against public-data/live/manifest.json. Strip the tags when pasting
-(`npm run script:check -- --render` prints the clean text). Language-result numbers are left out until the manifest mode is FULL.
+(`npm run script:check -- --render` prints the clean text). The manifest mode is FULL (CDE 2025-26 language files published Dec 14, 2026).
 
 ## Title
 Fair Notice
@@ -27,6 +27,14 @@ So far my crawler visited [m:districtsCrawled] districts. It found a current not
 [m:heroPdfsChecked] annual-notice PDFs it opened, [m:heroPdfsTagged] are tagged, and [m:heroPdfUaPassed] of [m:heroPdfUaTested]
 passed the full PDF/UA test. [m:heroSkippedRobots] notices were not opened because the district's robots.txt asked robots to stay out, and the site shows that number openly.
 
+The language side, from CDE's 2025-26 files: [m:schoolLanguagePairs] school-and-language pairs are at 15 percent or more, in [m:schoolsAt15Percent] schools. Counted by district, that is [m:pairsRequired] district-and-language pairs in [m:districtsOwingALanguage] districts. I found a posted notice for [m:found] of them, did not find one online for [m:notFoundOnline], and can't tell for [m:cantTell]. Spanish was Found [m:foundRateSpanishPercent] percent of the time; every other language [m:foundRateNonSpanishPercent] percent. In the "Not found online" pairs, [m:studentsInNotFoundPairs] students speak that language (English learners plus fluent-English students at those schools; this counts students, not parents).
+
+"Can't tell" is the biggest group on purpose. I only say "Not found online" when I could read the district's current English notice on a website I verified. Otherwise I say I can't tell.
+
+How hard is the notice to read? For the [m:readabilityEnglishMeasured] English notice PDFs where I could measure it, the middle one reads at about grade [m:readabilityMedianGrade] on the Flesch-Kincaid scale, and [m:readabilityAbove8thGradePercent] percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
+
+The PDF/UA rule that most notices fail: [m:pdfUaTopRule1Pdfs] of [m:pdfUaRulesTested] fail "The PDF/UA version and conformance level of a file shall be specified" and [m:pdfUaTopRule2Pdfs] fail "Content shall be marked as Artifact or tagged as real content". Links without a description fail in [m:pdfUaTopRule3Pdfs].
+
 ## How I built it
 - Next.js (App Router, TypeScript), Tailwind, shadcn/ui, zod for the data contract, vitest, Playwright and axe.
 - Python pipeline: the 15 percent engine (school by school, from CDE's enrollment, English learner and fluent-English files), a polite crawler that respects robots.txt, a PDF checker, and a publish step that writes one JSON set the site reads.
@@ -44,7 +52,7 @@ Every number on the site comes from a file you can open. A test recounts the hea
 Most of the work is deciding what you are allowed to say. "Not found online" is a fact about a website. "Not sent" would be a claim I can't prove.
 
 ## What's next
-Add the state's language files so the language answers go live, add Spanish for the site itself, and let a district fix its own page and ask for a re-check.
+Add Spanish for the site itself, crawl more districts (the language files list districts I did not crawl: [m:districtsNotCrawled] districts with [m:schoolPairsInUncrawledDistricts] school-language pairs), and let a district fix its own page and ask for a re-check.
 
 ## Built with
 Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, zod, vitest, Playwright, axe-core, Python, veraPDF, Claude Code, Claude Haiku, Vercel, California Department of Education public data files, NCES district list.

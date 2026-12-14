@@ -17,12 +17,12 @@ for (const f of FILES) {
   let text = readFileSync(join(root, f), "utf8");
   // Only the spoken / published text is checked: drop the lookup table and the event-rule section of DEVPOST.
   text = text.split("## Numbers used")[0].split("## Required items")[0];
-  const tagged = [...text.matchAll(/\[m:([A-Za-z]+)\]/g)];
+  const tagged = [...text.matchAll(/\[m:([A-Za-z0-9]+)\]/g)];
   for (const [, key] of tagged) {
     if (!(key in summary) && !FULL_ONLY.has(key)) problems.push(`${f}: [m:${key}] is not in the manifest summary`);
   }
   const bare = text
-    .replace(/\[m:[A-Za-z]+\]/g, "")
+    .replace(/\[m:[A-Za-z0-9]+\]/g, "")
     .replace(/\{\{[^}]*\}\}/g, "")
     .replace(/^.*\(\d+:\d\d.*$/gm, "") // timing headings
     .replace(/^.*(?:target|hard max|Ryze allows).*$/gim, "")
@@ -35,7 +35,7 @@ for (const f of FILES) {
     const values = new Set(Object.values(summary).map(String));
     if (!FIXED.has(token) && !values.has(token)) problems.push(`${f}: bare number "${token}" is not tagged or allowed`);
   }
-  if (render) console.log(`===== ${f}\n` + text.replace(/\[m:([A-Za-z]+)\]/g, (_, k) => String(summary[k] ?? `{{${k}}}`)));
+  if (render) console.log(`===== ${f}\n` + text.replace(/\[m:([A-Za-z0-9]+)\]/g, (_, k) => String(summary[k] ?? `{{${k}}}`)));
 }
 
 if (problems.length) {
