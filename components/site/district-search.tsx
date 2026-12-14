@@ -15,15 +15,15 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
   const inputId = useId();
   const hintId = useId();
   const q = normalize(query.trim());
-  const matches = q ? items.filter((i) => normalize(i.name).includes(q) || normalize(i.districtName).includes(q)) : [];
+  const matches = q ? items.filter((i) => [i.name, i.districtName, i.place].some((t) => normalize(t).includes(q))) : [];
   const shown = matches.slice(0, MAX_RESULTS);
 
   return (
     <div role="search" className="space-y-3">
       <label htmlFor={inputId} className="block text-xl font-semibold">
-        Find a school district or school
+        Find your school district
       </label>
-      <p id={hintId} className="text-lg text-muted-foreground">Type part of the name. Results show below as you type.</p>
+      <p id={hintId} className="text-lg text-muted-foreground">Type a district, school, city or county name. Results show below as you type.</p>
       <input
         id={inputId}
         type="search"
@@ -45,6 +45,7 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
                 <span className="font-semibold underline">{i.name}</span>
                 <span className="block text-muted-foreground">
                   {i.kind === "district" ? "School district" : `School in ${i.districtName}`}
+                  {i.place ? ` · ${i.place}` : ""}
                 </span>
               </Link>
             </li>

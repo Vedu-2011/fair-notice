@@ -97,13 +97,18 @@ export function summary(data: DataSet): Summary {
   };
 }
 
-export type SearchItem = { kind: "district" | "school"; name: string; districtName: string; href: string };
+export type SearchItem = { kind: "district" | "school"; name: string; districtName: string; place: string; href: string };
+
+const place = (city: string | undefined, county: string) => (city ? `${city}, ${county} County` : `${county} County`);
 
 export function searchIndex(data: DataSet): SearchItem[] {
-  const names = new Map(data.districts.map((d) => [d.cds, d.name]));
+  const byCds = new Map(data.districts.map((d) => [d.cds, d]));
   const items: SearchItem[] = [
-    ...data.districts.map((d) => ({ kind: "district" as const, name: d.name, districtName: d.name, href: `/district/${d.cds}` })),
-    ...data.schools.map((s) => ({ kind: "school" as const, name: s.name, districtName: names.get(s.districtCds) ?? "", href: `/district/${s.districtCds}` })),
+    ...data.districts.map((d) => ({ kind: "district" as const, name: d.name, districtName: d.name, place: place(d.city, d.county), href: `/district/${d.cds}` })),
+    ...data.schools.map((s) => {
+      const d = byCds.get(s.districtCds);
+      return { kind: "school" as const, name: s.name, districtName: d?.name ?? "", place: d ? place(s.city ?? d.city, d.county) : "", href: `/district/${s.districtCds}` };
+    }),
   ];
   return items.sort((a, b) => byName(a.name, b.name));
 }

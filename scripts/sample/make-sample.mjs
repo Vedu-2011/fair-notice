@@ -9,24 +9,24 @@ const CHECKED = "2026-12-12T15:00:00-08:00";
 const src = (file) => ({ file, year: YEAR });
 
 const districtsIn = [
-  { n: 1, name: "Sample Valley Unified", schools: [
+  { n: 1, city: "Sampleton", name: "Sample Valley Unified", schools: [
     ["Sample Valley Elementary", 420, { Spanish: [70, 30], Vietnamese: [40, 30] }],
     ["Sample Valley Middle", 610, { Spanish: [60, 45], Vietnamese: [30, 20] }],
     ["Sample Valley High", 980, { Spanish: [80, 50], Vietnamese: [40, 35] }],
   ] },
-  { n: 2, name: "Example Hills Elementary", schools: [
+  { n: 2, city: "Exampleville", name: "Example Hills Elementary", schools: [
     ["Example Hills Primary", 350, { Mandarin: [40, 25], Spanish: [35, 20] }],
     ["Example Hills Upper", 390, { Mandarin: [30, 20], Spanish: [25, 15] }],
   ] },
-  { n: 3, name: "Placeholder Bay Unified", schools: [
+  { n: 3, city: "Placeholder Bay", name: "Placeholder Bay Unified", schools: [
     ["Placeholder Bay Elementary", 300, { Hmong: [35, 20], Spanish: [20, 10] }],
     ["Placeholder Bay High", 700, { Hmong: [50, 40], Spanish: [30, 25] }],
   ] },
-  { n: 4, name: "Demo Ridge Joint Unified", schools: [
+  { n: 4, city: "Demo Ridge", name: "Demo Ridge Joint Unified", schools: [
     ["Demo Ridge Elementary", 500, { Spanish: [90, 40], Punjabi: [50, 30] }],
     ["Demo Ridge High", 820, { Spanish: [110, 70], Punjabi: [40, 30] }],
   ] },
-  { n: 5, name: "Mockingbird Flats School District", schools: [
+  { n: 5, city: "Mockingbird Flats", name: "Mockingbird Flats School District", schools: [
     ["Mockingbird Flats School", 260, { Spanish: [15, 10], Tagalog: [8, 5] }],
   ] },
 ];
@@ -51,27 +51,31 @@ for (const d of districtsIn) {
         percent: pct(el, fep, enr), meetsThreshold: meets(el, fep, enr), source: src("sample-language-counts") });
     }
   });
-  districts.push({ cds, name: d.name, county: "Sample County", enrollment, source: src("sample-enrollment") });
+  districts.push({ cds, name: d.name, county: "Sample", city: d.city, enrollment, source: src("sample-enrollment") });
   for (const [language, [el, fep]] of Object.entries(totals)) {
     languageNeeds.push({ level: "district", cds, districtCds: cds, language, el, fep, enrollment,
       percent: pct(el, fep, enrollment), meetsThreshold: meets(el, fep, enrollment), source: src("sample-language-counts") });
   }
 }
 
-const pdf = (tagged, hasText, langSet, titleSet, pages) => ({ tagged, hasText, langSet, titleSet, pages });
+const vera = (passed, failedRules) => ({ profile: "PDF/UA-1", passed, failedRules });
+const pdf = (tagged, hasText, langSet, titleSet, pages, verapdf) => ({ tagged, hasText, langSet, titleSet, pages, ...(verapdf ? { verapdf } : {}) });
 const notice = (id, n, lang, url, pdfCheck, extra = {}) => ({
   id, districtCds: dCds(n), kind: "annual-parent-rights", languageClaimed: lang, languageDetected: lang,
   schoolYear: "2026-27", url: `https://example.org/sample/${url}`, format: url.endsWith(".pdf") ? "pdf" : "html", foundVia: "district-page", checkedAt: CHECKED,
   pdf: pdfCheck, ...extra,
 });
 const notices = [
-  notice("sv-en", 1, "English", "sample-valley/annual-notice-en.pdf", pdf(true, true, true, true, 32)),
-  notice("sv-es", 1, "Spanish", "sample-valley/annual-notice-es.pdf", pdf(false, false, false, false, 34)),
-  notice("eh-en", 2, "English", "example-hills/annual-notice.pdf", pdf(true, true, true, false, 20)),
-  notice("eh-zh", 2, "Mandarin", "example-hills/annual-notice-zh.pdf", pdf(true, true, true, true, 22), { languageClaimed: "Chinese", languageDetected: "Chinese (Simplified)" }),
-  notice("eh-es", 2, "Spanish", "example-hills/annual-notice-es.pdf", pdf(false, true, false, false, 21)),
+  notice("sv-en", 1, "English", "sample-valley/annual-notice-en.pdf", pdf(true, true, true, true, 32, vera(true, 0))),
+  notice("sv-es", 1, "Spanish", "sample-valley/annual-notice-es.pdf", pdf(false, false, false, false, 34, vera(false, 9))),
+  notice("eh-en", 2, "English", "example-hills/annual-notice.pdf", pdf(true, true, true, false, 20, vera(false, 3))),
+  notice("eh-zh", 2, "Mandarin", "example-hills/annual-notice-zh.pdf", pdf(true, true, true, true, 22, vera(false, 2)),
+    { languageClaimed: "Chinese", languageDetected: "Chinese (Simplified)", aiUsed: { model: "claude-haiku (sample)", fields: ["language"] } }),
+  notice("eh-es", 2, "Spanish", "example-hills/annual-notice-es.pdf", pdf(false, true, false, false, 21, vera(false, 7))),
   notice("dr-en", 4, "English", "demo-ridge/notice.html", null, { foundVia: "site-search" }),
-  notice("dr-es", 4, "Spanish", "demo-ridge/notice-es.pdf", pdf(true, true, false, true, 40), { schoolYear: "2025-26" }),
+  notice("dr-es", 4, "Spanish", "demo-ridge/notice-es.pdf", pdf(true, true, false, true, 40, vera(false, 4)), { schoolYear: "2025-26" }),
+  notice("pb-en", 3, "English", "placeholder-bay/handbook-2026-27.pdf", null,
+    { kind: "handbook", checkSkipped: "robots", containsNotice: null }),
 ];
 
 const page = (url, text) => ({ kind: "page-checked", url: `https://example.org/sample/${url}`, text });
@@ -95,9 +99,10 @@ const findings = [
 ];
 
 const manifest = {
-  version: 1, set: "sample", madeUp: true, publishedAt: "2026-12-12T16:30:00-08:00", languageDataYear: YEAR,
+  version: 1, set: "sample", madeUp: true, publishedAt: "2026-12-12T16:30:00-08:00", languageData: "full", languageDataYear: YEAR,
   checkedFrom: CHECKED, checkedTo: CHECKED,
   sources: [{ name: "Made-up sample data for building the site", file: "scripts/sample/make-sample.mjs", year: YEAR }],
+  ai: { model: "claude-haiku (sample)", labeled: 1, overriddenByCode: 0, note: "Made-up sample count." },
 };
 
 mkdirSync(OUT, { recursive: true });

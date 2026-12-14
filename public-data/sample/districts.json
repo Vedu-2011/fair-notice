@@ -2,7 +2,8 @@
   {
     "cds": "99000010000000",
     "name": "Sample Valley Unified",
-    "county": "Sample County",
+    "county": "Sample",
+    "city": "Sampleton",
     "enrollment": 2010,
     "source": {
       "file": "sample-enrollment",
@@ -12,7 +13,8 @@
   {
     "cds": "99000020000000",
     "name": "Example Hills Elementary",
-    "county": "Sample County",
+    "county": "Sample",
+    "city": "Exampleville",
     "enrollment": 740,
     "source": {
       "file": "sample-enrollment",
@@ -22,7 +24,8 @@
   {
     "cds": "99000030000000",
     "name": "Placeholder Bay Unified",
-    "county": "Sample County",
+    "county": "Sample",
+    "city": "Placeholder Bay",
     "enrollment": 1000,
     "source": {
       "file": "sample-enrollment",
@@ -32,7 +35,8 @@
   {
     "cds": "99000040000000",
     "name": "Demo Ridge Joint Unified",
-    "county": "Sample County",
+    "county": "Sample",
+    "city": "Demo Ridge",
     "enrollment": 1320,
     "source": {
       "file": "sample-enrollment",
@@ -42,7 +46,8 @@
   {
     "cds": "99000050000000",
     "name": "Mockingbird Flats School District",
-    "county": "Sample County",
+    "county": "Sample",
+    "city": "Mockingbird Flats",
     "enrollment": 260,
     "source": {
       "file": "sample-enrollment",

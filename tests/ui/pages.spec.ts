@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test.skip(!!process.env.FN_LIVE, "sample-data checks: run against an FN_DATA=sample server");
+
 const PAGES = ["/", "/district/99000010000000", "/district/99000050000000", "/method"];
 const SIZES = [
   { name: "phone", width: 375, height: 812 },
@@ -42,7 +44,7 @@ test("keyboard only: skip link, search, open a district", async ({ page }) => {
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.getByLabel("Find a school district or school").focus();
+  await page.getByLabel("Find your school district").focus();
   await page.keyboard.type("valley high");
   await expect(page.getByText("1 match.")).toBeVisible();
   await page.keyboard.press("Tab");
@@ -52,19 +54,61 @@ test("keyboard only: skip link, search, open a district", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sample Valley Unified");
 });
 
+test("search finds a district by city", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Find your school district").fill("exampleville");
+  await expect(page.getByRole("link", { name: /Example Hills Elementary/ }).first()).toBeVisible();
+});
+
 test("district page shows verdicts, PDF checks and the parent box", async ({ page }) => {
   await page.goto("/district/99000010000000");
   await expect(page.getByRole("heading", { name: "Spanish", level: 3 })).toBeVisible();
   await expect(page.getByText("Not found online", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("A screen reader probably cannot read this PDF.", { exact: false }).first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "What a parent can do" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/illegal|noncompliant|violat/i);
+});
+
+test("hear it: side by side, measured vs explained, robots note", async ({ page }) => {
+  await page.goto("/district/99000010000000");
+  await expect(page.getByRole("heading", { name: "Hear it: what a screen reader gets" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Harder to hear" })).toBeVisible();
+  await expect(page.getByText("Measured: No real text (pages are pictures)")).toBeVisible();
+  await expect(page.getByText("Measured: Tagged")).toBeVisible();
+  await page.goto("/district/99000040000000");
+  await expect(page.getByText("From another district").first()).toBeVisible();
+  await page.goto("/district/99000030000000");
+  await expect(page.getByText("Not checked: the site asked robots not to download it")).toBeVisible();
+});
+
+test("what you can do: request in required languages, lang attribute, copy", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/district/99000010000000");
+  await expect(page.getByRole("heading", { name: "What you can do" })).toBeVisible();
+  const select = page.getByLabel("Language of the request");
+  await expect(select).toHaveValue("es");
+  await select.selectOption("vi");
+  await expect(page.locator('[lang="vi"]')).toContainText("Sample Valley Unified");
+  await expect(page.getByText("Machine-translated. Code checked")).toBeVisible();
+  await page.getByRole("button", { name: "Copy the request" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain("48985");
+});
+
+test("method shows counts, AI section, robots rule and the 48980 point", async ({ page }) => {
+  await page.goto("/method");
+  await expect(page.getByRole("heading", { name: "Where AI helps, and where code decides" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Robots rule" })).toBeVisible();
+  await expect(page.getByText("1 file is marked that way.", { exact: false })).toBeVisible();
+  await expect(page.getByText("§ 48980 itself says nothing about translation", { exact: false })).toBeVisible();
+  await expect(page.getByText("1 document has at least one AI-suggested label", { exact: false })).toBeVisible();
 });
 
 test("home numbers are computed and the sample banner shows", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("note")).toContainText("Made-up sample data");
-  await expect(page.getByText("of 5 districts have a school at 15% or more")).toBeVisible();
+  await expect(page.locator("#fact-reader")).toHaveText("1 of 6 parent rights PDFs pass the full screen reader standard (PDF/UA).");
+  await expect(page.locator("#fact-language")).toHaveText("4 of 7 required translations were found online.");
 });
 
 // With Cache Components the shell streams first, so the status stays 200; Next adds noindex instead (docs: loading.md "Status codes").
