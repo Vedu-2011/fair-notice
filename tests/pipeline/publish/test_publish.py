@@ -104,7 +104,7 @@ def test_full_mode_verdicts(crawl, raw, tmp_path):
     verdicts = {(f["districtCds"], f["language"]): f["verdict"] for f in read(out, "findings")}
     assert verdicts == {
         (D1, "Spanish"): "Found",
-        (D1, "Mandarin"): "Found",  # Chinese notice matches Mandarin; the 9+6 exact-15% school counts
+        (D1, "Mandarin"): "Can't tell",  # the Chinese notice was skipped for robots.txt, so it never counts
         (D2, "Spanish"): "Can't tell",  # only a 2022-23 Spanish copy
         (D3, "Vietnamese"): "Can't tell",  # site not verified, no current notice
     }
