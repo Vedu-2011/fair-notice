@@ -165,3 +165,11 @@ test("reading level shows in plain words; Spanish gets a score, not a grade", as
   await expect(answer).toContainText("21 pages, has a Spanish reading ease score of 54 out of 100 (higher is easier).");
   await expect(page.locator("main")).not.toContainText(/grade 8|most adults/);
 });
+
+test("/method lists the most common failed PDF/UA rules in plain words", async ({ page }) => {
+  await page.goto("/method");
+  const list = page.locator("ol").filter({ has: page.getByText("veraPDF rule 7.1-3") });
+  await expect(list.getByRole("listitem")).toHaveCount(3);
+  await expect(list.getByRole("listitem").first()).toContainText("4 of 6 files: Some text or pictures are neither tagged nor marked");
+  await expect(list.getByRole("listitem").last()).toContainText("1 of 6 files: A made-up rule with no plain wording yet");
+});

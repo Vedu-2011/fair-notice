@@ -1,0 +1,24 @@
+{
+  "tested": 6,
+  "mismatchedWithCrawl": 0,
+  "rules": [
+    {
+      "rank": 1,
+      "rule": "7.1-3",
+      "description": "Content shall be marked as Artifact or tagged as real content",
+      "pdfsFailing": 4
+    },
+    {
+      "rank": 2,
+      "rule": "7.2-34",
+      "description": "Natural language for text in page content shall be determined",
+      "pdfsFailing": 3
+    },
+    {
+      "rank": 3,
+      "rule": "9.9-9",
+      "description": "A made-up rule with no plain wording yet",
+      "pdfsFailing": 1
+    }
+  ]
+}

@@ -112,6 +112,12 @@ const manifest = {
 
 mkdirSync(OUT, { recursive: true });
 const files = { "manifest.json": manifest, "districts.json": districts, "schools.json": schools,
-  "language-needs.json": languageNeeds, "notices.json": notices, "findings.json": findings };
+  "language-needs.json": languageNeeds, "notices.json": notices, "findings.json": findings,
+  // Made-up "most common failed PDF/UA rules", same shape as pipeline/publish/vera_rules.py writes.
+  "pdfua-rules.json": { tested: notices.filter((n) => n.pdf?.verapdf).length, mismatchedWithCrawl: 0, rules: [
+    { rank: 1, rule: "7.1-3", description: "Content shall be marked as Artifact or tagged as real content", pdfsFailing: 4 },
+    { rank: 2, rule: "7.2-34", description: "Natural language for text in page content shall be determined", pdfsFailing: 3 },
+    { rank: 3, rule: "9.9-9", description: "A made-up rule with no plain wording yet", pdfsFailing: 1 },
+  ] } };
 for (const [f, v] of Object.entries(files)) writeFileSync(join(OUT, f), JSON.stringify(v, null, 2) + "\n");
 console.log(`wrote ${Object.keys(files).length} files to ${OUT}`);

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { CCR_11316, EC_48985, NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { THRESHOLD_PERCENT } from "@/lib/schema";
-import { getData } from "@/lib/data/load";
+import { getData, getPdfUaRules } from "@/lib/data/load";
+import { plainRule, type PdfUaRules } from "@/lib/content/pdfua-rules";
 import { accessFacts, methodCounts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
@@ -27,8 +28,30 @@ function Quote({ text, cite, url, note }: { text: string; cite: string; url: str
   );
 }
 
+function CommonRules({ rules }: { rules: PdfUaRules }) {
+  if (rules.rules.length === 0) return null;
+  return (
+    <div className="space-y-3">
+      <h3 id="rules-heading" className="pt-2 text-2xl font-bold">The rules files break most often</h3>
+      <p>
+        Out of {formatNumber(rules.tested)} yearly parent rights PDFs that went through the full test, these are the rules the most files
+        break. One file usually breaks several.
+      </p>
+      <ol className="space-y-3">
+        {[...rules.rules].sort((a, b) => a.rank - b.rank).map((r) => (
+          <li key={r.rule} className="space-y-1 rounded-2xl bg-card p-4 shadow-sm">
+            <p className="text-lg"><strong>{formatNumber(r.pdfsFailing)} of {formatNumber(rules.tested)} files:</strong> {plainRule(r.rule, r.description)}</p>
+            <p className="text-muted-foreground">veraPDF rule {r.rule}: &quot;{r.description}&quot;</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function MethodPage() {
   const data = getData();
+  const rules = getPdfUaRules();
   const { manifest } = data;
   const c = methodCounts(data);
   const a = accessFacts(data);
@@ -185,6 +208,7 @@ export default function MethodPage() {
           Then a stricter test: veraPDF, a free, open-source checker, tests each PDF against PDF/UA-1, the international standard for
           accessible PDFs. A file passes only if it breaks none of the rules veraPDF can test by machine. This is the number on the home page.
         </p>
+        {rules ? <CommonRules rules={rules} /> : null}
       </section>
 
       <section aria-labelledby="reading-heading" className="space-y-4">
