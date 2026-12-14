@@ -46,4 +46,21 @@ Gain = the judges' own estimates, summed across rubrics (rough). Effort S/M/L. "
 | 12 | Real audio clip for "Hear it" | a b | +1 to +2 | M | BOARD (needs a screen-reader recording by Vedhanth) |
 | 13 | Most-common failed PDF/UA rules, in plain words, as published data | a | +1 | S | BOARD (DATA) |
 
-(Results of step 3 are listed at the bottom of this file.)
+(Results of step 3 are at the bottom of this file.)
+
+
+## Results of step 3 (fixes made)
+
+| # | Result |
+|---|---|
+| 1 | Done. District page starts with "What I found": one row per language with a status word and a plain sentence, then a link to the letter box. If no current yearly notice was found, it says so and says the district may still send it on paper or by app. |
+| 2 | Done. Files are sorted newest year first, then notice kind. Duplicate URLs are dropped (the row with PDF checks wins). Link text names language, year and pages. Handbooks, other documents and older files sit behind one "N files" toggle. |
+| 3 | Done. One status word per file (Readable / Partly readable / Not readable / Not checked). The AI note no longer names the model. "Language not identified" replaces "Unknown language". PDF checks sit behind "The checks behind this". |
+| 4 | Done. Home says "yearly parent rights" everywhere and adds "Why none pass" from the real data. /method has "How the numbers fit together" with both denominators. The home numbers now come from the manifest summary, and a test checks they match a recount. |
+| 5 | Done. The search box is directly under the heading, and the nav link reads "Find a district". |
+| 6 | Done. "Hear it" prefers the yearly notice, gives one sentence per check, and says plainly it is not a recording. |
+| 7 | Done. Search landmark is named "District search", and the extra hidden "Search" heading is gone. Axe passes on sample and live. |
+| 8 | Not done. The published data has no readability field yet (owed2 owns it). Left for the planner. |
+| 9 to 13 | BOARD / NEEDS-VEDHANTH, not UI work. |
+
+Checks: tsc, eslint, vitest (76), Playwright + axe on sample (18) and with FN_LIVE=1 (14) all pass.

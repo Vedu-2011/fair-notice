@@ -19,7 +19,7 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
   const shown = matches.slice(0, MAX_RESULTS);
 
   return (
-    <div role="search" className="space-y-3">
+    <div role="search" aria-label="District search" className="space-y-3">
       <label htmlFor={inputId} className="block text-xl font-semibold">
         Find your school district
       </label>

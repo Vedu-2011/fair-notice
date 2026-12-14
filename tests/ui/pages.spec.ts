@@ -64,20 +64,26 @@ test("district page shows verdicts, PDF checks and the parent box", async ({ pag
   await page.goto("/district/99000010000000");
   await expect(page.getByRole("heading", { name: "Spanish", level: 3 })).toBeVisible();
   await expect(page.getByText("Not found online", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("A screen reader probably cannot read this PDF.", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Not readable", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What I found", level: 2 })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/illegal|noncompliant|violat/i);
+});
+
+test("method page explains how the numbers fit together", async ({ page }) => {
+  await page.goto("/method");
+  await expect(page.locator("#counts-heading")).toHaveText("How the numbers fit together");
 });
 
 test("hear it: side by side, measured vs explained, robots note", async ({ page }) => {
   await page.goto("/district/99000010000000");
-  await expect(page.getByRole("heading", { name: "Hear it: what a screen reader gets" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What a screen reader does with these files" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Harder to hear" })).toBeVisible();
-  await expect(page.getByText("Measured: No real text (pages are pictures)")).toBeVisible();
-  await expect(page.getByText("Measured: Tagged")).toBeVisible();
+  await expect(page.getByText("The pages are pictures.")).toBeVisible();
+  await expect(page.getByText("It has tags.")).toBeVisible();
   await page.goto("/district/99000040000000");
   await expect(page.getByText("From another district").first()).toBeVisible();
   await page.goto("/district/99000030000000");
-  await expect(page.getByText("Not checked: the site asked robots not to download it")).toBeVisible();
+  await expect(page.getByText(/asked automated tools not to download/).locator("visible=true").first()).toBeVisible();
 });
 
 test("what you can do: request in required languages, lang attribute, copy", async ({ page, context }) => {
@@ -107,7 +113,7 @@ test("method shows counts, AI section, robots rule and the 48980 point", async (
 test("home numbers are computed and the sample banner shows", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("note")).toContainText("Made-up sample data");
-  await expect(page.locator("#fact-reader")).toHaveText("1 of 6 parent rights PDFs pass the full screen reader standard (PDF/UA).");
+  await expect(page.locator("#fact-reader")).toHaveText("1 of 6 yearly parent rights PDFs pass the full test for screen readers (PDF/UA).");
   await expect(page.locator("#fact-language")).toHaveText("4 of 7 required translations were found online.");
 });
 

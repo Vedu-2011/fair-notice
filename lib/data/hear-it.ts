@@ -17,9 +17,9 @@ const isTagged = (n: CheckedNotice) => n.pdf.tagged && n.pdf.hasText;
 const failed = (n: CheckedNotice) => n.pdf.verapdf?.failedRules ?? Number.MAX_SAFE_INTEGER;
 const misses = (n: CheckedNotice) => [n.pdf.hasText, n.pdf.langSet, n.pdf.titleSet].filter((x) => !x).length;
 
-/** Best tagged example: PDF/UA pass, then language + title set, then fewest failed rules. Ties: annual notice first, then id. */
+/** Best tagged example: the yearly notice first (that is the file a parent needs), then PDF/UA pass, language + title set, fewest failed rules. */
 function bestTagged(list: CheckedNotice[]): CheckedNotice | null {
-  const score = (n: CheckedNotice) => [n.pdf.verapdf?.passed ? 0 : 1, misses(n), failed(n), RANK_KIND[n.kind]];
+  const score = (n: CheckedNotice) => [RANK_KIND[n.kind], n.pdf.verapdf?.passed ? 0 : 1, misses(n), failed(n)];
   return pick(list.filter(isTagged), score);
 }
 

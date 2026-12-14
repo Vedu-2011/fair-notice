@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CCR_11316, EC_48985, NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { THRESHOLD_PERCENT } from "@/lib/schema";
 import { getData } from "@/lib/data/load";
-import { methodCounts } from "@/lib/data/facts";
+import { accessFacts, methodCounts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
 
@@ -31,6 +31,8 @@ export default function MethodPage() {
   const data = getData();
   const { manifest } = data;
   const c = methodCounts(data);
+  const a = accessFacts(data);
+  const otherDocuments = c.documents - c.pdfsChecked - c.skippedRobots;
   const fields = Object.entries(c.aiByField).sort((a, b) => b[1] - a[1]);
   return (
     <div className="space-y-12">
@@ -99,12 +101,31 @@ export default function MethodPage() {
             that language), <strong>Not found online</strong> or <strong>Can&apos;t tell</strong>.
           </li>
         </ol>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          <li className="rounded-2xl bg-card p-4 shadow-sm"><strong className="text-2xl">{formatNumber(c.districts)}</strong> districts in this data set</li>
-          <li className="rounded-2xl bg-card p-4 shadow-sm"><strong className="text-2xl">{formatNumber(c.districtsWithDocuments)}</strong> with at least one parent notice found</li>
-          <li className="rounded-2xl bg-card p-4 shadow-sm"><strong className="text-2xl">{formatNumber(c.documents)}</strong> notices and handbooks found</li>
-          <li className="rounded-2xl bg-card p-4 shadow-sm"><strong className="text-2xl">{formatNumber(c.pdfsChecked)}</strong> PDFs opened and checked</li>
-        </ul>
+        <h3 id="counts-heading" className="pt-2 text-2xl font-bold">How the numbers fit together</h3>
+        <p>The home page and this page count different things, so the numbers differ. Both are right.</p>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className="space-y-3 rounded-3xl bg-card p-6 shadow-sm">
+            <h4 className="text-xl font-bold">Every file I found</h4>
+            <ul className="space-y-2">
+              <li><strong>{formatNumber(c.districts)}</strong> districts in this data set</li>
+              <li><strong>{formatNumber(c.districtsWithDocuments)}</strong> of them had at least one parent file on their website</li>
+              <li><strong>{formatNumber(c.documents)}</strong> files found: notices, handbooks, complaint procedures and others, from any year</li>
+              <li><strong>{formatNumber(c.pdfsChecked)}</strong> PDFs opened and checked</li>
+              <li><strong>{formatNumber(c.skippedRobots)}</strong> files not opened because of the robots rule below</li>
+              <li><strong>{formatNumber(otherDocuments)}</strong> more were web pages, or PDFs that could not be opened</li>
+            </ul>
+          </div>
+          <div className="space-y-3 rounded-3xl bg-card p-6 shadow-sm">
+            <h4 className="text-xl font-bold">Only the yearly parent rights notice (the home page)</h4>
+            <ul className="space-y-2">
+              <li><strong>{formatNumber(a.pdfsChecked)}</strong> yearly notice PDFs opened and checked, from any year</li>
+              <li><strong>{formatNumber(a.tagged)}</strong> of them have tags</li>
+              <li><strong>{formatNumber(a.pdfUaTested)}</strong> got the strict PDF/UA test, and <strong>{formatNumber(a.pdfUaPassed)}</strong> passed</li>
+              <li><strong>{formatNumber(a.skippedRobots)}</strong> yearly notices not opened because of the robots rule</li>
+              <li><strong>{formatNumber(a.districtsWithCurrentNotice)}</strong> districts have a 2025-26 or 2026-27 notice (or a handbook that holds it) that I could open</li>
+            </ul>
+          </div>
+        </div>
         <h3 className="pt-2 text-2xl font-bold">Robots rule</h3>
         <p>
           Some websites have a robots.txt file that asks automated programs not to download certain files. I follow it. A file it

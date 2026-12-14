@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 vi.mock("server-only", () => ({}));
 const { readDataSet } = await import("@/lib/data/load");
-const { accessFacts, languageFacts } = await import("@/lib/data/facts");
+const { accessFacts, accessDetail, countAccessFacts, languageFacts } = await import("@/lib/data/facts");
 
 const sample = readDataSet(join(process.cwd(), "public-data", "sample"));
 
@@ -39,5 +39,29 @@ describe("method counts", () => {
     expect(m.skippedRobots).toBe(1);
     expect(m.aiLabeled).toBe(1);
     expect(m.aiByField).toEqual({ language: 1 });
+  });
+});
+
+describe("home facts read the manifest", () => {
+  const live = readDataSet(join(process.cwd(), "public-data", "live"));
+
+  it("live manifest hero facts equal an independent recount of the rows", () => {
+    expect(accessFacts(live)).toEqual(countAccessFacts(live));
+  });
+
+  it("uses the manifest numbers when the manifest has them", () => {
+    const summary = { heroPdfsChecked: 7, heroPdfsTagged: 5, heroPdfUaTested: 6, heroPdfUaPassed: 1, heroSkippedRobots: 2, districtsWithCurrentNotice: 3 };
+    const withSummary = { ...sample, manifest: { ...sample.manifest, summary } };
+    expect(accessFacts(withSummary)).toEqual({ pdfsChecked: 7, tagged: 5, pdfUaTested: 6, pdfUaPassed: 1, skippedRobots: 2, districtsWithCurrentNotice: 3 });
+  });
+
+  it("counts from the rows when the manifest has no summary (sample)", () => {
+    expect(accessFacts(sample)).toEqual(countAccessFacts(sample));
+  });
+
+  it("explains the PDF/UA result from the rows", () => {
+    const d = accessDetail(live);
+    expect(d.untitled).toBe(live.notices.filter((n) => n.kind === "annual-parent-rights" && n.pdf && !n.pdf.titleSet).length);
+    expect(d.typicalFailedRules).toBeGreaterThan(0);
   });
 });

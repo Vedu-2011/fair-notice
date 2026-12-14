@@ -40,8 +40,8 @@ test("live 200% zoom (640px wide) keeps everything on screen", async ({ page }) 
 
 test("live home shows the pending-mode facts", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#fact-reader")).toContainText(/\d+ of \d+ parent rights PDFs pass the full screen reader standard/);
-  await expect(page.locator("#fact-language")).toContainText(/\d+ of \d+ districts have a 2025-26 or 2026-27 parent rights notice/);
+  await expect(page.locator("#fact-reader")).toContainText(/\d+ of \d+ yearly parent rights PDFs pass the full test for screen readers/);
+  await expect(page.locator("#fact-language")).toContainText(/\d+ of \d+ districts have a 2025-26 or 2026-27 yearly parent rights notice/);
 });
 
 test("live keyboard only: skip link, search by city, open a district", async ({ page }) => {
@@ -61,6 +61,7 @@ test("live keyboard only: skip link, search by city, open a district", async ({ 
 
 test("live district: robots note and what-you-can-do request", async ({ page }) => {
   await page.goto("/district/19647330000000");
-  await expect(page.getByText(/the site asked robots not to download it/).first()).toBeVisible();
+  await page.getByText(/Handbooks, other documents and older files/).click();
+  await expect(page.getByText(/asked automated tools not to download/).locator("visible=true").first()).toBeVisible();
   await expect(page.getByLabel("Language of the request")).toBeVisible();
 });
