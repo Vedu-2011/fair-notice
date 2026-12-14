@@ -86,6 +86,26 @@ describe("schema: invalid records are rejected", () => {
     expect(r.success).toBe(true);
   });
 
+  it("accepts a Tagalog notice for a Filipino requirement", () => {
+    const r = DataSet.safeParse({
+      ...full,
+      languageNeeds: [{ ...need, language: "Filipino" }],
+      notices: [{ ...notice, languageClaimed: "Tagalog", languageDetected: "Tagalog" }],
+      findings: [{ ...finding, language: "Filipino" }],
+    });
+    expect(r.success).toBe(true);
+  });
+
+  it("rejects a Chinese notice for a Filipino requirement", () => {
+    const r = DataSet.safeParse({
+      ...full,
+      languageNeeds: [{ ...need, language: "Filipino" }],
+      notices: [{ ...notice, languageClaimed: "Chinese", languageDetected: "Chinese" }],
+      findings: [{ ...finding, language: "Filipino" }],
+    });
+    expect(r.success).toBe(false);
+  });
+
   it("rejects a school language row for a school that is not in the data", () => {
     expect(DataSet.safeParse({ ...full, schools: [] }).success).toBe(false);
   });
