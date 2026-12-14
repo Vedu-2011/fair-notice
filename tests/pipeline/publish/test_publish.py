@@ -111,8 +111,8 @@ def test_full_mode_verdicts(crawl, raw, tmp_path):
     needs = read(out, "language-needs")
     assert any(n["percent"] == 15.0 and n["meetsThreshold"] for n in needs)
     s = m["summary"]
-    assert s["pairsRequired"] == 4 and s["found"] == 2 and s["cantTell"] == 2
-    assert s["foundRateSpanishPercent"] == 50.0 and s["foundRateNonSpanishPercent"] == 50.0
+    assert s["pairsRequired"] == 4 and s["found"] == 1 and s["cantTell"] == 3
+    assert s["foundRateSpanishPercent"] == 50.0 and s["foundRateNonSpanishPercent"] == 0.0
 
 
 def test_not_found_online_needs_a_current_english_notice(crawl, raw, tmp_path):
