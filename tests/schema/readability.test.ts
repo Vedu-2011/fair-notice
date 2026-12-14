@@ -22,7 +22,11 @@ describe("readingLine", () => {
   it("says nothing when nothing was measured", () => {
     expect(readingLine({ readability: null })).toBeNull();
     expect(readingLine({})).toBeNull();
-    expect(readingLine(r({}))).toBeNull();
+    expect(readingLine({ readability: { ...r({}).readability!, pages: 0 } })).toBeNull();
+  });
+
+  it("shows only the page count when no score fits the language", () => {
+    expect(readingLine(r({}))).toBe("30 pages.");
   });
   it("never uses blaming words", () => {
     const line = readingLine(r({ fkGrade: 18, longSentencePct: 80 }))!;

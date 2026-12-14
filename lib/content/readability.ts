@@ -13,7 +13,7 @@ function gradeWords(grade: number): string {
 }
 
 /**
- * One sentence, or null when nothing was measured.
+ * One sentence, or null when nothing was measured. Other languages show the page count only.
  * English: Flesch-Kincaid grade. Spanish: the Fernández-Huerta score as a number out of 100 (it is not a grade).
  */
 export function readingLine(n: Pick<Notice, "readability">): string | null {
@@ -25,7 +25,7 @@ export function readingLine(n: Pick<Notice, "readability">): string | null {
   else if (r.fhScore !== null && r.fhScore !== undefined) {
     parts.push(`has a Spanish reading ease score of ${Math.round(Math.min(100, Math.max(0, r.fhScore)))} out of 100 (higher is easier)`);
   }
-  if (parts.length === 0) return null;
+  if (parts.length === 0) return pages ? `${pages.charAt(0).toUpperCase()}${pages.slice(1)}.` : null;
   const sentence = `${pages ? `${pages}, ` : "It "}${parts.join(", ")}.`;
   const long = r.longSentencePct !== null ? ` ${Math.round(r.longSentencePct)}% of its sentences are longer than 25 words.` : "";
   return sentence.charAt(0).toUpperCase() + sentence.slice(1) + long;

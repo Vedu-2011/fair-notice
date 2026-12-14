@@ -5,7 +5,7 @@ vi.mock("server-only", () => ({}));
 const { readDataSet } = await import("@/lib/data/load");
 const { districtView, requiredLanguages } = await import("@/lib/data/derive");
 const { languageFacts } = await import("@/lib/data/facts");
-const { languageTables, foundPercent } = await import("@/lib/data/languages");
+const { languageTables, foundPercent, sharePercent } = await import("@/lib/data/languages");
 
 const sample = readDataSet(join(process.cwd(), "public-data", "sample"));
 const HILLS = "99000020000000";
@@ -32,6 +32,7 @@ describe("required languages are written languages", () => {
     expect(requiredLanguages(data, HILLS)).toEqual(["Chinese", "Spanish"]);
     const chinese = districtView(data, HILLS)!.required.find((r) => r.language === "Chinese")!;
     expect(chinese.spoken).toEqual(["Cantonese", "Mandarin"]);
+    expect(chinese.schools).toHaveLength(1);
     expect(chinese.finding?.verdict).toBe("Found");
     expect(languageFacts(data)!.required).toBe(languageFacts(sample)!.required);
   });
@@ -74,5 +75,12 @@ describe("languageTables", () => {
   it("foundPercent rounds and handles zero", () => {
     expect(foundPercent({ Found: 1, "Not found online": 2, "Can't tell": 0, notChecked: 0 })).toBe(33);
     expect(foundPercent({ Found: 0, "Not found online": 0, "Can't tell": 0, notChecked: 0 })).toBeNull();
+  });
+
+  it("never shows 100% with some missing or 0% with some found", () => {
+    expect(sharePercent(199, 200)).toBe(99);
+    expect(sharePercent(1, 300)).toBe(1);
+    expect(sharePercent(200, 200)).toBe(100);
+    expect(sharePercent(0, 200)).toBe(0);
   });
 });

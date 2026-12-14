@@ -53,7 +53,13 @@ export function districtView(data: DataSet, districtCds: string): DistrictView |
     const finding = findingFor(findings, districtCds, language);
     const ids = new Set(finding?.evidence.flatMap((e) => (e.noticeId ? [e.noticeId] : [])) ?? []);
     const mine = rows.filter((n) => writtenLanguage(n.language) === language);
-    const schools = mine
+    // One row per school: a school at 15% for both Mandarin and Cantonese is still one school (keep its highest row).
+    const best = new Map<string, LanguageNeed>();
+    for (const need of mine) {
+      const prev = best.get(need.cds);
+      if (!prev || need.percent > prev.percent) best.set(need.cds, need);
+    }
+    const schools = [...best.values()]
       .flatMap((need) => {
         const school = schoolsById.get(need.cds);
         return school ? [{ school, need }] : [];

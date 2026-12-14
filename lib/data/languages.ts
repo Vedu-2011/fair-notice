@@ -85,8 +85,16 @@ export function languageTables(data: DataSet): LanguageTables | null {
   return { languages, counties };
 }
 
+/** Whole percent that never rounds to 0% when some were found or to 100% when some were not. */
+export function sharePercent(part: number, total: number): number {
+  const p = Math.round((part / total) * 100);
+  if (part > 0 && p === 0) return 1;
+  if (part < total && p === 100) return 99;
+  return p;
+}
+
 /** Share found, as a whole percent. null when nothing is required. */
 export function foundPercent(counts: VerdictCounts): number | null {
   const total = counts.Found + counts["Not found online"] + counts["Can't tell"] + counts.notChecked;
-  return total ? Math.round((counts.Found / total) * 100) : null;
+  return total ? sharePercent(counts.Found, total) : null;
 }

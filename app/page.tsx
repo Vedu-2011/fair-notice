@@ -4,6 +4,7 @@ import { getData } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
 import { accessDetail, accessFacts, languageFacts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
+import { sharePercent } from "@/lib/data/languages";
 import { THRESHOLD_PERCENT, type District } from "@/lib/schema";
 
 function Fact({ id, big, children }: { id: string; big: string; children: React.ReactNode }) {
@@ -20,7 +21,7 @@ function SplitStat({ label, found, required }: { label: string; found: number; r
     <div className="rounded-2xl bg-muted p-4">
       <dt className="font-semibold">{label}</dt>
       <dd className="text-2xl font-bold">
-        {required > 0 ? `${Math.round((found / required) * 100)}%` : "None owed"}
+        {required > 0 ? `${sharePercent(found, required)}%` : "None owed"}
         <span className="block text-base font-normal">{formatNumber(found)} of {formatNumber(required)} found</span>
       </dd>
     </div>
