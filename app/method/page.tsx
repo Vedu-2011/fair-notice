@@ -89,6 +89,11 @@ export default function MethodPage() {
             For one language, I add English learners and students who were English learners or were found fluent in English
             (&quot;fluent English proficient&quot;). CDE counts both groups by the language spoken at home.
           </li>
+          <li>
+            The law says &quot;a single primary language&quot;, so I follow it literally: each language is counted alone. At one school,
+            Mandarin and Cantonese add up as Chinese only when each one is already at {THRESHOLD_PERCENT}% by itself. This is the same
+            way CDE counts, and the way Fremont&apos;s own list came out (20 of 20 match).
+          </li>
           <li>I divide by the school&apos;s total enrollment. If the result is {THRESHOLD_PERCENT}% or more, that school must translate notices into that language.</li>
           <li>
             A district owes a language if at least one of its schools does. The yearly notice goes to every family, so the district
@@ -122,6 +127,12 @@ export default function MethodPage() {
           <li>
             Code then decides one of three answers for each required language: <strong>Found</strong> (a 2026-27 or 2025-26 notice in
             that language), <strong>Not found online</strong> or <strong>Can&apos;t tell</strong>.
+          </li>
+          <li>
+            A <strong>Found</strong> has two kinds, and I never mix them. <em>Opened</em>: I read the file and found its language.{" "}
+            <em>Link only</em>: I did not open the file (the site&apos;s robots rule, or it is a web page), but a link on the
+            district&apos;s own page spells out the language and a 2026-27 or 2025-26 year, in the link text or the file name. Link only
+            is weaker, and the reason on each district page says which kind it is.
           </li>
         </ol>
         <h3 id="counts-heading" className="pt-2 text-2xl font-bold">How the numbers fit together</h3>

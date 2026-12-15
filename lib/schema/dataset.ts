@@ -2,7 +2,7 @@ import { z } from "zod";
 import { IsoDateTime, SchoolYear, writtenLanguage } from "./common";
 import { District, School } from "./district";
 import { LanguageNeed } from "./language-need";
-import { countsAsAnnualNotice, Notice } from "./notice";
+import { countsAsAnnualNotice, countsAsLinkOnlyNotice, Notice } from "./notice";
 import { Finding } from "./finding";
 
 export const DATA_SETS = ["sample", "live"] as const;
@@ -107,7 +107,11 @@ export const DataSet = z
         if (!n || f.verdict !== "Found") return;
         const lang = n.languageDetected ?? n.languageClaimed;
         check(n.districtCds === f.districtCds, ["findings", i, "evidence", j], `notice ${n.id} belongs to another district`);
-        check(countsAsAnnualNotice(n), ["findings", i, "evidence", j], `notice ${n.id} is not a 2026-27 or 2025-26 annual notice`);
+        if (f.evidenceBasis === "link-only") {
+          check(countsAsLinkOnlyNotice(n), ["findings", i, "evidence", j], `notice ${n.id} is not a link-only 2026-27 or 2025-26 annual notice or handbook`);
+        } else {
+          check(countsAsAnnualNotice(n), ["findings", i, "evidence", j], `notice ${n.id} is not a 2026-27 or 2025-26 annual notice`);
+        }
         check(!!lang && writtenLanguage(lang) === writtenLanguage(f.language), ["findings", i, "evidence", j], `notice ${n.id} is in ${lang}, not ${f.language}`);
       });
     });

@@ -12,10 +12,12 @@ Run:  python pipeline/publish/publish.py   (then validate with: npx tsx --condit
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -157,16 +159,75 @@ def merge_pairs(pairs):
     return [merged[k] for k in sorted(merged)]
 
 
-def make_finding(cds, language, district, notices):
+# A handbook link that names another audience or program is not the parents' annual notice (checked on the link text only).
+NOT_PARENT_HANDBOOK = re.compile(r"\b(elp|english learners?|athlet\w*|sports?|volunteers?|employees?|staff|teachers?|substitutes?|coach(es)?|principals?|"
+                                 r"counselors?|transportation|bus|cafeteria|nutrition|preschool|student[- ]teacher)\b", re.I)
+# Full language names a link may use. The crawler's claimed language also fires on short codes ("sp", "es", "cn");
+# link-only needs the real name written out in the link text or the file name.
+LINK_LANGUAGE_NAMES = {
+    "Spanish": r"spanish|espa[nñ]ol", "Chinese": r"chinese|mandarin|cantonese|中文|简体|繁體|繁体", "Vietnamese": r"vietnamese|ti[eế]ng vi[eệ]t",
+    "Korean": r"korean|한국", "Tagalog": r"tagalog|filipino|pilipino", "Hmong": r"hmong|hmoob", "Punjabi": r"punjabi|panjabi",
+    "Armenian": r"armenian", "Arabic": r"arabic", "Russian": r"russian", "Farsi": r"farsi|persian", "Japanese": r"japanese",
+    "Khmer": r"khmer|cambodian", "Hindi": r"hindi", "Urdu": r"urdu", "Portuguese": r"portuguese", "Mixteco": r"mixteco|mixtec",
+    "Somali": r"somali", "Pashto": r"pashto", "Amharic": r"amharic", "Thai": r"\bthai\b", "Lao": r"\blao\b",
+}
+SCHOOL_YEAR_IN_LINK = re.compile(r"(?<![\d.])(?:20)?(\d{2})\s*[-–—/_]\s*(?:20)?(\d{2})(?!\d)")
+LINK_KINDS = ("annual-parent-rights", "handbook")  # a uniform-complaint link never stands for the annual notice
+
+
+def link_names(language, year, text, url):
+    """True when the link text or the file name spells out the language and the school year (e.g. "Spanish ... 2026-27")."""
+    name = Path(unquote(url.split("?")[0])).name
+    blob = f"{text} {name}"
+    pattern = LINK_LANGUAGE_NAMES.get(written(language), re.escape(written(language)))
+    years = {f"20{a}-{b}" for a, b in SCHOOL_YEAR_IN_LINK.findall(blob) if int(b) == (int(a) + 1) % 100}
+    return bool(re.search(pattern, blob, re.I)) and year in years
+
+
+def link_only_ok(n, link):
+    """A file I did not read can still count as "Found (link only)" when the link on the district's own page names the
+    language AND a current school year (the crawler takes both from the link text, the file name or the URL).
+    Only for a file skipped for robots.txt, or a web page whose year came from the link. Never for an opened file."""
+    if not link or not link.get("text") or not link.get("page"):
+        return False  # no link text or page on record: nothing to stand on
+    if n["kind"] not in LINK_KINDS or n["foundVia"] != "district-page" or n["schoolYear"] not in CURRENT_YEARS:
+        return False
+    if n["kind"] == "handbook" and NOT_PARENT_HANDBOOK.search(link["text"]):
+        return False
+    if not n["languageClaimed"] or n["languageDetected"]:
+        return False  # no language in the link, or the file itself was read (then the opened rules decide)
+    if not link_names(n["languageClaimed"], n["schoolYear"], link["text"], n["url"]):
+        return False  # the crawler's guess came from a short code; the link does not spell it out
+    if n.get("checkSkipped"):
+        return True  # never opened; its containsNotice flag is only a default
+    return n["format"] == "html" and link.get("yearSource") == "link-text" and n.get("containsNotice") is not False
+
+
+def link_text(link, limit=110):
+    text = " ".join(link["text"].split())
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def make_finding(cds, language, district, notices, links=None):
+    links = links or {}
     current_annual = [n for n in notices if counts_as_annual(n)]
-    # "Found" trusts the detected language only; a link label alone is not enough.
+    # An opened file counts by the language I detected in it. A link alone is handled below (link-only, its own status).
     match = [n for n in current_annual if n["languageDetected"] and written(n["languageDetected"]) == written(language)]
     if match:
         keep = sorted(match, key=lambda n: (n["schoolYear"] != CURRENT_YEARS[0], n["id"]))[:3]
-        return {"districtCds": cds, "language": language, "verdict": "Found",
+        return {"districtCds": cds, "language": language, "verdict": "Found", "evidenceBasis": "opened",
                 "reason": f"A {written(language)} copy of the annual parent rights notice is posted.",
                 "evidence": [{"kind": "notice", "noticeId": n["id"], "url": n["url"],
                               "text": f"{written(language)} notice, school year {n['schoolYear']}"} for n in keep]}
+    via_link = [n for n in notices if link_only_ok(n, links.get(n["id"])) and written(n["languageClaimed"]) == written(language)]
+    if via_link:
+        keep = sorted(via_link, key=lambda n: (n["schoolYear"] != CURRENT_YEARS[0], n["id"]))[:3]
+        return {"districtCds": cds, "language": language, "verdict": "Found", "evidenceBasis": "link-only",
+                "reason": (f"A link on the district's own page names a {written(language)} copy for the current school year. "
+                           "I did not open the file, so this rests on the link."),
+                "evidence": [{"kind": "notice", "noticeId": n["id"], "url": n["url"],
+                              "text": f"Link on the district's page: \"{link_text(links[n['id']])}\" (school year {n['schoolYear']}; file not opened)"}
+                             for n in keep]}
     older = [n for n in notices if n["kind"] == "annual-parent-rights" and notice_language(n)
              and written(notice_language(n)) == written(language)]
     unlabeled = [n for n in current_annual if not n["languageDetected"]]
@@ -192,12 +253,19 @@ def load_rules(crawl_dir):
     return vera_rules.top_rules(files, json.loads(cache.read_text(encoding="utf-8")))
 
 
+def link_facts(raw_notices):
+    """What the district's page said about each link (text, page, where the year came from). Used only for link-only evidence."""
+    return {r["id"]: {"text": r["_extra"].get("linkText") or "", "page": r["_extra"].get("pageUrl") or "",
+                      "yearSource": r["_extra"].get("yearSource")} for r in raw_notices}
+
+
 def build(crawl_dir, raw_dir, out_dir, now=None):
     crawl_dir, raw_dir, out_dir = Path(crawl_dir), Path(raw_dir), Path(out_dir)
     crawl_dir = crawl_source(crawl_dir)
     districts = load_districts(crawl_dir / "districts.csv")
     raw_notices, notices_file, nulled = load_notices(crawl_dir)
     notices = [clean_notice(r) for r in raw_notices if r["districtCds"] in districts]
+    links = link_facts(raw_notices)
     by_district = defaultdict(list)
     for n in notices:
         by_district[n["districtCds"]].append(n)
@@ -231,7 +299,7 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
                           "percent": round(float(p["percent"]), 2), "meetsThreshold": True,
                           "source": {"file": "elsch25.txt + fepsch25.txt", "year": LANGUAGE_YEAR}})
         for cds, language in sorted({(n["districtCds"], n["language"]) for n in needs}):
-            findings.append(make_finding(cds, language, districts[cds], by_district[cds]))
+            findings.append(make_finding(cds, language, districts[cds], by_district[cds], links))
         engine_totals = {"schoolPairsStatewide": len(merge_pairs(pairs)),
                          "districtsStatewide": len({cds14(p["cds_code"][:7]) for p in pairs}),
                          "schoolPairsInUncrawledDistricts": len(uncrawled),
@@ -339,6 +407,8 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
         s.update({
             "pairsRequired": {"value": len(findings), "source": cde},
             "found": {"value": verdicts["Found"], "source": notes},
+            "foundOpened": {"value": sum(1 for f in findings if f.get("evidenceBasis") == "opened"), "source": notes},
+            "foundLinkOnly": {"value": sum(1 for f in findings if f.get("evidenceBasis") == "link-only"), "source": notes},
             "notFoundOnline": {"value": verdicts["Not found online"], "source": notes},
             "cantTell": {"value": verdicts["Can't tell"], "source": notes},
             "byLanguage": {"value": {k: dict(v) for k, v in sorted(by_lang.items())}, "source": notes},

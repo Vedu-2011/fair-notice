@@ -193,3 +193,94 @@ def test_written_map_equals_the_sites_map():
     pairs = re.findall(r'^\s*(?:"([^"]+)"|([A-Za-z]+)):\s*"([^"]+)",', body, flags=re.M)
     site = {(a or b): c for a, b, c in pairs}
     assert site == p.WRITTEN
+
+
+# ---- link-only evidence (job 440): a link names the language AND a current year, the file was not opened ----
+
+def link_row(i, cds, lang, year, link, kind="handbook", fmt="pdf", skipped=True, contains_notice=False):
+    row = {"id": i, "districtCds": cds, "kind": kind, "languageClaimed": lang, "languageDetected": None,
+           "schoolYear": year, "url": f"https://d.example/{i}", "format": fmt, "foundVia": "district-page",
+           "checkedAt": "2026-12-13T10:00:00-08:00", "pdf": None}
+    if skipped:
+        row["checkSkipped"] = "robots"
+    extra = {"id": i, "robotsOverride": skipped, "linkText": link, "pageUrl": "https://d.example/handbook",
+             "yearSource": "link-text", "containsNotice": contains_notice}
+    return row, extra
+
+
+def run_link_case(crawl, raw, tmp_path, *pairs):
+    rows = [json.loads(x) for x in (crawl / "notices.jsonl").read_text().splitlines()]
+    extras = {json.loads(x)["id"]: json.loads(x) for x in (crawl / "notices.extra.jsonl").read_text().splitlines()}
+    rows = [r for r in rows if r["districtCds"] != D2 and r["id"] != "a-es"]  # Alpha: English only. Beta: nothing opened.
+    for row, extra in pairs:
+        rows.append(row)
+        extras[row["id"]] = extra
+    (crawl / "notices.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    (crawl / "notices.extra.jsonl").write_text("\n".join(json.dumps(e) for e in extras.values()) + "\n")
+    out = tmp_path / "out"
+    p.build(crawl, raw, out)
+    return {(f["districtCds"], f["language"]): f for f in read(out, "findings")}, out
+
+
+def test_link_with_language_and_current_year_is_found_link_only(crawl, raw, tmp_path):
+    found, out = run_link_case(crawl, raw, tmp_path, link_row("a-es-link", D1, "Spanish", "2026-27", "Spanish 2026-27"))
+    f = found[(D1, "Spanish")]
+    assert (f["verdict"], f["evidenceBasis"]) == ("Found", "link-only")
+    assert f["evidence"][0]["kind"] == "notice" and f["evidence"][0]["noticeId"] == "a-es-link"
+    assert "file not opened" in f["evidence"][0]["text"] and "Spanish 2026-27" in f["evidence"][0]["text"]
+    s = read(out, "manifest")["summary"]
+    assert s["foundLinkOnly"] == 1 and s["found"] == s["foundOpened"] + s["foundLinkOnly"]
+
+
+def test_opened_file_beats_link_only(crawl, raw, tmp_path):
+    found, _ = run_link_case(crawl, raw, tmp_path, link_row("a-es-link", D1, "Spanish", "2026-27", "Spanish 2026-27"),
+                             (notice("a-es-open", D1, "Spanish"), {"id": "a-es-open", "robotsOverride": False}))
+    assert found[(D1, "Spanish")]["evidenceBasis"] == "opened"
+
+
+def test_link_without_a_language_is_still_cant_tell(crawl, raw, tmp_path):
+    row, extra = link_row("a-hb", D2, None, "2026-27", "Handbook")  # Beta has no opened notice at all
+    found, _ = run_link_case(crawl, raw, tmp_path, (row, extra))
+    f = found[(D2, "Spanish")]
+    assert f["verdict"] == "Can't tell" and "evidenceBasis" not in f
+
+
+def test_link_with_an_old_year_is_not_found(crawl, raw, tmp_path):
+    found, _ = run_link_case(crawl, raw, tmp_path, link_row("a-old", D1, "Spanish", "2023-24", "Spanish 2023-24"))
+    assert found[(D1, "Spanish")]["verdict"] != "Found"
+
+
+def test_link_to_a_uniform_complaint_form_does_not_count(crawl, raw, tmp_path):
+    found, _ = run_link_case(crawl, raw, tmp_path, link_row("a-ucp", D1, "Spanish", "2026-27", "UCP form 2026-27 Spanish", kind="uniform-complaint"))
+    assert found[(D1, "Spanish")]["verdict"] != "Found"
+
+
+def test_link_found_via_sitemap_has_no_page_link_so_it_does_not_count(crawl, raw, tmp_path):
+    row, extra = link_row("a-map", D1, "Spanish", "2026-27", "")
+    row["foundVia"] = "sitemap"
+    found, _ = run_link_case(crawl, raw, tmp_path, (row, extra))
+    assert found[(D1, "Spanish")]["verdict"] != "Found"
+
+
+def test_opened_web_page_counts_only_when_the_year_came_from_the_link(crawl, raw, tmp_path):
+    page, extra = link_row("a-page", D1, "Spanish", "2026-27", "Spanish 2026-27", fmt="html", skipped=False, contains_notice=True)
+    found, _ = run_link_case(crawl, raw, tmp_path, (page, extra))
+    assert found[(D1, "Spanish")]["evidenceBasis"] == "link-only"
+
+
+def test_opened_web_page_whose_year_came_from_its_text_does_not_count(crawl, raw, tmp_path):
+    page2, extra2 = link_row("a-page2", D1, "Spanish", "2026-27", "Spanish page", fmt="html", skipped=False, contains_notice=True)
+    extra2["yearSource"] = "text"
+    found2, _ = run_link_case(crawl, raw, tmp_path, (page2, extra2))
+    assert found2[(D1, "Spanish")]["verdict"] != "Found"
+
+
+def test_an_opened_pdf_with_an_unreadable_language_is_not_rescued_by_its_link(crawl, raw, tmp_path):
+    pdf, extra = link_row("a-pdf", D1, "Spanish", "2026-27", "Spanish 2026-27", fmt="pdf", skipped=False)
+    found, _ = run_link_case(crawl, raw, tmp_path, (pdf, extra))
+    assert found[(D1, "Spanish")]["verdict"] != "Found"
+
+
+def test_handbook_link_for_another_audience_does_not_count(crawl, raw, tmp_path):
+    found, _ = run_link_case(crawl, raw, tmp_path, link_row("a-elp", D1, "Spanish", "2026-27", "26-27 ELP Parent Handbook (Spanish)"))
+    assert found[(D1, "Spanish")]["verdict"] != "Found"

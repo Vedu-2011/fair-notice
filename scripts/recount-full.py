@@ -15,6 +15,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "public-data" / "live"
@@ -30,6 +31,21 @@ def site_map():
     body = ts[ts.index("const WRITTEN_LANGUAGE"):]
     body = body[:body.index("};")]
     return {(a or b): c for a, b, c in re.findall(r'^\s*(?:"([^"]+)"|([A-Za-z]+)):\s*"([^"]+)",', body, flags=re.M)}
+
+
+# Link-only rule, written again here on purpose (not imported): the link text or file name spells out the language
+# and a current school year; the file was not opened (robots) or is a web page whose year came from the link.
+SPELLED_OUT = {"Spanish": "spanish|espa[nñ]ol", "Chinese": "chinese|mandarin|cantonese|中文|简体|繁體|繁体", "Vietnamese": "vietnamese|ti[eế]ng vi[eệ]t",
+               "Korean": "korean|한국", "Tagalog": "tagalog|filipino|pilipino", "Hmong": "hmong|hmoob", "Punjabi": "punjabi|panjabi",
+               "Armenian": "armenian", "Arabic": "arabic", "Russian": "russian", "Farsi": "farsi|persian", "Japanese": "japanese",
+               "Khmer": "khmer|cambodian", "Hindi": "hindi", "Urdu": "urdu", "Portuguese": "portuguese", "Mixteco": "mixteco|mixtec",
+               "Somali": "somali", "Pashto": "pashto", "Amharic": "amharic", "Thai": r"\bthai\b", "Lao": r"\blao\b"}
+OTHER_AUDIENCE = re.compile(r"\b(elp|english learners?|athlet\w*|sports?|volunteers?|employees?|staff|teachers?|substitutes?|coach(es)?|principals?|"
+                            r"counselors?|transportation|bus|cafeteria|nutrition|preschool|student[- ]teacher)\b", re.I)
+
+
+def link_years(blob):
+    return {f"20{a}-{b}" for a, b in re.findall(r"(?<![\d.])(?:20)?(\d{2})\s*[-–—/_]\s*(?:20)?(\d{2})(?!\d)", blob) if int(b) == (int(a) + 1) % 100}
 
 
 def tsv(path):
@@ -103,13 +119,36 @@ def recount():
     for n in notices:
         by_district[n["districtCds"]].append(n)
     lang_of = lambda n: n["languageDetected"] or n["languageClaimed"]  # noqa: E731
+    extras = {}
+    for line in (DATA / "crawl" / "out-honor" / "notices.extra.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            x = json.loads(line)
+            extras[x["id"]] = x
+
+    def link_only(n, lang):
+        x = extras.get(n["id"], {})
+        text = (x.get("linkText") or "").strip()
+        if n["kind"] not in ("annual-parent-rights", "handbook") or n["foundVia"] != "district-page" or not text or not x.get("pageUrl"):
+            return False
+        if n["schoolYear"] not in YEARS or not n["languageClaimed"] or n["languageDetected"] or w(n["languageClaimed"]) != lang:
+            return False
+        if n["kind"] == "handbook" and OTHER_AUDIENCE.search(text):
+            return False
+        blob = f"{text} {Path(unquote(n['url'].split('?')[0])).name}"
+        if not re.search(SPELLED_OUT.get(lang, re.escape(lang)), blob, re.I) or n["schoolYear"] not in link_years(blob):
+            return False
+        if n.get("checkSkipped"):
+            return True
+        return n["format"] == "html" and x.get("yearSource") == "link-text" and n.get("containsNotice") is not False
 
     def verdict(district, lang):
         notes = by_district[district]
         current = [n for n in notes if not n.get("checkSkipped") and n["schoolYear"] in YEARS
                    and (n["kind"] == "annual-parent-rights" or (n["kind"] == "handbook" and n.get("containsNotice") is not False))]
         if any(n["languageDetected"] and w(n["languageDetected"]) == lang for n in current):
-            return "Found"
+            return "Found (opened)"
+        if any(link_only(n, lang) for n in notes):
+            return "Found (link only)"
         older = any(n["kind"] == "annual-parent-rights" and lang_of(n) and w(lang_of(n)) == lang for n in notes)
         unreadable = any(not n["languageDetected"] for n in current)
         english = any(lang_of(n) == "English" for n in current)
@@ -117,9 +156,12 @@ def recount():
             return "Can't tell"
         return "Not found online"
 
-    verdicts = {key: verdict(*key) for key in owed}
+    detailed = {key: verdict(*key) for key in owed}
+    verdicts = {key: ("Found" if v.startswith("Found") else v) for key, v in detailed.items()}
     totals = Counter(verdicts.values())
-    expected = {"pairsRequired": len(verdicts), "found": totals["Found"], "notFoundOnline": totals["Not found online"],
+    expected = {"pairsRequired": len(verdicts), "found": totals["Found"],
+                "foundOpened": sum(v == "Found (opened)" for v in detailed.values()),
+                "foundLinkOnly": sum(v == "Found (link only)" for v in detailed.values()), "notFoundOnline": totals["Not found online"],
                 "cantTell": totals["Can't tell"], "schoolLanguagePairs": len(school_lang) - uncrawled_pairs,
                 "schoolsAt15Percent": len(schools), "districtsOwingALanguage": len({d for d, _ in verdicts}),
                 "schoolPairsStatewide": len(school_lang), "districtsStatewide": len(districts_cde),

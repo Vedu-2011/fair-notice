@@ -5,6 +5,11 @@ export const VERDICTS = ["Found", "Not found online", "Can't tell"] as const;
 export const Verdict = z.enum(VERDICTS);
 export type Verdict = z.infer<typeof Verdict>;
 
+/** How a "Found" was shown. "opened": I read the file and its language. "link-only": a link on the district's page names the language and a current year; the file was not opened. */
+export const EVIDENCE_BASES = ["opened", "link-only"] as const;
+export const EvidenceBasis = z.enum(EVIDENCE_BASES);
+export type EvidenceBasis = z.infer<typeof EvidenceBasis>;
+
 export const Evidence = z.object({
   kind: z.enum(["notice", "page-checked", "note"]),
   /** id of a Notice when kind is "notice". */
@@ -19,12 +24,17 @@ export const Finding = z
     districtCds: CdsCode,
     language: z.string().min(1),
     verdict: Verdict,
+    /** Only on "Found". Missing = the older data, same as "opened". (Named evidenceBasis: `evidence` is already the list of proofs.) */
+    evidenceBasis: EvidenceBasis.optional(),
     reason: z.string().min(1),
     evidence: z.array(Evidence),
   })
   .superRefine((f, ctx) => {
     if (f.verdict === "Found" && !f.evidence.some((e) => e.kind === "notice" && e.noticeId)) {
       ctx.addIssue({ code: "custom", path: ["evidence"], message: '"Found" needs at least one notice as evidence' });
+    }
+    if (f.evidenceBasis && f.verdict !== "Found") {
+      ctx.addIssue({ code: "custom", path: ["evidenceBasis"], message: "evidenceBasis only belongs on a Found finding" });
     }
     if (f.verdict === "Not found online" && !f.evidence.some((e) => e.kind === "page-checked")) {
       ctx.addIssue({ code: "custom", path: ["evidence"], message: '"Not found online" needs at least one page that was checked' });

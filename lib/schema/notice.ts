@@ -97,3 +97,17 @@ export function screenReaderReady(pdf: PdfCheck): boolean {
 export function passesPdfUa(pdf: PdfCheck): boolean | undefined {
   return pdf.verapdf ? pdf.verapdf.passed : undefined;
 }
+
+/**
+ * Can this notice stand for "Found (link only)"? A link on the district's own page names the language and a counted
+ * year, but the file itself was not read: skipped for robots.txt, or a web page. An opened file with a language I
+ * detected never lands here (it counts through countsAsAnnualNotice instead).
+ */
+export function countsAsLinkOnlyNotice(
+  n: Pick<Notice, "kind" | "schoolYear" | "checkSkipped" | "format" | "foundVia" | "languageClaimed" | "languageDetected">,
+): boolean {
+  const kindOk = n.kind === "annual-parent-rights" || n.kind === "handbook";
+  const yearOk = !!n.schoolYear && (FOUND_SCHOOL_YEARS as readonly string[]).includes(n.schoolYear);
+  const unread = !!n.checkSkipped || n.format === "html";
+  return kindOk && yearOk && unread && n.foundVia === "district-page" && !!n.languageClaimed && !n.languageDetected;
+}

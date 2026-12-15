@@ -73,9 +73,25 @@ a test fails if the two differ. Short names such as "Mandarin" are what the craw
 Choices I made, so they can be checked:
 - All the "Chinese" labels (Mandarin, Cantonese, other) become one written language, Chinese, because district notices say "Chinese" and do not split
   Traditional and Simplified in a way the crawler can read. Two CDE labels at one school (Mandarin and Cantonese) add up only when each one is already at 15% alone. I follow the law's wording ("a single primary language"): a school where Mandarin is 10% and Cantonese is 8% is NOT counted, even though together they would pass 15%. A merged-first count would add about 54 more school-Chinese pairs. That is a judgment call, so I chose the narrower, literal reading.
+- Planner decision (Dec 15): the literal "single primary language" rule for Chinese stays. /method says so too.
 - Filipino is counted by CDE; notices are written in Tagalog.
 - Not mapped on purpose (kept under CDE's own name): Taishanese, Taiwanese and Chaozhou (spoken Chinese varieties, but I did not want to guess
   which written Chinese a district posts), "Philippine languages" and "Mayan languages" (CDE family labels).
 - Not counted as languages at all: CDE's catch-all rows "Uncoded languages (Other non-English languages)", "Undetermined" and "Multiple languages".
   EC 48985 says "a single primary language".
 - Ignored CDE rows: school code 0000000 (a whole district) and 0000001 (not a school).
+- Family labels left unmapped (CDE's file names a language family, not one language, so no written language is guessed). They are listed here and
+  stay "Can't tell" because no link can be matched to them: "Philippine languages" at San Mateo County Office of Education and Jefferson Union High
+  (2 district-language pairs), "Mayan languages" at Oakland Unified (1 pair). Taishanese, Taiwanese and Chaozhou are in no published pair.
+
+## Link only (Found, second kind) — job 440, Dec 15, 2026
+A file I did not open can still count as **Found (link only)**. Every one of these must be true:
+1. The file is a robots.txt-skipped file, or a web page whose school year came from the link. An opened PDF never counts this way.
+2. A link on the district's own page (found via the district page, not a sitemap) points to it, and its kind is annual parent rights notice or handbook
+   (a uniform complaint form never counts; a handbook link that names another audience, like ELP, athletics, staff or volunteers, does not count).
+3. The link text or the file name spells out the language ("Spanish", "español", "Mandarin"...), not a short code like "sp" or "es".
+4. The link text or the file name carries a 2026-27 or 2025-26 school year ("2026-27", "2026-2027", "26-27").
+An opened file always wins: if an opened file shows the language, the finding is "opened". Link-only findings carry `evidenceBasis: "link-only"`
+(the older `evidence` field was already the list of proofs, so the new field is `evidenceBasis`). A link-only English notice does NOT
+turn "Can't tell" into "Not found online": that answer still needs an English notice I opened. Rule lives in pipeline/publish/publish.py
+(`link_only_ok`) and is written again, separately, in scripts/recount-full.py.
