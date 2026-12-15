@@ -4,7 +4,12 @@ import { expect, test } from "@playwright/test";
 // Runs only against a server started with FN_DATA=live (set FN_LIVE=1 when running Playwright).
 test.skip(!process.env.FN_LIVE, "live-data checks: run with FN_LIVE=1 against an FN_DATA=live server");
 
-const PAGES = ["/", "/district/17640140000000", "/district/19647330000000", "/district/01611270000000", "/method"];
+// Districts: Kelseyville (Spanish Found), LAUSD (all Can't tell), Albany (no required language),
+// San Francisco (Chinese + Arabic Found), Irvine (Chinese Not found online), Cajon Valley (Arabic Found, Pashto Not found online).
+const SF = "/district/38684780000000";
+const IRVINE = "/district/30736500000000";
+const LAUSD = "/district/19647330000000";
+const PAGES = ["/", "/district/17640140000000", LAUSD, "/district/01611270000000", SF, IRVINE, "/district/37679910000000", "/method", "/languages"];
 const SIZES = [
   { width: 375, height: 812 },
   { width: 1440, height: 900 },
@@ -38,10 +43,22 @@ test("live 200% zoom (640px wide) keeps everything on screen", async ({ page }) 
   }
 });
 
-test("live home shows the pending-mode facts", async ({ page }) => {
+test("live home shows the language facts that match the manifest", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#fact-reader")).toContainText(/\d+ of \d+ yearly parent rights PDFs pass the full test for screen readers/);
-  await expect(page.locator("#fact-language")).toContainText(/\d+ of \d+ districts have a 2025-26 or 2026-27 yearly parent rights notice/);
+  const lang = page.locator("#fact-language");
+  if ((await lang.innerText()).includes("required languages")) {
+    // FULL mode: the big number is "found of required" and both sides of the Spanish split are shown.
+    await expect(lang).toContainText(/[\d,]+ of [\d,]+ required languages: notice found online\./);
+    const main = page.locator("main");
+    await expect(main).toContainText(/Spanish\s*\d+%/);
+    await expect(main).toContainText(/Every other language\s*\d+%/);
+    await page.getByRole("link", { name: "See each language" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("By language");
+    await expect(page.getByRole("table").first()).toContainText("Spanish");
+  } else {
+    await expect(lang).toContainText(/\d+ of \d+ districts have a 2025-26 or 2026-27 yearly parent rights notice/);
+  }
 });
 
 test("live keyboard only: skip link, search by city, open a district", async ({ page }) => {
@@ -64,4 +81,31 @@ test("live district: robots note and what-you-can-do request", async ({ page }) 
   await page.getByText(/Handbooks, other documents and older files/).click();
   await expect(page.getByText(/asked automated tools not to download/).locator("visible=true").first()).toBeVisible();
   await expect(page.getByLabel("Language of the request")).toBeVisible();
+});
+
+test("live verdicts: Found, Not found online (non-Spanish) and Can't tell each show on their district page", async ({ page }) => {
+  await page.goto(SF);
+  await expect(page.locator("main")).toContainText(/Chinese[\s\S]*Found/);
+  await page.goto(IRVINE);
+  await expect(page.locator("main")).toContainText(/Chinese[\s\S]*Not found online/);
+  await page.goto(LAUSD);
+  await expect(page.locator("main")).toContainText("Can't tell");
+});
+
+test("live district: Hear it and the request letter work", async ({ page }) => {
+  await page.goto(IRVINE);
+  await expect(page.getByRole("heading", { name: "What a screen reader does with these files" })).toBeVisible();
+  await expect(page.getByText("This is not a recording.")).toBeVisible();
+  const select = page.getByLabel("Language of the request");
+  await expect(select).toBeVisible();
+  const before = await page.locator("[lang][dir]").filter({ hasText: "Irvine Unified" }).first().innerText();
+  const options = await select.locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+  const other = options.find((v) => v !== options[0]);
+  expect(other).toBeTruthy();
+  await select.selectOption(other!);
+  const after = await page.locator("[lang][dir]").filter({ hasText: "Irvine Unified" }).first().innerText();
+  expect(after).not.toEqual(before);
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: "Copy the request" }).click();
+  await expect(page.getByRole("status").filter({ hasText: /Cop/ })).toBeVisible();
 });

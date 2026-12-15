@@ -65,13 +65,18 @@ const notice = (id, n, lang, url, pdfCheck, extra = {}) => ({
   schoolYear: "2026-27", url: `https://example.org/sample/${url}`, format: url.endsWith(".pdf") ? "pdf" : "html", foundVia: "district-page", checkedAt: CHECKED,
   pdf: pdfCheck, ...extra,
 });
+// Made-up reading levels, in the same shape the crawler writes (docs/CRAWL.md "Can a parent read it?").
+const read = (pages, words, fkGrade, longSentencePct, fhScore) => ({
+  readability: { pages, words, fkGrade, longSentencePct, ...(fhScore === undefined ? {} : { fhScore }),
+    method: fhScore === undefined ? "sample: Flesch-Kincaid grade" : "sample: Fernandez-Huerta" },
+});
 const notices = [
-  notice("sv-en", 1, "English", "sample-valley/annual-notice-en.pdf", pdf(true, true, true, true, 32, vera(true, 0))),
+  notice("sv-en", 1, "English", "sample-valley/annual-notice-en.pdf", pdf(true, true, true, true, 32, vera(true, 0)), read(32, 11800, 14.6, 41.2)),
   notice("sv-es", 1, "Spanish", "sample-valley/annual-notice-es.pdf", pdf(false, false, false, false, 34, vera(false, 9))),
-  notice("eh-en", 2, "English", "example-hills/annual-notice.pdf", pdf(true, true, true, false, 20, vera(false, 3))),
+  notice("eh-en", 2, "English", "example-hills/annual-notice.pdf", pdf(true, true, true, false, 20, vera(false, 3)), read(20, 7400, 12.3, 30.5)),
   notice("eh-zh", 2, "Mandarin", "example-hills/annual-notice-zh.pdf", pdf(true, true, true, true, 22, vera(false, 2)),
     { languageClaimed: "Chinese", languageDetected: "Chinese (Simplified)", aiUsed: { model: "claude-haiku (sample)", fields: ["language"] } }),
-  notice("eh-es", 2, "Spanish", "example-hills/annual-notice-es.pdf", pdf(false, true, false, false, 21, vera(false, 7))),
+  notice("eh-es", 2, "Spanish", "example-hills/annual-notice-es.pdf", pdf(false, true, false, false, 21, vera(false, 7)), read(21, 8100, null, 37.9, 54.2)),
   notice("dr-en", 4, "English", "demo-ridge/notice.html", null, { foundVia: "site-search" }),
   notice("dr-es", 4, "Spanish", "demo-ridge/notice-es.pdf", pdf(true, true, false, true, 40, vera(false, 4)), { schoolYear: "2025-26" }),
   notice("pb-en", 3, "English", "placeholder-bay/handbook-2026-27.pdf", null,
@@ -107,6 +112,12 @@ const manifest = {
 
 mkdirSync(OUT, { recursive: true });
 const files = { "manifest.json": manifest, "districts.json": districts, "schools.json": schools,
-  "language-needs.json": languageNeeds, "notices.json": notices, "findings.json": findings };
+  "language-needs.json": languageNeeds, "notices.json": notices, "findings.json": findings,
+  // Made-up "most common failed PDF/UA rules", same shape as pipeline/publish/vera_rules.py writes.
+  "pdfua-rules.json": { tested: notices.filter((n) => n.pdf?.verapdf).length, mismatchedWithCrawl: 0, rules: [
+    { rank: 1, rule: "7.1-3", description: "Content shall be marked as Artifact or tagged as real content", pdfsFailing: 4 },
+    { rank: 2, rule: "7.2-34", description: "Natural language for text in page content shall be determined", pdfsFailing: 3 },
+    { rank: 3, rule: "9.9-9", description: "A made-up rule with no plain wording yet", pdfsFailing: 1 },
+  ] } };
 for (const [f, v] of Object.entries(files)) writeFileSync(join(OUT, f), JSON.stringify(v, null, 2) + "\n");
 console.log(`wrote ${Object.keys(files).length} files to ${OUT}`);

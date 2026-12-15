@@ -1,5 +1,6 @@
 import type { CheckedNotice, HearItPair } from "@/lib/data/hear-it";
 import { linkText } from "@/lib/data/notice-view";
+import { readingLine } from "@/lib/content/readability";
 
 type Line = { lead: string; heard: string };
 
@@ -38,6 +39,7 @@ function Side({ n, title, elsewhere }: { n: CheckedNotice; title: string; elsewh
         <a href={n.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(n)}</a>
         {elsewhere ? <span className="block text-muted-foreground">From another district: this one has no example of this kind.</span> : null}
       </p>
+      {readingLine(n) ? <p>Length and reading level: {readingLine(n)}</p> : null}
       <ul className="space-y-3">
         {lines(n).map((l) => (
           <li key={l.lead} className="rounded-2xl bg-muted p-4">

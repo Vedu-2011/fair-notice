@@ -2,10 +2,10 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-13T22:47:32-08:00",
- "languageDataYear": null,
+ "publishedAt": "2026-12-14T09:37:40-08:00",
+ "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:43-08:00",
- "checkedTo": "2026-12-13T16:49:42-08:00",
+ "checkedTo": "2026-12-13T23:01:24-08:00",
  "sources": [
   {
    "name": "NCES district list + crawl districts table",
@@ -16,10 +16,25 @@
    "name": "Fair Notice crawl: notices",
    "file": "out-honor/notices.jsonl (2026-12-13)",
    "year": "2025-26"
+  },
+  {
+   "name": "CDE enrollment (Census Day)",
+   "file": "cdenroll2526.txt (2026-12-14)",
+   "year": "2025-26"
+  },
+  {
+   "name": "CDE English learners by school",
+   "file": "elsch25.txt (2026-12-14)",
+   "year": "2025-26"
+  },
+  {
+   "name": "CDE FEP students by school",
+   "file": "fepsch25.txt (2026-12-14)",
+   "year": "2025-26"
   }
  ],
- "mode": "ACCESS-ONLY",
- "languageData": "pending",
+ "mode": "FULL",
+ "languageData": "full",
  "ai": {
   "model": "claude-haiku (headless, subscription)",
   "labeled": 698,
@@ -40,8 +55,82 @@
   "heroPdfUaPassed": 0,
   "heroSkippedRobots": 384,
   "documentsNotOpenedForRobots": 1971,
+  "readabilityEnglishMeasured": 254,
+  "readabilityMedianGrade": 15.3,
+  "readabilityAbove8thGradePercent": 99.2,
+  "pdfUaRulesTested": 438,
+  "pdfUaTopRule1Pdfs": 294,
+  "pdfUaTopRule2Pdfs": 294,
+  "pdfUaTopRule3Pdfs": 288,
+  "pdfUaTopRule4Pdfs": 287,
+  "pdfUaTopRule5Pdfs": 250,
+  "pdfUaTopRule6Pdfs": 163,
+  "pdfUaTopRule7Pdfs": 158,
+  "pdfUaTopRule8Pdfs": 154,
+  "pdfUaTopRule9Pdfs": 145,
+  "pdfUaTopRule10Pdfs": 142,
   "spotlightPages": 80,
-  "spotlightFailedRules": 15
+  "spotlightFailedRules": 15,
+  "pairsRequired": 803,
+  "found": 109,
+  "notFoundOnline": 82,
+  "cantTell": 612,
+  "byLanguage.Arabic.Can't tell": 1,
+  "byLanguage.Arabic.Found": 2,
+  "byLanguage.Arabic.Not found online": 1,
+  "byLanguage.Armenian.Found": 1,
+  "byLanguage.Armenian.Can't tell": 2,
+  "byLanguage.Chaldean Neo-Aramaic (Chaldean).Can't tell": 1,
+  "byLanguage.Chaldean Neo-Aramaic (Chaldean).Not found online": 2,
+  "byLanguage.Chinese.Not found online": 5,
+  "byLanguage.Chinese.Can't tell": 36,
+  "byLanguage.Chinese.Found": 4,
+  "byLanguage.Farsi.Can't tell": 3,
+  "byLanguage.Farsi.Not found online": 2,
+  "byLanguage.French.Can't tell": 1,
+  "byLanguage.Hebrew.Not found online": 1,
+  "byLanguage.Hebrew.Can't tell": 1,
+  "byLanguage.Hindi.Can't tell": 1,
+  "byLanguage.Hmong.Can't tell": 4,
+  "byLanguage.Japanese.Not found online": 2,
+  "byLanguage.Khmer.Can't tell": 1,
+  "byLanguage.Korean.Can't tell": 5,
+  "byLanguage.Korean.Found": 1,
+  "byLanguage.Mayan languages.Can't tell": 1,
+  "byLanguage.Mixteco.Can't tell": 3,
+  "byLanguage.Mixteco.Not found online": 1,
+  "byLanguage.Pashto.Can't tell": 2,
+  "byLanguage.Pashto.Not found online": 3,
+  "byLanguage.Philippine languages.Can't tell": 2,
+  "byLanguage.Punjabi.Can't tell": 4,
+  "byLanguage.Punjabi.Not found online": 2,
+  "byLanguage.Punjabi.Found": 1,
+  "byLanguage.Russian.Can't tell": 6,
+  "byLanguage.Russian.Not found online": 1,
+  "byLanguage.Somali.Can't tell": 2,
+  "byLanguage.Spanish.Can't tell": 520,
+  "byLanguage.Spanish.Found": 97,
+  "byLanguage.Spanish.Not found online": 60,
+  "byLanguage.Telugu.Can't tell": 2,
+  "byLanguage.Telugu.Not found online": 1,
+  "byLanguage.Turkish.Can't tell": 1,
+  "byLanguage.Ukrainian.Not found online": 1,
+  "byLanguage.Vietnamese.Can't tell": 13,
+  "byLanguage.Vietnamese.Found": 3,
+  "foundRateNonSpanishPercent": 9.5,
+  "foundRateSpanishPercent": 14.3,
+  "schoolLanguageRowsWithSuppressedCounts": 0,
+  "districtsOwingALanguage": 692,
+  "schoolLanguagePairs": 6511,
+  "schoolsAt15Percent": 6346,
+  "studentsInFoundPairs": 278400,
+  "studentsInNotFoundPairs": 83076,
+  "studentsInCantTellPairs": 1119389,
+  "studentsInRequiredPairs": 1480865,
+  "schoolPairsStatewide": 6535,
+  "districtsStatewide": 713,
+  "schoolPairsInUncrawledDistricts": 24,
+  "districtsNotCrawled": 21
  },
  "summarySources": {
   "districtsCrawled": {
@@ -100,6 +189,62 @@
    "value": 1971,
    "source": "out-honor/notices.jsonl (2026-12-13)"
   },
+  "readabilityEnglishMeasured": {
+   "value": 254,
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "readabilityMedianGrade": {
+   "value": 15.3,
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "readabilityAbove8thGradePercent": {
+   "value": 99.2,
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "pdfUaRulesTested": {
+   "value": 438,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule1Pdfs": {
+   "value": 294,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule2Pdfs": {
+   "value": 294,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule3Pdfs": {
+   "value": 288,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule4Pdfs": {
+   "value": 287,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule5Pdfs": {
+   "value": 250,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule6Pdfs": {
+   "value": 163,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule7Pdfs": {
+   "value": 158,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule8Pdfs": {
+   "value": 154,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule9Pdfs": {
+   "value": 145,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
+  "pdfUaTopRule10Pdfs": {
+   "value": 142,
+   "source": "vera_rules.json (veraPDF rerun on the same files)"
+  },
   "spotlightPages": {
    "value": 80,
    "source": "out-honor/notices.jsonl (2026-12-13)"
@@ -107,7 +252,173 @@
   "spotlightFailedRules": {
    "value": 15,
    "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "pairsRequired": {
+   "value": 803,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "found": {
+   "value": 109,
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "notFoundOnline": {
+   "value": 82,
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "cantTell": {
+   "value": 612,
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "byLanguage": {
+   "value": {
+    "Arabic": {
+     "Can't tell": 1,
+     "Found": 2,
+     "Not found online": 1
+    },
+    "Armenian": {
+     "Found": 1,
+     "Can't tell": 2
+    },
+    "Chaldean Neo-Aramaic (Chaldean)": {
+     "Can't tell": 1,
+     "Not found online": 2
+    },
+    "Chinese": {
+     "Not found online": 5,
+     "Can't tell": 36,
+     "Found": 4
+    },
+    "Farsi": {
+     "Can't tell": 3,
+     "Not found online": 2
+    },
+    "French": {
+     "Can't tell": 1
+    },
+    "Hebrew": {
+     "Not found online": 1,
+     "Can't tell": 1
+    },
+    "Hindi": {
+     "Can't tell": 1
+    },
+    "Hmong": {
+     "Can't tell": 4
+    },
+    "Japanese": {
+     "Not found online": 2
+    },
+    "Khmer": {
+     "Can't tell": 1
+    },
+    "Korean": {
+     "Can't tell": 5,
+     "Found": 1
+    },
+    "Mayan languages": {
+     "Can't tell": 1
+    },
+    "Mixteco": {
+     "Can't tell": 3,
+     "Not found online": 1
+    },
+    "Pashto": {
+     "Can't tell": 2,
+     "Not found online": 3
+    },
+    "Philippine languages": {
+     "Can't tell": 2
+    },
+    "Punjabi": {
+     "Can't tell": 4,
+     "Not found online": 2,
+     "Found": 1
+    },
+    "Russian": {
+     "Can't tell": 6,
+     "Not found online": 1
+    },
+    "Somali": {
+     "Can't tell": 2
+    },
+    "Spanish": {
+     "Can't tell": 520,
+     "Found": 97,
+     "Not found online": 60
+    },
+    "Telugu": {
+     "Can't tell": 2,
+     "Not found online": 1
+    },
+    "Turkish": {
+     "Can't tell": 1
+    },
+    "Ukrainian": {
+     "Not found online": 1
+    },
+    "Vietnamese": {
+     "Can't tell": 13,
+     "Found": 3
+    }
+   },
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "foundRateNonSpanishPercent": {
+   "value": 9.5,
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "foundRateSpanishPercent": {
+   "value": 14.3,
+   "source": "out-honor/notices.jsonl (2026-12-13)"
+  },
+  "schoolLanguageRowsWithSuppressedCounts": {
+   "value": 0,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "districtsOwingALanguage": {
+   "value": 692,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "schoolLanguagePairs": {
+   "value": 6511,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "schoolsAt15Percent": {
+   "value": 6346,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "studentsInFoundPairs": {
+   "value": 278400,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "studentsInNotFoundPairs": {
+   "value": 83076,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "studentsInCantTellPairs": {
+   "value": 1119389,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "studentsInRequiredPairs": {
+   "value": 1480865,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "schoolPairsStatewide": {
+   "value": 6535,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "districtsStatewide": {
+   "value": 713,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "schoolPairsInUncrawledDistricts": {
+   "value": 24,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "districtsNotCrawled": {
+   "value": 21,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   }
- },
- "note": "The CDE language files are not downloaded yet, so no language needs or findings are published."
+ }
 }

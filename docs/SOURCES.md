@@ -30,10 +30,52 @@ Legend: VERIFIED = I read the text myself this session. SECONDARY = read through
    (Radware CAPTCHA) for scripts; I did not try to get around it. The auditor report (PDF p.6) mentions "an electronic clearinghouse for multilingual documents,
    but it has not achieved much participation from school districts" (2006 wording). ACTION: Vedhanth opens the CDE page in a browser, copies the
    page title + URL into this file before it is cited.
-6. **CDE language group data** (EL and FEP counts by school and language, and Census Day enrollment) — NOT VERIFIED page text.
-   https://www.cde.ca.gov/ds/ad/filesenrolllc.asp is behind the same bot check. What the engine expects (from _research/threshold.py, which ran on real files earlier):
-   `elsch25.txt` (columns CDS, LC, LANGUAGE, TOTAL_EL), `fepsch25.txt` (CDS, LC, LANGUAGE, TOTAL), `cdenroll2526.txt` (TOTAL_ENR per school). The
-   enrollment file is in Hack4Service/_research/cde/. The EL and FEP 2025-26 files are NOT yet in ~/Hackathons/_data/fairnotice/raw/.
+6. **CDE language group data** (EL and FEP counts by school and language, and Census Day enrollment) — files downloaded by Vedhanth in a browser on
+   Dec 13-14, 2026 (CDE's page sits behind a bot check, so no script fetched them): `elsch25.txt` (CDS, LC, LANGUAGE, TOTAL_EL),
+   `fepsch25.txt` (CDS, LC, LANGUAGE, TOTAL), `cdenroll2526.txt` (TOTAL_ENR per school). Kept outside git in `~/Hackathons/_data/fairnotice/raw/`.
+   VERIFIED year = 2025-26: summed by school, `elsch25.txt` equals the 2025-26 enrollment file's own English-learner rows (SG_EL) for all
+   9,923 schools (925,907 students statewide). See docs/THRESHOLD-CHECK.md. The CDE page title/URL are still not copied here (NOT VERIFIED page text).
 7. **Fremont USD's own published threshold table** — local copy Hack4Service/_research/cde/fremont-threshold.csv (+ fremont-threshold-source.html).
-   Used only to check the engine (see ../threshold/compare.md). Original URL is in that source html; not re-checked here.
+   Used only to check the engine: all 20 Fremont schools on its list match the engine's counts exactly (docs/THRESHOLD-CHECK.md section 3).
+   Original URL is in that source html; not re-checked here.
 8. **Devpost rule pages** — see RULES.md for exact URLs.
+
+## Spoken language (CDE) to written language (notices) — the whole map
+
+CDE counts the language a student speaks. A notice is written in one language. The map below turns CDE's labels into the written
+language a district would post; every label not in the table is written under its own name (for example "Vietnamese", "Armenian",
+"Korean", "Russian"). The same table is in `pipeline/publish/publish.py` (WRITTEN) and `lib/schema/common.ts` (WRITTEN_LANGUAGE);
+a test fails if the two differ. Short names such as "Mandarin" are what the crawler or an older file may call a language.
+
+| CDE label (or short name) | Written language |
+|---|---|
+| Spanish; Castilian | Spanish |
+| Mandarin | Chinese |
+| Cantonese | Chinese |
+| Mandarin (Putonghua) | Chinese |
+| Mandarin Chinese (Putonghua, Guoyu) | Chinese |
+| Yue Chinese (Cantonese) | Chinese |
+| Chinese (Other Chinese languages) | Chinese |
+| Chinese (Simplified) | Chinese |
+| Chinese (Traditional) | Chinese |
+| Filipino | Tagalog |
+| Filipino (Pilipino or Tagalog) | Tagalog |
+| Pilipino | Tagalog |
+| Filipino; Pilipino | Tagalog |
+| Panjabi; Punjabi | Punjabi |
+| Persian (Farsi) | Farsi |
+| Pushto; Pashto | Pashto |
+| Khmer, Central Khmer | Khmer |
+| Hmong; Mong | Hmong |
+| Haitian; Haitian Creole | Haitian Creole |
+| Otomian languages (Mixteco) | Mixteco |
+
+Choices I made, so they can be checked:
+- All the "Chinese" labels (Mandarin, Cantonese, other) become one written language, Chinese, because district notices say "Chinese" and do not split
+  Traditional and Simplified in a way the crawler can read. Two CDE labels at one school (Mandarin and Cantonese) add up only when each one is already at 15% alone. I follow the law's wording ("a single primary language"): a school where Mandarin is 10% and Cantonese is 8% is NOT counted, even though together they would pass 15%. A merged-first count would add about 54 more school-Chinese pairs. That is a judgment call, so I chose the narrower, literal reading.
+- Filipino is counted by CDE; notices are written in Tagalog.
+- Not mapped on purpose (kept under CDE's own name): Taishanese, Taiwanese and Chaozhou (spoken Chinese varieties, but I did not want to guess
+  which written Chinese a district posts), "Philippine languages" and "Mayan languages" (CDE family labels).
+- Not counted as languages at all: CDE's catch-all rows "Uncoded languages (Other non-English languages)", "Undetermined" and "Multiple languages".
+  EC 48985 says "a single primary language".
+- Ignored CDE rows: school code 0000000 (a whole district) and 0000001 (not a school).

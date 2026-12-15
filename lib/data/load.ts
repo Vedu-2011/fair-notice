@@ -1,7 +1,8 @@
 import "server-only";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DATA_FILES, DataSet, DataSetName } from "@/lib/schema";
+import { PdfUaRules } from "@/lib/content/pdfua-rules";
 
 /** FN_DATA=sample|live picks the folder under public-data/. Default: sample. */
 export function dataSetName(): DataSetName {
@@ -28,4 +29,15 @@ let cached: DataSet | null = null;
 export function getData(): DataSet {
   if (!cached) cached = readDataSet(join(process.cwd(), "public-data", dataSetName()));
   return cached;
+}
+
+let rulesCache: PdfUaRules | null | undefined;
+
+/** Most common failed PDF/UA rules (pdfua-rules.json). null when the publish step has not written that file. */
+export function getPdfUaRules(): PdfUaRules | null {
+  if (rulesCache === undefined) {
+    const file = join(process.cwd(), "public-data", dataSetName(), "pdfua-rules.json");
+    rulesCache = existsSync(file) ? PdfUaRules.parse(JSON.parse(readFileSync(file, "utf8"))) : null;
+  }
+  return rulesCache;
 }

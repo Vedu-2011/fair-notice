@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test.skip(!!process.env.FN_LIVE, "sample-data checks: run against an FN_DATA=sample server");
 
-const PAGES = ["/", "/district/99000010000000", "/district/99000050000000", "/method"];
+const PAGES = ["/", "/district/99000010000000", "/district/99000050000000", "/district/99000020000000", "/languages", "/method"];
 const SIZES = [
   { name: "phone", width: 375, height: 812 },
   { name: "desktop", width: 1440, height: 900 },
@@ -114,7 +114,10 @@ test("home numbers are computed and the sample banner shows", async ({ page }) =
   await page.goto("/");
   await expect(page.getByRole("note")).toContainText("Made-up sample data");
   await expect(page.locator("#fact-reader")).toHaveText("1 of 6 yearly parent rights PDFs pass the full test for screen readers (PDF/UA).");
-  await expect(page.locator("#fact-language")).toHaveText("4 of 7 required translations were found online.");
+  await expect(page.locator("#fact-language")).toHaveText("4 of 7 required languages: notice found online.");
+  const split = page.getByRole("listitem", { name: /required languages/ });
+  await expect(split).toContainText("Spanish100%3 of 3 found");
+  await expect(split).toContainText("Every other language25%1 of 4 found");
 });
 
 // With Cache Components the shell streams first, so the status stays 200; Next adds noindex instead (docs: loading.md "Status codes").
@@ -122,4 +125,51 @@ test("unknown district gives a friendly not-found page", async ({ page }) => {
   await page.goto("/district/12345678901234");
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
+});
+
+test("district page: languages this district must use, answer first", async ({ page }) => {
+  await page.goto("/district/99000010000000");
+  const answer = page.getByRole("region", { name: "What I found" });
+  await expect(answer).toContainText("1 of 2 required languages: notice found online.");
+  const table = page.getByRole("region", { name: "Languages this district must use" }).getByRole("table");
+  await expect(table.getByRole("row")).toHaveCount(3);
+  const viet = table.getByRole("row", { name: /Vietnamese/ });
+  await expect(viet).toContainText("Not found online");
+  await expect(viet).toContainText("None found");
+  const spanish = table.getByRole("row", { name: /Spanish/ });
+  await expect(spanish).toContainText("Found");
+  await expect(spanish.getByRole("link", { name: /Spanish Yearly/i })).toBeVisible();
+});
+
+test("Mandarin shows as Chinese, with the state's name for it", async ({ page }) => {
+  await page.goto("/district/99000020000000");
+  await expect(page.getByRole("rowheader", { name: "Chinese" })).toBeVisible();
+  await expect(page.locator("#lang-chinese")).toContainText("The state counts it as Mandarin");
+});
+
+test("/languages: each language, which districts, by county", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "By language" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("By language");
+  const table = page.getByRole("region", { name: "Each language" }).getByRole("table");
+  await expect(table.getByRole("row", { name: /Spanish/ })).toContainText("3");
+  await page.getByText("Vietnamese (1 district)").click();
+  await page.getByRole("link", { name: "Sample Valley Unified" }).click();
+  await expect(page).toHaveURL(/\/district\/99000010000000$/);
+});
+
+test("reading level shows in plain words; Spanish gets a score, not a grade", async ({ page }) => {
+  await page.goto("/district/99000020000000");
+  const answer = page.getByRole("region", { name: "What I found" });
+  await expect(answer).toContainText("20 pages, reads at about grade 12.");
+  await expect(answer).toContainText("21 pages, has a Spanish reading ease score of 54 out of 100 (higher is easier).");
+  await expect(page.locator("main")).not.toContainText(/grade 8|most adults/);
+});
+
+test("/method lists the most common failed PDF/UA rules in plain words", async ({ page }) => {
+  await page.goto("/method");
+  const list = page.locator("ol").filter({ has: page.getByText("veraPDF rule 7.1-3") });
+  await expect(list.getByRole("listitem")).toHaveCount(3);
+  await expect(list.getByRole("listitem").first()).toContainText("4 of 6 files: Some text or pictures are neither tagged nor marked");
+  await expect(list.getByRole("listitem").last()).toContainText("1 of 6 files: A made-up rule with no plain wording yet");
 });
