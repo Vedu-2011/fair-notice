@@ -52,7 +52,7 @@ export function cantTellNext(language: string): string {
 /** "A Arabic copy" -> "An Arabic copy"; "crawler" -> "search tool". For pipeline text shown as is. */
 export function tidyReason(text: string): string {
   return text
-    .replace(/\bA ([AEIOU])/g, "An $1")
+    .replace(/\bA (?!Urdu\b|Ukrain)([AEIOU])/g, "An $1")
     .replace(/\bMy crawler\b/g, "My search tool")
     .replace(/\bthe crawler\b/g, "my search tool");
 }

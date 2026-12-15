@@ -85,12 +85,14 @@ test("live district: robots note and what-you-can-do request", async ({ page }) 
 });
 
 test("live verdicts: Found, Not found online (non-Spanish) and Can't tell each show on their district page", async ({ page }) => {
+  // Scoped to the language card, so the legend's words can't make it pass.
   await page.goto(SF);
-  await expect(page.locator("main")).toContainText(/Chinese[\s\S]*Found/);
+  await expect(page.locator("#lang-chinese")).toContainText("Found");
+  await expect(page.locator("#lang-chinese")).not.toContainText("Not found online");
   await page.goto(IRVINE);
-  await expect(page.locator("main")).toContainText(/Chinese[\s\S]*Not found online/);
+  await expect(page.locator("#lang-chinese")).toContainText("Not found online");
   await page.goto(LAUSD);
-  await expect(page.locator("main")).toContainText("Can't tell");
+  await expect(page.locator("#lang-spanish")).toContainText("Can't tell");
 });
 
 test("live district: Hear it and the request letter work", async ({ page }) => {

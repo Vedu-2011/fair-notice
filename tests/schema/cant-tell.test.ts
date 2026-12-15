@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { join } from "node:path";
-import type { Notice } from "@/lib/schema";
+import { countsAsAnnualNotice, FOUND_SCHOOL_YEARS, type Notice } from "@/lib/schema";
 import { notice } from "./fixtures";
 import { cantTellCause, cantTellNext, cantTellWhy, tidyReason } from "@/lib/data/cant-tell";
 
@@ -51,6 +51,8 @@ describe("Can't tell wording", () => {
   it("tidies pipeline text", () => {
     expect(tidyReason("A Arabic copy of the annual parent rights notice is posted.")).toBe("An Arabic copy of the annual parent rights notice is posted.");
     expect(tidyReason("A Spanish copy")).toBe("A Spanish copy");
+    expect(tidyReason("A Urdu copy")).toBe("A Urdu copy");
+    expect(tidyReason("A Ukrainian copy")).toBe("A Ukrainian copy");
     expect(tidyReason("District website checked by the crawler")).toBe("District website checked by my search tool");
   });
 });
@@ -65,5 +67,16 @@ describe("live data", () => {
     }
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(data.findings.filter((x) => x.verdict === "Can't tell").length);
     console.info("Can't tell causes (live):", counts);
+  });
+
+  it("never says 'only older years' when the district has a current yearly notice", () => {
+    const data = readDataSet(join(process.cwd(), "public-data", "live"));
+    const wrong = data.findings.filter((f) => {
+      if (f.verdict !== "Can't tell") return false;
+      const notices = data.notices.filter((n) => n.districtCds === f.districtCds);
+      if (cantTellCause(f, notices) !== "old-only") return false;
+      return notices.some((n) => !n.checkSkipped && n.schoolYear !== null && (FOUND_SCHOOL_YEARS as readonly string[]).includes(n.schoolYear) && countsAsAnnualNotice(n));
+    });
+    expect(wrong.map((f) => `${f.districtCds} ${f.language}`)).toEqual([]);
   });
 });

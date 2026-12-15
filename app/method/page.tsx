@@ -51,7 +51,7 @@ function CommonRules({ rules }: { rules: PdfUaRules }) {
   );
 }
 
-const pct = (part: number, whole: number) => `${Math.round((part / whole) * 100)}%`;
+const pct = (part: number, whole: number) => (whole > 0 ? `${Math.round((part / whole) * 100)}%` : "no pairs");
 
 /** Headline of the blind check (docs/ACCURACY.md), counted from bench/results.json. Live data only. */
 function AccuracySection({ acc }: { acc: Accuracy }) {
@@ -69,7 +69,7 @@ function AccuracySection({ acc }: { acc: Accuracy }) {
       <ul className="grid gap-4 lg:grid-cols-3">
         <li className="space-y-1 rounded-2xl bg-muted p-5">
           <p className="text-2xl font-bold">Found: right {formatNumber(found.yes)} of {formatNumber(foundSettled)}</p>
-          <p>{plural(found.cantCheck, "more pair", "more pairs")} could not be checked.</p>
+          {found.cantCheck > 0 ? <p>{plural(found.cantCheck, "more pair", "more pairs")} could not be checked.</p> : null}
         </li>
         <li className="space-y-1 rounded-2xl bg-muted p-5">
           <p className="text-2xl font-bold">Not found online: right {formatNumber(notFound.no)} of {formatNumber(nfSettled)} ({pct(notFound.no, nfSettled)})</p>
