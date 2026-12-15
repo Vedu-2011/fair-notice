@@ -72,11 +72,11 @@ export default function HomePage() {
             {access.pdfUaTested > 0 ? (
               <>
                 <p>
-                  {formatNumber(access.tagged)} of {formatNumber(access.pdfsChecked)} have tags, which let a screen reader read them in
-                  order.
                   {access.pdfUaTested < access.pdfsChecked
-                    ? ` ${formatNumber(access.pdfsChecked - access.pdfUaTested)} were not run through the full test.`
+                    ? `I opened ${formatNumber(access.pdfsChecked)} of these PDFs and ran the full test on ${formatNumber(access.pdfUaTested)}. `
                     : ""}
+                  {formatNumber(access.tagged)} of the {formatNumber(access.pdfsChecked)} have tags, which let a screen reader read them in
+                  order.
                 </p>
                 <p>
                   {access.pdfUaPassed === 0 ? "Why none pass" : "Why most do not pass"}: the full test has many small rules.

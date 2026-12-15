@@ -16,6 +16,7 @@ import { lettersFor } from "@/lib/content/request-letters";
 import { readingLine } from "@/lib/content/readability";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
+import { cantTellCause, cantTellNext, cantTellWhy, tidyReason } from "@/lib/data/cant-tell";
 
 /** Safe id for a language name ("Chinese (Simplified)" -> "chinese-simplified"). */
 const slug = (language: string) => language.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -31,8 +32,21 @@ export async function generateMetadata({ params }: PageProps<"/district/[cds]">)
 }
 
 
-function LanguageCard({ r }: { r: RequiredLanguage }) {
+/** For a "Can't tell": one plain line on why, from the published files. Otherwise null. */
+type WhyMap = Map<string, string>;
+
+function whyMap(required: RequiredLanguage[], districtNotices: Notice[]): WhyMap {
+  return new Map(
+    required
+      .filter((r) => r.finding?.verdict === "Can't tell")
+      .map((r) => [r.language, cantTellWhy(cantTellCause(r.finding!, districtNotices), r.language)]),
+  );
+}
+
+function LanguageCard({ r, why }: { r: RequiredLanguage; why: string | undefined }) {
   const top = r.schools[0];
+  const reason = r.finding ? tidyReason(r.finding.reason) : null;
+  const checked = r.finding?.evidence.filter((e) => e.kind !== "notice" && e.text !== r.finding?.reason) ?? [];
   return (
     <li id={`lang-${slug(r.language)}`} className="space-y-4 rounded-3xl bg-card p-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -44,16 +58,25 @@ function LanguageCard({ r }: { r: RequiredLanguage }) {
         {top ? ` (highest: ${top.school.name}, ${formatPercent(top.need.percent)})` : ""}.
         {r.spoken.some((x) => x !== r.language) ? ` The state counts it as ${r.spoken.join(" and ")}; the notice is written in ${r.language}.` : ""}
       </p>
-      {r.finding ? <p className="text-lg">{r.finding.reason}</p> : <p>This language has not been checked yet.</p>}
+      {why ? (
+        <div className="space-y-2 rounded-2xl bg-muted p-4">
+          <p className="text-lg"><strong>Why I can&apos;t tell:</strong> {why}</p>
+          <p><strong>What you can do:</strong> {cantTellNext(r.language)}{" "}<a href="#do-heading" className="text-primary underline">Go to the request</a></p>
+        </div>
+      ) : reason ? (
+        <p className="text-lg">{reason}</p>
+      ) : (
+        <p>This language has not been checked yet.</p>
+      )}
       {r.notices.length > 0 ? (
         <ul className="space-y-3">{r.notices.map((n) => <NoticeItem key={n.id} notice={n} />)}</ul>
       ) : null}
-      {r.finding && r.finding.evidence.some((e) => e.kind !== "notice") ? (
+      {checked.length > 0 ? (
         <div>
           <h4 className="font-semibold">What was checked</h4>
           <ul className="list-disc space-y-1 pl-6">
-            {r.finding.evidence.filter((e) => e.kind !== "notice").map((e, i) => (
-              <li key={i}>{e.url ? <a href={e.url} className="text-primary underline" rel="noopener noreferrer">{e.text}</a> : e.text}</li>
+            {checked.map((e, i) => (
+              <li key={i}>{e.url ? <a href={e.url} className="text-primary underline" rel="noopener noreferrer">{tidyReason(e.text)}</a> : tidyReason(e.text)}</li>
             ))}
           </ul>
         </div>
@@ -84,8 +107,36 @@ function schoolsLine(r: RequiredLanguage): string {
   return shown.join("; ") + (more > 0 ? `; and ${plural(more, "more school", "more schools")}` : "");
 }
 
+/** Phones: the same rows as the table, stacked, so nothing is cut off. Hidden from 640px up (the table shows instead). */
+function LanguageCardsSmall({ required, why }: { required: RequiredLanguage[]; why: WhyMap }) {
+  return (
+    <ul className="space-y-3 sm:hidden">
+      {required.map((r) => {
+        const n = bestEvidence(r);
+        return (
+          <li key={r.language} className="space-y-2 rounded-2xl bg-muted p-4">
+            <p className="flex flex-wrap items-center justify-between gap-2 text-lg">
+              <a href={`#lang-${slug(r.language)}`} className="font-semibold text-primary underline">{r.language}</a>
+              <VerdictBadge verdict={r.finding?.verdict ?? null} />
+            </p>
+            <p>Schools at {THRESHOLD_PERCENT}% or more: {schoolsLine(r)}</p>
+            {n ? (
+              <p className="flex flex-wrap items-center gap-2">
+                <a href={n.url} className="text-primary underline" rel="noopener noreferrer">{linkText(n)}</a>
+                <AccessBadge status={accessStatus(n)} />
+              </p>
+            ) : (
+              <p>{why.get(r.language) ?? "No file found."}</p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /** "Languages this district must use": one row per required language, answer first. */
-function LanguageTable({ required, year }: { required: RequiredLanguage[]; year: string | null }) {
+function LanguageTable({ required, year, why }: { required: RequiredLanguage[]; year: string | null; why: WhyMap }) {
   const th = "px-4 py-3 text-left align-top";
   return (
     <div className="space-y-3">
@@ -93,7 +144,8 @@ function LanguageTable({ required, year }: { required: RequiredLanguage[]; year:
       <p>
         Each language has at least one school where {THRESHOLD_PERCENT}% or more of students speak it{year ? ` (state counts for ${year})` : ""}.
       </p>
-      <div role="region" aria-labelledby="must-use-heading" tabIndex={0} className="overflow-x-auto rounded-2xl bg-muted focus-visible:outline-3">
+      <LanguageCardsSmall required={required} why={why} />
+      <div role="region" aria-labelledby="must-use-heading" tabIndex={0} className="hidden overflow-x-auto rounded-2xl bg-muted focus-visible:outline-3 sm:block">
         <table className="w-full min-w-[44rem] text-lg">
           <thead>
             <tr>
@@ -118,7 +170,7 @@ function LanguageTable({ required, year }: { required: RequiredLanguage[]; year:
                     {n ? (
                       <a href={n.url} className="text-primary underline" rel="noopener noreferrer">{linkText(n)}</a>
                     ) : (
-                      <span className="text-muted-foreground">None found</span>
+                      <span className="text-muted-foreground">{why.get(r.language) ?? "None found"}</span>
                     )}
                   </td>
                   <td className={th}>{n ? <AccessBadge status={accessStatus(n)} className="whitespace-nowrap" /> : <span className="text-muted-foreground">No file</span>}</td>
@@ -132,7 +184,7 @@ function LanguageTable({ required, year }: { required: RequiredLanguage[]; year:
   );
 }
 
-function AnswerBox({ notices, required, pending, year }: { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null }) {
+function AnswerBox({ notices, required, pending, year, why }: { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null; why: WhyMap }) {
   const { rows, notOpened } = districtAnswer(notices);
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
   const found = required.filter((r) => r.finding?.verdict === "Found").length;
@@ -144,7 +196,7 @@ function AnswerBox({ notices, required, pending, year }: { notices: Notice[]; re
           <p className="text-2xl font-semibold">
             {formatNumber(found)} of {plural(required.length, "required language", "required languages")}: notice found online.
           </p>
-          <LanguageTable required={required} year={year} />
+          <LanguageTable required={required} year={year} why={why} />
         </>
       ) : null}
       {!pending && required.length === 0 ? (
@@ -214,11 +266,11 @@ function FileList({ notices, heading, headingId, openLabel }: { notices: Notice[
   );
 }
 
-function RequiredSection({ required }: { required: RequiredLanguage[] }) {
+function RequiredSection({ required, why }: { required: RequiredLanguage[]; why: WhyMap }) {
   return (
     <section aria-labelledby="langs-heading" className="space-y-4">
       <h2 id="langs-heading" className="text-3xl font-bold">Each required language, in detail</h2>
-      <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} />)}</ul>
+      <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} why={why.get(r.language)} />)}</ul>
     </section>
   );
 }
@@ -234,6 +286,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
   const districtNotices = data.notices.filter((n) => n.districtCds === cds);
   const rest = [...englishNotices, ...otherNotices];
   const letters = lettersFor(required.map((r) => r.language));
+  const why = whyMap(required, districtNotices);
 
   return (
     <div className="space-y-10">
@@ -245,7 +298,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         </p>
       </section>
 
-      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} />
+      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} />
 
       {pending ? (
         <FileList
@@ -256,7 +309,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         />
       ) : (
         <>
-          {required.length > 0 ? <RequiredSection required={required} /> : null}
+          {required.length > 0 ? <RequiredSection required={required} why={why} /> : null}
           {rest.length > 0 ? (
             <FileList notices={rest} heading="Other versions found" headingId="other-heading" openLabel="Handbooks, other documents and older files" />
           ) : null}
@@ -288,7 +341,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
             <>
               <li><strong>Found</strong>: a 2026-27 or 2025-26 notice in that language is posted on the district&apos;s website. The year is shown next to it.</li>
               <li><strong>Not found online</strong>: I looked on the pages listed and did not find one. It may still be sent home on paper or by app.</li>
-              <li><strong>Can&apos;t tell</strong>: the site blocked the check, the file could not be read, or only an older notice was posted.</li>
+              <li><strong>Can&apos;t tell</strong>: I could not check for sure. The website blocked downloads, a file showed no school year, only an older notice was posted, or I could not find the notice at all. Each language says which.</li>
             </>
           )}
         </ul>
