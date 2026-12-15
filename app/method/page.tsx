@@ -6,6 +6,8 @@ import { plainRule, type PdfUaRules } from "@/lib/content/pdfua-rules";
 import { accessFacts, methodCounts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
+import { getAccuracy } from "@/lib/data/accuracy-load";
+import type { Accuracy } from "@/lib/content/accuracy";
 
 const AI_FIELD_TEXT: Record<string, string> = {
   kind: "what kind of document it is",
@@ -49,6 +51,49 @@ function CommonRules({ rules }: { rules: PdfUaRules }) {
   );
 }
 
+const pct = (part: number, whole: number) => `${Math.round((part / whole) * 100)}%`;
+
+/** Headline of the blind check (docs/ACCURACY.md), counted from bench/results.json. Live data only. */
+function AccuracySection({ acc }: { acc: Accuracy }) {
+  const { found, notFound, cantTell } = acc;
+  const foundSettled = found.yes + found.no;
+  const nfSettled = notFound.yes + notFound.no;
+  return (
+    <section aria-labelledby="accuracy-heading" className="space-y-4 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
+      <h2 id="accuracy-heading" className="text-3xl font-bold">How often is it right?</h2>
+      <p className="max-w-3xl">
+        I picked {formatNumber(acc.scored)} district and language pairs at random before checking any of them. Two separate AI agents
+        (Claude Sonnet, no person) checked each pair on the district&apos;s website, without seeing my answer. When they
+        disagreed, a third one decided.
+      </p>
+      <ul className="grid gap-4 lg:grid-cols-3">
+        <li className="space-y-1 rounded-2xl bg-muted p-5">
+          <p className="text-2xl font-bold">Found: right {formatNumber(found.yes)} of {formatNumber(foundSettled)}</p>
+          <p>{plural(found.cantCheck, "more pair", "more pairs")} could not be checked.</p>
+        </li>
+        <li className="space-y-1 rounded-2xl bg-muted p-5">
+          <p className="text-2xl font-bold">Not found online: right {formatNumber(notFound.no)} of {formatNumber(nfSettled)} ({pct(notFound.no, nfSettled)})</p>
+          <p>
+            In {formatNumber(notFound.yes)}, the checkers found the notice. Most were inside handbooks, on Google Drive, or in translation links my search tool did not follow.
+            {notFound.cantCheck > 0 ? ` ${plural(notFound.cantCheck, "more pair", "more pairs")} could not be checked.` : ""}
+          </p>
+        </li>
+        <li className="space-y-1 rounded-2xl bg-muted p-5">
+          <p className="text-2xl font-bold">Can&apos;t tell: posted in {formatNumber(cantTell.yes)} of {formatNumber(cantTell.pairs)}</p>
+          <p>
+            Not posted in {formatNumber(cantTell.no)}; {formatNumber(cantTell.cantCheck)} could not be checked. So &quot;Can&apos;t
+            tell&quot; really means I don&apos;t know.
+          </p>
+        </li>
+      </ul>
+      <p className="max-w-3xl">
+        This is a small sample, so treat the numbers as rough. &quot;Not found online&quot; is the weakest answer: it can miss a notice
+        that is posted. I did not change any answer on this site because of this check.
+      </p>
+    </section>
+  );
+}
+
 export default function MethodPage() {
   const data = getData();
   const rules = getPdfUaRules();
@@ -57,6 +102,7 @@ export default function MethodPage() {
   const a = accessFacts(data);
   const otherDocuments = c.documents - c.pdfsChecked - c.skippedRobots;
   const fields = Object.entries(c.aiByField).sort((a, b) => b[1] - a[1]);
+  const accuracy = manifest.madeUp ? null : getAccuracy();
   return (
     <div className="space-y-12">
       <section className="space-y-3">
@@ -66,6 +112,8 @@ export default function MethodPage() {
           how I look for notices, and what the check cannot see.
         </p>
       </section>
+
+      {accuracy ? <AccuracySection acc={accuracy} /> : null}
 
       <section aria-labelledby="law-heading" className="space-y-4">
         <h2 id="law-heading" className="text-3xl font-bold">The law</h2>
