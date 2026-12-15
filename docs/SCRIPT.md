@@ -11,25 +11,26 @@ proves each one. Say them exactly as written here.
 language too. In Irvine Unified, [m:spotlightChineseSchools] schools are over that line for Chinese. I looked on the district's website. I found
 the English notice for 2026-27, [m:spotlightPages] pages with no tags. I did not find a Chinese one. So who checks?"
 
-## 2. The demo (0:22 – 0:55)
+## 2. The demo (0:22 – 0:50)
 [SHOT 2–6]
-"I built Fair Notice. It reads California's own data files to work out which schools owe which languages. Then it looks on
-each district's website and opens the PDFs it finds. Each language gets one of three answers: Found, Not found online, or
-Can't tell. I never say a district broke the law, because posting online is not the only way to send a notice.
-A Hear it button explains what a screen reader will do with a file, and the page writes the request letter a family can send."
+"I built Fair Notice. It reads California's own data files to work out which schools owe which languages, then looks on
+each district's website and opens the PDFs it finds. Each language gets one answer: Found, Not found online, or Can't tell.
+I never say a district broke the law, because posting online is not the only way to send a notice.
+A Hear it button explains what a screen reader will do with a file."
 
-## 3. How it works and the AI (0:55 – 1:17)
+## 3. How it works and the AI (0:50 – 1:12)
 [SHOT 7–8: Method page]
 "The rule is plain code. The crawler visits [m:districtsCrawled] district sites and respects robots dot text; [m:heroSkippedRobots] notices stayed closed
-because a site said so, and I show that number. AI does one job: when a file name doesn't say its language,
+because a site said so. AI does one job: when a file name doesn't say its language,
 Claude Haiku proposes a label, and the page marks it. Code decides. I built this during the hackathon with Claude Code."
 
-## 4. Language results and how sure I am (1:17 – 2:05)
+## 4. Language results and how sure I am (1:12 – 2:05)
 [SHOT 9a: home page language numbers] [SHOT 9b: Method page, accuracy check]
 "[m:pairsRequired] district-and-language pairs are required. I found a notice for [m:found]: I opened the file for [m:foundOpened], and for [m:foundLinkOnly] I only saw
-a link that names the language and the year. I did not find one for [m:notFoundOnline]. For [m:cantTell] I can't tell: a site blocked robots, or the file didn't name its language. Spanish was Found [m:foundRateSpanishPercent] percent of the time; other languages, [m:foundRateNonSpanishPercent] percent.
-How sure am I? Two AI checkers, with no person, looked at [a:scored] pairs without seeing my answers. Found was right [a:foundConfirmed] of [a:foundSettled] times.
-Not found online was right [a:notFoundConfirmed] of [a:notFoundSettled], so about one in four was wrong. That was before the link-only rule, and the Method page says so."
+a link that names the language and the year. I did not find one for [m:notFoundOnline]. For [m:cantTell] I can't tell, mostly because I found no current notice at all.
+How sure am I? Two AI checkers, with no person, looked at [a:scored] pairs without seeing my answers. Of the Found pairs they could settle,
+[a:foundConfirmed] of [a:foundSettled] were right, but that was before the link-only rule, so it does not cover those. Not found online was right [a:notFoundConfirmed] of [a:notFoundSettled],
+so about one in four was wrong."
 
 ## 5. Impact (2:05 – 2:30)
 [SHOT 9: home page numbers]
@@ -50,7 +51,6 @@ Fair Notice: which notices are posted, and who can read them. Thanks for watchin
 | spotlight notice length / failed rules | m:spotlightPages, m:spotlightFailedRules |
 | districts crawled / notices not opened (robots) | m:districtsCrawled, m:heroSkippedRobots |
 | pairs required, found, opened, link only, not found, can't tell | m:pairsRequired, m:found, m:foundOpened, m:foundLinkOnly, m:notFoundOnline, m:cantTell |
-| Spanish / other-language found rate (percent) | m:foundRateSpanishPercent, m:foundRateNonSpanishPercent |
 | pairs the blind check scored | a:scored |
 | Found: right / could be settled | a:foundConfirmed, a:foundSettled |
 | Not found online: right / could be settled | a:notFoundConfirmed, a:notFoundSettled |

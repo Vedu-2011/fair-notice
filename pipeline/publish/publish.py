@@ -161,7 +161,8 @@ def merge_pairs(pairs):
 
 # A handbook link that names another audience or program is not the parents' annual notice (checked on the link text only).
 NOT_PARENT_HANDBOOK = re.compile(r"\b(elp|english learners?|athlet\w*|sports?|volunteers?|employees?|staff|teachers?|substitutes?|coach(es)?|principals?|"
-                                 r"counselors?|transportation|bus|cafeteria|nutrition|preschool|student[- ]teacher)\b", re.I)
+                                 r"counselors?|transportation|bus|cafeteria|nutrition|preschool|student[- ]teacher|"
+                                 r"programs?|extended|special education|immersion|registration|enrichment|edep)\b", re.I)
 # Full language names a link may use. The crawler's claimed language also fires on short codes ("sp", "es", "cn");
 # link-only needs the real name written out in the link text or the file name.
 LINK_LANGUAGE_NAMES = {

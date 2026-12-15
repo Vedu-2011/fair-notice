@@ -284,3 +284,10 @@ def test_an_opened_pdf_with_an_unreadable_language_is_not_rescued_by_its_link(cr
 def test_handbook_link_for_another_audience_does_not_count(crawl, raw, tmp_path):
     found, _ = run_link_case(crawl, raw, tmp_path, link_row("a-elp", D1, "Spanish", "2026-27", "26-27 ELP Parent Handbook (Spanish)"))
     assert found[(D1, "Spanish")]["verdict"] != "Found"
+
+
+def test_handbook_link_for_a_program_does_not_count(crawl, raw, tmp_path):
+    for i, text in enumerate(["2026-27 Extended-Learning Programs Handbook - Spanish", "2025/2026 Special Education Programs Student Handbook - Spanish",
+                              "2026-2027 EDEP Parent Handbook (SPANISH).docx", "Spanish Dual Immersion Handbook 26-27"]):
+        found, _ = run_link_case(crawl, raw, tmp_path / f"c{i}", link_row("a-prog", D1, "Spanish", "2026-27", text))
+        assert found[(D1, "Spanish")]["verdict"] != "Found", text

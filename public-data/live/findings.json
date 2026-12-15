@@ -2422,15 +2422,12 @@
  {
   "districtCds": "19643780000000",
   "language": "Spanish",
-  "verdict": "Found",
-  "evidenceBasis": "link-only",
-  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+  "verdict": "Can't tell",
+  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "42632dc1c60b4d57",
-    "url": "https://4.files.edl.io/20dd/03/26/26/235107-b17fd259-6d69-4184-bffe-419d8403b2d3.pdf",
-    "text": "Link on the district's page: \"2026-2027 EDEP Parent Handbook (SPANISH).docx\" (school year 2026-27; file not opened)"
+    "kind": "note",
+    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
    }
   ]
  },
@@ -4890,30 +4887,24 @@
  {
   "districtCds": "30667460000000",
   "language": "Spanish",
-  "verdict": "Found",
-  "evidenceBasis": "link-only",
-  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+  "verdict": "Can't tell",
+  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "7db3c85f6b029b22",
-    "url": "https://www.wsdk8.us/fs/resource-manager/view/4ce8b3ba-cd1e-403f-81f1-45cacfd4d83d",
-    "text": "Link on the district's page: \"2026-27 Extended-Learning Programs Handbook - Spanish\" (school year 2026-27; file not opened)"
+    "kind": "note",
+    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "30667460000000",
   "language": "Vietnamese",
-  "verdict": "Found",
-  "evidenceBasis": "link-only",
-  "reason": "A link on the district's own page names a Vietnamese copy for the current school year. I did not open the file, so this rests on the link.",
+  "verdict": "Can't tell",
+  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "65f928c49020cf99",
-    "url": "https://www.wsdk8.us/fs/resource-manager/view/44a7c7db-cdec-4fa6-920f-5eaa83286059",
-    "text": "Link on the district's page: \"2026-27 Extended-Learning Programs Handbook - Vietnamese\" (school year 2026-27; file not opened)"
+    "kind": "note",
+    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
    }
   ]
  },
@@ -6939,15 +6930,12 @@
  {
   "districtCds": "39103970000000",
   "language": "Spanish",
-  "verdict": "Found",
-  "evidenceBasis": "link-only",
-  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+  "verdict": "Can't tell",
+  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "314aa7d6eae3bae9",
-    "url": "https://www.sjcoe.org/fs/resource-manager/view/63039314-adda-4e4d-98ec-400e6d45ae72",
-    "text": "Link on the district's page: \"2025/2026 Special Education Programs Student Handbook - Spanish (PDF)\" (school year 2025-26; file not opened)"
+    "kind": "note",
+    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
    }
   ]
  },

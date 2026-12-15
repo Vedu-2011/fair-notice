@@ -100,7 +100,7 @@ const SHOTS = [
     await scrollToEl(p, p.locator("#hear-heading"), { offset: 40, ms: 2600 }); await wait(p, 2500);
     await scrollBy(p, 360, 3000); await wait(p, 2500);
   } },
-  { id: "06", file: "06-languages-and-request", line: "2 Demo: 'Found / Not found online / Can't tell ... the request letter a family can send'", async run(p) {
+  { id: "06", file: "06-languages-and-request", line: "2 Demo: 'Each language gets one answer: Found, Not found online, or Can't tell' (also shows the request letter; not in the v3 voice-over)", async run(p) {
     await p.goto(BASE + IRVINE); await wait(p, 1000);
     await scrollToEl(p, p.locator("#langs-heading"), { offset: 40, ms: 1800 }); await wait(p, 2200);
     await scrollToEl(p, p.locator("#do-heading"), { offset: 40, ms: 2200 }); await wait(p, 800);
@@ -153,6 +153,8 @@ const SHOTS = [
 
 const wanted = process.argv.slice(2);
 const todo = wanted.length ? SHOTS.filter((s) => wanted.includes(s.id)) : SHOTS;
+const unknown = wanted.filter((id) => !SHOTS.some((s) => s.id === id));
+if (unknown.length) { console.error(`unknown shot id(s): ${unknown.join(", ")}`); process.exit(1); }
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, ".gitignore"), "*\n");
 const browser = await chromium.launch();
@@ -170,13 +172,14 @@ for (const shot of todo) {
   await ctx.addInitScript(CURSOR_JS);
   const page = await ctx.newPage();
   const t0 = Date.now();
+  let shotFailed = false;
   try {
     await page.mouse.move(size.width * 0.7, size.height * 0.75);
     await shot.run(page);
     const spent = (Date.now() - t0) / 1000;
     if (spent < MIN_S) await wait(page, (MIN_S - spent) * 1000 + 500);
   } catch (err) {
-    failed = true;
+    shotFailed = true;
     console.error(`shot ${shot.id} FAILED: ${err.message}`);
   }
   const seconds = (Date.now() - t0) / 1000;
@@ -185,7 +188,7 @@ for (const shot of todo) {
   const target = join(OUT, `${shot.file}.webm`);
   if (video) renameSync(await video.path(), target);
   rmSync(tmp, { recursive: true, force: true });
-  const ok = seconds >= MIN_S && seconds <= MAX_S;
+  const ok = !shotFailed && seconds >= MIN_S && seconds <= MAX_S;
   if (!ok) failed = true;
   report.push({ id: shot.id, file: `${shot.file}.webm`, seconds: Math.round(seconds * 10) / 10, ok, line: shot.line });
   console.log(`${ok ? "ok " : "BAD"} ${shot.file}.webm  ${seconds.toFixed(1)}s`);

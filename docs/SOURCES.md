@@ -88,7 +88,7 @@ Choices I made, so they can be checked:
 A file I did not open can still count as **Found (link only)**. Every one of these must be true:
 1. The file is a robots.txt-skipped file, or a web page whose school year came from the link. An opened PDF never counts this way.
 2. A link on the district's own page (found via the district page, not a sitemap) points to it, and its kind is annual parent rights notice or handbook
-   (a uniform complaint form never counts; a handbook link that names another audience, like ELP, athletics, staff or volunteers, does not count).
+   (a uniform complaint form never counts; a handbook link that names another audience or a program, like ELP, athletics, staff, volunteers, extended-learning, special education or dual immersion, does not count; a skipped handbook is not opened, so this is judged on the link words alone and is the weakest part of the rule).
 3. The link text or the file name spells out the language ("Spanish", "español", "Mandarin"...), not a short code like "sp" or "es".
 4. The link text or the file name carries a 2026-27 or 2025-26 school year ("2026-27", "2026-2027", "26-27").
 An opened file always wins: if an opened file shows the language, the finding is "opened". Link-only findings carry `evidenceBasis: "link-only"`

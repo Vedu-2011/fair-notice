@@ -41,7 +41,8 @@ SPELLED_OUT = {"Spanish": "spanish|espa[nñ]ol", "Chinese": "chinese|mandarin|ca
                "Khmer": "khmer|cambodian", "Hindi": "hindi", "Urdu": "urdu", "Portuguese": "portuguese", "Mixteco": "mixteco|mixtec",
                "Somali": "somali", "Pashto": "pashto", "Amharic": "amharic", "Thai": r"\bthai\b", "Lao": r"\blao\b"}
 OTHER_AUDIENCE = re.compile(r"\b(elp|english learners?|athlet\w*|sports?|volunteers?|employees?|staff|teachers?|substitutes?|coach(es)?|principals?|"
-                            r"counselors?|transportation|bus|cafeteria|nutrition|preschool|student[- ]teacher)\b", re.I)
+                            r"counselors?|transportation|bus|cafeteria|nutrition|preschool|student[- ]teacher|"
+                                 r"programs?|extended|special education|immersion|registration|enrichment|edep)\b", re.I)
 
 
 def link_years(blob):
