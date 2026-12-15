@@ -1,9 +1,9 @@
 // Statewide "by language" and "by county" counts for /languages. Counted from the published rows in one pass.
-import { VERDICTS, writtenLanguage, type DataSet, type District, type Verdict } from "@/lib/schema";
+import { VERDICTS, writtenLanguage, type DataSet, type District, type EvidenceBasis, type Verdict } from "@/lib/schema";
 
 export type VerdictCounts = Record<Verdict, number> & { notChecked: number };
 
-export type LanguageDistrict = { district: District; verdict: Verdict | null };
+export type LanguageDistrict = { district: District; verdict: Verdict | null; basis?: EvidenceBasis };
 
 export type LanguageRow = {
   /** Written language. */
@@ -42,6 +42,7 @@ export function languageTables(data: DataSet): LanguageTables | null {
   if (data.manifest.languageData === "pending") return null;
   const districts = new Map(data.districts.map((d) => [d.cds, d]));
   const verdictOf = new Map(data.findings.map((f) => [`${f.districtCds}|${writtenLanguage(f.language)}`, f.verdict]));
+  const basisOf = new Map(data.findings.map((f) => [`${f.districtCds}|${writtenLanguage(f.language)}`, f.evidenceBasis]));
 
   // (district|written language) -> schools and students at 15% or more
   const pairs = new Map<string, { districtCds: string; language: string; schools: Set<string>; students: number }>();
@@ -70,7 +71,7 @@ export function languageTables(data: DataSet): LanguageTables | null {
       schools: row.schools + p.schools.size,
       students: row.students + p.students,
       counts: add(row.counts, verdict),
-      list: [...row.list, { district, verdict }],
+      list: [...row.list, { district, verdict, basis: basisOf.get(key) }],
     });
     const c = byCounty.get(district.county)!;
     const firstForDistrict = !owing.has(district.cds);

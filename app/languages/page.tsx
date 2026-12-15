@@ -43,11 +43,11 @@ function DistrictList({ row }: { row: LanguageRow }) {
           {row.language} <span className="font-normal text-muted-foreground">({plural(row.districts, "district", "districts")})</span>
         </summary>
         <ul className="space-y-2 px-4 pb-4">
-          {row.list.map(({ district, verdict }) => (
+          {row.list.map(({ district, verdict, basis }) => (
             <li key={district.cds} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-muted px-4 py-2">
               <Link href={`/district/${district.cds}`} className="text-lg underline">{district.name}</Link>
               <span className="text-muted-foreground">{district.county} County</span>
-              <VerdictBadge verdict={verdict} />
+              <VerdictBadge verdict={verdict} basis={basis} />
             </li>
           ))}
         </ul>
