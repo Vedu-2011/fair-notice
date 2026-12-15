@@ -141,6 +141,22 @@ test("district page: languages this district must use, answer first", async ({ p
   await expect(spanish.getByRole("link", { name: /Spanish Yearly/i })).toBeVisible();
 });
 
+test("phone: the language table becomes stacked cards, nothing cut off", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/district/99000010000000");
+  await expect(page.getByRole("region", { name: "Languages this district must use" })).toBeHidden();
+  const answer = page.getByRole("region", { name: "What I found" });
+  await expect(answer.getByRole("listitem").filter({ hasText: "Vietnamese" }).first()).toContainText("Not found online");
+});
+
+test("Can't tell says why and what a parent can do", async ({ page }) => {
+  await page.goto("/district/99000030000000");
+  const card = page.locator("#lang-hmong");
+  await expect(card).toContainText("Why I can't tell:");
+  await expect(card).toContainText("Ask the school office for this year's notice in Hmong.");
+  await expect(card.getByRole("link", { name: "Go to the request" })).toHaveAttribute("href", "#do-heading");
+});
+
 test("Mandarin shows as Chinese, with the state's name for it", async ({ page }) => {
   await page.goto("/district/99000020000000");
   await expect(page.getByRole("rowheader", { name: "Chinese" })).toBeVisible();
