@@ -38,6 +38,9 @@ function Side({ n, title, elsewhere }: { n: CheckedNotice; title: string; elsewh
       <p>
         <a href={n.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(n)}</a>
         {elsewhere ? <span className="block text-muted-foreground">From another district: this one has no example of this kind.</span> : null}
+        {n.kind !== "annual-parent-rights" ? (
+          <span className="block text-muted-foreground">This is not the yearly parent rights notice. It is the closest file of this kind I could check.</span>
+        ) : null}
       </p>
       {readingLine(n) ? <p>Length and reading level: {readingLine(n)}</p> : null}
       <ul className="space-y-3">
