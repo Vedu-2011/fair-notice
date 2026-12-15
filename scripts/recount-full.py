@@ -171,6 +171,7 @@ def recount():
     expected["studentsInRequiredPairs"] = sum(el + fep for el, fep in owed.values())
     for (district, lang), v in verdicts.items():
         expected[f"byLanguage.{lang}.{v}"] = expected.get(f"byLanguage.{lang}.{v}", 0) + 1
+    expected["spotlightChineseSchools"] = sum(1 for (cds, lang) in school_lang if lang == "Chinese" and cds[:7] == "3073650")
     es = [v for (d, lang), v in verdicts.items() if lang == "Spanish"]
     other = [v for (d, lang), v in verdicts.items() if lang != "Spanish"]
     expected["foundRateSpanishPercent"] = percent(es.count("Found"), len(es))

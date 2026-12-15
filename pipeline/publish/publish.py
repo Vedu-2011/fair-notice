@@ -418,6 +418,7 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
             "districtsOwingALanguage": {"value": len({f["districtCds"] for f in findings}), "source": cde},
             "schoolLanguagePairs": {"value": len(needs), "source": cde},
             "schoolsAt15Percent": {"value": len({n["cds"] for n in needs}), "source": cde},
+            "spotlightChineseSchools": {"value": len({n["cds"] for n in needs if n["districtCds"] == SPOTLIGHT_CDS and n["language"] == "Chinese"}), "source": cde},
         })
         students = Counter()
         owed = {(f["districtCds"], f["language"]): f["verdict"] for f in findings}

@@ -27,9 +27,11 @@ So far my crawler visited [m:districtsCrawled] districts. It found a current not
 [m:heroPdfsChecked] annual-notice PDFs it opened, [m:heroPdfsTagged] are tagged, and [m:heroPdfUaPassed] of [m:heroPdfUaTested]
 passed the full PDF/UA test. [m:heroSkippedRobots] notices were not opened because the district's robots.txt asked robots to stay out, and the site shows that number openly.
 
-The language side, from CDE's 2025-26 files: [m:schoolLanguagePairs] school-and-language pairs are at 15 percent or more, in [m:schoolsAt15Percent] schools. Counted by district, that is [m:pairsRequired] district-and-language pairs in [m:districtsOwingALanguage] districts. I found a posted notice for [m:found] of them, did not find one online for [m:notFoundOnline], and can't tell for [m:cantTell]. Spanish was Found [m:foundRateSpanishPercent] percent of the time; every other language [m:foundRateNonSpanishPercent] percent. In the "Not found online" pairs, [m:studentsInNotFoundPairs] students speak that language (English learners plus fluent-English students at those schools; this counts students, not parents).
+The language side, from CDE's 2025-26 files: [m:schoolLanguagePairs] school-and-language pairs are at 15 percent or more, in [m:schoolsAt15Percent] schools. Counted by district, that is [m:pairsRequired] district-and-language pairs in [m:districtsOwingALanguage] districts. I found a posted notice for [m:found] of them ([m:foundOpened] where I opened the file, and [m:foundLinkOnly] where I only saw a link whose words name the language and the school year, and the page says "file not opened"), did not find one online for [m:notFoundOnline], and can't tell for [m:cantTell]. Spanish was Found [m:foundRateSpanishPercent] percent of the time; every other language [m:foundRateNonSpanishPercent] percent. In the "Not found online" pairs, [m:studentsInNotFoundPairs] students speak that language (English learners plus fluent-English students at those schools; this counts students, not parents).
 
-"Can't tell" is the biggest group on purpose. I only say "Not found online" when I could read the district's current English notice on a website I verified. Otherwise I say I can't tell.
+"Can't tell" is the biggest group on purpose. I only say "Not found online" when I could read the district's current English notice on a website I verified. Otherwise I say I can't tell. Chinese is counted the way the law is written ("a single primary language"): each language is counted on its own, and the Method page says so.
+
+How accurate is it? I drew [a:scored] district-and-language pairs at random and had two separate AI checkers look for the notice without seeing my answer. No person checked. Of the Found pairs they could settle, [a:foundConfirmed] of [a:foundSettled] were right. "Not found online" was right [a:notFoundConfirmed] of [a:notFoundSettled] times, so about one in four was wrong, mostly files the crawler could not open. "Can't tell" hid a posted notice in [a:cantTellPosted] of [a:cantTellTotal] pairs. I ran this before I added the link-only rule, so it does not cover those pairs. The Method page shows the whole check.
 
 How hard is the notice to read? For the [m:readabilityEnglishMeasured] English notice PDFs where I could measure it, the middle one reads at about grade [m:readabilityMedianGrade] on the Flesch-Kincaid scale, and [m:readabilityAbove8thGradePercent] percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
 
@@ -64,7 +66,7 @@ I used Claude Code to help write code, and Claude Haiku inside the pipeline to s
 ### Ryze Hacks (ryzehacks.devpost.com) — due Thu Dec 17, 2026, 11:45 PM PT (planned submit 6 PM PT)
 - Ryze Submission ID: {{RYZE_ID}} (Vedhanth registers at ryzeapp.org/hackathon himself)
 - Project title and short description of the problem and who it helps: above.
-- Demo video, up to 3 minutes, on YouTube or Vimeo: script is docs/SCRIPT.md (target 2:30).
+- Demo video, up to 3 minutes, on YouTube or Vimeo: script is docs/SCRIPT.md (target 2:45 max).
 - Public link to the code (GitHub) or a working demo link: {{REPO_URL}} and {{DEMO_URL}}.
 - List of tools, APIs and AI models: "Built with" above.
 - Screenshots: optional but encouraged.

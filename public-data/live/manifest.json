@@ -2,7 +2,7 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-15T12:03:14-08:00",
+ "publishedAt": "2026-12-15T12:06:56-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:43-08:00",
  "checkedTo": "2026-12-13T23:01:24-08:00",
@@ -125,6 +125,7 @@
   "districtsOwingALanguage": 692,
   "schoolLanguagePairs": 6511,
   "schoolsAt15Percent": 6346,
+  "spotlightChineseSchools": 20,
   "studentsInFoundPairs": 420752,
   "studentsInNotFoundPairs": 83076,
   "studentsInCantTellPairs": 977037,
@@ -396,6 +397,10 @@
   },
   "schoolsAt15Percent": {
    "value": 6346,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "spotlightChineseSchools": {
+   "value": 20,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInFoundPairs": {
