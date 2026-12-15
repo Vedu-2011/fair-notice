@@ -9,7 +9,8 @@ test.skip(!process.env.FN_LIVE, "live-data checks: run with FN_LIVE=1 against an
 const SF = "/district/38684780000000";
 const IRVINE = "/district/30736500000000";
 const LAUSD = "/district/19647330000000";
-const PAGES = ["/", "/district/17640140000000", LAUSD, "/district/01611270000000", SF, IRVINE, "/district/37679910000000", "/method", "/languages"];
+const LINK_ONLY = "/district/06616140000000";
+const PAGES = ["/", "/district/17640140000000", LAUSD, "/district/01611270000000", SF, IRVINE, "/district/37679910000000", LINK_ONLY, "/method", "/languages"];
 const SIZES = [
   { width: 375, height: 812 },
   { width: 1440, height: 900 },
@@ -108,4 +109,16 @@ test("live district: Hear it and the request letter work", async ({ page }) => {
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.getByRole("button", { name: "Copy the request" }).click();
   await expect(page.getByRole("status").filter({ hasText: /Cop/ })).toBeVisible();
+});
+
+test("live link-only Found says so in words", async ({ page }) => {
+  await page.goto(LINK_ONLY);
+  await expect(page.locator("main")).toContainText("Found (link only)");
+  await expect(page.locator("main")).toContainText("I could not open the file.");
+});
+
+test("live /method shows the blind accuracy check", async ({ page }) => {
+  await page.goto("/method");
+  await expect(page.getByRole("heading", { name: "How often is it right?" })).toBeVisible();
+  await expect(page.locator("main")).toContainText(/Found: right \d+ of \d+/);
 });

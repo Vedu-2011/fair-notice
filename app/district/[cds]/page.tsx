@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { VerdictBadge } from "@/components/site/verdict-badge";
+import { LINK_ONLY_NOTE, VerdictBadge } from "@/components/site/verdict-badge";
 import { NoticeItem } from "@/components/district/notice-item";
 import { AccessBadge } from "@/components/site/access-badge";
 import { getData } from "@/lib/data/load";
@@ -35,6 +35,8 @@ export async function generateMetadata({ params }: PageProps<"/district/[cds]">)
 /** For a "Can't tell": one plain line on why, from the published files. Otherwise null. */
 type WhyMap = Map<string, string>;
 
+const isLinkOnly = (r: RequiredLanguage) => r.finding?.verdict === "Found" && r.finding.evidenceBasis === "link-only";
+
 function whyMap(required: RequiredLanguage[], districtNotices: Notice[]): WhyMap {
   return new Map(
     required
@@ -51,7 +53,7 @@ function LanguageCard({ r, why }: { r: RequiredLanguage; why: string | undefined
     <li id={`lang-${slug(r.language)}`} className="space-y-4 rounded-3xl bg-card p-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-2xl font-bold">{r.language}</h3>
-        <VerdictBadge verdict={r.finding?.verdict ?? null} className="text-lg" />
+        <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="text-lg" />
       </div>
       <p>
         Required because {r.schools.length === 1 ? "1 school is" : `${r.schools.length} schools are`} at {THRESHOLD_PERCENT}% or more
@@ -64,7 +66,10 @@ function LanguageCard({ r, why }: { r: RequiredLanguage; why: string | undefined
           <p><strong>What you can do:</strong> {cantTellNext(r.language)}{" "}<a href="#do-heading" className="text-primary underline">Go to the request</a></p>
         </div>
       ) : reason ? (
-        <p className="text-lg">{reason}</p>
+        <>
+          <p className="text-lg">{reason}</p>
+          {isLinkOnly(r) ? <p className="rounded-2xl bg-muted p-4"><strong>Found (link only):</strong> {LINK_ONLY_NOTE}</p> : null}
+        </>
       ) : (
         <p>This language has not been checked yet.</p>
       )}
@@ -117,8 +122,9 @@ function LanguageCardsSmall({ required, why }: { required: RequiredLanguage[]; w
           <li key={r.language} className="space-y-2 rounded-2xl bg-muted p-4">
             <p className="flex flex-wrap items-center justify-between gap-2 text-lg">
               <a href={`#lang-${slug(r.language)}`} className="font-semibold text-primary underline">{r.language}</a>
-              <VerdictBadge verdict={r.finding?.verdict ?? null} />
+              <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} />
             </p>
+            {isLinkOnly(r) ? <p>I could not open the file.</p> : null}
             <p>Schools at {THRESHOLD_PERCENT}% or more: {schoolsLine(r)}</p>
             {n ? (
               <p className="flex flex-wrap items-center gap-2">
@@ -164,7 +170,10 @@ function LanguageTable({ required, year, why }: { required: RequiredLanguage[]; 
                   <th scope="row" className={`${th} font-semibold`}>
                     <a href={`#lang-${slug(r.language)}`} className="text-primary underline">{r.language}</a>
                   </th>
-                  <td className={th}><VerdictBadge verdict={r.finding?.verdict ?? null} className="whitespace-nowrap" /></td>
+                  <td className={th}>
+                    <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="whitespace-nowrap" />
+                    {isLinkOnly(r) ? <span className="mt-1 block text-base">I could not open the file.</span> : null}
+                  </td>
                   <td className={th}>{schoolsLine(r)}</td>
                   <td className={th}>
                     {n ? (
@@ -340,6 +349,7 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
           {pending ? null : (
             <>
               <li><strong>Found</strong>: a 2026-27 or 2025-26 notice in that language is posted on the district&apos;s website. The year is shown next to it.</li>
+              <li><strong>Found (link only)</strong>: I could not open the file, but a link on the district&apos;s own page names the language and a 2026-27 or 2025-26 year. This is weaker proof than a file I opened.</li>
               <li><strong>Not found online</strong>: I looked on the pages listed and did not find one. It may still be sent home on paper or by app.</li>
               <li><strong>Can&apos;t tell</strong>: I could not check for sure. The website blocked downloads, a file showed no school year, only an older notice was posted, or I could not find the notice at all. Each language says which.</li>
             </>
