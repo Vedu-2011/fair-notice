@@ -28,7 +28,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/district/[cds]">): Promise<Metadata> {
   const { cds } = await params;
   const d = getData().districts.find((x) => x.cds === cds);
-  return { title: d ? d.name : "District not found" };
+  return { title: d ? `${d.name}, ${d.county} County` : "District not found" };
 }
 
 

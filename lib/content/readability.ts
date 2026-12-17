@@ -4,9 +4,12 @@ import { plural } from "./format";
 
 /** Above US grade 12 is college-level text by definition of the grade scale. */
 const COLLEGE_AFTER_GRADE = 12;
+/** Past this the formula is measuring forms and tables with no sentence breaks, not prose: the number means nothing, so it is not shown. */
+const NO_NUMBER_AFTER_GRADE = 20;
 
 function gradeWords(grade: number): string {
   const g = Math.round(grade);
+  if (g > NO_NUMBER_AFTER_GRADE) return "reads at college level";
   if (g > COLLEGE_AFTER_GRADE) return `reads at college level (about grade ${g})`;
   if (g < 1) return "reads at about grade 1";
   return `reads at about grade ${g}`;

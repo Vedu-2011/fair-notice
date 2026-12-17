@@ -33,3 +33,14 @@ describe("readingLine", () => {
     expect(line).not.toMatch(/fail|bad|poor|too hard|illegal/i);
   });
 });
+
+describe("very high grades (forms and tables, not prose)", () => {
+  it("says college level with no number above grade 20", async () => {
+    const { readingLine } = await import("@/lib/content/readability");
+    const line = readingLine({ readability: { pages: 40, words: 9000, fkGrade: 72.4, longSentencePct: 50, method: "fk" } });
+    expect(line).toContain("reads at college level.");
+    expect(line).not.toMatch(/grade 72/);
+    const irvine = readingLine({ readability: { pages: 80, words: 30000, fkGrade: 17.2, longSentencePct: 43, method: "fk" } });
+    expect(irvine).toContain("about grade 17");
+  });
+});
