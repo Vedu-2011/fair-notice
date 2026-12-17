@@ -20,8 +20,8 @@ for 2025-26.
 - **A "Found" example.** San Francisco Unified (search "san francisco unified"): Arabic, Chinese and Spanish are all Found, and
   each row links to the file I opened. A
   "Found (link only)" row means I saw a link that names the language and the year but did not open the file, and the page says so.
-- **A "Can't tell" example.** Los Angeles Unified (search "los angeles unified"): its handbooks sit on a file host the crawler
-  could not reach, so the answer is Can't tell, not Not found online.
+- **A "Can't tell" example.** Los Angeles Unified (search "los angeles unified"): its 2026-27 handbooks sit on a file host that no
+  page within 3 clicks links to, so my crawler never found them. The answer is Can't tell, not Not found online.
 - **"What you can do"** on any district page: a letter a parent can copy to ask the district for the notice in their language. It
   comes in English and thirteen other languages; each translated one says it was machine-translated and that no person checked it.
 - **`/languages`**: every language that is required somewhere in California, how many district pairs, and what was found.

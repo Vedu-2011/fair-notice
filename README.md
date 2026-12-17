@@ -102,7 +102,7 @@ sits behind a bot check, so the files were downloaded in a browser):
 python -m venv .venv && . .venv/bin/activate
 pip install -r pipeline/crawl/requirements.txt   # veraPDF is a separate install: brew install verapdf
 python pipeline/publish/publish.py               # writes public-data/live/
-npx tsx --conditions react-server pipeline/publish/validate-live.ts
+npx tsx --conditions react-server pipeline/publish/validate-live.ts   # npx downloads tsx the first time
 ```
 
 ## Tests

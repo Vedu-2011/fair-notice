@@ -43,7 +43,7 @@ I built it alone, from Dec 12 to Dec 17, during the hackathon. The first commit 
 - Python pipeline: the 15 percent engine (school by school, from CDE's enrollment, English learner and fluent-English files), a polite crawler that respects robots.txt, a PDF checker, and a publish step that writes one JSON set the site reads.
 - veraPDF for the PDF/UA test.
 - Claude Code as my coding assistant.
-- AI in the product: Claude Haiku (run headless on a subscription, no paid API) only proposes which language a notice is in when the file doesn't say. Code makes the verdict, a validator checks the data, and every AI label is marked on the page.
+- AI in the product: Claude Haiku (run headless on a subscription, no paid API) only proposes a label (language, school year or kind) when code can't tell from the file. In the data I published, every AI label is a language label. Code makes the verdict, a validator checks the data, and every AI label is marked on the page.
 
 ## Challenges I ran into
 Many districts host notices on Google Drive or behind scripts, so "not found" can really mean "I couldn't tell", and I made that its own answer. Robots.txt: I could not open some files, so I count them and say so, and they never count as a notice. I also had to keep my own numbers honest: the home page, the data file and this write-up are checked against each other.
@@ -62,12 +62,12 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, zod, vitest, Playwright, ax
 
 ## Use of AI (for Ryze: what AI does, and what code decides)
 What AI does:
-- **Labels, only where code can't settle it.** When a notice's file name and text don't show its language, school year or kind, Claude Haiku (run headless through my Claude subscription, no paid API) proposes a label. Every prompt and answer is logged, and the site marks AI-labeled files.
+- **Labels, only where code can't settle it.** When a notice's file name and text don't show its language, school year or kind, Claude Haiku (run headless through my Claude subscription, no paid API) proposes a label. In the data I published, every AI label is a language label. Every prompt and answer is logged, and the site marks AI-labeled files.
 - **The request letter.** The letter a parent can send to ask for a copy is written in English and machine-translated into thirteen other languages. Each translated letter says on the page that it was machine-translated and that no person has checked the wording.
 - **The accuracy check.** Two separate Claude Sonnet agents were the blind checkers described above. They are AI, not people, and I say so on the Method page.
 - **Building it.** I used Claude Code as my coding assistant. I understand each part and can explain it.
 
-What code decides (AI never does):
+What code decides:
 - Which schools and districts owe which languages: plain integer math on CDE's files.
 - Every verdict: Found, Not found online or Can't tell, by fixed rules. An AI label can feed into a verdict: when code can't read a file's school year or kind, it uses the AI's answer, and the district page says so next to that file. But AI can never overrule a language the code detected. If the two disagree, the answer is Can't tell.
 - Whether a PDF is tagged, has a title, has its language set, and passes veraPDF's PDF/UA test.
