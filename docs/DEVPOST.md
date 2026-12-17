@@ -16,7 +16,7 @@ Parent Rights. I wondered who checks. I could not find anyone who did it across 
 ## What it does
 Fair Notice works out which schools and districts owe which languages, using the state's own data files. Then it looks for each
 district's annual notice on its website and opens every PDF it finds. For each district and language it gives one of three
-answers: Found, Not found online, or Can't tell. It never says "illegal" or "violates", because posting online is not the only
+answers: Found, Not found online, or Can't tell. It never says a district broke the law, because posting online is not the only
 way a district can send notices, and every page says so.
 
 It also checks whether a screen reader can read each PDF: is it tagged, does it have a title, is the language set, does it pass the
