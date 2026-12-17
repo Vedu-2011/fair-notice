@@ -2,10 +2,10 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-17T13:20:44-08:00",
+ "publishedAt": "2026-12-17T13:29:26-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:43-08:00",
- "checkedTo": "2026-12-17T13:20:32-08:00",
+ "checkedTo": "2026-12-17T13:29:16-08:00",
  "sources": [
   {
    "name": "NCES district list + crawl districts table",
@@ -53,8 +53,8 @@
   "heroPdfsTagged": 284,
   "heroPdfUaTested": 456,
   "heroPdfUaPassed": 1,
-  "heroSkippedRobots": 432,
-  "documentsNotOpenedForRobots": 2141,
+  "heroSkippedRobots": 430,
+  "documentsNotOpenedForRobots": 2136,
   "readabilityEnglishMeasured": 256,
   "readabilityMedianGrade": 15.3,
   "readabilityAbove8thGradePercent": 99.2,
@@ -188,11 +188,11 @@
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroSkippedRobots": {
-   "value": 432,
+   "value": 430,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "documentsNotOpenedForRobots": {
-   "value": 2141,
+   "value": 2136,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "readabilityEnglishMeasured": {
