@@ -146,7 +146,9 @@ def test_a_translations_label_under_the_notice_keeps_the_notice_words():
     assert out["ja2.pdf"] == "Japanese"           # under another document: no notice words borrowed
 
 
-def test_robots_blocked_pages_are_still_not_fetched():
+def test_a_page_the_fetcher_refuses_gives_no_candidates():
+    """The robots.txt check itself lives in fetch.py and is tested against the real Fetcher in test_robots.py; this checks the crawler
+    adds nothing when the fetcher says no (it does not guess the link or follow it some other way)."""
     class Blocked(FakeFetcher):
         async def get(self, url, is_doc=None, **kw):
             self.asked.append(url)
@@ -172,7 +174,7 @@ def test_rescan_finds_the_notice_section_deep_in_a_long_handbook(tmp_path):
     pdf = tmp_path / "hb.pdf"
     d = pymupdf.open()
     for i in range(90):
-        pg = d.new_page(); pg.insert_text((72, 72), "Section on lunch and buses." if i != 75 else "Annual notice under Ed. Code 48980 of parent rights.")
+        pg = d.new_page(); pg.insert_text((72, 72), "Section on lunch and buses." if i not in (60, 70, 75) else "Annual notification of parent rights under Ed. Code 48980.")
     d.save(str(pdf)); d.close()
     url = "https://t.example/hb.pdf"
     row = dict(url=url, kind="handbook", contains_notice=False, local_pdf=str(pdf), pages=90, strong_hits=0)
@@ -190,6 +192,23 @@ def test_rescan_leaves_short_handbooks_and_other_kinds_alone(tmp_path):
         url = f"https://t.example/short{n}.pdf"
         (classify.DOCS / (hashlib.sha1(url.encode()).hexdigest() + ".json")).write_text(json.dumps(dict(url=url, contains_notice=False, local_pdf="/nope.pdf", **row)))
     assert classify.rescan_handbooks() == dict(checked=0, flipped=0)
+
+
+def test_rescan_ignores_one_stray_48980_citation_and_undoes_an_old_loose_flip(tmp_path):
+    import hashlib, pymupdf
+    from fncrawl import classify
+    pdf = tmp_path / "legal.pdf"
+    d = pymupdf.open()
+    for i in range(90):
+        pg = d.new_page(); pg.insert_text((72, 72), "Legal Reference: Ed. Code 48980" if i == 80 else "Section on lunch and buses.")
+    d.save(str(pdf)); d.close()
+    url, url2 = "https://t.example/legal.pdf", "https://t.example/oldflip.pdf"
+    cp = classify.DOCS / (hashlib.sha1(url.encode()).hexdigest() + ".json")
+    cp.write_text(json.dumps(dict(url=url, kind="handbook", contains_notice=False, local_pdf=str(pdf), pages=90)))
+    cp2 = classify.DOCS / (hashlib.sha1(url2.encode()).hexdigest() + ".json")
+    cp2.write_text(json.dumps(dict(url=url2, kind="handbook", contains_notice=True, rescanned=True, strong_hits=2, local_pdf=str(pdf), pages=90)))
+    assert classify.rescan_handbooks()["flipped"] == 0
+    assert json.loads(cp.read_text())["contains_notice"] is False and json.loads(cp2.read_text())["contains_notice"] is False
 
 
 # ---- re-crawl: only open pairs, and merging never drops an old candidate ----
@@ -219,3 +238,31 @@ def test_changed_link_text_sends_the_document_to_be_classified_again():
         (classify.DOCS / (hashlib.sha1(u.encode()).hexdigest() + ".json")).write_text("{}")
     assert regap.invalidate(urls) == 1
     assert (regap.ROOT / "docs_cache_before_gapfix" / (hashlib.sha1(urls[0].encode()).hexdigest() + ".json")).exists()
+
+
+# ---- review fixes (Dec 17): headings lend only the year; a language-only link is only a language ----
+def _ctx(html):
+    tree, _, _ = page_info(html)
+    return {u.rsplit("/", 1)[1]: t for u, t, _, _ in gaps.contextualize(extract_links_ctx(tree, "https://t.example/"))}
+
+
+def test_a_brochure_under_a_notices_heading_gets_the_year_but_not_the_notice_words():
+    out = _ctx('<h2>Annual Notices 2026-27</h2><a href="/f/bullying-brochure.pdf">Bullying Prevention Brochure</a>')
+    assert out["bullying-brochure.pdf"] == "Bullying Prevention Brochure - school year 2026-27 (from the heading above)"
+
+
+def test_a_rights_link_under_a_year_heading_still_takes_the_heading_words():
+    out = _ctx('<h2>2026-27 Annual Notification</h2><a href="/f/r.pdf">Parent Rights (Spanish)</a>')
+    assert "Annual Notification" in out["r.pdf"]
+
+
+def test_a_language_in_a_longer_title_is_not_language_only():
+    out = _ctx('<a href="/f/a.pdf">2026-27 Annual Notification</a> <a href="/f/m.pdf">Medication Form (Spanish)</a>')
+    assert out["m.pdf"] == "Medication Form (Spanish)"
+    assert gaps.is_language_only("Spanish version") and gaps.is_language_only("Español (opens in new window)")
+    assert not gaps.is_language_only("Per Pupil Funding")
+
+
+def test_bold_text_inside_a_link_is_not_a_heading_for_the_links_after_it():
+    out = _ctx('<a href="/f/cal.pdf"><strong>Calendar 2026-27</strong></a><a href="/f/rights-es.pdf">Parent Rights (Spanish)</a>')
+    assert out["rights-es.pdf"] == "Parent Rights (Spanish)"

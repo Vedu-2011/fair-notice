@@ -101,5 +101,8 @@ if __name__ == "__main__":
     rows = []
     for u in urls:
         cp = docs / (hashlib.sha1(u.encode()).hexdigest() + ".json")
-        if cp.exists(): rows.append(json.loads(cp.read_text()))
+        if not cp.exists(): continue
+        row = json.loads(cp.read_text())
+        if row.get("robots_override") or row.get("robots_blocked"): continue   # robots.txt said no: its text is never sent to the AI
+        rows.append(row)
     print(len(label_all(rows)), "labels total")

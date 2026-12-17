@@ -61,6 +61,8 @@ def scan_pdf_text(local, pages: int = SCAN_PAGES) -> str:
     try: return " ".join(d[i].get_text("text") for i in range(min(d.page_count, pages)))[:600000]
     finally: d.close()
 
+RESCAN_MIN_HITS = 3
+
 def rescan_handbooks(only_cds: set | None = None) -> dict:
     """Handbooks read before the cap was raised: look at ALL pages for the 48980 notice. Rows are updated in docs_cache
     (the old answer is kept in contains_notice_before_rescan, so the change can be undone). No network."""
@@ -74,11 +76,14 @@ def rescan_handbooks(only_cds: set | None = None) -> dict:
     for p in DOCS.glob("*.json"):
         if allowed is not None and p.stem not in allowed: continue
         r = json.loads(p.read_text())
+        if r.get("rescanned") and r.get("contains_notice") and (r.get("strong_hits") or 0) < RESCAN_MIN_HITS:   # flipped by the old, looser rule: undo it
+            r["contains_notice"] = False; p.write_text(json.dumps(r)); stats["unflipped"] = stats.get("unflipped", 0) + 1
+            continue
         if r.get("kind") != "handbook" or r.get("contains_notice") or r.get("rescanned") or not r.get("local_pdf") or (r.get("pages") or 0) <= 60: continue
         stats["checked"] += 1
         try: text = scan_pdf_text(r["local_pdf"])
         except Exception: continue
-        strong = len(STRONG_NOTICE.findall(text)); contains = bool(re.search(r"48\s*980", text)) or strong >= 3
+        strong = len(STRONG_NOTICE.findall(text)); contains = strong >= RESCAN_MIN_HITS   # one stray "48980" in a legal-reference line is not a notice section
         r.update(rescanned=True, contains_notice_before_rescan=bool(r.get("contains_notice")), strong_hits=strong, contains_notice=contains)
         if contains: stats["flipped"] += 1
         p.write_text(json.dumps(r))

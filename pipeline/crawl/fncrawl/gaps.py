@@ -6,7 +6,7 @@
 Everything here is a text rule on what the page already says. Nothing is fetched here; robots.txt is handled by the fetcher."""
 from __future__ import annotations
 import re
-from .keywords import NOTICE_RE, is_doc_url, languages_in, link_scores, squash, years_in
+from .keywords import LANG_RE, NOTICE_RE, is_doc_url, languages_in, link_scores, squash, years_in
 
 TRANSLATION_RE = re.compile(r"translat|traducci|other\s+languages|languages?\s+available|available\s+(?:in\s+)?languages|in\s+other\s+languages|more\s+languages", re.I)
 OPENS_RE = re.compile(r"\(?\s*opens?\s+in\s+(?:a\s+)?new\s+(?:window|tab)\s*\)?|\(?\s*pdf\s*\)?", re.I)
@@ -17,10 +17,16 @@ LABEL_NOTICE_RE = re.compile(NOTICE_RE.pattern + r"|notif|packet|annual|parent\s
 def clean(text: str) -> str:
     return re.sub(r"\s+", " ", OPENS_RE.sub(" ", text or "")).strip(" -–—:|()")
 
+FILLER_RE = re.compile(r"\b(?:version|versions|translation|translated|translations|document|file|copy|link|download|language|in|en|de|del|la|el|of|the|and|y)\b|&", re.I)
+
 def is_language_only(text: str) -> bool:
-    """'Spanish', 'Español (opens in new window)', 'Chinese' - short, names a language, says nothing else about what it is."""
+    """'Spanish', 'Español (opens in new window)', 'Chinese' - a language name and nothing else (no other words are left once the
+    language names and filler such as 'version' are taken out), so 'Medication Form (Spanish)' is NOT language-only."""
     t = clean(text)
-    return bool(t) and len(t) <= LANG_ONLY_MAX and bool(languages_in(t)) and not NOTICE_RE.search(squash(t))
+    if not t or len(t) > LANG_ONLY_MAX or not languages_in(t) or NOTICE_RE.search(squash(t)): return False
+    rest = FILLER_RE.sub(" ", t)
+    for rx in LANG_RE.values(): rest = rx.sub(" ", rest)
+    return not re.search(r"[^\W\d_]", rest)
 
 def is_translation_link(text: str) -> bool:
     return bool(TRANSLATION_RE.search(text or "")) and len(text or "") <= 80
@@ -56,15 +62,17 @@ def contextualize(items, h1: str = "", inherited: str = ""):
         if is_doc_url(url): out = with_heading_year(out, url, label, h1)
         yield url, out, text, translation
 
-# link titles that are a policy, a form or a schedule: they borrow the heading's YEAR only, never its notice words
+# a link that itself looks like a notice, rights guide or handbook (and is not a policy or form) may take the heading's words as well as its year
+NOTICEISH_RE = re.compile(r"rights|derechos|notice|notif|aviso|handbook|manual|guide|gu[ií]a|packet", re.I)
 POLICY_FORM_RE = re.compile(r"\b(policy|policies|acceptable\s+use|aup|form|forms|application|calendar|menu|schedule|agreement|permission|opt[- ]?out|contract|compact)\b", re.I)
 
 def with_heading_year(text: str, url: str, label: str, h1: str = "") -> str:
     """No year in the link's own words: borrow the single school year of the heading above it (else the page's h1).
-    A link that looks like a policy or form ("Acceptable Use Policy") gets only the year; any other link also keeps the heading's words."""
+    The heading's words come along only for a notice-like link that is not a policy or form; 'Bullying Prevention Brochure'
+    under 'Annual Notices 2026-27' gets the year and nothing else."""
     if years_in(f"{text} {url}"): return text
     for head in (label, h1):
         if head and one_year(head):
-            if POLICY_FORM_RE.search(text): return f"{text} - school year {years_in(head)[0]} (from the heading above)"[:240]
-            return f"{text} - under \u201c{head}\u201d"[:240]
+            if NOTICEISH_RE.search(text) and not POLICY_FORM_RE.search(text): return f"{text} - under \u201c{head}\u201d"[:240]
+            return f"{text} - school year {years_in(head)[0]} (from the heading above)"[:240]
     return text

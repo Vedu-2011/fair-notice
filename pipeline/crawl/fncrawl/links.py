@@ -40,13 +40,21 @@ LINK_SEL = "a[href], iframe[src], embed[src], object[data], area[href]"
 LABEL_SEL = "h1, h2, h3, h4, h5, strong, b"
 MAX_LABEL = 160
 
+def _inside_link(n) -> bool:
+    """A <b>/<strong> wrapped inside an <a> is that link's own text, not a heading for the links after it."""
+    p = n.parent
+    while p is not None:
+        if p.tag == "a": return True
+        p = p.parent
+    return False
+
 def extract_links_ctx(tree, base_url: str):
     """Like extract_links, but each item is (url, text, label): label = the nearest heading or bold text ABOVE the link in the page
     (a bold label that itself holds a link is a link, not a label). Document order, so 'English / Spanish' links under a label keep it."""
     out, seen, label = [], set(), ""
     for n in tree.css(f"{LINK_SEL}, {LABEL_SEL}"):
         if n.tag in ("h1", "h2", "h3", "h4", "h5", "strong", "b"):
-            if n.css_first("a[href]") is not None: continue
+            if n.css_first("a[href]") is not None or _inside_link(n): continue
             t = re.sub(r"\s+", " ", n.text(separator=" ")).strip()
             if t and len(t) <= MAX_LABEL: label = t
             continue
