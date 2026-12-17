@@ -103,6 +103,12 @@ def test_heading_year_not_added_when_the_link_has_its_own_year_or_the_heading_ha
     assert text == "Rights"
 
 
+def test_policy_or_form_links_borrow_only_the_year_from_the_heading():
+    tree, _, _ = page_info('<h2>2026-2027 Annual Notice to Parents</h2><a href="/f/aup.pdf">Student Acceptable Use Policy SPANISH</a>')
+    (_, text, _, _), = list(gaps.contextualize(extract_links_ctx(tree, "https://t.example/")))
+    assert "2026-27" in text and "Annual Notice" not in text
+
+
 def test_drive_file_link_under_a_year_heading_is_kept_by_the_crawler():
     pages = {"https://t.example/": '<a href="/handbook">Parent Student Handbook</a>',
              "https://t.example/handbook": '<h2>Current Year: 2026-27 Handbook</h2>'

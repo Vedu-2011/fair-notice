@@ -56,9 +56,15 @@ def contextualize(items, h1: str = "", inherited: str = ""):
         if is_doc_url(url): out = with_heading_year(out, url, label, h1)
         yield url, out, text, translation
 
+# link titles that are a policy, a form or a schedule: they borrow the heading's YEAR only, never its notice words
+POLICY_FORM_RE = re.compile(r"\b(policy|policies|acceptable\s+use|aup|form|forms|application|calendar|menu|schedule|agreement|permission|opt[- ]?out|contract|compact)\b", re.I)
+
 def with_heading_year(text: str, url: str, label: str, h1: str = "") -> str:
-    """No year in the link's own words: borrow the single school year of the heading above it (else the page's h1)."""
+    """No year in the link's own words: borrow the single school year of the heading above it (else the page's h1).
+    A link that looks like a policy or form ("Acceptable Use Policy") gets only the year; any other link also keeps the heading's words."""
     if years_in(f"{text} {url}"): return text
     for head in (label, h1):
-        if head and one_year(head): return f"{text} - under \u201c{head}\u201d"[:240]
+        if head and one_year(head):
+            if POLICY_FORM_RE.search(text): return f"{text} - school year {years_in(head)[0]} (from the heading above)"[:240]
+            return f"{text} - under \u201c{head}\u201d"[:240]
     return text
