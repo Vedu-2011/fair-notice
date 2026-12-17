@@ -136,7 +136,7 @@ without seeing my answer. No person checked.** A third AI checker broke the 2 ti
 | Fair Notice said | Pairs | Checkers agreed | Result |
 |---|---|---|---|
 | Found | 30 | 27 of 27 they could settle | right every time they could tell |
-| Not found online | 40 | 28 of 37 they could settle | wrong about 1 time in 4 (9 of 37), mostly files the crawler didn't follow |
+| Not found online | 40 | 28 of 37 they could settle | wrong about 1 time in 4 (9 of 37), mostly handbooks, Google Drive files or translation links the crawler did not follow |
 | Can't tell | 10 | — | a posted notice was there in 5 of 10 |
 
 Read these with care: two AI checkers using one browsing tool can share blind spots; the samples are small; and the check ran
