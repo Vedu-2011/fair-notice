@@ -5,14 +5,14 @@ Use the deployed `next` preview with FN_DATA=live. Zoom the browser so text is r
 |---|---|---|---|---|
 | 1 | 1 Problem | /district/30736500000000 (Irvine Unified) | Start on the top. Slowly scroll to the 2026-27 annual notice card: file name "26.27 ANTP FINAL_08.07.2026.pdf", 80 pages, Not tagged. Pause on it. | D |
 | 2 | 1 Problem | same page, the PDF checks box | Point at "Not tagged" and the PDF/UA failed-rules line. | D |
-| 3 | 2 Demo | / (home) | Show the headline numbers, then click into a district from the search box. | D |
+| 3 | 2 Demo | / (home) | Show the Irvine story at the top, then type in the search box and click a district (Enter also opens the first match). | D |
 | 4 | 2 Demo | /district/30736500000000 | Show the notice list: kinds, language, school year, link to the real PDF. | D |
 | 5 | 2 Demo | same page, Hear it | Open "Hear it" and read one line aloud. | D |
 | 6 | 2 Demo | same page, request box | Open the request letter, show it filled in for this district. (FULL mode: also show a Found / Not found online / Can't tell badge.) | D |
 | 7 | 3 How it works | /method | Scroll the steps: rule, crawler, robots.txt line, AI label line. | D |
 | 8 | 3 How it works | a district page with an AI-labeled notice | Show the "AI suggested this language label" note. | D |
-| 9a | 4 Language results | / (home), then one district page with a "Not found online" badge | Show the language numbers (required pairs, Found / Not found online / Can't tell), then open a district and point at one badge and its reason. | D |
-| 9 | 5 Impact | / (home) | Hold on the four access numbers: districts with a current notice, PDFs checked, tagged, PDF/UA passed. | D |
+| 9a | 4 Language results | / (home), then one district page with a "Not found online" badge | Show the language fact (big number, then the Found / Not found online / Can't tell bars with counts), then open a district and point at one badge and its reason. | D |
+| 9 | 5 Impact | / (home) | Hold on the screen reader fact (`#fact-reader`): PDF/UA passed, PDFs opened, tagged, untitled, all written as sentences. | D |
 | 10 | 6 Accessibility | /district/30736500000000 | Tab through the page with the keyboard only (visible focus ring), no mouse. | D |
 | 11 | 6 Accessibility | / and a district page | Phone-size view (375 px); then browser zoom 200 percent. | M |
 | 12 | 6 Accessibility | terminal or Playwright report | Show the axe test passing with 0 serious / critical. Only if `npm run e2e` passes first. | D |
@@ -42,3 +42,11 @@ Needs a local build with `FN_DATA=live` served on port 3032 (see the top of reco
 | 11z | 11z-zoom-200.webm | 7.3 s | 6 Accessibility: 'and at 200 percent zoom' (720x450 CSS px at 2x = browser zoom 200) |
 
 Shot 11 is 375x812 (phone). Shot 11z is a 720x450 viewport at 2x scale, which is browser zoom 200 percent, saved at 1440x900. Shot 09a and 09 show the numbers as published on Dec 15 after the link-only rule: record again if the data changes.
+
+## Dec 17, 2026 new look (job 450, owed1): what changed for the clips
+Every id and text the recorder uses still works on the live build (checked on port 3030: `#lang-chinese`, `#answer-heading`,
+`#hear-heading`, `#langs-heading`, `#do-heading`, `select`, the 80-page Irvine card, searchbox, `#fact-language`, `#fact-reader`,
+`#accuracy-heading`, "Handbooks, other documents", "Language suggested by an AI helper"). Only the look changed: serif headlines,
+the home page now opens with the Irvine story, numbers are sentences with one big number, status badges have shapes, and the
+district page leads with "What I found". Re-record all clips (03 and 09a look the most different). The scroll distances in
+shots 03 and 09 were set for the old home page; check that the search box and the facts are on screen.

@@ -20,8 +20,8 @@ export const metadata: Metadata = { title: "How it works" };
 
 function Quote({ text, cite, url, note }: { text: string; cite: string; url: string; note?: string }) {
   return (
-    <figure className="space-y-3 rounded-3xl bg-card p-6 shadow-sm">
-      <blockquote cite={url} className="text-lg italic">“{text}”</blockquote>
+    <figure className="max-w-[70ch] space-y-3 border-l-[6px] border-primary py-1 pl-5">
+      <blockquote cite={url} className="font-serif text-xl">“{text}”</blockquote>
       <figcaption>
         <a href={url} className="font-semibold text-primary underline" rel="noopener noreferrer">{cite}</a>
         {note ? <span className="block text-muted-foreground">{note}</span> : null}
@@ -34,14 +34,14 @@ function CommonRules({ rules }: { rules: PdfUaRules }) {
   if (rules.rules.length === 0) return null;
   return (
     <div className="space-y-3">
-      <h3 id="rules-heading" className="pt-2 text-2xl font-bold">The rules files break most often</h3>
+      <h3 id="rules-heading" className="pt-2 text-2xl">The rules files break most often</h3>
       <p>
         Out of {formatNumber(rules.tested)} yearly parent rights PDFs that went through the full test, these are the rules the most files
         break. One file usually breaks several.
       </p>
       <ol className="space-y-3">
         {[...rules.rules].sort((a, b) => a.rank - b.rank).map((r) => (
-          <li key={r.rule} className="space-y-1 rounded-2xl bg-card p-4 shadow-sm">
+          <li key={r.rule} className="space-y-1 rounded-md bg-card p-4">
             <p className="text-lg"><strong>{formatNumber(r.pdfsFailing)} of {formatNumber(rules.tested)} files:</strong> {plainRule(r.rule, r.description)}</p>
             <p className="text-muted-foreground">veraPDF rule {r.rule}: &quot;{r.description}&quot;</p>
           </li>
@@ -59,34 +59,34 @@ function AccuracySection({ acc }: { acc: Accuracy }) {
   const foundSettled = found.yes + found.no;
   const nfSettled = notFound.yes + notFound.no;
   return (
-    <section aria-labelledby="accuracy-heading" className="space-y-4 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-      <h2 id="accuracy-heading" className="text-3xl font-bold">How often is it right?</h2>
-      <p className="max-w-3xl">
+    <section aria-labelledby="accuracy-heading" className="space-y-4 border-t-4 border-foreground pt-6">
+      <h2 id="accuracy-heading" className="text-3xl sm:text-4xl">How often is it right?</h2>
+      <p className="max-w-[65ch]">
         I picked {formatNumber(acc.scored)} district and language pairs at random before checking any of them. Two separate AI agents
         (Claude Sonnet, no person) checked each pair on the district&apos;s website, without seeing my answer. When they
         disagreed, a third one decided.
       </p>
       <ul className="grid gap-4 lg:grid-cols-3">
-        <li className="space-y-1 rounded-2xl bg-muted p-5">
-          <p className="text-2xl font-bold">Found: right {formatNumber(found.yes)} of {formatNumber(foundSettled)}</p>
+        <li className="space-y-1 rounded-md bg-muted p-5">
+          <p className="text-2xl font-semibold">Found: right {formatNumber(found.yes)} of {formatNumber(foundSettled)}</p>
           {found.cantCheck > 0 ? <p>{plural(found.cantCheck, "more pair", "more pairs")} could not be checked.</p> : null}
         </li>
-        <li className="space-y-1 rounded-2xl bg-muted p-5">
-          <p className="text-2xl font-bold">Not found online: right {formatNumber(notFound.no)} of {formatNumber(nfSettled)} ({pct(notFound.no, nfSettled)})</p>
+        <li className="space-y-1 rounded-md bg-muted p-5">
+          <p className="text-2xl font-semibold">Not found online: right {formatNumber(notFound.no)} of {formatNumber(nfSettled)} ({pct(notFound.no, nfSettled)})</p>
           <p>
             In {formatNumber(notFound.yes)}, the checkers found the notice. Most were inside handbooks, on Google Drive, or in translation links my search tool did not follow.
             {notFound.cantCheck > 0 ? ` ${plural(notFound.cantCheck, "more pair", "more pairs")} could not be checked.` : ""}
           </p>
         </li>
-        <li className="space-y-1 rounded-2xl bg-muted p-5">
-          <p className="text-2xl font-bold">Can&apos;t tell: posted in {formatNumber(cantTell.yes)} of {formatNumber(cantTell.pairs)}</p>
+        <li className="space-y-1 rounded-md bg-muted p-5">
+          <p className="text-2xl font-semibold">Can&apos;t tell: posted in {formatNumber(cantTell.yes)} of {formatNumber(cantTell.pairs)}</p>
           <p>
             Not posted in {formatNumber(cantTell.no)}; {formatNumber(cantTell.cantCheck)} could not be checked. So &quot;Can&apos;t
             tell&quot; really means I don&apos;t know.
           </p>
         </li>
       </ul>
-      <p className="max-w-3xl">
+      <p className="max-w-[65ch]">
         This is a small sample, so treat the numbers as rough. &quot;Not found online&quot; is the weakest answer: it can miss a notice
         that is posted. I did not change any answer on this site because of this check.
       </p>
@@ -106,8 +106,8 @@ export default function MethodPage() {
   return (
     <div className="space-y-12">
       <section className="space-y-3">
-        <h1 className="text-4xl font-bold sm:text-5xl">How Fair Notice works</h1>
-        <p className="max-w-3xl text-xl">
+        <h1 className="text-4xl sm:text-6xl">How Fair Notice works</h1>
+        <p className="max-w-[65ch] text-xl">
           Code makes every decision on this site. AI only helps sort files, and code checks its answers. Here is the law, the math,
           how I look for notices, and what the check cannot see.
         </p>
@@ -116,7 +116,7 @@ export default function MethodPage() {
       {accuracy ? <AccuracySection acc={accuracy} /> : null}
 
       <section aria-labelledby="law-heading" className="space-y-4">
-        <h2 id="law-heading" className="text-3xl font-bold">The law</h2>
+        <h2 id="law-heading" className="text-3xl sm:text-4xl">The law</h2>
         <Quote text={EC_48985.a} cite={`${EC_48985.cite}(a)`} url={EC_48985.url}
           note="Text copied December 12, 2026 from california.public.law, which republishes the official text." />
         <Quote text={EC_48985.c} cite={`${EC_48985.cite}(c)`} url={EC_48985.url} />
@@ -130,7 +130,7 @@ export default function MethodPage() {
       </section>
 
       <section aria-labelledby="math-heading" className="space-y-4">
-        <h2 id="math-heading" className="text-3xl font-bold">How the {THRESHOLD_PERCENT}% is worked out</h2>
+        <h2 id="math-heading" className="text-3xl sm:text-4xl">How the {THRESHOLD_PERCENT}% is worked out</h2>
         <ol className="list-decimal space-y-2 pl-6">
           <li>For each school, I take the California Department of Education&apos;s counts of students by home language.</li>
           <li>
@@ -148,13 +148,13 @@ export default function MethodPage() {
             needs that language version.
           </li>
         </ol>
-        <p className="rounded-2xl bg-muted p-4 font-mono text-base">
+        <p className="rounded-md bg-muted p-4 font-mono text-base">
           (English learners + fluent English proficient) ÷ enrollment × 100 ≥ {THRESHOLD_PERCENT}
         </p>
         {manifest.languageDataYear ? (
           <p>The counts come from the {manifest.languageDataYear} school year. The law uses the year before the notice goes out.</p>
         ) : (
-          <p className="rounded-2xl bg-muted p-4">
+          <p className="rounded-md bg-muted p-4">
             The state&apos;s language counts are not loaded into this version yet. Until they are, the site shows the screen reader
             checks only and does not say which translations a district owes.
           </p>
@@ -162,9 +162,9 @@ export default function MethodPage() {
       </section>
 
       <section aria-labelledby="find-heading" className="space-y-4">
-        <h2 id="find-heading" className="text-3xl font-bold">How notices are found</h2>
+        <h2 id="find-heading" className="text-3xl sm:text-4xl">How notices are found</h2>
         {manifest.madeUp ? (
-          <p className="rounded-2xl bg-sample-bg p-4 font-semibold text-sample-fg">
+          <p className="rounded-md bg-sample-bg p-4 font-semibold text-sample-fg">
             The crawler is still being built. Right now the site shows made-up sample data.
           </p>
         ) : null}
@@ -183,10 +183,10 @@ export default function MethodPage() {
             is weaker, and the reason on each district page says which kind it is.
           </li>
         </ol>
-        <h3 id="counts-heading" className="pt-2 text-2xl font-bold">How the numbers fit together</h3>
+        <h3 id="counts-heading" className="pt-2 text-2xl">How the numbers fit together</h3>
         <p>The home page and this page count different things, so the numbers differ. Both are right.</p>
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="space-y-3 rounded-3xl bg-card p-6 shadow-sm">
+          <div className="space-y-3 rounded-lg bg-card p-6">
             <h4 className="text-xl font-bold">Every file I found</h4>
             <ul className="space-y-2">
               <li><strong>{formatNumber(c.districts)}</strong> districts in this data set</li>
@@ -197,7 +197,7 @@ export default function MethodPage() {
               <li><strong>{formatNumber(otherDocuments)}</strong> more were web pages, or PDFs that could not be opened</li>
             </ul>
           </div>
-          <div className="space-y-3 rounded-3xl bg-card p-6 shadow-sm">
+          <div className="space-y-3 rounded-lg bg-card p-6">
             <h4 className="text-xl font-bold">Only the yearly parent rights notice (the home page)</h4>
             <ul className="space-y-2">
               <li><strong>{formatNumber(a.pdfsChecked)}</strong> yearly notice PDFs opened and checked, from any year</li>
@@ -208,7 +208,7 @@ export default function MethodPage() {
             </ul>
           </div>
         </div>
-        <h3 className="pt-2 text-2xl font-bold">Robots rule</h3>
+        <h3 className="pt-2 text-2xl">Robots rule</h3>
         <p>
           Some websites have a robots.txt file that asks automated programs not to download certain files. I follow it. A file it
           covers is still listed, with the link text and the page it was on, but it is marked &quot;Not checked: the site asked robots
@@ -218,7 +218,7 @@ export default function MethodPage() {
       </section>
 
       <section aria-labelledby="ai-heading" className="space-y-4">
-        <h2 id="ai-heading" className="text-3xl font-bold">Where AI helps, and where code decides</h2>
+        <h2 id="ai-heading" className="text-3xl sm:text-4xl">Where AI helps, and where code decides</h2>
         <p>
           Verdicts are worked out by code, but AI labels can feed into them. When code cannot tell what a file is from its name, link
           text and first page, a small AI model suggests a label. The suggestion is logged with the file. For language, code checks the
@@ -254,7 +254,7 @@ export default function MethodPage() {
       </section>
 
       <section aria-labelledby="pdf-heading" className="space-y-4">
-        <h2 id="pdf-heading" className="text-3xl font-bold">The screen reader check</h2>
+        <h2 id="pdf-heading" className="text-3xl sm:text-4xl">The screen reader check</h2>
         <p>For every notice that is a PDF, I check four things:</p>
         <ul className="list-disc space-y-2 pl-6">
           <li>It has real text, not just pictures of pages.</li>
@@ -271,7 +271,7 @@ export default function MethodPage() {
       </section>
 
       <section aria-labelledby="reading-heading" className="space-y-4">
-        <h2 id="reading-heading" className="text-3xl font-bold">How hard the words are to read</h2>
+        <h2 id="reading-heading" className="text-3xl sm:text-4xl">How hard the words are to read</h2>
         <p>
           For each PDF I opened, I count its pages and words from the file&apos;s own text. For English files I also work out a US school
           grade with the Flesch-Kincaid formula, which looks at sentence length and syllables per word. Grade 13 and up is college-level
@@ -284,8 +284,20 @@ export default function MethodPage() {
         </p>
       </section>
 
+      <section aria-labelledby="design-heading" className="space-y-4">
+        <h2 id="design-heading" className="text-3xl sm:text-4xl">How this site is built to be read</h2>
+        <ul className="max-w-[65ch] list-disc space-y-2 pl-6">
+          <li>
+            The body text is Atkinson Hyperlegible Next, a free font from the Braille Institute made for readers with low vision. Letters
+            that often look alike, like capital I, small l and the number 1, are drawn differently on purpose. Headlines use Source Serif 4.
+          </li>
+          <li>Every status is written out in words. Its color and its small shape (a check, a square with an x, a dashed circle with a question mark) only repeat the word, so nothing depends on seeing color.</li>
+          <li>Every page has real headings for screen readers. Automated tests check the main pages at phone size (375 pixels wide) and desktop size: axe finds no serious or critical problems, nothing scrolls sideways at 200% zoom, and a keyboard alone can search and open a district.</li>
+        </ul>
+      </section>
+
       <section aria-labelledby="limits-heading" className="space-y-4">
-        <h2 id="limits-heading" className="text-3xl font-bold">What this check cannot see</h2>
+        <h2 id="limits-heading" className="text-3xl sm:text-4xl">What this check cannot see</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>{NOT_THE_WHOLE_STORY} Districts also mail notices, hand them out, or send them through apps. Fair Notice only sees websites.</li>
           <li>&quot;Not found online&quot; means I did not find it on the pages I checked. It does not mean the district broke the law.</li>

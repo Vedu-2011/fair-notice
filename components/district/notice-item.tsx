@@ -11,7 +11,7 @@ export function NoticeItem({ notice }: { notice: Notice }) {
   const note = aiNote(notice);
   const reading = readingLine(notice);
   return (
-    <li className="space-y-2 rounded-2xl bg-muted p-4">
+    <li className="space-y-2 rounded-md bg-muted p-4">
       <p>
         <a href={notice.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(notice)}</a>
       </p>

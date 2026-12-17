@@ -102,6 +102,11 @@ def load_notices(source_dir):
     return rows, str(Path(source_dir) / "notices.jsonl"), nulled
 
 
+def safe_url(url):
+    """Percent-encode raw whitespace in a file link (55 crawled links held spaces). Everything else is left as found."""
+    return re.sub(r"\s", lambda m: "%%%02X" % ord(m.group()), url)
+
+
 def clean_notice(row):
     extra = row.get("_extra", {})
     pdf = row.get("pdf") if row["format"] == "pdf" else None
@@ -116,7 +121,7 @@ def clean_notice(row):
         "id": row["id"], "districtCds": row["districtCds"], "kind": row["kind"],
         "languageClaimed": row.get("languageClaimed") or None,
         "languageDetected": row.get("languageDetected") or None,
-        "schoolYear": row.get("schoolYear") or None, "url": row["url"], "format": row["format"],
+        "schoolYear": row.get("schoolYear") or None, "url": safe_url(row["url"]), "format": row["format"],
         "foundVia": row["foundVia"], "checkedAt": row["checkedAt"], "pdf": pdf,
         **({"checkSkipped": "robots"} if row.get("_skipped") else {}),
         **({"readability": row["readability"]} if row.get("readability") and not row.get("_skipped") and pdf else {}),
