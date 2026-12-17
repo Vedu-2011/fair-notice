@@ -30,14 +30,21 @@ Scripts (re-runnable, in `tests/bughunt/`): `crawl.mjs` (every route), `district
 | # | Where | Bug | Status |
 |---|---|---|---|
 | D1 | data / publish | 55 notice URLs and 4 evidence URLs held raw spaces (`.../Williams UCP Complaint Form_Chinese.pdf`); 21 district pages printed `href` with spaces | **FIXED** (0b13cde): `safe_url()` in `pipeline/publish/publish.py` percent-encodes whitespace; `public-data/live` notices + findings patched with the same function (ids and verdicts unchanged); tests `tests/pipeline/publish/test_safe_urls.py` + `tests/schema/bughunt-data.test.ts` |
-| 1 | UI search (`components/site/district-search.tsx`) | "mt diablo", "aromas san juan" (no period / no dash) and "los  angeles" (two spaces) show "No matches" though Mt. Diablo Unified etc. exist. 4 district and 559 school names have a period; 60 district names have a hyphen | on BOARD for owed1 |
-| 2 | UI `/district/<unknown>` | First request returns HTTP 200 with the not-found page (noindex); the second returns 404. Visible text is right | on BOARD for owed1 |
-| 3 | server log | 5,000-digit district code: HTTP 200, log line `ENAMETOOLONG` (same cause as 2) | on BOARD for owed1 |
-| 4 | UI home | 1.68 MB HTML because every district and school is inlined for search (152 KB gzipped, 62 ms) | on BOARD for owed1 |
+| 1 | UI search | "mt diablo", "aromas san juan" (no period / no dash) and "los  angeles" (two spaces) show "No matches" though Mt. Diablo Unified etc. exist. 4 district and 559 school names have a period; 60 district names have a hyphen | **FIXED by owed1 in e9340fc** (re-tested on the merged build: "los  angeles" and punctuation now match) |
+| 2 | UI `/district/<unknown>` | First request returns HTTP 200 with the not-found page (noindex); the second returns 404. Visible text is right | still open on merged build; on BOARD for owed1 |
+| 3 | server log | 5,000-digit district code: HTTP 200, log line `ENAMETOOLONG` (same cause as 2) | still open on merged build |
+| 4 | UI home | 1.68 MB HTML because every district and school is inlined for search (152 KB gzipped, 62 ms). **On the merged redesign `/languages` grew to 1.74 MB** (was 987 KB) | open; on BOARD for owed1 |
 | 5 | info | `/robots.txt`, `/sitemap.xml` are 404 | not a bug for the demo |
-| 6 | info | Enter in the search box does nothing (results show as you type) | on BOARD for owed1 |
-| 7 | UI reading level | 11 notices print "reads at college level (about grade 25–72)"; grade 72, 46, 40 come from text with no sentence breaks (grade 72 = Romoland handbook). 94 notices say "about grade 20" | on BOARD for owed1 (fix: no number above ~20) |
-| 8 | UI title | 10 district names exist in two counties (Pioneer Union Elementary: Butte + Kings, …) so their `<title>` is identical | on BOARD for owed1 |
+| 6 | info | Enter in the search box does nothing (results show as you type) | **FIXED by owed1** ("Enter opens the first one"; re-tested) |
+| 7 | UI reading level | 11 notices print "reads at college level (about grade 25–72)"; grade 72, 46, 40 come from text with no sentence breaks (grade 72 = Romoland handbook). 94 notices say "about grade 20" | still open on merged build; on BOARD for owed1 (fix: no number above ~20) |
+| 8 | UI title | 10 district names exist in two counties (Pioneer Union Elementary: Butte + Kings, …) so their `<title>` is identical | still open; on BOARD for owed1 |
+
+## Re-run on the merged build (lane-c + next daf7052, the redesign)
+Same sweep again after merging origin/next: 994 routes, 0 five-hundreds, slowest page 156 ms, 0 bad strings, 966 of 966 district pages match
+the published rows, 133 browser loads with 0 console/page errors and no sideways scroll, axe 88 loads 0 violations, vitest 121 + pytest 43 pass.
+The home page lead story (Irvine Unified: 20 schools Chinese, 1 school Spanish, yearly notice only in English, 80 pages, no tags) was
+checked against the numbers (Chinese 20, Spanish 1, English 2026-27 PDF, 80 pages, untagged) and against the live district page on Dec 17:
+iusd.org's Annual Notification page links one English PDF only. That page also has a Google Translate drop-down, which is not a translated notice.
 
 ## Not bugs, but good to know (for the planner / the demo)
 - **Tiny schools set the rule off.** 83 required school rows are at schools with 10 or fewer students, and 135 have 5 or fewer
