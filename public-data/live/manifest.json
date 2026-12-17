@@ -2,10 +2,10 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-17T13:29:26-08:00",
+ "publishedAt": "2026-12-17T13:45:08-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:43-08:00",
- "checkedTo": "2026-12-17T13:29:16-08:00",
+ "checkedTo": "2026-12-17T13:43:56-08:00",
  "sources": [
   {
    "name": "NCES district list + crawl districts table",
@@ -37,24 +37,24 @@
  "languageData": "full",
  "ai": {
   "model": "claude-haiku (headless, subscription)",
-  "labeled": 708,
+  "labeled": 707,
   "note": "language labels only"
  },
  "summary": {
   "districtsCrawled": 966,
-  "districtsWithCurrentNotice": 245,
-  "pdfsChecked": 2014,
-  "pdfsTagged": 1419,
+  "districtsWithCurrentNotice": 244,
+  "pdfsChecked": 2013,
+  "pdfsTagged": 1420,
   "pdfsTaggedPercent": 70.5,
-  "pdfUaPass": 6,
-  "pdfUaChecked": 1953,
+  "pdfUaPass": 7,
+  "pdfUaChecked": 1952,
   "pdfChecksDroppedForRobots": 0,
-  "heroPdfsChecked": 456,
+  "heroPdfsChecked": 455,
   "heroPdfsTagged": 284,
-  "heroPdfUaTested": 456,
+  "heroPdfUaTested": 455,
   "heroPdfUaPassed": 1,
-  "heroSkippedRobots": 430,
-  "documentsNotOpenedForRobots": 2136,
+  "heroSkippedRobots": 409,
+  "documentsNotOpenedForRobots": 2052,
   "readabilityEnglishMeasured": 256,
   "readabilityMedianGrade": 15.3,
   "readabilityAbove8thGradePercent": 99.2,
@@ -72,11 +72,11 @@
   "spotlightPages": 80,
   "spotlightFailedRules": 15,
   "pairsRequired": 803,
-  "found": 199,
-  "foundOpened": 114,
-  "foundLinkOnly": 85,
-  "notFoundOnline": 74,
-  "cantTell": 530,
+  "found": 195,
+  "foundOpened": 113,
+  "foundLinkOnly": 82,
+  "notFoundOnline": 75,
+  "cantTell": 533,
   "byLanguage.Arabic.Can't tell": 1,
   "byLanguage.Arabic.Found": 2,
   "byLanguage.Arabic.Not found online": 1,
@@ -113,9 +113,9 @@
   "byLanguage.Russian.Found": 2,
   "byLanguage.Russian.Not found online": 1,
   "byLanguage.Somali.Can't tell": 2,
-  "byLanguage.Spanish.Can't tell": 453,
-  "byLanguage.Spanish.Found": 171,
-  "byLanguage.Spanish.Not found online": 53,
+  "byLanguage.Spanish.Can't tell": 456,
+  "byLanguage.Spanish.Found": 167,
+  "byLanguage.Spanish.Not found online": 54,
   "byLanguage.Telugu.Can't tell": 2,
   "byLanguage.Telugu.Not found online": 1,
   "byLanguage.Turkish.Can't tell": 1,
@@ -123,15 +123,15 @@
   "byLanguage.Vietnamese.Can't tell": 9,
   "byLanguage.Vietnamese.Found": 7,
   "foundRateNonSpanishPercent": 22.2,
-  "foundRateSpanishPercent": 25.3,
+  "foundRateSpanishPercent": 24.7,
   "schoolLanguageRowsWithSuppressedCounts": 0,
   "districtsOwingALanguage": 692,
   "schoolLanguagePairs": 6511,
   "schoolsAt15Percent": 6346,
   "spotlightChineseSchools": 20,
-  "studentsInFoundPairs": 497593,
-  "studentsInNotFoundPairs": 68595,
-  "studentsInCantTellPairs": 914677,
+  "studentsInFoundPairs": 491665,
+  "studentsInNotFoundPairs": 69128,
+  "studentsInCantTellPairs": 920072,
   "studentsInRequiredPairs": 1480865,
   "schoolPairsStatewide": 6535,
   "districtsStatewide": 713,
@@ -144,15 +144,15 @@
    "source": "districts.csv (2026-12-17)"
   },
   "districtsWithCurrentNotice": {
-   "value": 245,
+   "value": 244,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfsChecked": {
-   "value": 2014,
+   "value": 2013,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfsTagged": {
-   "value": 1419,
+   "value": 1420,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfsTaggedPercent": {
@@ -160,11 +160,11 @@
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfUaPass": {
-   "value": 6,
+   "value": 7,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfUaChecked": {
-   "value": 1953,
+   "value": 1952,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfChecksDroppedForRobots": {
@@ -172,7 +172,7 @@
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroPdfsChecked": {
-   "value": 456,
+   "value": 455,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroPdfsTagged": {
@@ -180,7 +180,7 @@
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroPdfUaTested": {
-   "value": 456,
+   "value": 455,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroPdfUaPassed": {
@@ -188,11 +188,11 @@
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroSkippedRobots": {
-   "value": 430,
+   "value": 409,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "documentsNotOpenedForRobots": {
-   "value": 2136,
+   "value": 2052,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "readabilityEnglishMeasured": {
@@ -264,23 +264,23 @@
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "found": {
-   "value": 199,
+   "value": 195,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "foundOpened": {
-   "value": 114,
+   "value": 113,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "foundLinkOnly": {
-   "value": 85,
+   "value": 82,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "notFoundOnline": {
-   "value": 74,
+   "value": 75,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "cantTell": {
-   "value": 530,
+   "value": 533,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "byLanguage": {
@@ -360,9 +360,9 @@
      "Can't tell": 2
     },
     "Spanish": {
-     "Can't tell": 453,
-     "Found": 171,
-     "Not found online": 53
+     "Can't tell": 456,
+     "Found": 167,
+     "Not found online": 54
     },
     "Telugu": {
      "Can't tell": 2,
@@ -386,7 +386,7 @@
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "foundRateSpanishPercent": {
-   "value": 25.3,
+   "value": 24.7,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "schoolLanguageRowsWithSuppressedCounts": {
@@ -410,15 +410,15 @@
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInFoundPairs": {
-   "value": 497593,
+   "value": 491665,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInNotFoundPairs": {
-   "value": 68595,
+   "value": 69128,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInCantTellPairs": {
-   "value": 914677,
+   "value": 920072,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInRequiredPairs": {

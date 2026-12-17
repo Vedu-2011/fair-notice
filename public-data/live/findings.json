@@ -3055,21 +3055,9 @@
   "evidence": [
    {
     "kind": "notice",
-    "noticeId": "20738cf00df947ee",
-    "url": "https://www.pusd.us/fs/resource-manager/view/c3627267-325e-4d4d-a9b0-b6780b3c49ce",
-    "text": "Link on the district's page: \"Spanish - under “2026-27 Annual Parent Notification Forms”\" (school year 2026-27; file not opened)"
-   },
-   {
-    "kind": "notice",
     "noticeId": "48813b63c4eaf49e",
     "url": "https://www.pusd.us/fs/resource-manager/view/9b28ef1e-aba1-4f87-a17c-9c1c489f486a",
     "text": "Link on the district's page: \"2026-27 Parent Student/Handbook (Spanish)\" (school year 2026-27; file not opened)"
-   },
-   {
-    "kind": "notice",
-    "noticeId": "50a4da32ca5c86bf",
-    "url": "https://www.pusd.us/fs/resource-manager/view/b8bba29a-1e32-4e32-b758-2d3eb3f8b078",
-    "text": "Link on the district's page: \"Spanish - under “2026-27 Annual Parent Notification Forms”\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -5137,15 +5125,12 @@
  {
   "districtCds": "31669440000000",
   "language": "Spanish",
-  "verdict": "Found",
-  "evidenceBasis": "link-only",
-  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+  "verdict": "Can't tell",
+  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "54bf58118a6221cd",
-    "url": "https://www.ttusd.org/fs/resource-manager/view/fd562b45-4b38-4fd0-aef5-39cc28790405",
-    "text": "Link on the district's page: \"Spanish - under “2026-2027 Student/Parent Handbooks”\" (school year 2026-27; file not opened)"
+    "kind": "note",
+    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
    }
   ]
  },
@@ -6475,27 +6460,12 @@
  {
   "districtCds": "37681060000000",
   "language": "Spanish",
-  "verdict": "Found",
-  "evidenceBasis": "link-only",
-  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+  "verdict": "Can't tell",
+  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "0bddc641d803ab3d",
-    "url": "https://4.files.edl.io/72ed/03/02/26/232756-41e38c6a-4a95-45d7-a023-1e5800c8d18e.pdf",
-    "text": "Link on the district's page: \"Escondido High School - Spanish - under “2025-26 School Year Handbooks”\" (school year 2025-26; file not opened)"
-   },
-   {
-    "kind": "notice",
-    "noticeId": "3f1a8cf2374aeb64",
-    "url": "https://4.files.edl.io/4b1d/03/02/26/232755-602345ab-00f1-4a5d-b76a-0abfe6798446.pdf",
-    "text": "Link on the district's page: \"2025-26 School Year Handbooks (Del Lago Academy - Spanish)\" (school year 2025-26; file not opened)"
-   },
-   {
-    "kind": "notice",
-    "noticeId": "5847e230b3cf74a5",
-    "url": "https://4.files.edl.io/3a6f/03/02/26/232756-8608925d-3178-46f1-b4d5-266dc2f3e548.pdf",
-    "text": "Link on the district's page: \"San Pasqual High School - Spanish - under “2025-26 School Year Handbooks”\" (school year 2025-26; file not opened)"
+    "kind": "note",
+    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
    }
   ]
  },
@@ -7137,15 +7107,12 @@
  {
   "districtCds": "39685770000000",
   "language": "Spanish",
-  "verdict": "Found",
-  "evidenceBasis": "link-only",
-  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+  "verdict": "Can't tell",
+  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "e04097a299382e94",
-    "url": "https://files.smartsites.parentsquare.com/5608/2026-2027_antp_spanish.pdf",
-    "text": "Link on the district's page: \"Annual Notification to Parents (ANTP 2026-2027 Spanish)\" (school year 2026-27; file not opened)"
+    "kind": "note",
+    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
    }
   ]
  },
@@ -7322,15 +7289,12 @@
  {
   "districtCds": "40104050000000",
   "language": "Spanish",
-  "verdict": "Found",
-  "evidenceBasis": "opened",
-  "reason": "A Spanish copy of the annual parent rights notice is posted.",
+  "verdict": "Can't tell",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "ecdaade7338587f8",
-    "url": "https://www.slocoe.org/wp-content/uploads/2026/08/2026-27-ANTP-Espanol.pdf",
-    "text": "Spanish notice, school year 2026-27"
+    "kind": "note",
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -9384,12 +9348,13 @@
  {
   "districtCds": "50712900000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Not found online",
+  "reason": "A current English notice was found on the district site, but none in Spanish.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "page-checked",
+    "url": "https://www.sylvan.k12.ca.us",
+    "text": "District website checked by the crawler."
    }
   ]
  },

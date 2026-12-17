@@ -179,3 +179,8 @@ On the same 80 sampled pairs (checkers' saved answers, rows are the new verdict)
   of the four gaps; they are language-detection and title-recognition limits, left as they are.
 - "Not found online" still means my crawler did not find it, never that the district has none, and nothing here says a district
   broke a rule.
+
+### Update after a code review (Dec 17, later the same day)
+A reviewer found that the crawler lent a heading's notice words to unrelated links (for example a brochure under "Annual Notices 2026-27"). I narrowed this: a heading now lends only its school year, except to links that already look like a notice, rights guide or handbook. A language-only link must be only a language name. Bold text inside a link no longer counts as a heading. A lone "48980" in a long handbook no longer counts as a notice section. I then re-crawled the same districts and republished.
+- Statewide (803 pairs): Found 195, Not found online 75, Can't tell 533 (the table above said 199 / 74 / 530). 82 of the 195 Found rest on a link only, because the file was never opened. I read the evidence text of all 37 Found pairs that are new since Dec 15; each one names the notice (or handbook), the school year and the language.
+- Same 80-pair sample, checkers' saved answers, still not a fresh blind test: no change. Found 32 of 32 settled are right; wrong "Not found online" is still 5 of 33 settled.

@@ -60,14 +60,14 @@
  ],
  "statewide": {
   "before": {
-   "Not found online": 82,
-   "Can't tell": 563,
-   "Found": 158
-  },
-  "after": {
    "Not found online": 74,
    "Can't tell": 530,
    "Found": 199
+  },
+  "after": {
+   "Not found online": 75,
+   "Can't tell": 533,
+   "Found": 195
   },
   "pairsBefore": 803,
   "pairsAfter": 803
