@@ -66,8 +66,8 @@ flowchart LR
 - **Classify** (code): kind of document, school year (only 2025-26 or 2026-27 count as current) and language (Lingua language
   detector plus the writing system).
 - **AI labels**: Claude Haiku, run headless through `claude -p` (no paid API), is asked only about documents the code can't
-  settle. It can fill in a missing year or say a document is a notice, but it can never overrule a language the code detected:
-  if they disagree, the answer is Can't tell. Every prompt and answer is logged. Files robots.txt blocked are never sent to it.
+  settle. It can fill in a missing school year or say what kind of document it is (and the district page says so next to that
+  file), but it can never overrule a language the code detected: if they disagree, the answer is Can't tell. Every prompt and answer is logged. Files robots.txt blocked are never sent to it.
 - **PDF checks**: tagged (marked as tagged **and** has a structure tree), real text, title set, language set, page count, then
   veraPDF's PDF/UA-1 test. Reading level (Flesch-Kincaid) is measured on English notices.
 - **Publish** (`pipeline/publish/publish.py`): joins the two sides and gives each required district-and-language pair exactly one
