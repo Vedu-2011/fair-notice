@@ -146,3 +146,30 @@ def test_found_via_is_district_page_unless_the_file_is_in_the_sitemap_itself():
     assert normalize_found_via("sitemap", "https://d.example/parents") == "district-page"
     assert normalize_found_via("sitemap", "https://d.example/sitemap.xml") == "sitemap"
     assert normalize_found_via("district-page", "https://d.example/parents") == "district-page"
+
+
+# ---- long handbooks: the 48980 notice section can sit past page 60 ----
+def test_rescan_finds_the_notice_section_deep_in_a_long_handbook(tmp_path):
+    import hashlib, pymupdf
+    from fncrawl import classify
+    pdf = tmp_path / "hb.pdf"
+    d = pymupdf.open()
+    for i in range(90):
+        pg = d.new_page(); pg.insert_text((72, 72), "Section on lunch and buses." if i != 75 else "Annual notice under Ed. Code 48980 of parent rights.")
+    d.save(str(pdf)); d.close()
+    url = "https://t.example/hb.pdf"
+    row = dict(url=url, kind="handbook", contains_notice=False, local_pdf=str(pdf), pages=90, strong_hits=0)
+    cp = classify.DOCS / (hashlib.sha1(url.encode()).hexdigest() + ".json"); cp.write_text(json.dumps(row))
+    assert classify.rescan_handbooks() == dict(checked=1, flipped=1)
+    got = json.loads(cp.read_text())
+    assert got["contains_notice"] is True and got["rescanned"] is True and got["contains_notice_before_rescan"] is False
+    assert classify.rescan_handbooks() == dict(checked=0, flipped=0)      # a second run leaves it alone
+
+
+def test_rescan_leaves_short_handbooks_and_other_kinds_alone(tmp_path):
+    import hashlib
+    from fncrawl import classify
+    for n, row in enumerate([dict(kind="handbook", pages=40), dict(kind="other", pages=200)]):
+        url = f"https://t.example/short{n}.pdf"
+        (classify.DOCS / (hashlib.sha1(url.encode()).hexdigest() + ".json")).write_text(json.dumps(dict(url=url, contains_notice=False, local_pdf="/nope.pdf", **row)))
+    assert classify.rescan_handbooks() == dict(checked=0, flipped=0)
