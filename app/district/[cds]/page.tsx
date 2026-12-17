@@ -45,14 +45,23 @@ function whyMap(required: RequiredLanguage[], districtNotices: Notice[]): WhyMap
   );
 }
 
+/** The side bar repeats the verdict's color; the badge next to the heading says it in words. */
+function barColor(r: RequiredLanguage): string {
+  const v = r.finding?.verdict;
+  if (v === "Found") return "border-found";
+  if (v === "Not found online") return "border-ink";
+  if (v === "Can't tell") return "border-unknown";
+  return "border-muted-foreground";
+}
+
 function LanguageCard({ r, why }: { r: RequiredLanguage; why: string | undefined }) {
   const top = r.schools[0];
   const reason = r.finding ? tidyReason(r.finding.reason) : null;
   const checked = r.finding?.evidence.filter((e) => e.kind !== "notice" && e.text !== r.finding?.reason) ?? [];
   return (
-    <li id={`lang-${slug(r.language)}`} className="space-y-4 rounded-3xl bg-card p-6 shadow-sm">
+    <li id={`lang-${slug(r.language)}`} className={`space-y-4 rounded-r-lg border-l-[6px] bg-card p-6 ${barColor(r)}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-2xl font-bold">{r.language}</h3>
+        <h3 className="text-3xl">{r.language}</h3>
         <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="text-lg" />
       </div>
       <p>
@@ -61,14 +70,14 @@ function LanguageCard({ r, why }: { r: RequiredLanguage; why: string | undefined
         {r.spoken.some((x) => x !== r.language) ? ` The state counts it as ${r.spoken.join(" and ")}; the notice is written in ${r.language}.` : ""}
       </p>
       {why ? (
-        <div className="space-y-2 rounded-2xl bg-muted p-4">
+        <div className="space-y-2 rounded-md bg-muted p-4">
           <p className="text-lg"><strong>Why I can&apos;t tell:</strong> {why}</p>
           <p><strong>What you can do:</strong> {cantTellNext(r.language)}{" "}<a href="#do-heading" className="text-primary underline">Go to the request</a></p>
         </div>
       ) : reason ? (
         <>
           <p className="text-lg">{reason}</p>
-          {isLinkOnly(r) ? <p className="rounded-2xl bg-muted p-4"><strong>Found (link only):</strong> {LINK_ONLY_NOTE}</p> : null}
+          {isLinkOnly(r) ? <p className="rounded-md bg-muted p-4"><strong>Found (link only):</strong> {LINK_ONLY_NOTE}</p> : null}
         </>
       ) : (
         <p>This language has not been checked yet.</p>
@@ -86,7 +95,7 @@ function LanguageCard({ r, why }: { r: RequiredLanguage; why: string | undefined
           </ul>
         </div>
       ) : null}
-      <details className="rounded-2xl bg-muted p-4">
+      <details className="rounded-md bg-muted p-4">
         <summary className="cursor-pointer font-semibold">Schools at {THRESHOLD_PERCENT}% or more for {r.language}</summary>
         <ul className="mt-3 space-y-1">
           {r.schools.map(({ school, need }) => (
@@ -119,7 +128,7 @@ function LanguageCardsSmall({ required, why }: { required: RequiredLanguage[]; w
       {required.map((r) => {
         const n = bestEvidence(r);
         return (
-          <li key={r.language} className="space-y-2 rounded-2xl bg-muted p-4">
+          <li key={r.language} className="space-y-2 rounded-md bg-muted p-4">
             <p className="flex flex-wrap items-center justify-between gap-2 text-lg">
               <a href={`#lang-${slug(r.language)}`} className="font-semibold text-primary underline">{r.language}</a>
               <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} />
@@ -146,12 +155,12 @@ function LanguageTable({ required, year, why }: { required: RequiredLanguage[]; 
   const th = "px-4 py-3 text-left align-top";
   return (
     <div className="space-y-3">
-      <h3 id="must-use-heading" className="text-2xl font-bold">Languages this district must use</h3>
+      <h3 id="must-use-heading" className="text-2xl">Languages this district must use</h3>
       <p>
         Each language has at least one school where {THRESHOLD_PERCENT}% or more of students speak it{year ? ` (state counts for ${year})` : ""}.
       </p>
       <LanguageCardsSmall required={required} why={why} />
-      <div role="region" aria-labelledby="must-use-heading" tabIndex={0} className="hidden overflow-x-auto rounded-2xl bg-muted focus-visible:outline-3 sm:block">
+      <div role="region" aria-labelledby="must-use-heading" tabIndex={0} className="hidden overflow-x-auto rounded-md bg-muted focus-visible:outline-3 sm:block">
         <table className="w-full min-w-[44rem] text-lg">
           <thead>
             <tr>
@@ -198,12 +207,13 @@ function AnswerBox({ notices, required, pending, year, why }: { notices: Notice[
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
   const found = required.filter((r) => r.finding?.verdict === "Found").length;
   return (
-    <section aria-labelledby="answer-heading" className="space-y-4 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-      <h2 id="answer-heading" className="text-3xl font-bold">What I found</h2>
+    <section aria-labelledby="answer-heading" className="space-y-6 border-t-4 border-foreground pt-6">
+      <h2 id="answer-heading" className="text-3xl sm:text-4xl">What I found</h2>
       {!pending && required.length > 0 ? (
         <>
-          <p className="text-2xl font-semibold">
-            {formatNumber(found)} of {plural(required.length, "required language", "required languages")}: notice found online.
+          <p className="max-w-[38ch] font-serif text-2xl font-semibold leading-snug sm:text-3xl">
+            <span className={`mr-2 inline-block text-6xl font-bold leading-none ${found === 0 ? "text-ink" : "text-primary"}`}>{formatNumber(found)}</span>{" "}
+            of {plural(required.length, "required language", "required languages")}: notice found online.
           </p>
           <LanguageTable required={required} year={year} why={why} />
         </>
@@ -221,7 +231,7 @@ function AnswerBox({ notices, required, pending, year, why }: { notices: Notice[
           </p>
           <ul className="space-y-3">
             {rows.map((r) => (
-              <li key={r.language} className="space-y-1 rounded-2xl bg-muted p-4">
+              <li key={r.language} className="space-y-1 rounded-md bg-muted p-4">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-lg">
                   <a href={r.notice.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(r.notice)}</a>
                   <AccessBadge status={r.status} />
@@ -263,10 +273,10 @@ function FileList({ notices, heading, headingId, openLabel }: { notices: Notice[
   if (current.length === 0 && more.length === 0) return null;
   return (
     <section aria-labelledby={headingId} className="space-y-4">
-      <h2 id={headingId} className="text-3xl font-bold">{heading}</h2>
+      <h2 id={headingId} className="text-3xl sm:text-4xl">{heading}</h2>
       {current.length > 0 ? <ul className="space-y-3">{current.map((n) => <NoticeItem key={n.id} notice={n} />)}</ul> : null}
       {more.length > 0 ? (
-        <details className="space-y-3 rounded-3xl bg-card p-4 shadow-sm sm:p-6">
+        <details className="space-y-3 rounded-lg bg-card p-4 sm:p-6">
           <summary className="cursor-pointer text-xl font-semibold">{openLabel} ({formatNumber(more.length)})</summary>
           <ul className="mt-3 space-y-3">{more.map((n) => <NoticeItem key={n.id} notice={n} />)}</ul>
         </details>
@@ -278,9 +288,18 @@ function FileList({ notices, heading, headingId, openLabel }: { notices: Notice[
 function RequiredSection({ required, why }: { required: RequiredLanguage[]; why: WhyMap }) {
   return (
     <section aria-labelledby="langs-heading" className="space-y-4">
-      <h2 id="langs-heading" className="text-3xl font-bold">Each required language, in detail</h2>
+      <h2 id="langs-heading" className="text-3xl sm:text-4xl">Each required language, in detail</h2>
       <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} why={why.get(r.language)} />)}</ul>
     </section>
+  );
+}
+
+function Term({ badge, children }: { badge: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <>
+      <dt className="whitespace-nowrap">{badge}</dt>
+      <dd>{children}</dd>
+    </>
   );
 }
 
@@ -298,10 +317,11 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
   const why = whyMap(required, districtNotices);
 
   return (
-    <div className="space-y-10">
-      <p><Link href="/" className="text-primary underline">Back to search</Link></p>
-      <section className="space-y-2">
-        <h1 className="text-4xl font-bold sm:text-5xl">{district.name}</h1>
+    <div className="space-y-14">
+      <section className="space-y-3">
+        <p className="pb-4"><Link href="/" className="text-primary underline">Back to search</Link></p>
+        <p className="text-base font-semibold uppercase tracking-[0.08em] text-primary">District report</p>
+        <h1 className="text-4xl sm:text-6xl">{district.name}</h1>
         <p className="text-xl text-muted-foreground">
           {district.city ? `${district.city}, ` : ""}{district.county} County · {formatNumber(district.enrollment)} students ({district.source.year})
         </p>
@@ -327,9 +347,9 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
 
       {pair ? <HearIt pair={pair} /> : null}
 
-      <section aria-labelledby="do-heading" className="space-y-4 rounded-3xl bg-accent p-6 sm:p-8">
-        <h2 id="do-heading" className="text-3xl font-bold">What you can do</h2>
-        <p className="max-w-3xl">
+      <section aria-labelledby="do-heading" className="space-y-4 rounded-lg bg-accent p-6 sm:p-8">
+        <h2 id="do-heading" className="text-3xl sm:text-4xl">What you can do</h2>
+        <p className="max-w-[65ch]">
           Ask the district for the notice in your language and in a form your screen reader can read. Here is a short request you can copy
           and send to the school office or the district. It cites{" "}
           <a href={EC_48985.url} className="text-primary underline" rel="noopener noreferrer">{EC_48985.cite}</a> and{" "}
@@ -339,25 +359,25 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
         <RequestBox districtName={district.name} required={letters.required} other={letters.other} missing={letters.missing} />
       </section>
 
-      <section aria-labelledby="meaning-heading" className="space-y-3 rounded-3xl bg-muted p-6 sm:p-8">
-        <h2 id="meaning-heading" className="text-3xl font-bold">What the words mean</h2>
-        <ul className="list-disc space-y-2 pl-6">
-          <li><strong>Readable</strong>: a screen reader can read the file in order, and it passes the strict PDF/UA test.</li>
-          <li><strong>Partly readable</strong>: a screen reader can read it in order, but it does not pass the full PDF/UA test, or I did not run that test on it.</li>
-          <li><strong>Not readable</strong>: the pages are pictures, or the file has no tags, so a screen reader has to guess.</li>
-          <li><strong>Not checked</strong>: I did not open the file, or could not.</li>
+      <section aria-labelledby="meaning-heading" className="space-y-4">
+        <h2 id="meaning-heading" className="text-3xl sm:text-4xl">What the words mean</h2>
+        <dl className="grid max-w-[75ch] gap-x-6 gap-y-4 sm:grid-cols-[auto_1fr]">
+          <Term badge={<AccessBadge status="readable" />}>A screen reader can read the file in order, and it passes the strict PDF/UA test.</Term>
+          <Term badge={<AccessBadge status="partly" />}>A screen reader can read it in order, but it does not pass the full PDF/UA test, or I did not run that test on it.</Term>
+          <Term badge={<AccessBadge status="not-readable" />}>The pages are pictures, or the file has no tags, so a screen reader has to guess.</Term>
+          <Term badge={<AccessBadge status="not-checked" />}>I did not open the file, or could not.</Term>
           {pending ? null : (
             <>
-              <li><strong>Found</strong>: a 2026-27 or 2025-26 notice in that language is posted on the district&apos;s website. The year is shown next to it.</li>
-              <li><strong>Found (link only)</strong>: I could not open the file, but a link on the district&apos;s own page names the language and a 2026-27 or 2025-26 year. This is weaker proof than a file I opened.</li>
-              <li><strong>Not found online</strong>: I looked on the pages listed and did not find one. It may still be sent home on paper or by app.</li>
-              <li><strong>Can&apos;t tell</strong>: I could not check for sure. The website blocked downloads, a file showed no school year, only an older notice was posted, or I could not find the notice at all. Each language says which.</li>
+              <Term badge={<VerdictBadge verdict="Found" />}>A 2026-27 or 2025-26 notice in that language is posted on the district&apos;s website. The year is shown next to it.</Term>
+              <Term badge={<VerdictBadge verdict="Found" basis="link-only" />}>I could not open the file, but a link on the district&apos;s own page names the language and a 2026-27 or 2025-26 year. This is weaker proof than a file I opened.</Term>
+              <Term badge={<VerdictBadge verdict="Not found online" />}>I looked on the pages listed and did not find one. It may still be sent home on paper or by app.</Term>
+              <Term badge={<VerdictBadge verdict="Can't tell" />}>I could not check for sure. The website blocked downloads, a file showed no school year, only an older notice was posted, or I could not find the notice at all. Each language says which.</Term>
             </>
           )}
-        </ul>
+        </dl>
       </section>
 
-      <p className="rounded-3xl bg-secondary p-6 text-xl font-semibold">
+      <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">
         {NOT_THE_WHOLE_STORY} A district may hand out or mail notices, or send them by app. This page only shows what is posted on its website.
       </p>
     </div>

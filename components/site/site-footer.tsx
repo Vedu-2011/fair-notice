@@ -8,9 +8,9 @@ export function SiteFooter({ manifest }: { manifest: Manifest }) {
       ? formatDate(manifest.checkedTo)
       : `${formatDate(manifest.checkedFrom)} to ${formatDate(manifest.checkedTo)}`;
   return (
-    <footer className="mt-16 bg-secondary">
+    <footer className="mt-20 bg-secondary">
       <div className="mx-auto max-w-5xl space-y-3 px-5 py-8 text-lg">
-        <p className="font-semibold">{NOT_THE_WHOLE_STORY}</p>
+        <p className="max-w-[65ch] font-serif text-xl font-semibold">{NOT_THE_WHOLE_STORY}</p>
         <dl className="grid gap-x-8 gap-y-1 sm:grid-cols-[auto_1fr]">
           <dt className="text-muted-foreground">Language counts</dt>
           <dd>
