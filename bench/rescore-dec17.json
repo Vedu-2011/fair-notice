@@ -1,0 +1,83 @@
+{
+ "sample": 80,
+ "table": {
+  "Not found online": {
+   "NO": 28,
+   "YES": 5,
+   "CANT_CHECK": 3
+  },
+  "Can't tell": {
+   "YES": 4,
+   "NO": 3,
+   "CANT_CHECK": 2
+  },
+  "Found": {
+   "YES": 32,
+   "CANT_CHECK": 3
+  }
+ },
+ "changed": [
+  {
+   "id": "P03",
+   "district": "Tracy Joint Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P28",
+   "district": "Torrance Unified",
+   "language": "Japanese",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P45",
+   "district": "Rio Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P53",
+   "district": "Garvey Elementary",
+   "language": "Chinese",
+   "was": "Can't tell",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P62",
+   "district": "Torrance Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  }
+ ],
+ "statewide": {
+  "before": {
+   "Not found online": 74,
+   "Can't tell": 530,
+   "Found": 199
+  },
+  "after": {
+   "Not found online": 75,
+   "Can't tell": 533,
+   "Found": 195
+  },
+  "pairsBefore": 803,
+  "pairsAfter": 803
+ },
+ "wrongNotFound": [
+  "P17",
+  "P24",
+  "P48",
+  "P70",
+  "P71"
+ ],
+ "wrongFound": []
+}

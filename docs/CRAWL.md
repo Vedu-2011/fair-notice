@@ -108,3 +108,22 @@ wander. Every paragraph I read was ordinary legal or administrative prose, so gr
 1,996 documents opened and measured. English annual notices: 449 measured, median 29 pages; 254 gradable, median grade 15.3,
 92.5% above grade 12. Handbooks: 742 measured, median 33 pages; 550 gradable, median grade 13.6, 78.7% above grade 12.
 108 documents have no text layer (scans) and 15 have too little text.
+
+## Gap fixes (Dec 17)
+
+The Dec 14-15 blind check found four crawler gaps; all four are fixed in `pipeline/crawl/fncrawl/gaps.py`, `links.py`, `crawl.py`, `classify.py`
+(one test per gap in `tests/pipeline/crawl/test_gaps.py`). robots.txt is honored everywhere, as before.
+1. A "Translations:" / "Other languages" link or label under a notice is followed; language-only links ("Spanish") take the notice's words and year.
+2. "Student Handbooks" pages are crawled; handbooks longer than 60 pages are rescanned over all pages (cap 400) for the 48980 notice.
+3. Google Drive folder and file listings are read for titles only (link-only evidence).
+4. A link with no year in its words or file name takes the school year of the heading above it (policy and form links take only the year).
+`python -m fncrawl.regap plan|run|merge` re-crawls only districts with a "Not found online" or "Can't tell" pair; the old candidate files are kept in
+`candidates_before_gapfix/` and nothing the old file had is dropped. Result and re-score: `docs/ACCURACY.md`, "After fixing the gaps (Dec 17)".
+
+## Review fixes (Dec 17, later)
+- A heading lends a link only its school year, unless the link text itself looks like a notice, rights guide or handbook (and is not a policy or form). Before this it lent its notice words to any link.
+- `is_language_only` now needs the link to be just a language name (plus words like "version" or "PDF"). "Medication Form (Spanish)" is no longer a language link.
+- Bold text inside an `<a>` is the link's own text, not a heading for the links after it.
+- Handbook rescan: a handbook counts as holding the notice only with 3 or more notice-heading hits. A single "48980" citation is not enough. Rows flipped by the old rule are flipped back.
+- `ailabel` skips documents robots.txt blocked or that an old run fetched against robots.txt.
+- Known limit: `regap merge` always starts from `candidates_before_gapfix/`, so rerun `classify` after every merge, and do not run `browser.py` between two merges (its additions to `candidates/` would be overwritten).

@@ -3,7 +3,8 @@ import asyncio, csv, heapq, json, os, re, sys
 from urllib.parse import urlparse
 from .fetch import Fetcher
 from .keywords import NOTICE_RE, NAV_RE, DOC_HOSTS, link_scores, languages_in, years_in, is_doc_url, squash
-from .links import extract_links, norm_url, page_info, reg_domain
+from .gaps import contextualize, is_translation_link
+from .links import extract_links_ctx, norm_url, page_info, reg_domain
 from .paths import ROOT
 
 OUT = ROOT / "candidates"; OUT.mkdir(exist_ok=True)
@@ -60,7 +61,7 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
             if is_doc_url(su):
                 nsu = norm_url(su)
                 cands.setdefault(nsu, dict(url=nsu, link_text="", page_url=site + "/sitemap.xml", page_title="", depth=1, notice_score=notice, lang_hints=languages_in(su),
-                                           year_hints=years_in(squash(su)), kind=doc_kind(su), page_notice=True, found_via="sitemap"))
+                                           year_hints=years_in(su), kind=doc_kind(su), page_notice=True, found_via="sitemap"))
             elif not SKIP_PATH.search(urlparse(su).path):
                 n += 1; sm_pages.add(norm_url(su)); heapq.heappush(pq, (-(notice * 10) - 5, n, su, 1, site, ""))
         while pq and pages < MAX_PAGES:
@@ -77,18 +78,20 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
             visited.append([r.final_url, depth, title[:80]])
             page_ctx = squash(f"{title} {h1} {ltext} {r.final_url}")
             page_notice = bool(NOTICE_RE.search(page_ctx))
-            for lurl, ltext2 in extract_links(tree, r.final_url):
+            for lurl, ltext2, own_text, translation in contextualize(extract_links_ctx(tree, r.final_url), h1, ltext):
                 nlu = norm_url(lurl)
                 host = urlparse(lurl).netloc.lower()
+                if page_notice and not translation and is_translation_link(own_text):   # a notice page's own "Translations" link
+                    translation, ltext2 = True, f"{h1 or title} - {own_text}"[:240]
                 notice, nav = link_scores(ltext2, lurl)
-                langs = languages_in(ltext2 + " " + lurl)
+                langs = languages_in(own_text + " " + lurl)
                 doc = is_doc_url(lurl)
                 if doc:
                     keep = notice > 0 or (page_notice and (langs or re.search(r"\.pdf|flip-?book|heyzine|issuu", lurl, re.I)))
                     if keep and nlu not in cands:
                         cands[nlu] = dict(url=nlu, link_text=ltext2, page_url=r.final_url, page_title=title[:120], depth=depth + 1, notice_score=notice,
-                                          lang_hints=langs, year_hints=years_in(squash(ltext2 + " " + lurl)), kind=doc_kind(lurl), page_notice=page_notice,
-                                          found_via="sitemap" if norm_url(url) in sm_pages else "district-page")
+                                          lang_hints=langs, year_hints=years_in(ltext2 + " " + lurl), kind=doc_kind(lurl), page_notice=page_notice,
+                                          found_via="district-page")   # "sitemap" only for files the sitemap.xml itself lists (seeds above)
                     continue
                 # html page: follow?
                 same = reg_domain(host) == base_dom
@@ -96,9 +99,9 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
                 if depth + 1 > MAX_DEPTH: continue
                 same_host = host.removeprefix("www.") == site_host
                 is_map = depth <= 1 and same_host and bool(SITEMAP_LINK.search(ltext2 + " " + urlparse(lurl).path))   # a visible site map lists every page
-                follow = is_map or notice > 0 or (nav and depth < 2 and (same_host or NAV_RE.search(host.split(".")[0]))) or (page_notice and langs and depth < MAX_DEPTH)
+                follow = is_map or translation or notice > 0 or (nav and depth < 2 and (same_host or NAV_RE.search(host.split(".")[0]))) or (page_notice and langs and depth < MAX_DEPTH)
                 if follow:
-                    pr = -(notice * 10 + (3 if page_notice else 0) + nav + (6 if is_map else 0)) + depth
+                    pr = -(notice * 10 + (3 if page_notice else 0) + nav + (6 if is_map else 0) + (12 if translation else 0)) + depth
                     n += 1
                     heapq.heappush(pq, (pr, n, lurl, depth + 1, r.final_url, ltext2))
         res = dict(cds=cds, name=d["name"], site_url=site, pages_fetched=pages, error=fail, visited=visited, candidates=list(cands.values()))

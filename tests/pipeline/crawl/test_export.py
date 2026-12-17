@@ -50,6 +50,15 @@ def test_nothing_read_from_a_blocked_file_reaches_the_extra_file():
     assert blocked["localPdf"] is None and blocked["aiUsed"] is False
 
 
+def test_a_file_robots_blocked_in_this_crawl_is_marked_skipped_for_publish_too():
+    # robots_blocked (never fetched) must reach publish as robotsOverride, the flag publish reads to treat the file as "not opened"
+    setup_district()
+    p = ROOT / "docs_cache" / (hashlib.sha1(URL_BLOCKED.encode()).hexdigest() + ".json")
+    r = json.loads(p.read_text()); r.update(robots_override=False, robots_blocked=True, fetched=False); p.write_text(json.dumps(r))
+    blocked = next(e for e in export.build("honor", [CDS], {})["extras"] if e["robotsSkipped"])
+    assert blocked["robotsOverride"] is True
+
+
 def test_district_verdict_names_the_year_and_both_modes_count_found():
     setup_district()
     pd = export.build("honor", [CDS], {})["per_district"][CDS]

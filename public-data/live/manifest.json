@@ -2,19 +2,19 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-15T12:23:02-08:00",
+ "publishedAt": "2026-12-17T13:45:41-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:43-08:00",
- "checkedTo": "2026-12-13T23:01:24-08:00",
+ "checkedTo": "2026-12-17T13:43:56-08:00",
  "sources": [
   {
    "name": "NCES district list + crawl districts table",
-   "file": "districts.csv (2026-12-13)",
+   "file": "districts.csv (2026-12-17)",
    "year": "2024-25"
   },
   {
    "name": "Fair Notice crawl: notices",
-   "file": "out-honor/notices.jsonl (2026-12-13)",
+   "file": "out-honor/notices.jsonl (2026-12-17)",
    "year": "2025-26"
   },
   {
@@ -37,25 +37,25 @@
  "languageData": "full",
  "ai": {
   "model": "claude-haiku (headless, subscription)",
-  "labeled": 698,
+  "labeled": 707,
   "note": "language labels only"
  },
  "summary": {
   "districtsCrawled": 966,
-  "districtsWithCurrentNotice": 241,
-  "pdfsChecked": 1996,
-  "pdfsTagged": 1413,
-  "pdfsTaggedPercent": 70.8,
-  "pdfUaPass": 6,
-  "pdfUaChecked": 1879,
+  "districtsWithCurrentNotice": 244,
+  "pdfsChecked": 2013,
+  "pdfsTagged": 1420,
+  "pdfsTaggedPercent": 70.5,
+  "pdfUaPass": 7,
+  "pdfUaChecked": 1952,
   "pdfChecksDroppedForRobots": 0,
-  "heroPdfsChecked": 449,
-  "heroPdfsTagged": 282,
-  "heroPdfUaTested": 438,
-  "heroPdfUaPassed": 0,
-  "heroSkippedRobots": 384,
-  "documentsNotOpenedForRobots": 1971,
-  "readabilityEnglishMeasured": 254,
+  "heroPdfsChecked": 455,
+  "heroPdfsTagged": 284,
+  "heroPdfUaTested": 455,
+  "heroPdfUaPassed": 1,
+  "heroSkippedRobots": 409,
+  "documentsNotOpenedForRobots": 2052,
+  "readabilityEnglishMeasured": 256,
   "readabilityMedianGrade": 15.3,
   "readabilityAbove8thGradePercent": 99.2,
   "pdfUaRulesTested": 438,
@@ -72,32 +72,34 @@
   "spotlightPages": 80,
   "spotlightFailedRules": 15,
   "pairsRequired": 803,
-  "found": 158,
-  "foundOpened": 109,
-  "foundLinkOnly": 49,
-  "notFoundOnline": 82,
-  "cantTell": 563,
+  "found": 195,
+  "foundOpened": 113,
+  "foundLinkOnly": 82,
+  "notFoundOnline": 75,
+  "cantTell": 533,
   "byLanguage.Arabic.Can't tell": 1,
   "byLanguage.Arabic.Found": 2,
   "byLanguage.Arabic.Not found online": 1,
-  "byLanguage.Armenian.Found": 1,
-  "byLanguage.Armenian.Can't tell": 2,
+  "byLanguage.Armenian.Found": 2,
+  "byLanguage.Armenian.Can't tell": 1,
   "byLanguage.Chaldean Neo-Aramaic (Chaldean).Can't tell": 1,
   "byLanguage.Chaldean Neo-Aramaic (Chaldean).Not found online": 2,
   "byLanguage.Chinese.Not found online": 5,
-  "byLanguage.Chinese.Can't tell": 34,
-  "byLanguage.Chinese.Found": 6,
-  "byLanguage.Farsi.Can't tell": 3,
+  "byLanguage.Chinese.Can't tell": 32,
+  "byLanguage.Chinese.Found": 8,
+  "byLanguage.Farsi.Can't tell": 2,
+  "byLanguage.Farsi.Found": 1,
   "byLanguage.Farsi.Not found online": 2,
   "byLanguage.French.Can't tell": 1,
   "byLanguage.Hebrew.Not found online": 1,
   "byLanguage.Hebrew.Can't tell": 1,
   "byLanguage.Hindi.Can't tell": 1,
   "byLanguage.Hmong.Can't tell": 4,
-  "byLanguage.Japanese.Not found online": 2,
+  "byLanguage.Japanese.Not found online": 1,
+  "byLanguage.Japanese.Found": 1,
   "byLanguage.Khmer.Can't tell": 1,
-  "byLanguage.Korean.Can't tell": 4,
-  "byLanguage.Korean.Found": 2,
+  "byLanguage.Korean.Found": 4,
+  "byLanguage.Korean.Can't tell": 2,
   "byLanguage.Mayan languages.Can't tell": 1,
   "byLanguage.Mixteco.Can't tell": 3,
   "byLanguage.Mixteco.Not found online": 1,
@@ -107,28 +109,29 @@
   "byLanguage.Punjabi.Can't tell": 4,
   "byLanguage.Punjabi.Not found online": 2,
   "byLanguage.Punjabi.Found": 1,
-  "byLanguage.Russian.Can't tell": 6,
+  "byLanguage.Russian.Can't tell": 4,
+  "byLanguage.Russian.Found": 2,
   "byLanguage.Russian.Not found online": 1,
   "byLanguage.Somali.Can't tell": 2,
-  "byLanguage.Spanish.Can't tell": 477,
-  "byLanguage.Spanish.Found": 140,
-  "byLanguage.Spanish.Not found online": 60,
+  "byLanguage.Spanish.Can't tell": 456,
+  "byLanguage.Spanish.Found": 167,
+  "byLanguage.Spanish.Not found online": 54,
   "byLanguage.Telugu.Can't tell": 2,
   "byLanguage.Telugu.Not found online": 1,
   "byLanguage.Turkish.Can't tell": 1,
   "byLanguage.Ukrainian.Not found online": 1,
-  "byLanguage.Vietnamese.Can't tell": 10,
-  "byLanguage.Vietnamese.Found": 6,
-  "foundRateNonSpanishPercent": 14.3,
-  "foundRateSpanishPercent": 20.7,
+  "byLanguage.Vietnamese.Can't tell": 9,
+  "byLanguage.Vietnamese.Found": 7,
+  "foundRateNonSpanishPercent": 22.2,
+  "foundRateSpanishPercent": 24.7,
   "schoolLanguageRowsWithSuppressedCounts": 0,
   "districtsOwingALanguage": 692,
   "schoolLanguagePairs": 6511,
   "schoolsAt15Percent": 6346,
   "spotlightChineseSchools": 20,
-  "studentsInFoundPairs": 416084,
-  "studentsInNotFoundPairs": 83076,
-  "studentsInCantTellPairs": 981705,
+  "studentsInFoundPairs": 491665,
+  "studentsInNotFoundPairs": 69128,
+  "studentsInCantTellPairs": 920072,
   "studentsInRequiredPairs": 1480865,
   "schoolPairsStatewide": 6535,
   "districtsStatewide": 713,
@@ -138,71 +141,71 @@
  "summarySources": {
   "districtsCrawled": {
    "value": 966,
-   "source": "districts.csv (2026-12-13)"
+   "source": "districts.csv (2026-12-17)"
   },
   "districtsWithCurrentNotice": {
-   "value": 241,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 244,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfsChecked": {
-   "value": 1996,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 2013,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfsTagged": {
-   "value": 1413,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 1420,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfsTaggedPercent": {
-   "value": 70.8,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 70.5,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfUaPass": {
-   "value": 6,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 7,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfUaChecked": {
-   "value": 1879,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 1952,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfChecksDroppedForRobots": {
    "value": 0,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroPdfsChecked": {
-   "value": 449,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 455,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroPdfsTagged": {
-   "value": 282,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 284,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroPdfUaTested": {
-   "value": 438,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 455,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroPdfUaPassed": {
-   "value": 0,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 1,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroSkippedRobots": {
-   "value": 384,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 409,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "documentsNotOpenedForRobots": {
-   "value": 1971,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 2052,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "readabilityEnglishMeasured": {
-   "value": 254,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 256,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "readabilityMedianGrade": {
    "value": 15.3,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "readabilityAbove8thGradePercent": {
    "value": 99.2,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfUaRulesTested": {
    "value": 438,
@@ -250,35 +253,35 @@
   },
   "spotlightPages": {
    "value": 80,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "spotlightFailedRules": {
    "value": 15,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pairsRequired": {
    "value": 803,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "found": {
-   "value": 158,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 195,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "foundOpened": {
-   "value": 109,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 113,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "foundLinkOnly": {
-   "value": 49,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 82,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "notFoundOnline": {
-   "value": 82,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 75,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "cantTell": {
-   "value": 563,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 533,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "byLanguage": {
    "value": {
@@ -288,8 +291,8 @@
      "Not found online": 1
     },
     "Armenian": {
-     "Found": 1,
-     "Can't tell": 2
+     "Found": 2,
+     "Can't tell": 1
     },
     "Chaldean Neo-Aramaic (Chaldean)": {
      "Can't tell": 1,
@@ -297,11 +300,12 @@
     },
     "Chinese": {
      "Not found online": 5,
-     "Can't tell": 34,
-     "Found": 6
+     "Can't tell": 32,
+     "Found": 8
     },
     "Farsi": {
-     "Can't tell": 3,
+     "Can't tell": 2,
+     "Found": 1,
      "Not found online": 2
     },
     "French": {
@@ -318,14 +322,15 @@
      "Can't tell": 4
     },
     "Japanese": {
-     "Not found online": 2
+     "Not found online": 1,
+     "Found": 1
     },
     "Khmer": {
      "Can't tell": 1
     },
     "Korean": {
-     "Can't tell": 4,
-     "Found": 2
+     "Found": 4,
+     "Can't tell": 2
     },
     "Mayan languages": {
      "Can't tell": 1
@@ -347,16 +352,17 @@
      "Found": 1
     },
     "Russian": {
-     "Can't tell": 6,
+     "Can't tell": 4,
+     "Found": 2,
      "Not found online": 1
     },
     "Somali": {
      "Can't tell": 2
     },
     "Spanish": {
-     "Can't tell": 477,
-     "Found": 140,
-     "Not found online": 60
+     "Can't tell": 456,
+     "Found": 167,
+     "Not found online": 54
     },
     "Telugu": {
      "Can't tell": 2,
@@ -369,19 +375,19 @@
      "Not found online": 1
     },
     "Vietnamese": {
-     "Can't tell": 10,
-     "Found": 6
+     "Can't tell": 9,
+     "Found": 7
     }
    },
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "foundRateNonSpanishPercent": {
-   "value": 14.3,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 22.2,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "foundRateSpanishPercent": {
-   "value": 20.7,
-   "source": "out-honor/notices.jsonl (2026-12-13)"
+   "value": 24.7,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "schoolLanguageRowsWithSuppressedCounts": {
    "value": 0,
@@ -404,15 +410,15 @@
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInFoundPairs": {
-   "value": 416084,
+   "value": 491665,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInNotFoundPairs": {
-   "value": 83076,
+   "value": 69128,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInCantTellPairs": {
-   "value": 981705,
+   "value": 920072,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInRequiredPairs": {

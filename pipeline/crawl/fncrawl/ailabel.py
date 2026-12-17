@@ -87,3 +87,22 @@ def apply(row: dict, lab: dict | None) -> dict:
     if not row.get("school_year") and valid_school_year(a.get("school_year")): row["school_year"] = a["school_year"]; row["year_source"] = "ai"
     if row.get("kind") == "other" and a.get("is_annual_notice") and a.get("kind") in ("annual-parent-rights", "handbook"): row["kind"] = a["kind"]; row["kind_source"] = "ai"
     return row
+
+if __name__ == "__main__":
+    # python -m fncrawl.ailabel [@cds-file]  -> AI-label the documents code could not settle (only ones with no label yet; resume-safe)
+    import sys
+    from .paths import ROOT as _R
+    only = set(open(sys.argv[1][1:]).read().split()) if len(sys.argv) > 1 and sys.argv[1].startswith("@") else None
+    urls = set()
+    for p in sorted((_R / "candidates").glob("*.json")):
+        d = json.loads(p.read_text())
+        if only is None or d["cds"] in only: urls |= {c["url"] for c in d["candidates"]}
+    docs = _R / "docs_cache"
+    rows = []
+    for u in urls:
+        cp = docs / (hashlib.sha1(u.encode()).hexdigest() + ".json")
+        if not cp.exists(): continue
+        row = json.loads(cp.read_text())
+        if row.get("robots_override") or row.get("robots_blocked"): continue   # robots.txt said no: its text is never sent to the AI
+        rows.append(row)
+    print(len(label_all(rows)), "labels total")

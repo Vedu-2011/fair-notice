@@ -52,6 +52,43 @@ def pick_year_with_hints(first: str, rest: str, hints: list[str]):
     if hints and not years_from_text(first[:1800]): return max(hints), "link-text"
     return pick_year(first, rest, hints)
 
+SCAN_PAGES = 400      # was 60: a 137-page school handbook keeps its 48980 notice section near the back
+
+def scan_pdf_text(local, pages: int = SCAN_PAGES) -> str:
+    """Text of the first `pages` pages of a PDF, capped at 600k characters (enough for any handbook)."""
+    import pymupdf
+    d = pymupdf.open(local)
+    try: return " ".join(d[i].get_text("text") for i in range(min(d.page_count, pages)))[:600000]
+    finally: d.close()
+
+RESCAN_MIN_HITS = 3
+
+def rescan_handbooks(only_cds: set | None = None) -> dict:
+    """Handbooks read before the cap was raised: look at ALL pages for the 48980 notice. Rows are updated in docs_cache
+    (the old answer is kept in contains_notice_before_rescan, so the change can be undone). No network."""
+    stats = dict(checked=0, flipped=0)
+    allowed = None
+    if only_cds:
+        allowed = set()
+        for p in (ROOT / "candidates").glob("*.json"):
+            d = json.loads(p.read_text())
+            if d["cds"] in only_cds: allowed |= {hashlib.sha1(c["url"].encode()).hexdigest() for c in d["candidates"]}
+    for p in DOCS.glob("*.json"):
+        if allowed is not None and p.stem not in allowed: continue
+        r = json.loads(p.read_text())
+        if r.get("rescanned") and r.get("contains_notice") and (r.get("strong_hits") or 0) < RESCAN_MIN_HITS:   # flipped by the old, looser rule: undo it
+            r["contains_notice"] = False; p.write_text(json.dumps(r)); stats["unflipped"] = stats.get("unflipped", 0) + 1
+            continue
+        if r.get("kind") != "handbook" or r.get("contains_notice") or r.get("rescanned") or not r.get("local_pdf") or (r.get("pages") or 0) <= 60: continue
+        stats["checked"] += 1
+        try: text = scan_pdf_text(r["local_pdf"])
+        except Exception: continue
+        strong = len(STRONG_NOTICE.findall(text)); contains = strong >= RESCAN_MIN_HITS   # one stray "48980" in a legal-reference line is not a notice section
+        r.update(rescanned=True, contains_notice_before_rescan=bool(r.get("contains_notice")), strong_hits=strong, contains_notice=contains)
+        if contains: stats["flipped"] += 1
+        p.write_text(json.dumps(r))
+    return stats
+
 def kind_of(scan_text: str, link_text: str, url: str, first_text: str, pages: int | None = None):
     """Kind comes from the doc's own title first (link text, file name, cover page), then from its body. Returns (kind, strong_hits, contains_notice)."""
     name = squash(url.rsplit("/", 1)[-1])
@@ -112,8 +149,7 @@ async def classify_one(f: Fetcher, c: dict):
         scan_hit = ""
         try:
             import pymupdf
-            d = pymupdf.open(local)
-            scan_hit = " ".join(d[i].get_text("text") for i in range(min(d.page_count, 60)))[:200000]; d.close()
+            scan_hit = scan_pdf_text(local)
         except Exception: pass
         shares = lang_shares(first + "\n" + extra)
         row.update(format="pdf", fetched=True, local_pdf=str(local), pages=pages, pdf=pdf_facts(local), text_chars=len(first), first_text=first[:1500])
@@ -182,4 +218,6 @@ async def main(cds_filter: set | None = None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "rescan-handbooks":
+        print(rescan_handbooks(set(open(a[1][1:]).read().split()) if len(a) > 1 and a[1].startswith("@") else None)); sys.exit()
     asyncio.run(main(set(open(a[0][1:]).read().split()) if a and a[0].startswith("@") else None))

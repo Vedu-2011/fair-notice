@@ -49,7 +49,7 @@ def link_only_row(r: dict, c: dict) -> dict:
     return dict(url=url, link_text=link_text, page_url=c.get("page_url", ""), kind=kind, format="pdf" if c.get("kind") == "pdf" else "html",
                 fetched=True, school_year=years[0] if len(years) == 1 else None, year_source="link-text" if len(years) == 1 else "",
                 lang_hints=hints, languages=hints if len(hints) == 1 else [], lang_primary=None, language_verdict="Can't tell",
-                contains_notice=False, robots_skipped=True, robots_override=bool(r.get("robots_override")), fetched_at=r.get("fetched_at"))
+                contains_notice=False, robots_skipped=True, robots_override=bool(r.get("robots_override")), robots_blocked=bool(r.get("robots_blocked")), fetched_at=r.get("fetched_at"))
 
 def doc_row(url: str, labels: dict | None = None, mode: str | None = None, cand: dict | None = None):
     cp = ROOT / "docs_cache" / (hashlib.sha1(url.encode()).hexdigest() + ".json")
