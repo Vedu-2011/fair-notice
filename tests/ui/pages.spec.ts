@@ -63,8 +63,8 @@ test("search finds a district by city", async ({ page }) => {
 test("district page shows verdicts, PDF checks and the parent box", async ({ page }) => {
   await page.goto("/district/99000010000000");
   await expect(page.getByRole("heading", { name: "Spanish", level: 3 })).toBeVisible();
-  await expect(page.getByText("Not found online", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Not readable", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Not found online", { exact: true }).locator("visible=true").first()).toBeVisible();
+  await expect(page.getByText("Not readable", { exact: true }).locator("visible=true").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "What I found", level: 2 })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/illegal|noncompliant|violat/i);
 });
