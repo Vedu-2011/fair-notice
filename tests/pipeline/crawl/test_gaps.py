@@ -129,6 +129,17 @@ def test_language_only_links_under_a_bold_label_take_the_label():
     assert out["s.pdf"] == "2026-2027 First Day Packet with Parent Notifications (Spanish)" and out["m.pdf"] == "Spanish"
 
 
+def test_a_translations_label_under_the_notice_keeps_the_notice_words():
+    # Torrance: <strong>Translations:</strong> sits between the notice link and its language links
+    html = ('<h3>The Annual Notification of Parent(s) Rights</h3><p><a href="/f/an.pdf">2026-2027 Annual Notification</a></p>'
+            '<p><strong>Translations:</strong> <a href="/f/ja.pdf">Japanese</a> <a href="/f/es.pdf">Spanish</a></p>'
+            '<h3>Discipline Matrix</h3><a href="/f/ar.pdf">AR 5144 Discipline Policy</a><p><strong>Translations:</strong> <a href="/f/ja2.pdf">Japanese</a></p>')
+    tree, _, _ = page_info(html)
+    out = {u.rsplit("/", 1)[1]: t for u, t, _, _ in gaps.contextualize(extract_links_ctx(tree, "https://t.example/"))}
+    assert out["ja.pdf"] == "2026-2027 Annual Notification (Japanese)" and out["es.pdf"] == "2026-2027 Annual Notification (Spanish)"
+    assert out["ja2.pdf"] == "Japanese"           # under another document: no notice words borrowed
+
+
 def test_robots_blocked_pages_are_still_not_fetched():
     class Blocked(FakeFetcher):
         async def get(self, url, is_doc=None, **kw):

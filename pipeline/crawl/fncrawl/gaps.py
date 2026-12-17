@@ -25,6 +25,10 @@ def is_language_only(text: str) -> bool:
 def is_translation_link(text: str) -> bool:
     return bool(TRANSLATION_RE.search(text or "")) and len(text or "") <= 80
 
+def is_translation_label(text: str) -> bool:
+    """A bold label such as 'Translations:' or 'Other languages' - it belongs to the notice above it, it does not start a new group."""
+    return bool(text) and bool(TRANSLATION_RE.search(text)) and len(text) <= 40
+
 def one_year(text: str) -> bool:
     return len(years_in(text or "")) == 1
 
@@ -39,7 +43,8 @@ def contextualize(items, h1: str = "", inherited: str = ""):
         if label != last_label:
             last_label = label
             if label and LABEL_NOTICE_RE.search(squash(label)): anchor = label
-            elif not first_anchor: anchor = ""
+            elif first_anchor or is_translation_label(label) or is_language_only(label): pass   # "Translations:" / a language name sits UNDER the notice: keep it
+            else: anchor = ""
         notice = link_scores(text, url)[0]
         out, translation = text, False
         if is_language_only(text):
