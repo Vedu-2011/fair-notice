@@ -15,7 +15,7 @@ const num = "px-4 py-3 text-right align-top tabular-nums";
 /** A table that may be wider than a phone: it scrolls inside its own box, and a keyboard user can scroll it too. */
 function TableBox({ labelId, children }: { labelId: string; children: React.ReactNode }) {
   return (
-    <div role="region" aria-labelledby={labelId} tabIndex={0} className="overflow-x-auto rounded-3xl bg-card shadow-sm focus-visible:outline-3">
+    <div role="region" aria-labelledby={labelId} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
       {children}
     </div>
   );
@@ -38,13 +38,13 @@ function CountCells({ counts }: { counts: VerdictCounts }) {
 function DistrictList({ row }: { row: LanguageRow }) {
   return (
     <li>
-      <details className="rounded-2xl bg-card shadow-sm">
+      <details className="rounded-md bg-card">
         <summary className="cursor-pointer px-4 py-3 text-lg font-semibold">
           {row.language} <span className="font-normal text-muted-foreground">({plural(row.districts, "district", "districts")})</span>
         </summary>
         <ul className="space-y-2 px-4 pb-4">
           {row.list.map(({ district, verdict, basis }) => (
-            <li key={district.cds} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-muted px-4 py-2">
+            <li key={district.cds} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-muted px-4 py-2">
               <Link href={`/district/${district.cds}`} className="text-lg underline">{district.name}</Link>
               <span className="text-muted-foreground">{district.county} County</span>
               <VerdictBadge verdict={verdict} basis={basis} />
@@ -161,7 +161,7 @@ export default function LanguagesPage() {
         </TableBox>
       </section>
 
-      <p className="rounded-3xl bg-secondary p-6 text-xl font-semibold">
+      <p className="rounded-lg bg-secondary p-6 text-xl font-semibold">
         {NOT_THE_WHOLE_STORY} &quot;Not found online&quot; means I did not find it on the website. The district may still send it on paper
         or by app.
       </p>

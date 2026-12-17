@@ -44,7 +44,7 @@ export function RequestBox({ districtName, required, other, missing }: Props) {
           id={selectId}
           value={letter.lang}
           onChange={(e) => setLang(e.target.value)}
-          className="w-full rounded-xl border-2 border-input bg-card px-4 py-3 text-lg sm:w-auto"
+          className="w-full rounded-md border-2 border-input bg-card px-4 py-3 text-lg sm:w-auto"
         >
           {required.length > 0 ? (
             <optgroup label="Languages this district must use">
@@ -60,12 +60,12 @@ export function RequestBox({ districtName, required, other, missing }: Props) {
         ) : null}
       </div>
       {note ? <p className="font-semibold">{note}</p> : null}
-      <div lang={letter.lang} dir={letter.dir} className="whitespace-pre-wrap rounded-2xl bg-card p-5 text-lg shadow-sm">
+      <div lang={letter.lang} dir={letter.dir} className="whitespace-pre-wrap rounded-md bg-card p-5 text-lg">
         <p className="font-semibold">{letter.subject}</p>
         <p className="mt-3">{fillLetter(letter, districtName)}</p>
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <button type="button" onClick={copy} className="rounded-xl bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground shadow-sm hover:opacity-90">
+        <button type="button" onClick={copy} className="rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground hover:opacity-90">
           Copy the request
         </button>
         <p role="status" aria-live="polite" className="text-lg">{status}</p>

@@ -31,7 +31,7 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
         aria-describedby={hintId}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full rounded-xl border-2 border-input bg-card px-4 py-3 text-xl shadow-sm"
+        className="w-full rounded-md border-2 border-input bg-card px-4 py-3 text-xl"
         placeholder={items[0] ? `For example: ${items[0].name}` : undefined}
       />
       <p aria-live="polite" className="text-lg">
@@ -41,7 +41,7 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
         <ul className="space-y-2">
           {shown.map((i) => (
             <li key={`${i.kind}-${i.href}-${i.name}`}>
-              <Link href={i.href} className="block rounded-xl bg-card px-4 py-3 text-lg shadow-sm hover:bg-accent">
+              <Link href={i.href} className="block rounded-md bg-card px-4 py-3 text-lg hover:bg-accent">
                 <span className="font-semibold underline">{i.name}</span>
                 <span className="block text-muted-foreground">
                   {i.kind === "district" ? "School district" : `School in ${i.districtName}`}

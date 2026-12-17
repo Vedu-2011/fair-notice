@@ -33,7 +33,7 @@ function lines(n: CheckedNotice): Line[] {
 
 function Side({ n, title, elsewhere }: { n: CheckedNotice; title: string; elsewhere: boolean }) {
   return (
-    <div className="space-y-4 rounded-3xl bg-card p-6 shadow-sm">
+    <div className="space-y-4 rounded-lg bg-card p-6">
       <h3 className="text-2xl font-bold">{title}</h3>
       <p>
         <a href={n.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(n)}</a>
@@ -45,7 +45,7 @@ function Side({ n, title, elsewhere }: { n: CheckedNotice; title: string; elsewh
       {readingLine(n) ? <p>Length and reading level: {readingLine(n)}</p> : null}
       <ul className="space-y-3">
         {lines(n).map((l) => (
-          <li key={l.lead} className="rounded-2xl bg-muted p-4">
+          <li key={l.lead} className="rounded-md bg-muted p-4">
             <strong>{l.lead}</strong> {l.heard}
           </li>
         ))}

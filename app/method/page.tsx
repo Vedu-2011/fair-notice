@@ -20,7 +20,7 @@ export const metadata: Metadata = { title: "How it works" };
 
 function Quote({ text, cite, url, note }: { text: string; cite: string; url: string; note?: string }) {
   return (
-    <figure className="space-y-3 rounded-3xl bg-card p-6 shadow-sm">
+    <figure className="space-y-3 rounded-lg bg-card p-6">
       <blockquote cite={url} className="text-lg italic">“{text}”</blockquote>
       <figcaption>
         <a href={url} className="font-semibold text-primary underline" rel="noopener noreferrer">{cite}</a>
@@ -41,7 +41,7 @@ function CommonRules({ rules }: { rules: PdfUaRules }) {
       </p>
       <ol className="space-y-3">
         {[...rules.rules].sort((a, b) => a.rank - b.rank).map((r) => (
-          <li key={r.rule} className="space-y-1 rounded-2xl bg-card p-4 shadow-sm">
+          <li key={r.rule} className="space-y-1 rounded-md bg-card p-4">
             <p className="text-lg"><strong>{formatNumber(r.pdfsFailing)} of {formatNumber(rules.tested)} files:</strong> {plainRule(r.rule, r.description)}</p>
             <p className="text-muted-foreground">veraPDF rule {r.rule}: &quot;{r.description}&quot;</p>
           </li>
@@ -59,7 +59,7 @@ function AccuracySection({ acc }: { acc: Accuracy }) {
   const foundSettled = found.yes + found.no;
   const nfSettled = notFound.yes + notFound.no;
   return (
-    <section aria-labelledby="accuracy-heading" className="space-y-4 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
+    <section aria-labelledby="accuracy-heading" className="space-y-4 rounded-lg bg-card p-6 sm:p-8">
       <h2 id="accuracy-heading" className="text-3xl font-bold">How often is it right?</h2>
       <p className="max-w-3xl">
         I picked {formatNumber(acc.scored)} district and language pairs at random before checking any of them. Two separate AI agents
@@ -67,18 +67,18 @@ function AccuracySection({ acc }: { acc: Accuracy }) {
         disagreed, a third one decided.
       </p>
       <ul className="grid gap-4 lg:grid-cols-3">
-        <li className="space-y-1 rounded-2xl bg-muted p-5">
+        <li className="space-y-1 rounded-md bg-muted p-5">
           <p className="text-2xl font-bold">Found: right {formatNumber(found.yes)} of {formatNumber(foundSettled)}</p>
           {found.cantCheck > 0 ? <p>{plural(found.cantCheck, "more pair", "more pairs")} could not be checked.</p> : null}
         </li>
-        <li className="space-y-1 rounded-2xl bg-muted p-5">
+        <li className="space-y-1 rounded-md bg-muted p-5">
           <p className="text-2xl font-bold">Not found online: right {formatNumber(notFound.no)} of {formatNumber(nfSettled)} ({pct(notFound.no, nfSettled)})</p>
           <p>
             In {formatNumber(notFound.yes)}, the checkers found the notice. Most were inside handbooks, on Google Drive, or in translation links my search tool did not follow.
             {notFound.cantCheck > 0 ? ` ${plural(notFound.cantCheck, "more pair", "more pairs")} could not be checked.` : ""}
           </p>
         </li>
-        <li className="space-y-1 rounded-2xl bg-muted p-5">
+        <li className="space-y-1 rounded-md bg-muted p-5">
           <p className="text-2xl font-bold">Can&apos;t tell: posted in {formatNumber(cantTell.yes)} of {formatNumber(cantTell.pairs)}</p>
           <p>
             Not posted in {formatNumber(cantTell.no)}; {formatNumber(cantTell.cantCheck)} could not be checked. So &quot;Can&apos;t
@@ -148,13 +148,13 @@ export default function MethodPage() {
             needs that language version.
           </li>
         </ol>
-        <p className="rounded-2xl bg-muted p-4 font-mono text-base">
+        <p className="rounded-md bg-muted p-4 font-mono text-base">
           (English learners + fluent English proficient) ÷ enrollment × 100 ≥ {THRESHOLD_PERCENT}
         </p>
         {manifest.languageDataYear ? (
           <p>The counts come from the {manifest.languageDataYear} school year. The law uses the year before the notice goes out.</p>
         ) : (
-          <p className="rounded-2xl bg-muted p-4">
+          <p className="rounded-md bg-muted p-4">
             The state&apos;s language counts are not loaded into this version yet. Until they are, the site shows the screen reader
             checks only and does not say which translations a district owes.
           </p>
@@ -164,7 +164,7 @@ export default function MethodPage() {
       <section aria-labelledby="find-heading" className="space-y-4">
         <h2 id="find-heading" className="text-3xl font-bold">How notices are found</h2>
         {manifest.madeUp ? (
-          <p className="rounded-2xl bg-sample-bg p-4 font-semibold text-sample-fg">
+          <p className="rounded-md bg-sample-bg p-4 font-semibold text-sample-fg">
             The crawler is still being built. Right now the site shows made-up sample data.
           </p>
         ) : null}
@@ -186,7 +186,7 @@ export default function MethodPage() {
         <h3 id="counts-heading" className="pt-2 text-2xl font-bold">How the numbers fit together</h3>
         <p>The home page and this page count different things, so the numbers differ. Both are right.</p>
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="space-y-3 rounded-3xl bg-card p-6 shadow-sm">
+          <div className="space-y-3 rounded-lg bg-card p-6">
             <h4 className="text-xl font-bold">Every file I found</h4>
             <ul className="space-y-2">
               <li><strong>{formatNumber(c.districts)}</strong> districts in this data set</li>
@@ -197,7 +197,7 @@ export default function MethodPage() {
               <li><strong>{formatNumber(otherDocuments)}</strong> more were web pages, or PDFs that could not be opened</li>
             </ul>
           </div>
-          <div className="space-y-3 rounded-3xl bg-card p-6 shadow-sm">
+          <div className="space-y-3 rounded-lg bg-card p-6">
             <h4 className="text-xl font-bold">Only the yearly parent rights notice (the home page)</h4>
             <ul className="space-y-2">
               <li><strong>{formatNumber(a.pdfsChecked)}</strong> yearly notice PDFs opened and checked, from any year</li>
