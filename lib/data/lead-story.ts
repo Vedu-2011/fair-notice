@@ -17,14 +17,17 @@ export type LeadStory = {
 };
 
 /**
- * The story only runs while it is still true: every required language Not found online, and a current English PDF on file.
+ * The story only runs while it is still true: every required language Not found online, no copy in any other language, and a current English PDF on file.
  * Anything else (sample data, a new crawl that finds a translation) returns null and the home page skips the story.
  */
 export function leadStory(data: DataSet, cds = LEAD_DISTRICT_CDS): LeadStory | null {
   const view = districtView(data, cds);
   if (!view || view.required.length === 0) return null;
   if (!view.required.every((r) => r.finding?.verdict === "Not found online")) return null;
-  const english = districtAnswer(data.notices.filter((n) => n.districtCds === cds)).rows.find((r) => r.language === "English");
+  const rows = districtAnswer(data.notices.filter((n) => n.districtCds === cds)).rows;
+  // "Only in English" must be literally true: any posted copy in another language (required or not) drops the story.
+  if (rows.some((r) => r.language !== "English")) return null;
+  const english = rows.find((r) => r.language === "English");
   const pdf = english?.notice.pdf;
   if (!english || !pdf || !english.notice.schoolYear) return null;
   return {

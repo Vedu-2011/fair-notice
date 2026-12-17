@@ -7,6 +7,8 @@ describe("search matching ignores punctuation, accents and extra spaces", () => 
     ["aromas san juan", "Aromas - San Juan Unified"],
     ["los  angeles", "Los Angeles Unified"],
     ["cajon", "Cajón Valley Union"],
+    ["oneal", "O'Neal Elementary"],
+    ["childrens", "Children\u2019s Academy"],
   ])("'%s' finds '%s'", (query, name) => {
     expect(normalizeForSearch(name).includes(normalizeForSearch(query))).toBe(true);
   });

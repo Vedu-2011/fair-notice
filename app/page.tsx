@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DistrictSearch } from "@/components/site/district-search";
+import { checkedDates } from "@/components/site/site-footer";
 import { VerdictBars } from "@/components/site/verdict-bars";
 import { getData } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
@@ -28,8 +29,14 @@ function SplitStat({ label, found, required }: { label: string; found: number; r
     <div className="grid grid-cols-[minmax(7rem,auto)_1fr] items-baseline gap-x-4">
       <dt className="font-semibold">{label}</dt>
       <dd>
-        <span className="text-2xl font-bold tabular-nums">{required > 0 ? `${pct}%` : "None owed"}</span>
-        <span className="ml-2 text-base">{formatNumber(found)} of {formatNumber(required)} found</span>
+        {required > 0 ? (
+          <>
+            <span className="text-2xl font-bold tabular-nums">{pct}%</span>
+            <span className="ml-2 text-base">{formatNumber(found)} of {formatNumber(required)} found</span>
+          </>
+        ) : (
+          <span className="text-base">None owed</span>
+        )}
       </dd>
     </div>
   );
@@ -48,24 +55,21 @@ const listLanguages = (names: string[]) =>
 
 /** Two sentences about one real district, then a link to its page. Every number comes from the data. */
 function Story({ s }: { s: LeadStory }) {
-  const [first, ...others] = s.owed;
-  const otherText = others.map((o) => `${plural(o.schools, "school", "schools")} where it is ${o.language}`);
   const owedList = listLanguages(s.owed.map((o) => o.language));
+  const where = listLanguages(s.owed.map((o) => `${o.language} at ${plural(o.schools, "school", "schools")}`));
   return (
     <div className="max-w-[65ch] space-y-4 text-xl leading-relaxed">
       <p>
-        <strong>{s.name}</strong> has {plural(first.schools, "school", "schools")} where {THRESHOLD_PERCENT}% or more of students speak{" "}
-        {first.language}
-        {otherText.length > 0 ? `, and ${listLanguages(otherText)}` : ""}. The law says its yearly notice of parent rights must also go
-        out in {owedList}.
+        <strong>{s.name}</strong> has schools where {THRESHOLD_PERCENT}% or more of students speak one language other than English:{" "}
+        {where}. The law says its yearly notice of parent rights must also go out in {owedList}.
       </p>
       <p>
         The only copy I found on its website is in English: the {s.englishYear} notice, {plural(s.pages, "page", "pages")} long
         {s.tagged ? "." : ". The file has no tags, so a screen reader has to guess what order to read it in."}
       </p>
       <p>
-        That does not prove the district never sends it in {owedList}. It may go home on paper or through an app. But a parent
-        looking for it online will not find it.
+        That does not prove the district never sends it in {owedList}. It may go home on paper or through an app. But I did not
+        find it online, so a parent looking there may not either.
       </p>
       <p>
         <Link href={`/district/${s.cds}`} className="font-semibold text-primary underline decoration-2">
@@ -92,8 +96,8 @@ export default function HomePage() {
   return (
     <div className="space-y-16">
       <section aria-labelledby="page-title" className="space-y-6">
-        <p className="text-base font-semibold uppercase tracking-[0.08em] text-primary">
-          A check of {formatNumber(data.districts.length)} California school districts
+        <p className="text-base text-muted-foreground">
+          {formatNumber(data.districts.length)} California school districts · websites checked {checkedDates(data.manifest)}
         </p>
         <h1 id="page-title" className="max-w-[22ch] text-4xl sm:text-6xl">
           Can every California parent read the notice of their rights?
@@ -114,7 +118,7 @@ export default function HomePage() {
         <h2 id="facts-heading" className="text-3xl sm:text-4xl">What I found across California</h2>
         <ul className="grid gap-12 lg:grid-cols-2">
           {lang ? (
-            <Fact id="fact-language" num={formatNumber(lang.found)} rest={`of ${formatNumber(lang.required)} required languages: notice found online.`}>
+            <Fact id="fact-language" num={formatNumber(lang.found)} rest={`of ${formatNumber(lang.required)} required ${lang.required === 1 ? "language" : "languages"}: notice found online.`}>
               <p>
                 Counted per district: a district that owes Spanish and Vietnamese counts as 2. &quot;Found&quot; means a 2026-27 or
                 2025-26 notice.
@@ -186,9 +190,9 @@ export default function HomePage() {
 
       <section aria-labelledby="all-heading" className="space-y-5">
         <h2 id="all-heading" className="text-3xl sm:text-4xl">All districts by county</h2>
-        <ul className="gap-x-8 sm:columns-2 lg:columns-3">
+        <ul className="grid items-start gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {counties.map(([county, list]) => (
-            <li key={county} className="mb-1 break-inside-avoid">
+            <li key={county} className="mb-1">
               <details className="group rounded-md open:bg-card open:pb-3">
                 <summary className="cursor-pointer rounded-md px-3 py-2 text-lg font-semibold hover:bg-muted">
                   {county} County <span className="font-normal text-muted-foreground">({plural(list.length, "district", "districts")})</span>

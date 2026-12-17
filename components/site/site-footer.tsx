@@ -2,11 +2,15 @@ import type { Manifest } from "@/lib/schema";
 import { formatDate } from "@/lib/content/format";
 import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 
+/** "December 12, 2026 to December 13, 2026", or one date when the crawl took a single day. */
+export function checkedDates(manifest: Manifest): string {
+  return formatDate(manifest.checkedFrom) === formatDate(manifest.checkedTo)
+    ? formatDate(manifest.checkedTo)
+    : `${formatDate(manifest.checkedFrom)} to ${formatDate(manifest.checkedTo)}`;
+}
+
 export function SiteFooter({ manifest }: { manifest: Manifest }) {
-  const checked =
-    formatDate(manifest.checkedFrom) === formatDate(manifest.checkedTo)
-      ? formatDate(manifest.checkedTo)
-      : `${formatDate(manifest.checkedFrom)} to ${formatDate(manifest.checkedTo)}`;
+  const checked = checkedDates(manifest);
   return (
     <footer className="mt-20 bg-secondary">
       <div className="mx-auto max-w-5xl space-y-3 px-5 py-8 text-lg">

@@ -320,7 +320,6 @@ export default async function DistrictPage({ params }: PageProps<"/district/[cds
     <div className="space-y-14">
       <section className="space-y-3">
         <p className="pb-4"><Link href="/" className="text-primary underline">Back to search</Link></p>
-        <p className="text-base font-semibold uppercase tracking-[0.08em] text-primary">District report</p>
         <h1 className="text-4xl sm:text-6xl">{district.name}</h1>
         <p className="text-xl text-muted-foreground">
           {district.city ? `${district.city}, ` : ""}{district.county} County · {formatNumber(district.enrollment)} students ({district.source.year})

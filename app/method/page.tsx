@@ -68,18 +68,18 @@ function AccuracySection({ acc }: { acc: Accuracy }) {
       </p>
       <ul className="grid gap-4 lg:grid-cols-3">
         <li className="space-y-1 rounded-md bg-muted p-5">
-          <p className="text-2xl">Found: right {formatNumber(found.yes)} of {formatNumber(foundSettled)}</p>
+          <p className="text-2xl font-semibold">Found: right {formatNumber(found.yes)} of {formatNumber(foundSettled)}</p>
           {found.cantCheck > 0 ? <p>{plural(found.cantCheck, "more pair", "more pairs")} could not be checked.</p> : null}
         </li>
         <li className="space-y-1 rounded-md bg-muted p-5">
-          <p className="text-2xl">Not found online: right {formatNumber(notFound.no)} of {formatNumber(nfSettled)} ({pct(notFound.no, nfSettled)})</p>
+          <p className="text-2xl font-semibold">Not found online: right {formatNumber(notFound.no)} of {formatNumber(nfSettled)} ({pct(notFound.no, nfSettled)})</p>
           <p>
             In {formatNumber(notFound.yes)}, the checkers found the notice. Most were inside handbooks, on Google Drive, or in translation links my search tool did not follow.
             {notFound.cantCheck > 0 ? ` ${plural(notFound.cantCheck, "more pair", "more pairs")} could not be checked.` : ""}
           </p>
         </li>
         <li className="space-y-1 rounded-md bg-muted p-5">
-          <p className="text-2xl">Can&apos;t tell: posted in {formatNumber(cantTell.yes)} of {formatNumber(cantTell.pairs)}</p>
+          <p className="text-2xl font-semibold">Can&apos;t tell: posted in {formatNumber(cantTell.yes)} of {formatNumber(cantTell.pairs)}</p>
           <p>
             Not posted in {formatNumber(cantTell.no)}; {formatNumber(cantTell.cantCheck)} could not be checked. So &quot;Can&apos;t
             tell&quot; really means I don&apos;t know.
@@ -293,7 +293,6 @@ export default function MethodPage() {
           </li>
           <li>Every status is written out in words. Its color and its small shape (a check, a square with an x, a dashed circle with a question mark) only repeat the word, so nothing depends on seeing color.</li>
           <li>Every page has real headings for screen readers. Automated tests check the main pages at phone size (375 pixels wide) and desktop size: axe finds no serious or critical problems, nothing scrolls sideways at 200% zoom, and a keyboard alone can search and open a district.</li>
-          <li>Text is large and lines are kept short, so the eye does not lose its place.</li>
         </ul>
       </section>
 

@@ -3,9 +3,8 @@ import Link from "next/link";
 export function SiteHeader() {
   return (
     <header className="bg-background">
-      <div aria-hidden="true" className="h-1.5 bg-primary" />
       <div className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-x-8 gap-y-3 px-5 pb-4 pt-5">
-        <Link href="/" className="group no-underline">
+        <Link href="/" aria-label="Fair Notice, home" className="group no-underline">
           <span className="block font-serif text-3xl font-bold leading-none tracking-tight group-hover:underline">Fair Notice</span>
           <span className="mt-1 block text-base text-muted-foreground">California parent notices, checked district by district</span>
         </Link>

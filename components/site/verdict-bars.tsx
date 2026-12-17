@@ -17,7 +17,7 @@ export function VerdictBars({ found, notFound, cantTell, total, captionId }: { f
   return (
     <figure aria-labelledby={captionId} className="space-y-4">
       <figcaption id={captionId} className="text-lg font-semibold">
-        What I found for the {formatNumber(total)} required languages
+        What I found for the {formatNumber(total)} required {total === 1 ? "language" : "languages"}
       </figcaption>
       <ul className="space-y-4">
         {rows.map((r) => {
@@ -57,7 +57,7 @@ export function MiniStack({ found, notFound, cantTell }: { found: number; notFou
   const starts = parts.map((_, i) => parts.slice(0, i).reduce((sum, p) => sum + p.w, 0));
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 100 3" preserveAspectRatio="none" className="mt-2 block h-2 w-full max-w-40">
-      {parts.map((p, i) => <rect key={i} x={starts[i]} y="0" width={p.w} height="3" fill={p.fill} />)}
+      {parts.map((p, i) => (p.w > 0 ? <rect key={i} x={starts[i]} y="0" width={p.w} height="3" fill={p.fill} stroke="var(--background)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" /> : null))}
     </svg>
   );
 }
