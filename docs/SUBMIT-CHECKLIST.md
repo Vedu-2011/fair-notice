@@ -77,7 +77,7 @@ From `docs/screenshots/final2/` (FN_DATA=live build of next 69c43b4, the same co
 
 ## Paste-ready About text
 <!-- RENDERED:START -->
-Rendered by `npm run script:check -- --render` from public-data/live/manifest.json published 2026-12-15T12:23:02-08:00 (and bench/results.json). If the manifest changes, render again. Paste everything inside the fence.
+Rendered by `npm run script:check -- --render` from public-data/live/manifest.json published 2026-12-17T13:45:41-08:00 (and bench/results.json). If the manifest changes, render again. Paste everything inside the fence.
 
 ````markdown
 ## Inspiration
@@ -95,17 +95,17 @@ It also checks whether a screen reader can read each PDF: is it tagged, does it 
 full PDF/UA test. A "What a screen reader does with these files" section explains in plain words what a screen reader will probably do with each file, and a request box
 writes the letter a family can send to ask for a copy.
 
-So far my crawler visited 966 districts. It found a current notice for 241. Of the
-449 annual-notice PDFs it opened, 282 are tagged, and 0 of 438
-passed the full PDF/UA test. 384 notices were not opened because the district's robots.txt asked robots to stay out, and the site shows that number openly.
+So far my crawler visited 966 districts. It found a current notice for 244. Of the
+455 annual-notice PDFs it opened, 284 are tagged, and 1 of 455
+passed the full PDF/UA test. 409 notices were not opened because the district's robots.txt asked robots to stay out, and the site shows that number openly.
 
-The language side, from CDE's 2025-26 files: 6511 school-and-language pairs are at 15 percent or more, in 6346 schools. Counted by district, that is 803 district-and-language pairs in 692 districts. I found a posted notice for 158 of them (109 where I opened the file, and 49 where I only saw a link whose words name the language and the school year, and the page says "file not opened"), did not find one online for 82, and can't tell for 563. Spanish was Found 20.7 percent of the time; every other language 14.3 percent. In the "Not found online" pairs, 83076 students speak that language (English learners plus fluent-English students at those schools; this counts students, not parents).
+The language side, from CDE's 2025-26 files: 6511 school-and-language pairs are at 15 percent or more, in 6346 schools. Counted by district, that is 803 district-and-language pairs in 692 districts. I found a posted notice for 195 of them (113 where I opened the file, and 82 where I only saw a link whose words name the language and the school year, and the page says "file not opened"), did not find one online for 75, and can't tell for 533. Spanish was Found 24.7 percent of the time; every other language 22.2 percent. In the "Not found online" pairs, 69128 students speak that language (English learners plus fluent-English students at those schools; this counts students, not parents).
 
 "Can't tell" is the biggest group on purpose. I only say "Not found online" when I could read the district's current English notice on a website I verified. Otherwise I say I can't tell. Chinese is counted the way the law is written ("a single primary language"): each language is counted on its own, and the Method page says so.
 
-How accurate is it? I drew 80 district-and-language pairs at random and had two separate AI checkers look for the notice without seeing my answer. No person checked. Of the Found pairs they could settle, 27 of 27 were right. "Not found online" was right 28 of 37 times, so about one in four was wrong, mostly handbooks, Google Drive files or translation links the crawler did not follow. "Can't tell" hid a posted notice in 5 of 10 pairs. I ran this before I added the link-only rule, so it does not cover those pairs. The Method page shows the whole check.
+How accurate is it? I drew 80 district-and-language pairs at random and had two separate AI checkers look for the notice without seeing my answer. No person checked. Of the Found pairs they could settle, 27 of 27 were right. "Not found online" was right 28 of 37 times, so about one in four was wrong, mostly handbooks, Google Drive files or translation links the crawler did not follow. "Can't tell" hid a posted notice in 5 of 10 pairs. I ran this before I added the link-only rule, so it does not cover those pairs. The Method page shows the whole check. Then I fixed the gaps it showed (translation links, handbooks, Google Drive titles, the year in a heading), re-crawled, and re-scored the same pairs against the checkers' saved answers. That is not a fresh blind test, since these are the pairs that showed me the gaps. Found is still never wrong (thirty-two of thirty-two settled), and wrong "Not found online" fell to 5 of thirty-three settled pairs, about one in seven.
 
-How hard is the notice to read? For the 254 English notice PDFs where I could measure it, the middle one reads at about grade 15.3 on the Flesch-Kincaid scale, and 99.2 percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
+How hard is the notice to read? For the 256 English notice PDFs where I could measure it, the middle one reads at about grade 15.3 on the Flesch-Kincaid scale, and 99.2 percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
 
 The PDF/UA rule that most notices fail: 294 of 438 fail "The PDF/UA version and conformance level of a file shall be specified…" and 294 fail "Content shall be marked as Artifact or tagged as real content". Links without a description fail in 288.
 

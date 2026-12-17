@@ -29,14 +29,14 @@ is required somewhere, with its counts.
 
 ## What it found (CDE 2025-26 language files)
 
-<!-- NUMBERS:START (rebuilt from public-data/live/manifest.json, published 2026-12-15T12:23:02-08:00) -->
-- 966 district websites crawled; a current (2025-26 or 2026-27) yearly notice found for 241 of them.
-- 803 district-and-language pairs are required by the 15 percent rule, in 692 districts. Found: 158
-  (109 where I opened the file, 49 where I only saw a link that names the language and the year).
-  Not found online: 82. Can't tell: 563.
-- Of the 449 yearly-notice PDFs opened, 282 are tagged for screen readers. 0 of the
-  438 tested pass the full PDF/UA-1 test (veraPDF).
-- 384 notices were not opened because the district's robots.txt asked robots to stay out. They are counted,
+<!-- NUMBERS:START (rebuilt from public-data/live/manifest.json, published 2026-12-17T13:45:41-08:00) -->
+- 966 district websites crawled; a current (2025-26 or 2026-27) yearly notice found for 244 of them.
+- 803 district-and-language pairs are required by the 15 percent rule, in 692 districts. Found: 195
+  (113 where I opened the file, 82 where I only saw a link that names the language and the year).
+  Not found online: 75. Can't tell: 533.
+- Of the 455 yearly-notice PDFs opened, 284 are tagged for screen readers. 1 of the
+  455 tested passed the full PDF/UA-1 test (veraPDF).
+- 409 notices were not opened because the district's robots.txt asked robots to stay out. They are counted,
   shown, and never counted as Found from their contents.
 <!-- NUMBERS:END -->
 
@@ -109,7 +109,7 @@ npx tsx --conditions react-server pipeline/publish/validate-live.ts   # npx down
 
 ```bash
 npm test                       # vitest: data contracts, recounts of the published numbers, page logic (133 tests)
-python -m pytest tests/pipeline  # 15% engine, crawler, publish step (108 tests)
+python -m pytest tests/pipeline  # 15% engine, crawler, publish step (133 tests)
 # Playwright + axe expect a running server (default http://localhost:3030, or set BASE_URL):
 npm run build && npx next start -p 3030 &       # sample data
 npx playwright test                              # pages, keyboard only, 200% zoom, axe
@@ -142,6 +142,20 @@ without seeing my answer. No person checked.** A third AI checker broke the 2 ti
 Read these with care: two AI checkers using one browsing tool can share blind spots; the samples are small; and the check ran
 before I added the "link only" rule, so it does not cover the link-only Found pairs.
 
+**After fixing the gaps (Dec 17).** The misses above pointed at four crawler gaps (translation links, handbooks, Google Drive
+titles, the school year in a heading). I fixed them, re-crawled the districts with an open pair, and re-scored the **same 80 pairs**
+against the checkers' saved answers (`python bench/rescore.py`, output in `bench/rescore-dec17.json`). This is **not a fresh blind
+test**, since these are the pairs I used to find the gaps:
+
+| Fair Notice now says | Checkers: posted | Checkers: not posted | Could not check |
+|---|---|---|---|
+| Found (35) | 32 | 0 | 3 |
+| Not found online (36) | 5 | 28 | 3 |
+| Can't tell (9) | 4 | 3 | 2 |
+
+Still no wrong Found (32 of 32 settled). Wrong "Not found online" fell from 9 of 37 to 5 of 33 settled (about 1 in 7); the 5 left
+are language-detection and title limits, listed in docs/ACCURACY.md.
+
 ## Limits
 
 - **A verdict is about what is posted online.** A district can send notices on paper, by app or by email. "Not found online" never
@@ -167,7 +181,8 @@ before I added the "link only" rule, so it does not cover the link-only Found pa
 - CDE Census Day enrollment (`cdenroll2526.txt`, 2025-26): https://www.cde.ca.gov/ds/ad/filesenrcensus.asp
   (CDE's pages sit behind a bot check, so the three files were downloaded in a browser on Dec 13–14, 2026 and are not in git.)
 - NCES Common Core of Data, district list 2024-25 (district names and websites): https://nces.ed.gov/ccd/files.asp
-- District websites (public pages only), crawled Dec 12–13, 2026.
+- District websites (public pages only), crawled from Dec 12, 2026; the 566 districts with a Not found online or Can't tell pair
+  were re-crawled on Dec 17, 2026.
 - The law: Education Code 48985
   (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=EDC&sectionNum=48985), Education Code 48980
   (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=EDC&sectionNum=48980) and 5 CCR 11316

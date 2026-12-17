@@ -1,7 +1,7 @@
 # Try Fair Notice — a judge's path (about 3 minutes)
 
 Live site: `{{DEMO_URL}}` (the link to paste is in docs/SUBMIT-CHECKLIST.md). Everything below works with a mouse, with a
-keyboard alone (Tab, Enter, Space) and at 375 pixels wide. Data: district websites checked Dec 12–13, 2026; CDE language files
+keyboard alone (Tab, Enter, Space) and at 375 pixels wide. Data: district websites checked Dec 12–17, 2026; CDE language files
 for 2025-26.
 
 ## The 60-second version (3 clicks)
