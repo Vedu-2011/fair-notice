@@ -44,3 +44,20 @@ export function VerdictBars({ found, notFound, cantTell, total, captionId }: { f
     </figure>
   );
 }
+
+/** One thin bar split into Found / Not found online / Can't tell. Decoration only: the table cells next to it hold the numbers. */
+export function MiniStack({ found, notFound, cantTell }: { found: number; notFound: number; cantTell: number }) {
+  const total = found + notFound + cantTell;
+  if (total === 0) return null;
+  const parts = [
+    { w: (found / total) * 100, fill: "var(--found)" },
+    { w: (notFound / total) * 100, fill: "var(--ink)" },
+    { w: (cantTell / total) * 100, fill: "var(--unknown)" },
+  ];
+  const starts = parts.map((_, i) => parts.slice(0, i).reduce((sum, p) => sum + p.w, 0));
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 100 3" preserveAspectRatio="none" className="mt-2 block h-2 w-full max-w-40">
+      {parts.map((p, i) => <rect key={i} x={starts[i]} y="0" width={p.w} height="3" fill={p.fill} />)}
+    </svg>
+  );
+}

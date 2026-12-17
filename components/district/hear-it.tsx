@@ -34,7 +34,7 @@ function lines(n: CheckedNotice): Line[] {
 function Side({ n, title, elsewhere }: { n: CheckedNotice; title: string; elsewhere: boolean }) {
   return (
     <div className="space-y-4 rounded-lg bg-card p-6">
-      <h3 className="text-2xl font-bold">{title}</h3>
+      <h3 className="text-2xl">{title}</h3>
       <p>
         <a href={n.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(n)}</a>
         {elsewhere ? <span className="block text-muted-foreground">From another district: this one has no example of this kind.</span> : null}
@@ -57,8 +57,8 @@ function Side({ n, title, elsewhere }: { n: CheckedNotice; title: string; elsewh
 export function HearIt({ pair }: { pair: HearItPair }) {
   return (
     <section aria-labelledby="hear-heading" className="space-y-4">
-      <h2 id="hear-heading" className="text-3xl font-bold">What a screen reader does with these files</h2>
-      <p className="max-w-3xl">
+      <h2 id="hear-heading" className="text-3xl sm:text-4xl">What a screen reader does with these files</h2>
+      <p className="max-w-[65ch]">
         This is not a recording. I checked each file, and the lines below say what a screen reader usually does because of what I found.
       </p>
       <div className="grid gap-5 lg:grid-cols-2">
