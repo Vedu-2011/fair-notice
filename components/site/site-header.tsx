@@ -4,10 +4,12 @@ export function SiteHeader() {
   return (
     <header className="bg-background">
       <div className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-x-8 gap-y-3 px-5 pb-4 pt-5">
-        <Link href="/" aria-label="Fair Notice, home" className="group no-underline">
-          <span className="block font-serif text-3xl font-bold leading-none tracking-tight group-hover:underline">Fair Notice</span>
-          <span className="mt-1 block text-base text-muted-foreground">California parent notices, checked district by district</span>
-        </Link>
+        <div>
+          <Link href="/" className="block font-serif text-3xl font-bold leading-none tracking-tight no-underline hover:underline">
+            Fair Notice
+          </Link>
+          <p className="mt-1 text-base text-muted-foreground">California parent notices, checked district by district</p>
+        </div>
         <nav aria-label="Main">
           <ul className="flex flex-wrap gap-x-6 gap-y-1 text-lg font-semibold">
             <li><Link href="/" className="underline decoration-2 underline-offset-4 hover:text-primary">Find a district</Link></li>
