@@ -25,7 +25,7 @@ Legend: VERIFIED = I read the text myself this session. SECONDARY = read through
    FIX (Dec 13): EC 48980 has NO translation duty. The duty is EC 48985(a); 48980 is only the notice being checked.
    CAUTION: the text of 48980 itself does NOT mention translation or 48985. The translation duty reaches this notice through 48985(a) ("all notices,
    reports, statements, or records sent to the parent"). Say it that way; do not claim 48980 requires translation.
-   FIX (Dec 17): 5 CCR 11316 is NOT a second source of this duty (see item 2, SCOPE).
+   FIX (Dec 17): 5 CCR 11316 is not an independent source of this duty (it points back to 48985) (see item 2, SCOPE).
    RE-CHECK Dec 17: FindLaw now 403. Read at https://california.public.law/codes/education_code_section_48980 ("updated Jan. 1, 2026"):
    (a) through (o) contain no "translat", "primary language" or "48985".
 4. **California State Auditor report 2005-137**, "California Public Schools: Compliance With Translation Requirements Is High for Spanish but
