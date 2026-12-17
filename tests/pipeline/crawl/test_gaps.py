@@ -173,3 +173,19 @@ def test_rescan_leaves_short_handbooks_and_other_kinds_alone(tmp_path):
         url = f"https://t.example/short{n}.pdf"
         (classify.DOCS / (hashlib.sha1(url.encode()).hexdigest() + ".json")).write_text(json.dumps(dict(url=url, contains_notice=False, local_pdf="/nope.pdf", **row)))
     assert classify.rescan_handbooks() == dict(checked=0, flipped=0)
+
+
+# ---- re-crawl: only open pairs, and merging never drops an old candidate ----
+def test_only_districts_with_an_open_pair_are_recrawled():
+    from fncrawl import regap
+    fs = [dict(districtCds="01100170000000", verdict="Found"), dict(districtCds="01100170000000", verdict="Not found online"),
+          dict(districtCds="01611190000000", verdict="Found"), dict(districtCds="01612590000000", verdict="Can't tell")]
+    assert regap.districts_to_redo(fs) == ["0110017", "0161259"]
+
+
+def test_merge_keeps_old_only_candidates_and_the_new_text_wins():
+    from fncrawl.regap import merge_candidates
+    old = [dict(url="a", link_text="Spanish", year_hints=[]), dict(url="drive-only", link_text="Folder / Handbook 26-27.pdf")]
+    new = [dict(url="a", link_text="2026-27 Annual Notification (Spanish)", year_hints=["2026-27"]), dict(url="b", link_text="x")]
+    got = {c["url"]: c for c in merge_candidates(old, new)}
+    assert set(got) == {"a", "b", "drive-only"} and got["a"]["year_hints"] == ["2026-27"]
