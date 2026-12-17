@@ -79,7 +79,7 @@ not read the primary source; nothing in it contradicts the claim.
 | R1 | Flesch-Kincaid gives a US school grade from sentence length and syllables per word | /method; DEVPOST | textstat README (pipeline calls `textstat.flesch_kincaid_grade`) | "Returns the Flesch-Kincaid Grade of the given text. This is a grade formula in that a score of 9.3 means that a ninth grader would be able to read the document." | OK |
 | R2 | "Grade 13 and up is college-level text." | /method; lib/content/readability.ts | The US grade scale (grade 12 = last year of high school) | — | OK |
 | R3 | Fernández-Huerta: "a number from 0 to 100 where higher is easier. It is not a grade" | /method | textstat README | "Reformulation of the Flesch Reading Ease Formula specifically for spanish. The results can be interpreted similarly" (Flesch Reading Ease: higher = easier, about 0–100) | OK |
-| R4 | Middle English notice ≈ grade 15.3; 99.2% above eighth grade; 254 measured | DEVPOST | manifest + my recount from notices.json | recount 254 / 15.3 / 99.2 | OK |
+| R4 | Middle English notice ≈ grade 15.3; 99.2% above eighth grade; 256 measured (was 254 before the Dec 17 13:45 republish) | DEVPOST | manifest + my recount from notices.json | 1 PM recount 254 / 15.3 / 99.2 matched the Dec 15 manifest; Dec 17 manifest says 256 / 15.3 / 99.2 (DEVPOST uses tags, script:check PASS) | OK |
 | R5 | Any "most adults read at grade X" line | searched app/, components/, lib/, docs/ | — | No such line anywhere. Nothing to check. | OK (not present) |
 
 ## 6. Accuracy check (bench)
@@ -96,7 +96,7 @@ not read the primary source; nothing in it contradicts the claim.
 
 | # | Claim | Where | Source | Verdict |
 |---|---|---|---|---|
-| I1 | AI (Claude Haiku, headless, subscription) only proposes a language label; 698 items | SCRIPT §3; DEVPOST; /method | manifest.ai: model "claude-haiku (headless, subscription)", labeled 698, note "language labels only". Recount of notices.json: aiByField = {language: 698}, no other field. | OK |
+| I1 | AI (Claude Haiku, headless, subscription) only proposes a language label; 698 items | SCRIPT §3; DEVPOST; /method | manifest.ai: model "claude-haiku (headless, subscription)", labeled 698 at 1 PM, 707 after the Dec 17 13:45 republish (methodCounts() agrees), note "language labels only". Recount of notices.json: aiByField = {language: 698}, no other field. | OK |
 | I2 | "The AI never decides a verdict." / "Code decides." | DEVPOST; SCRIPT §3 | /method: "Verdicts are worked out by code, but AI labels can feed into them … For language, code checks the suggestion against the text itself and wins when they disagree." | OK (true as worded: code makes the call; /method gives the full detail) |
 | I3 | "A 'Hear it' box" (DEVPOST) / "A Hear it button" (SCRIPT §2) | DEVPOST; SCRIPT | components/district/hear-it.tsx: a section headed "What a screen reader does with these files". No button and no "Hear it" label anywhere on the site ("Hear it" is only the internal file/function name, lib/data/hear-it.ts and hear-it.tsx). | **FIX → fn4 (DEVPOST)** and **→ planner (SCRIPT §2)**: call it what the page calls it, e.g. "A section called 'What a screen reader does with these files' explains…" |
 | I4 | Crawler visited 966 districts | SCRIPT §3; DEVPOST | docs/CRAWL.md: "Start: the 966 districts that have a website I could verify (43 more are in the list but have no verified site …)"; districts.json has 966 rows | OK |
@@ -107,31 +107,36 @@ not read the primary source; nothing in it contradicts the claim.
 
 ## 8. Numbers: page and docs vs public-data/live/manifest.json
 
-All numbers below were recounted from `public-data/live/{findings,language-needs,schools,notices,districts}.json` and compared with
-`manifest.summary`. `npm run script:check` also PASSES (every [m:]/[a:] tag in SCRIPT.md and DEVPOST.md is a manifest/bench key, no stray numbers).
+**Re-checked Thu Dec 17, 3:25–3:35 PM PT on next 68f6ec2** (owed2 republished: manifest `publishedAt` 2026-12-17T13:45:41-08:00;
+the first check at 1 PM used the Dec 15 12:23 manifest, and many numbers changed, e.g. Found 158 → 195).
+Recounted from `public-data/live/{findings,notices,districts}.json` with the app's own functions (FN_DATA=live) and a Python
+recount of findings.json. `npm run script:check` PASSES on 68f6ec2 (every [m:]/[a:] tag in SCRIPT.md and DEVPOST.md is a
+manifest/bench key, no stray numbers). README's NUMBERS block matches this manifest too.
 
-| Number | Shown on | Manifest | Recount | Verdict |
+| Number | Shown on | Manifest (Dec 17 13:45) | Recount | Verdict |
 |---|---|---|---|---|
-| Districts in the data set | home header, /method | districtsCrawled 966 | districts.json 966 | OK |
-| Required district-language pairs / Found / opened / link only / Not found / Can't tell | home, /languages, SCRIPT §4, DEVPOST | 803 / 158 / 109 / 49 / 82 / 563 | 803 / 158 / 109 / 49 / 82 / 563 | OK |
-| Can't tell "mostly because I found no current notice at all" | SCRIPT §4 | — | 503 of 563 reasons say "My crawler did not find a current notice in any language" | OK |
-| Spanish found / other languages found | home, DEVPOST | 20.7% / 14.3% | 140 of 677 / 18 of 126 | OK |
-| School-language pairs ≥ 15% / schools | DEVPOST | 6,511 / 6,346 | 6,511 / 6,346 | OK |
-| Districts owing a language | DEVPOST | 692 | 692 | OK |
-| Students in Not found / Found / Can't tell pairs | SCRIPT §5, DEVPOST | 83,076 / 416,084 / 981,705 | same | OK |
-| Yearly notice PDFs opened / tagged / PDF/UA tested / passed / robots-skipped / districts with a current notice | home, /method, SCRIPT §5, DEVPOST | 449 / 282 / 438 / 0 / 384 / 241 | app countAccessFacts(): same | OK |
-| Untitled PDFs / typical failed rules | home | — (counted from rows) | 225 of 449 / 7 | OK (data-driven) |
-| All files: districts with files / files / PDFs / robots-skipped | /method | pdfsChecked 1,996; documentsNotOpenedForRobots 1,971 | 701 / 4,296 / 1,996 / 1,971 | OK |
-| Top PDF/UA rules: 294, 294, 288 of 438 | /method, DEVPOST | pdfUaTopRule1–3Pdfs 294 / 294 / 288; pdfUaRulesTested 438 | pdfua-rules.json same | OK (per-rule counts come from veraPDF reports outside git; not recounted) |
-| Irvine: Chinese at 20 schools, Spanish at 1; English 2026-27 notice, 80 pages, no tags | home story, SCRIPT §1 | spotlightChineseSchools 20, spotlightPages 80 | leadStory(): Chinese 20, Spanish 1, 2026-27, 80 pages, tagged false; both verdicts Not found online | OK |
-| Districts not crawled / their school pairs | DEVPOST | 21 / 24 | 713 − 692 = 21; 6,535 − 6,511 = 24 | OK |
-| Readability | DEVPOST | 254 / 15.3 / 99.2 | same | OK |
-| Accuracy | /method, SCRIPT, DEVPOST | bench/results.json | see B2 | OK |
+| Districts in the data set | home header, /method | districtsCrawled 966 | methodCounts(): 966 | OK |
+| Required pairs / Found / opened / link only / Not found / Can't tell | home, /languages, SCRIPT §4, DEVPOST, README | 803 / 195 / 113 / 82 / 75 / 533 | findings.json: 803 / 195 / — / — / 75 / 533; languageFacts() same | OK |
+| Can't tell "mostly because I found no current notice at all" | SCRIPT §4 | — | 481 of 533 reasons say "My crawler did not find a current notice in any language" | OK |
+| Spanish found / other languages found | home, DEVPOST | 24.7% / 22.2% | 167 of 677 / 28 of 126 | OK |
+| School-language pairs ≥ 15% / schools / districts owing | DEVPOST | 6,511 / 6,346 / 692 | unchanged from the 1 PM row recount (language data did not change) | OK |
+| Students in Found / Not found / Can't tell pairs | SCRIPT §5, DEVPOST | 491,665 / 69,128 / 920,072 | sum = studentsInRequiredPairs 1,480,865 (per-verdict split not recounted at 3:30) | OK (sum only) |
+| Yearly notice PDFs opened / tagged / PDF/UA tested / passed / robots-skipped / districts with a current notice | home, /method, SCRIPT §5, DEVPOST, README | 455 / 284 / 455 / **1** / 409 / 244 | countAccessFacts(): same | OK — note **1 now passes** (was 0); no hard-coded "none passed" text found in app/, components/, lib/content, SCRIPT, DEVPOST, README |
+| Untitled PDFs / typical failed rules | home | — (counted from rows) | 226 of 455 / 7 | OK (data-driven) |
+| All files: districts with files / files / PDFs / robots-skipped / AI-labeled | /method | pdfsChecked 2,013; documentsNotOpenedForRobots 2,052; ai.labeled 707 | 701 / 4,405 / 2,013 / 2,052 / 707 | OK |
+| Top PDF/UA rules "294 / 294 / 288 of 438" | /method ("Out of 438 yearly parent rights PDFs that went through the full test"), DEVPOST | pdfUaRulesTested 438; pdfUaTopRule1–3Pdfs 294 / 294 / 288 | pdfua-rules.json `tested` 438, last changed Dec 14 (7e5765b) | **FIX → owed2** (see N1): the rest of the site now says 455 notices were PDF/UA tested |
+| Irvine: Chinese at 20 schools, Spanish at 1; English 2026-27 notice, 80 pages, no tags | home story, SCRIPT §1 | spotlightChineseSchools 20, spotlightPages 80 | leadStory(): same; findings: Chinese and Spanish both Not found online | OK |
+| Districts not crawled / their school pairs | DEVPOST | schoolPairsStatewide 6,535; schoolPairsInUncrawledDistricts 24 | unchanged | OK |
+| Readability | DEVPOST | 256 / 15.3 / 99.2 | from manifest (tagged in DEVPOST; script:check PASS) | OK |
+| Accuracy | /method, SCRIPT, DEVPOST | bench/results.json | see B2 (bench not re-run) | OK |
 
-Re-read after 3:30 PM PT: see the note at the end.
+**N1 (new at 3:30 PM).** `public-data/live/pdfua-rules.json` still has `tested: 438` (Dec 14), while `heroPdfUaTested` is now 455.
+So /method says "Out of 438 … PDFs that went through the full test" and the home page says 455 were tested. Not a wrong
+number, but two different totals for the same thing. Fix: owed2 rebuilds pdfua-rules.json (and the pdfUaTopRule* keys) from
+the current veraPDF reports; or, if there's no time, owed1 adds "(the first 438 tested, Dec 14)" to that /method line.
 
 ## 9. Small notes (no fix needed, for whoever edits next)
-- SCRIPT §5 "Where I found no notice, 83,076 students…": the number is only the Not found online pairs; most Can't tell pairs also had
+- SCRIPT §5 "Where I found no notice, [studentsInNotFoundPairs] students…" (83,076 at 1 PM; 69,128 after the 13:45 republish): the number is only the Not found online pairs; most Can't tell pairs also had
   no notice found. Clearer: "Where the answer is Not found online, …" (planner, optional).
 - Home header says "966 California school districts"; the list includes county offices of education. Fine for a header.
 - CDE Clearinghouse (SOURCES #5) is not cited anywhere on the site or in the docs being submitted, so its NOT VERIFIED status is harmless.
@@ -146,4 +151,5 @@ Re-read after 3:30 PM PT: see the note at the end.
 | I3 | fn4 | docs/DEVPOST.md | "'Hear it' box" → the real section name |
 | P4 | fn4 | docs/DEVPOST.md | Mark the shortened veraPDF quote with "…" |
 | I3 | planner | docs/SCRIPT.md §2 | "A Hear it button" → the real section ("a section on each district page explains…") |
+| N1 | owed2 (or owed1) | public-data/live/pdfua-rules.json (or app/method/page.tsx) | Top-rules section says 438 tested; rest of site says 455 (rebuild the rules file, or label the 438 as the Dec 14 set) |
 | A6, L5 | fn5 | docs/SOURCES.md | Done in this job |
