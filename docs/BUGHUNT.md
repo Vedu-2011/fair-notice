@@ -36,8 +36,8 @@ Scripts (re-runnable, in `tests/bughunt/`): `crawl.mjs` (every route), `district
 | 4 | UI home | 1.68 MB HTML because every district and school is inlined for search (152 KB gzipped, 62 ms). **On the merged redesign `/languages` grew to 1.74 MB** (was 987 KB) | open; on BOARD for owed1 |
 | 5 | info | `/robots.txt`, `/sitemap.xml` are 404 | not a bug for the demo |
 | 6 | info | Enter in the search box does nothing (results show as you type) | **FIXED by owed1** ("Enter opens the first one"; re-tested) |
-| 7 | UI reading level | 11 notices print "reads at college level (about grade 25–72)"; grade 72, 46, 40 come from text with no sentence breaks (grade 72 = Romoland handbook). 94 notices say "about grade 20" | still open on merged build; on BOARD for owed1 (fix: no number above ~20) |
-| 8 | UI title | 10 district names exist in two counties (Pioneer Union Elementary: Butte + Kings, …) so their `<title>` is identical | still open; on BOARD for owed1 |
+| 7 | UI reading level | 11 notices print "reads at college level (about grade 25–72)"; grade 72, 46, 40 come from text with no sentence breaks (grade 72 = Romoland handbook). 94 notices say "about grade 20" | **FIXED by owed1** (821b7ce, merged into lane-c 1afb67b; vitest 130 pass) |
+| 8 | UI title | 10 district names exist in two counties (Pioneer Union Elementary: Butte + Kings, …) so their `<title>` is identical | **FIXED by owed1** (821b7ce, merged into lane-c 1afb67b; vitest 130 pass) |
 
 ## Re-run on the merged build (lane-c + next daf7052, the redesign)
 Same sweep again after merging origin/next: 994 routes, 0 five-hundreds, slowest page 156 ms, 0 bad strings, 966 of 966 district pages match
