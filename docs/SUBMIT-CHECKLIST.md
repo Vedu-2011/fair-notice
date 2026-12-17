@@ -103,11 +103,11 @@ The language side, from CDE's 2025-26 files: 6511 school-and-language pairs are 
 
 "Can't tell" is the biggest group on purpose. I only say "Not found online" when I could read the district's current English notice on a website I verified. Otherwise I say I can't tell. Chinese is counted the way the law is written ("a single primary language"): each language is counted on its own, and the Method page says so.
 
-How accurate is it? I drew 80 district-and-language pairs at random and had two separate AI checkers look for the notice without seeing my answer. No person checked. Of the Found pairs they could settle, 27 of 27 were right. "Not found online" was right 28 of 37 times, so about one in four was wrong, mostly files the crawler could not open. "Can't tell" hid a posted notice in 5 of 10 pairs. I ran this before I added the link-only rule, so it does not cover those pairs. The Method page shows the whole check.
+How accurate is it? I drew 80 district-and-language pairs at random and had two separate AI checkers look for the notice without seeing my answer. No person checked. Of the Found pairs they could settle, 27 of 27 were right. "Not found online" was right 28 of 37 times, so about one in four was wrong, mostly handbooks, Google Drive files or translation links the crawler did not follow. "Can't tell" hid a posted notice in 5 of 10 pairs. I ran this before I added the link-only rule, so it does not cover those pairs. The Method page shows the whole check.
 
 How hard is the notice to read? For the 254 English notice PDFs where I could measure it, the middle one reads at about grade 15.3 on the Flesch-Kincaid scale, and 99.2 percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
 
-The PDF/UA rule that most notices fail: 294 of 438 fail "The PDF/UA version and conformance level of a file shall be specified" and 294 fail "Content shall be marked as Artifact or tagged as real content". Links without a description fail in 288.
+The PDF/UA rule that most notices fail: 294 of 438 fail "The PDF/UA version and conformance level of a file shall be specified…" and 294 fail "Content shall be marked as Artifact or tagged as real content". Links without a description fail in 288.
 
 ## How I built it
 I built it alone, from Dec 12 to Dec 17, during the hackathon. The first commit is from Dec 12.
