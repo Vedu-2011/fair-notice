@@ -1,0 +1,148 @@
+"""One fixture per crawler gap (Dec 17). A fake fetcher serves small pages, so nothing touches the network."""
+import asyncio, json
+from fncrawl import crawl, gaps
+from fncrawl.links import extract_links_ctx, page_info
+from fncrawl.export import normalize_found_via
+
+
+class R:
+    def __init__(self, url, html="", ok=True):
+        self.final_url, self.ok, self.status, self.error = url, ok, 200 if ok else 404, "" if ok else "http 404"
+        self.content_type, self._h = "text/html", html
+    def text(self): return self._h
+
+
+class FakeFetcher:
+    """pages = {url: html}. Anything else is a 404 (sitemap.xml included)."""
+    def __init__(self, pages): self.pages, self.asked = pages, []
+    async def get(self, url, is_doc=None, **kw):
+        self.asked.append(url)
+        key = url.rstrip("/")
+        for u, h in self.pages.items():
+            if u.rstrip("/") == key: return R(url, h)
+        return R(url, ok=False)
+
+
+def run(pages, cds="9900100"):
+    path = crawl.OUT / f"{cds}.json"
+    if path.exists(): path.unlink()
+    f = FakeFetcher(pages)
+    res = asyncio.run(crawl.crawl_district(f, dict(cds=cds, name="Test USD", site_url="https://t.example"), asyncio.Semaphore(1)))
+    return res, f
+
+
+def cand(res, needle):
+    hits = [c for c in res["candidates"] if needle in c["url"]]
+    assert hits, f"no candidate with {needle}: {[c['url'] for c in res['candidates']]}"
+    return hits[0]
+
+
+# ---- Gap 1: Translations links under an English notice ----
+def test_translations_link_is_followed_and_its_files_kept_as_notice_candidates():
+    pages = {
+        "https://t.example/": '<a href="/parents">Parents</a>',
+        "https://t.example/parents": '<h2>Annual Notification 2026-27</h2><a href="/files/annual-en.pdf">Annual Notification 2026-27 English</a>'
+                                      '<a href="/parents/translations">Translations</a>',
+        "https://t.example/parents/translations": '<a href="/files/a1.pdf">Spanish</a><a href="/files/a2.pdf">Vietnamese</a>',
+    }
+    res, _ = run(pages)
+    es = cand(res, "a1.pdf")
+    assert es["lang_hints"] == ["es"] and es["year_hints"] == ["2026-27"] and es["link_text"].startswith("Annual Notification 2026-27")
+    assert cand(res, "a2.pdf")["lang_hints"] == ["vi"]
+
+
+def test_a_translations_link_with_no_notice_above_it_is_not_marked_as_a_notice_translation():
+    tree, _, _ = page_info('<a href="/pics/translations">Translations</a>')
+    (_, text, _, tr), = list(gaps.contextualize(extract_links_ctx(tree, "https://t.example/")))
+    assert tr is False and text == "Translations"
+
+
+def test_a_notice_pages_own_translations_link_is_followed():
+    pages = {"https://t.example/": '<a href="/annual-notification">Annual Notification of Parent Rights</a>',
+             "https://t.example/annual-notification": '<h1>Annual Notification of Parent Rights</h1><a href="/other-languages">Other languages</a>',
+             "https://t.example/other-languages": '<a href="/f/es.pdf">Spanish</a>'}
+    res, _ = run(pages, "9900102")
+    assert cand(res, "es.pdf")["page_notice"] is True
+
+
+# ---- Gap 2: student handbook pages ----
+def test_student_handbooks_page_is_crawled_and_language_handbooks_kept():
+    pages = {"https://t.example/": '<a href="/students/student-handbooks">Student Handbooks</a>',
+             "https://t.example/students/student-handbooks": '<a href="/f/hb-es.pdf">Handbook (Spanish) 2026-27</a><a href="/f/hb.pdf">Handbook 2026-27</a>'}
+    res, _ = run(pages, "9900103")
+    c = cand(res, "hb-es.pdf")
+    assert c["lang_hints"] == ["es"] and c["year_hints"] == ["2026-27"]
+    cand(res, "hb.pdf")
+
+
+# ---- Gap 3: titles read from a Google Drive listing count as link-only evidence ----
+def test_drive_listing_titles_become_link_only_candidates_with_year_and_language():
+    from fncrawl import browser
+    folder = "https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345"
+    c = browser.drive_candidates(folder, [dict(id="G" * 28, name="Annual Notification 2026-27 / Spanish.pdf", folder=False)])[0]
+    assert c["found_via"] == "district-page" and c["page_url"] == folder and c["lang_hints"] == ["es"] and c["year_hints"] == ["2026-27"]
+    from fncrawl.pick import link_only_row
+    out = link_only_row(dict(url=c["url"], robots_override=True), c)
+    assert out["kind"] == "annual-parent-rights" and out["school_year"] == "2026-27" and out["languages"] == ["es"] and out["robots_skipped"] is True
+
+
+# ---- Gap 4: the page heading gives the year ----
+def test_heading_year_is_added_when_the_file_name_has_none():
+    html = '<h2>2026-2027 Handbook</h2><a href="https://t.example/files/rights-es.pdf">Parent Rights (Spanish)</a>'
+    tree, _, _ = page_info(html)
+    (url, text, lang_text, tr), = list(gaps.contextualize(extract_links_ctx(tree, "https://t.example/p")))
+    assert "2026-2027" in text and lang_text == "Parent Rights (Spanish)" and tr is False
+
+
+def test_heading_year_not_added_when_the_link_has_its_own_year_or_the_heading_has_two():
+    tree, _, _ = page_info('<h2>2026-27 Handbook</h2><a href="/f/a.pdf">Rights 2025-26</a>')
+    (_, text, _, _), = list(gaps.contextualize(extract_links_ctx(tree, "https://t.example/")))
+    assert "2026-27" not in text
+    tree, _, _ = page_info('<h2>2025-26 and 2026-27 Handbook</h2><a href="/f/b.pdf">Rights</a>')
+    (_, text, _, _), = list(gaps.contextualize(extract_links_ctx(tree, "https://t.example/")))
+    assert text == "Rights"
+
+
+def test_drive_file_link_under_a_year_heading_is_kept_by_the_crawler():
+    pages = {"https://t.example/": '<a href="/handbook">Parent Student Handbook</a>',
+             "https://t.example/handbook": '<h2>Current Year: 2026-27 Handbook</h2>'
+                                          '<a href="https://drive.google.com/file/d/' + "H" * 28 + '/view">Manual de Derechos para Familias</a>'}
+    res, _ = run(pages, "9900104")
+    c = cand(res, "H" * 28)
+    assert c["year_hints"] == ["2026-27"] and c["notice_score"] > 0
+
+
+# ---- language-only links take the words of the notice above them ----
+def test_language_only_links_under_a_notice_link_take_its_words():
+    html = ('<a href="/f/an.pdf">2026-2027 Annual Notification</a> <a href="/f/ja.pdf">Japanese</a> <a href="/f/es.pdf">Spanish (opens in new window)</a>'
+            ' <a href="/f/x">Medical Exemption Form</a> <a href="/f/later-es.pdf">Spanish</a>')
+    tree, _, _ = page_info(html)
+    out = {u.rsplit("/", 1)[1]: t for u, t, _, _ in gaps.contextualize(extract_links_ctx(tree, "https://t.example/"))}
+    assert out["ja.pdf"] == "2026-2027 Annual Notification (Japanese)" and out["es.pdf"].startswith("2026-2027 Annual Notification (Spanish")
+    assert out["later-es.pdf"] == "Spanish"      # another link in between ends the group
+
+
+def test_language_only_links_under_a_bold_label_take_the_label():
+    tree, _, _ = page_info('<p><strong>2026-2027 First Day Packet with Parent Notifications</strong> <a href="/f/e.pdf">English</a> <a href="/f/s.pdf">Spanish</a></p>'
+                           '<p><strong>Lunch menu</strong> <a href="/f/m.pdf">Spanish</a></p>')
+    out = {u.rsplit("/", 1)[1]: t for u, t, _, _ in gaps.contextualize(extract_links_ctx(tree, "https://t.example/"))}
+    assert out["s.pdf"] == "2026-2027 First Day Packet with Parent Notifications (Spanish)" and out["m.pdf"] == "Spanish"
+
+
+def test_robots_blocked_pages_are_still_not_fetched():
+    class Blocked(FakeFetcher):
+        async def get(self, url, is_doc=None, **kw):
+            self.asked.append(url)
+            return R(url, ok=False) if "/private" in url else await super().get(url, is_doc)
+    f = Blocked({"https://t.example/": '<a href="/private/annual-notification">Annual Notification</a>'})
+    path = crawl.OUT / "9900105.json"
+    if path.exists(): path.unlink()
+    res = asyncio.run(crawl.crawl_district(f, dict(cds="9900105", name="T", site_url="https://t.example"), asyncio.Semaphore(1)))
+    assert res["candidates"] == []
+
+
+# ---- found_via: a notice found on a normal district page is a district-page find even when the page came from the sitemap ----
+def test_found_via_is_district_page_unless_the_file_is_in_the_sitemap_itself():
+    assert normalize_found_via("sitemap", "https://d.example/parents") == "district-page"
+    assert normalize_found_via("sitemap", "https://d.example/sitemap.xml") == "sitemap"
+    assert normalize_found_via("district-page", "https://d.example/parents") == "district-page"

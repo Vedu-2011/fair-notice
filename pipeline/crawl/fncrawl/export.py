@@ -34,6 +34,11 @@ def pdf_block(r):
     if v and v.get("failedRules") is not None and v.get("passed") is not None: out["verapdf"] = dict(profile=v["profile"], passed=bool(v["passed"]), failedRules=int(v["failedRules"]))
     return out
 
+def normalize_found_via(found_via, page_url):
+    """"sitemap" means the FILE is listed in sitemap.xml. Older candidate files also said "sitemap" when only the PAGE came from the sitemap."""
+    if found_via == "sitemap" and not re.search(r"sitemap[^/]*\.xml", page_url or "", re.I): return "district-page"
+    return found_via or "district-page"
+
 def district_rows(cds, labels, mode=None):
     d, rows = district_docs(cds, labels, mode)
     if d is None: return None, [], []
@@ -50,7 +55,7 @@ def district_rows(cds, labels, mode=None):
         nid = hashlib.sha1((cds + "|" + r["url"]).encode()).hexdigest()[:16]
         n = dict(id=nid, districtCds=cds + "0000000", kind=r["kind"], languageClaimed=iso_name(hint) or hint,
                  languageDetected=det, schoolYear=r.get("school_year"), url=r["url"], format=r.get("format") or "html",
-                 foundVia=c.get("found_via", "district-page"), checkedAt=checked_at(r), pdf=pdf_block(r))
+                 foundVia=normalize_found_via(c.get("found_via"), c.get("page_url")), checkedAt=checked_at(r), pdf=pdf_block(r))
         if n["format"] not in ("pdf", "html"): n["format"] = "html"
         if n["format"] == "html": n["pdf"] = None
         if r.get("robots_skipped"): n["pdf"] = None; n["checkSkipped"] = "robots"
