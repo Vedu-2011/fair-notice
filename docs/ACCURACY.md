@@ -126,3 +126,56 @@ because the rule I wrote for checkers says a clear listed title counts.
 3. Read Google Drive folder and file listings for titles (Grossmont, Oak Grove, Fremont).
 4. For "A copy was found but not clearly labeled", read the page heading for the year (Lawndale, Garvey).
 5. Say "listed, not opened" when a file title is the only evidence.
+
+---
+
+## After fixing the gaps (Dec 17)
+
+**This is not a fresh blind test.** The 80 pairs above are the same pairs I used to find the gaps, so the numbers here are an
+upper bound on the improvement. I did **not** re-run any checker: each pair keeps the checkers' saved answer (`bench/results.json`)
+and I only compare it with the new crawler's verdict (`python bench/rescore.py`, output in `bench/rescore-dec17.json`). A new blind
+sample is the only honest way to measure this further; I did not have time for one before the deadline.
+
+What changed in the crawler (code in `pipeline/crawl/fncrawl/`, one pytest per gap in `tests/pipeline/crawl/test_gaps.py`):
+1. **Translations.** A "Translations:" / "Other languages" link or label under a notice is followed, and the language links below
+   it ("Japanese", "Spanish") carry the notice's words and year with them (Torrance).
+2. **Handbooks.** "Student Handbooks" pages are crawled; long handbooks are re-read across all pages (cap 60 → 400) for the
+   48980 notice (Tracy, Rio, Yuba City).
+3. **Google Drive listings.** Folder and file listing titles are read as link-only evidence (titles only; robots.txt still honored).
+4. **Heading year.** When a link and its file name show no year, the school year in the heading above it (or the page's h1) is
+   used. A policy or form link (for example "Acceptable Use Policy") gets only the year, never the heading's notice words.
+Two follow-ups found while checking: a file robots.txt blocked in this crawl is now treated as "not opened" when counting
+link-only evidence (before, only files blocked in the Dec 12 crawl were), and the re-score matches CDE's spoken language names
+to the written names the findings use.
+
+Only districts with a "Not found online" or "Can't tell" pair were re-crawled (566 districts, 1 request per second per site,
+cached pages reused, robots.txt honored). Statewide, 803 pairs:
+
+| Verdict | Before (Dec 15) | After (Dec 17) |
+|---|---|---|
+| Found | 158 | 199 (36 of the new ones are link-only) |
+| Not found online | 82 | 74 |
+| Can't tell | 563 | 530 |
+
+Where the 803 pairs moved: 36 Can't tell → Found, 5 Not found online → Found, 4 Not found online → Can't tell, 1 Can't tell →
+Not found online, 757 unchanged.
+
+On the same 80 sampled pairs (checkers' saved answers, rows are the new verdict):
+
+| New verdict | Checkers: posted (YES) | Checkers: not posted (NO) | Could not check | Before (Dec 15) |
+|---|---|---|---|---|
+| Found (35) | 32 | 0 | 3 | 27 of 27 settled were right |
+| Not found online (36) | 5 | 28 | 3 | 9 of 37 settled were wrong |
+| Can't tell (9) | 4 | 3 | 2 | 5 of 10 were really posted |
+
+- **Found:** still no wrong "Found" (32 of 32 settled; 95% range 89%–100%). It now covers more pairs: 5 sampled pairs moved to Found.
+- **Not found online** was wrong 5 of 33 settled pairs (15%, 95% range 7%–31%), down from 9 of 37 (24%). Fixed: Tracy (Spanish), Rio (Spanish),
+  Torrance (Japanese, Spanish). Garvey (Chinese) moved from Can't tell to Found.
+- **Can't tell** was really posted in 4 of 7 settled pairs (small sample, 95% range 25%–84%).
+- Still wrong "Not found online" (5): Yuba City / Farsi and Grossmont / Arabic (the detector reads Farsi and Arabic text as Urdu, so the
+  language does not match), Fremont / Spanish (Drive handbook with a Spanish title but no language the code can read), Oak Grove /
+  Spanish ("First Day Packet with Parent Notifications (Spanish)" is not recognized as a notice title), Jurupa / Spanish (one
+  bilingual "English & Spanish" file with a generic name; this is also the weakest YES in the original test). None of these is one
+  of the four gaps; they are language-detection and title-recognition limits, left as they are.
+- "Not found online" still means my crawler did not find it, never that the district has none, and nothing here says a district
+  broke a rule.
