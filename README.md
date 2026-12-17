@@ -1,0 +1,199 @@
+# Fair Notice
+
+California's Education Code 48985 says that when 15 percent or more of a school's students speak one language other than
+English, notices sent to parents must also be written in that language. Every district also sends a yearly Annual Notification
+of Parent Rights (EC 48980). Nobody I could find checks this across the whole state, so I built a tool that does. Fair Notice
+reads the California Department of Education's (CDE) own data files to work out which schools and districts owe which languages.
+Then it crawls each district's website, looks for that yearly notice in each required language, and tests whether each PDF it
+finds can be read by a screen reader. Each district and language gets one of three answers: **Found**, **Not found online** or
+**Can't tell**. It never says a district broke the law. Posting online is not the only way to send a notice, and every page
+says so.
+
+Built solo, Dec 12–17, 2026, for **Ryze Hacks 2026** (Accessible Education track) and **Hack4Service AccessHack**.
+
+## Try it in 60 seconds
+
+Live site: `{{DEMO_URL}}` (see docs/SUBMIT-CHECKLIST.md for the link to paste). The full judge path, with what to look for at each
+step, is in [docs/TRY-IT.md](docs/TRY-IT.md).
+
+1. **Home page (`/`).** The first story is a real district: Irvine Unified has 20 schools at 15 percent or more for Chinese, and the
+   only yearly notice I found online is in English. Click **"Read what I found for Irvine Unified"**.
+2. **District page (`/district/30736500000000`).** Each required language has its answer and the reason. Scroll to **"What a screen
+   reader does with these files"** to see, in plain words, what a screen reader will probably do with the 80-page English PDF.
+   **"What you can do"** writes a letter a parent can send to ask for a copy.
+3. **How it works (`/method`).** The law, the 15 percent math, where AI is used and where code decides, the blind accuracy check
+   ("How often is it right?") and what the check cannot see.
+
+Or type any California district or school name into the search box on the home page. `/languages` lists every language that
+is required somewhere, with its counts.
+
+## What it found (Dec 12–13, 2026 crawl, CDE 2025-26 language files)
+
+- 966 district websites crawled; a current (2025-26 or 2026-27) yearly notice found for 241 of them.
+- 803 district-and-language pairs are required by the 15 percent rule, in 692 districts. Found: 158 (109 where I opened the file,
+  49 where I only saw a link that names the language and the year). Not found online: 82. Can't tell: 563.
+- Of the 449 yearly-notice PDFs opened, 282 are tagged for screen readers. 0 of the 438 tested pass the full PDF/UA-1 test (veraPDF).
+- 384 notices were not opened because the district's robots.txt asked robots to stay out. They are counted, shown, and never
+  counted as Found from their contents.
+
+Every number on the site is computed from the published files in `public-data/live/` (summary in
+`public-data/live/manifest.json`). Nothing is typed in by hand.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["CDE files<br/>enrollment, English learners,<br/>fluent-English students<br/>by school and language"] --> B["15% engine<br/>pipeline/threshold<br/>(exact integer math)"]
+  W["District websites<br/>(NCES district list)"] --> C["Crawler<br/>pipeline/crawl<br/>robots.txt honored, 1 request/sec/site"]
+  C --> D["Code classifies<br/>kind, school year, language<br/>+ AI labels (Claude Haiku)<br/>only where code can't settle it"]
+  D --> E["PDF checks<br/>tags, text, title, language<br/>+ veraPDF PDF/UA-1"]
+  B --> F["Publish<br/>pipeline/publish<br/>code decides each verdict"]
+  E --> F
+  F --> G["Validator<br/>zod contracts in lib/schema"]
+  G --> H["public-data/live/*.json"]
+  H --> I["Next.js site<br/>reads the files at build time"]
+```
+
+**Code decides, AI proposes, a validator proves.**
+
+- **15 percent engine** (`pipeline/threshold/threshold.py`): for each school and language, (English learners + fluent-English
+  students) ÷ Census Day enrollment, using integer math so exactly 15.00 percent counts. CDE catch-all rows ("Uncoded",
+  "Undetermined", "Multiple languages") are not counted, because the law says "a single primary language". The engine was checked
+  against Fremont Unified's own published table (all 20 schools match; see `docs/THRESHOLD-CHECK.md`).
+- **Crawler** (`pipeline/crawl/fncrawl/`): starts at each verified district home page and its sitemap, follows the best-looking
+  links up to 3 clicks deep and 60 pages per district, and downloads only files whose link or name looks like a notice or handbook.
+  A headless-browser pass handles Google Drive folders and JavaScript-only sites.
+- **Classify** (code): kind of document, school year (only 2025-26 or 2026-27 count as current) and language (Lingua language
+  detector plus the writing system).
+- **AI labels**: Claude Haiku, run headless through `claude -p` (no paid API), is asked only about documents the code can't
+  settle. It can fill in a missing year or say a document is a notice, but it can never overrule a language the code detected:
+  if they disagree, the answer is Can't tell. Every prompt and answer is logged. Files robots.txt blocked are never sent to it.
+- **PDF checks**: tagged (marked as tagged **and** has a structure tree), real text, title set, language set, page count, then
+  veraPDF's PDF/UA-1 test. Reading level (Flesch-Kincaid) is measured on English notices.
+- **Publish** (`pipeline/publish/publish.py`): joins the two sides and gives each required district-and-language pair exactly one
+  verdict with its evidence (URL, year seen, how it was found, date checked). "Not found online" is only used when I could read the
+  district's current English notice on a site I verified; otherwise the answer is Can't tell.
+- **Validator** (`lib/schema/`, zod): checks the math (`percent = (el + fep) / enrollment × 100`, `meetsThreshold = percent ≥ 15`),
+  the three verdict words, that every Found has a notice behind it, and that every row points at a real district.
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/CRAWL.md](docs/CRAWL.md), [docs/SOURCES.md](docs/SOURCES.md).
+
+## Run it locally
+
+Needs Node 20+ and npm. The site runs from the published JSON files in the repo, so no crawl is needed to see it.
+
+```bash
+npm install
+FN_DATA=live npm run dev        # real data; open http://localhost:3000
+npm run dev                     # made-up sample data (a banner on every page says so)
+FN_DATA=live npm run build && FN_DATA=live npm start
+```
+
+No API keys or environment secrets are needed to run the site.
+
+The pipeline (Python 3.11) is only needed to rebuild the data. The raw CDE files and crawl cache are kept outside git (CDE's site
+sits behind a bot check, so the files were downloaded in a browser):
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r pipeline/crawl/requirements.txt   # veraPDF is a separate install: brew install verapdf
+python pipeline/publish/publish.py               # writes public-data/live/
+npx tsx --conditions react-server pipeline/publish/validate-live.ts
+```
+
+## Tests
+
+```bash
+npm test                       # vitest: data contracts, recounts of the published numbers, page logic (133 tests)
+python -m pytest tests/pipeline  # 15% engine, crawler, publish step (108 tests)
+# Playwright + axe expect a running server (default http://localhost:3030, or set BASE_URL):
+npm run build && npx next start -p 3030 &       # sample data
+npx playwright test                              # pages, keyboard only, 200% zoom, axe
+# live data: build and start with FN_DATA=live, then
+FN_LIVE=1 npx playwright test
+npm run typecheck && npm run lint
+npm run script:check           # every number in the demo script and write-up matches manifest.json
+```
+
+What the tests prove, beyond "it runs":
+
+- A test recounts the headline numbers from the raw rows and checks they equal the manifest and the home page.
+- Accessibility: axe finds 0 serious or critical problems on the main pages at 375 px and 1440 px; a keyboard alone can search and
+  open a district; nothing scrolls sideways at 200 percent zoom.
+- A bug sweep (`tests/bughunt/`, written up in [docs/BUGHUNT.md](docs/BUGHUNT.md)) requested 994 routes, including all 966 district
+  pages and odd inputs, with 0 server errors, and checked every district page against its published rows.
+
+## How accurate is it?
+
+Full write-up: [docs/ACCURACY.md](docs/ACCURACY.md). I drew 80 district-and-language pairs at random (seed fixed and saved in
+`bench/sample-seed.json` before checking anything) and had **two separate AI checkers (Claude Sonnet agents) look for each notice
+without seeing my answer. No person checked.** A third AI checker broke the 2 ties.
+
+| Fair Notice said | Pairs | Checkers agreed | Result |
+|---|---|---|---|
+| Found | 30 | 27 of 27 they could settle | right every time they could tell |
+| Not found online | 40 | 28 of 37 they could settle | wrong about 1 time in 4 (9 of 37), mostly files the crawler didn't follow |
+| Can't tell | 10 | — | a posted notice was there in 5 of 10 |
+
+Read these with care: two AI checkers using one browsing tool can share blind spots; the samples are small; and the check ran
+before I added the "link only" rule, so it does not cover the 49 link-only Found pairs.
+
+## Limits
+
+- **A verdict is about what is posted online.** A district can send notices on paper, by app or by email. "Not found online" never
+  means "not sent".
+- **Can't tell is the biggest group on purpose.** Many districts post notices as Google Drive files or on hosts whose robots.txt
+  blocks robots, and I don't guess.
+- The crawler misses notices that sit inside handbooks, behind translation links under the English notice, or on file hosts no
+  page links to within 3 clicks (Los Angeles Unified is one). The accuracy check found these gaps.
+- 43 districts in the list have no website I could verify and were not crawled.
+- Chinese is counted the way the law is written ("a single primary language"): Mandarin and Cantonese each have to reach 15 percent
+  on their own. Adding them first would add about 54 school pairs. `/method` says so.
+- Tiny schools can set the rule off (a 6-student school with 1 speaker is at about 17 percent). That is the law's arithmetic, and the site
+  shows the student counts.
+- Reading level (Flesch-Kincaid) is built for plain prose, so legal text scores high. I read it as "much harder than a letter
+  home", not as an exact grade.
+
+## Data sources
+
+- CDE English learners by school and language (`elsch25.txt`, 2025-26):
+  https://www.cde.ca.gov/ds/ad/fileselsch.asp
+- CDE fluent-English-proficient students by school and language (`fepsch25.txt`, 2025-26):
+  https://www.cde.ca.gov/ds/ad/filesfepsch.asp
+- CDE Census Day enrollment (`cdenroll2526.txt`, 2025-26): https://www.cde.ca.gov/ds/ad/filesenrcensus.asp
+  (CDE's pages sit behind a bot check, so the three files were downloaded in a browser on Dec 13–14, 2026 and are not in git.)
+- NCES Common Core of Data, district list 2024-25 (district names and websites): https://nces.ed.gov/ccd/files.asp
+- District websites (public pages only), crawled Dec 12–13, 2026.
+- The law: Education Code 48985
+  (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=EDC&sectionNum=48985), Education Code 48980
+  (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=EDC&sectionNum=48980) and 5 CCR 11316
+  (https://www.law.cornell.edu/regulations/california/5-CCR-11316).
+- Background: California State Auditor report 2005-137 (2006), https://www.bsa.ca.gov/pdfs/reports/2005-137.pdf
+- veraPDF (PDF/UA-1 validator): https://verapdf.org/
+
+Every source, with the exact quotes used, is in [docs/SOURCES.md](docs/SOURCES.md).
+
+## Being polite: robots.txt and privacy
+
+- The crawler says who it is (`FairNoticeResearch/0.1 (student project)`), waits one second between requests to the same site,
+  saves every download so a re-run never asks twice, and never logs in or fills in a form.
+- **robots.txt is honored.** If robots.txt says a file may not be fetched, it is not opened, not sent to the AI, and its verdict
+  can't come from its contents. If a site's robots.txt can't be read at all, nothing on that site is fetched (RFC 9309).
+- Only public bodies are named (districts and schools, from CDE and their own sites). No private person's name, email or phone is
+  stored or shown; staff names on PDFs are not kept. The site collects nothing from its visitors.
+- No secrets are in this repo. The site needs none to run.
+
+## Built with
+
+Next.js 16 (App Router, TypeScript), React 19, Tailwind CSS, shadcn/ui, zod, vitest, Playwright, axe-core, Python 3.11, httpx,
+selectolax, PyMuPDF, pikepdf, Lingua, textstat, veraPDF, Claude Haiku (labels only, headless), Claude Code (my coding assistant),
+Vercel.
+
+Fonts: Atkinson Hyperlegible Next (body, from the Braille Institute, made for low-vision readers) and Source Serif 4 (headlines).
+
+## How AI was used
+
+- **In the product:** Claude Haiku proposes a language, year or document kind only where code can't settle it. Code makes every
+  verdict, and an AI label can never overrule a language the code detected.
+- **In checking the product:** Claude Sonnet agents were the blind accuracy checkers above. They are AI, not people.
+- **In building it:** I used Claude Code as a coding assistant. I understand each part and can explain it.
