@@ -49,18 +49,23 @@ const listLanguages = (names: string[]) =>
 /** Two sentences about one real district, then a link to its page. Every number comes from the data. */
 function Story({ s }: { s: LeadStory }) {
   const [first, ...others] = s.owed;
-  const otherText = others.map((o) => `${plural(o.schools, "school", "schools")} for ${o.language}`);
+  const otherText = others.map((o) => `${plural(o.schools, "school", "schools")} where it is ${o.language}`);
+  const owedList = listLanguages(s.owed.map((o) => o.language));
   return (
     <div className="max-w-[65ch] space-y-4 text-xl leading-relaxed">
       <p>
         <strong>{s.name}</strong> has {plural(first.schools, "school", "schools")} where {THRESHOLD_PERCENT}% or more of students speak{" "}
         {first.language}
-        {otherText.length > 0 ? `, and ${listLanguages(otherText)}` : ""}. So its yearly notice of parent rights has to go out in{" "}
-        {listLanguages(s.owed.map((o) => o.language))} too.
+        {otherText.length > 0 ? `, and ${listLanguages(otherText)}` : ""}. The law says its yearly notice of parent rights must also go
+        out in {owedList}.
       </p>
       <p>
-        On the district&apos;s website I found that notice only in English: {s.englishYear}, {formatNumber(s.pages)} pages
-        {s.tagged ? "" : ", with no tags, so a screen reader has to guess the reading order"}.
+        The only copy I found on its website is in English: the {s.englishYear} notice, {plural(s.pages, "page", "pages")} long
+        {s.tagged ? "." : ". The file has no tags, so a screen reader has to guess what order to read it in."}
+      </p>
+      <p>
+        That does not prove the district never sends it in {owedList}. It may go home on paper or through an app. But a parent
+        looking for it online will not find it.
       </p>
       <p>
         <Link href={`/district/${s.cds}`} className="font-semibold text-primary underline decoration-2">

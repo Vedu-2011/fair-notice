@@ -32,7 +32,7 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && shown[0]) {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing && shown[0]) {
             e.preventDefault();
             router.push(shown[0].href);
           }

@@ -292,7 +292,7 @@ export default function MethodPage() {
             that often look alike, like capital I, small l and the number 1, are drawn differently on purpose. Headlines use Source Serif 4.
           </li>
           <li>Every status is written out in words. Its color and its small shape (a check, a square with an x, a dashed circle with a question mark) only repeat the word, so nothing depends on seeing color.</li>
-          <li>Every page works with only a keyboard, at 375 pixels wide, and at 200% zoom, and has real headings for screen readers. An automated check (axe) runs on the main pages, phone and desktop size, and finds no serious or critical problems.</li>
+          <li>Every page has real headings for screen readers. Automated tests check the main pages at phone size (375 pixels wide) and desktop size: axe finds no serious or critical problems, nothing scrolls sideways at 200% zoom, and a keyboard alone can search and open a district.</li>
           <li>Text is large and lines are kept short, so the eye does not lose its place.</li>
         </ul>
       </section>
