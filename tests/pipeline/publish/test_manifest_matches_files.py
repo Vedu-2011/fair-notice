@@ -20,3 +20,11 @@ def test_hero_numbers_match_notices():
     assert m["heroPdfUaPassed"] == sum(1 for p in tested if p["verapdf"]["passed"])
     assert m["heroSkippedRobots"] == sum(1 for n in rights if n.get("checkSkipped") == "robots")
     assert m["districtsWithCurrentNotice"] == len(current)
+
+
+def test_pdfua_rules_cover_the_same_pdfs_as_the_hero_number():
+    """/method's "most common failed rules" must be counted over the same PDFs as the home page's PDF/UA number."""
+    m = json.loads((LIVE / "manifest.json").read_text())["summary"]
+    rules = json.loads((LIVE / "pdfua-rules.json").read_text())
+    assert rules["tested"] == m["heroPdfUaTested"]
+    assert m["pdfUaRulesTested"] == m["heroPdfUaTested"]

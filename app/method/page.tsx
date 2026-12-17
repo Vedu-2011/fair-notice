@@ -123,9 +123,9 @@ export default function MethodPage() {
         <Quote text={CCR_11316.text} cite={CCR_11316.cite} url={CCR_11316.url} note={`History: ${CCR_11316.history}`} />
         <p>
           The notice I look for is the yearly notification of parent rights that every district sends at the start of the school
-          year (Education Code § 48980). § 48980 itself says nothing about translation. The translation duty comes from § 48985(a) and
-          5 CCR § 11316: the yearly notice is sent to every family, so where a school is at {THRESHOLD_PERCENT}%, it is one of the notices
-          that must also be in that language.
+          year (Education Code § 48980). § 48980 itself says nothing about translation. The translation duty comes from § 48985(a):
+          the yearly notice is sent to every family, so where a school is at {THRESHOLD_PERCENT}%, it is one of the notices that must
+          also be in that language. (5 CCR § 11316 says the same for notices under the state&apos;s English learner rules.)
         </p>
       </section>
 
@@ -139,8 +139,8 @@ export default function MethodPage() {
           </li>
           <li>
             The law says &quot;a single primary language&quot;, so I follow it literally: each language is counted alone. At one school,
-            Mandarin and Cantonese add up as Chinese only when each one is already at {THRESHOLD_PERCENT}% by itself. This is the same
-            way CDE counts, and the way Fremont&apos;s own list came out (20 of 20 match).
+            Mandarin and Cantonese add up as Chinese only when each one is already at {THRESHOLD_PERCENT}% by itself. CDE&apos;s files list Mandarin and
+            Cantonese separately, and Fremont&apos;s own list matched mine (20 of 20).
           </li>
           <li>I divide by the school&apos;s total enrollment. If the result is {THRESHOLD_PERCENT}% or more, that school must translate notices into that language.</li>
           <li>

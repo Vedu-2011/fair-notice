@@ -35,7 +35,7 @@ How accurate is it? I drew [a:scored] district-and-language pairs at random and 
 
 How hard is the notice to read? For the [m:readabilityEnglishMeasured] English notice PDFs where I could measure it, the middle one reads at about grade [m:readabilityMedianGrade] on the Flesch-Kincaid scale, and [m:readabilityAbove8thGradePercent] percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
 
-The PDF/UA rule that most notices fail: [m:pdfUaTopRule1Pdfs] of [m:pdfUaRulesTested] fail "The PDF/UA version and conformance level of a file shall be specified…" and [m:pdfUaTopRule2Pdfs] fail "Content shall be marked as Artifact or tagged as real content". Links without a description fail in [m:pdfUaTopRule3Pdfs].
+The PDF/UA rule that most notices fail: [m:pdfUaTopRule1Pdfs] of [m:pdfUaRulesTested] fail "Content shall be marked as Artifact or tagged as real content" and [m:pdfUaTopRule2Pdfs] fail "The PDF/UA version and conformance level of a file shall be specified…". Links without a description fail in [m:pdfUaTopRule3Pdfs].
 
 ## How I built it
 I built it alone, from Dec 12 to Dec 17, during the hackathon. The first commit is from Dec 12.

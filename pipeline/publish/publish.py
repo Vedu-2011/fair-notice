@@ -255,8 +255,12 @@ def load_rules(crawl_dir):
     cache = Path(crawl_dir).parent / "vera_rules.json"
     if not cache.is_file():
         return None
-    files = vera_rules.hero_files(crawl_dir)
-    return vera_rules.top_rules(files, json.loads(cache.read_text(encoding="utf-8")))
+    # collect() runs veraPDF on any file the cache has not seen yet, so a re-crawl cannot leave the rules list on an old set.
+    files, rules_cache = vera_rules.collect(crawl_dir, cache)
+    result = vera_rules.top_rules(files, rules_cache)
+    if result["tested"] != len(files):
+        raise RuntimeError(f"vera_rules: {len(files)} PDFs opened but only {result['tested']} have rule results")
+    return result
 
 
 def link_facts(raw_notices):
