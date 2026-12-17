@@ -189,3 +189,16 @@ def test_merge_keeps_old_only_candidates_and_the_new_text_wins():
     new = [dict(url="a", link_text="2026-27 Annual Notification (Spanish)", year_hints=["2026-27"]), dict(url="b", link_text="x")]
     got = {c["url"]: c for c in merge_candidates(old, new)}
     assert set(got) == {"a", "b", "drive-only"} and got["a"]["year_hints"] == ["2026-27"]
+
+
+def test_changed_link_text_sends_the_document_to_be_classified_again():
+    import hashlib
+    from fncrawl import classify, regap
+    old = [dict(url="https://t.example/x.pdf", link_text="Spanish"), dict(url="https://t.example/y.pdf", link_text="same")]
+    new = [dict(url="https://t.example/x.pdf", link_text="Annual Notification 2026-27 (Spanish)"), dict(url="https://t.example/y.pdf", link_text="same")]
+    urls = regap.changed_urls(old, new)
+    assert urls == ["https://t.example/x.pdf"]
+    for u in ("https://t.example/x.pdf", "https://t.example/y.pdf"):
+        (classify.DOCS / (hashlib.sha1(u.encode()).hexdigest() + ".json")).write_text("{}")
+    assert regap.invalidate(urls) == 1
+    assert (regap.ROOT / "docs_cache_before_gapfix" / (hashlib.sha1(urls[0].encode()).hexdigest() + ".json")).exists()

@@ -42,8 +42,25 @@ async def run(cds_list: list[str]):
     await f.close()
     print("finished", len(todo))
 
+def changed_urls(old: list[dict], new: list[dict]) -> list[str]:
+    """URLs the old file had under other link text: their saved classification was made from the old words and must be redone."""
+    was = {c["url"]: c.get("link_text", "") for c in old}
+    return [c["url"] for c in new if c["url"] in was and was[c["url"]] != c.get("link_text", "")]
+
+def invalidate(urls: list[str]) -> int:
+    """Move those documents' saved classification (docs_cache) to docs_cache_before_gapfix/ so `classify` redoes them. Nothing is deleted;
+    the downloaded files and cached pages stay, so redoing costs no new download."""
+    import hashlib
+    docs, keep = ROOT / "docs_cache", ROOT / "docs_cache_before_gapfix"; keep.mkdir(exist_ok=True); n = 0
+    for u in urls:
+        p = docs / (hashlib.sha1(u.encode()).hexdigest() + ".json")
+        if p.exists():
+            if not (keep / p.name).exists(): shutil.copy2(p, keep / p.name)
+            p.unlink(); n += 1
+    return n
+
 def merge() -> dict:
-    BACKUP.mkdir(exist_ok=True); stats = dict(districts=0, candidates_before=0, candidates_after=0)
+    BACKUP.mkdir(exist_ok=True); stats = dict(districts=0, candidates_before=0, candidates_after=0); redo: list[str] = []
     for p in sorted(OUT_R.glob("*.json")):
         old_p = ROOT / "candidates" / p.name
         if not old_p.exists(): continue
@@ -55,8 +72,10 @@ def merge() -> dict:
         out["candidates"] = merge_candidates(base["candidates"], new["candidates"])
         out["pages_fetched"] = max(base.get("pages_fetched", 0), new.get("pages_fetched", 0))
         out["visited"] = new.get("visited") or base.get("visited", [])
+        redo += changed_urls(base["candidates"], new["candidates"])
         old_p.write_text(json.dumps(out))
         stats["districts"] += 1; stats["candidates_before"] += len(base["candidates"]); stats["candidates_after"] += len(out["candidates"])
+    stats["link_text_changed"] = len(redo); stats["classifications_redone"] = invalidate(redo)
     return stats
 
 if __name__ == "__main__":
