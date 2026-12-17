@@ -27,14 +27,18 @@ step, is in [docs/TRY-IT.md](docs/TRY-IT.md).
 Or type any California district or school name into the search box on the home page. `/languages` lists every language that
 is required somewhere, with its counts.
 
-## What it found (Dec 12–13, 2026 crawl, CDE 2025-26 language files)
+## What it found (CDE 2025-26 language files)
 
+<!-- NUMBERS:START (rebuilt from public-data/live/manifest.json, published 2026-12-15T12:23:02-08:00) -->
 - 966 district websites crawled; a current (2025-26 or 2026-27) yearly notice found for 241 of them.
-- 803 district-and-language pairs are required by the 15 percent rule, in 692 districts. Found: 158 (109 where I opened the file,
-  49 where I only saw a link that names the language and the year). Not found online: 82. Can't tell: 563.
-- Of the 449 yearly-notice PDFs opened, 282 are tagged for screen readers. 0 of the 438 tested pass the full PDF/UA-1 test (veraPDF).
-- 384 notices were not opened because the district's robots.txt asked robots to stay out. They are counted, shown, and never
-  counted as Found from their contents.
+- 803 district-and-language pairs are required by the 15 percent rule, in 692 districts. Found: 158
+  (109 where I opened the file, 49 where I only saw a link that names the language and the year).
+  Not found online: 82. Can't tell: 563.
+- Of the 449 yearly-notice PDFs opened, 282 are tagged for screen readers. 0 of the
+  438 tested pass the full PDF/UA-1 test (veraPDF).
+- 384 notices were not opened because the district's robots.txt asked robots to stay out. They are counted,
+  shown, and never counted as Found from their contents.
+<!-- NUMBERS:END -->
 
 Every number on the site is computed from the published files in `public-data/live/` (summary in
 `public-data/live/manifest.json`). Nothing is typed in by hand.
@@ -136,7 +140,7 @@ without seeing my answer. No person checked.** A third AI checker broke the 2 ti
 | Can't tell | 10 | — | a posted notice was there in 5 of 10 |
 
 Read these with care: two AI checkers using one browsing tool can share blind spots; the samples are small; and the check ran
-before I added the "link only" rule, so it does not cover the 49 link-only Found pairs.
+before I added the "link only" rule, so it does not cover the link-only Found pairs.
 
 ## Limits
 
