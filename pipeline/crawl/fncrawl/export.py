@@ -66,7 +66,7 @@ def district_rows(cds, labels, mode=None):
         extras.append(dict(id=nid, cds=cds, languages=[iso_name(x) for x in (r.get("languages") or [])], languageVerdict=verdict,
                            bestFor=[iso_name(x) for x in best_ids.get(id(r), [])], containsNotice=bool(r.get("contains_notice")),
                            yearSource=r.get("year_source"), linkText=c.get("link_text"), pageUrl=c.get("page_url"), pages=r.get("pages"),
-                           aiUsed=bool(r.get("ai")), robotsOverride=bool(r.get("robots_override")), robotsSkipped=bool(r.get("robots_skipped")), localPdf=r.get("local_pdf")))
+                           aiUsed=bool(r.get("ai")), robotsOverride=bool(r.get("robots_override") or r.get("robots_blocked")), robotsSkipped=bool(r.get("robots_skipped")), localPdf=r.get("local_pdf")))
     return d, notices, extras
 
 def build(mode, cds_list=None, labels=None):

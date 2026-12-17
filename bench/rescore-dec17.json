@@ -3,7 +3,7 @@
  "table": {
   "Not found online": {
    "NO": 28,
-   "YES": 7,
+   "YES": 5,
    "CANT_CHECK": 3
   },
   "Can't tell": {
@@ -12,7 +12,7 @@
    "CANT_CHECK": 2
   },
   "Found": {
-   "YES": 30,
+   "YES": 32,
    "CANT_CHECK": 3
   }
  },
@@ -21,6 +21,14 @@
    "id": "P03",
    "district": "Tracy Joint Unified",
    "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P28",
+   "district": "Torrance Unified",
+   "language": "Japanese",
    "was": "Not found online",
    "now": "Found",
    "checkers": "YES"
@@ -40,6 +48,14 @@
    "was": "Can't tell",
    "now": "Found",
    "checkers": "YES"
+  },
+  {
+   "id": "P62",
+   "district": "Torrance Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
   }
  ],
  "statewide": {
@@ -49,9 +65,9 @@
    "Found": 158
   },
   "after": {
-   "Not found online": 75,
-   "Can't tell": 544,
-   "Found": 184
+   "Not found online": 74,
+   "Can't tell": 530,
+   "Found": 199
   },
   "pairsBefore": 803,
   "pairsAfter": 803
@@ -59,9 +75,7 @@
  "wrongNotFound": [
   "P17",
   "P24",
-  "P28",
   "P48",
-  "P62",
   "P70",
   "P71"
  ],
