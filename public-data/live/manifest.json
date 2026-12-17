@@ -2,7 +2,7 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-17T13:45:41-08:00",
+ "publishedAt": "2026-12-17T15:52:52-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:43-08:00",
  "checkedTo": "2026-12-17T13:43:56-08:00",
@@ -58,17 +58,17 @@
   "readabilityEnglishMeasured": 256,
   "readabilityMedianGrade": 15.3,
   "readabilityAbove8thGradePercent": 99.2,
-  "pdfUaRulesTested": 438,
-  "pdfUaTopRule1Pdfs": 294,
-  "pdfUaTopRule2Pdfs": 294,
-  "pdfUaTopRule3Pdfs": 288,
-  "pdfUaTopRule4Pdfs": 287,
-  "pdfUaTopRule5Pdfs": 250,
-  "pdfUaTopRule6Pdfs": 163,
-  "pdfUaTopRule7Pdfs": 158,
-  "pdfUaTopRule8Pdfs": 154,
-  "pdfUaTopRule9Pdfs": 145,
-  "pdfUaTopRule10Pdfs": 142,
+  "pdfUaRulesTested": 455,
+  "pdfUaTopRule1Pdfs": 310,
+  "pdfUaTopRule2Pdfs": 307,
+  "pdfUaTopRule3Pdfs": 298,
+  "pdfUaTopRule4Pdfs": 297,
+  "pdfUaTopRule5Pdfs": 258,
+  "pdfUaTopRule6Pdfs": 171,
+  "pdfUaTopRule7Pdfs": 164,
+  "pdfUaTopRule8Pdfs": 158,
+  "pdfUaTopRule9Pdfs": 153,
+  "pdfUaTopRule10Pdfs": 145,
   "spotlightPages": 80,
   "spotlightFailedRules": 15,
   "pairsRequired": 803,
@@ -208,47 +208,47 @@
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "pdfUaRulesTested": {
-   "value": 438,
+   "value": 455,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule1Pdfs": {
-   "value": 294,
+   "value": 310,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule2Pdfs": {
-   "value": 294,
+   "value": 307,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule3Pdfs": {
-   "value": 288,
+   "value": 298,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule4Pdfs": {
-   "value": 287,
+   "value": 297,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule5Pdfs": {
-   "value": 250,
+   "value": 258,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule6Pdfs": {
-   "value": 163,
+   "value": 171,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule7Pdfs": {
-   "value": 158,
+   "value": 164,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule8Pdfs": {
-   "value": 154,
+   "value": 158,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule9Pdfs": {
-   "value": 145,
+   "value": 153,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "pdfUaTopRule10Pdfs": {
-   "value": 142,
+   "value": 145,
    "source": "vera_rules.json (veraPDF rerun on the same files)"
   },
   "spotlightPages": {

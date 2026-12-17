@@ -176,7 +176,7 @@ export default function HomePage() {
         </ul>
         <div className="max-w-[65ch] space-y-4">
           <p className="text-xl">
-            <strong>Why it matters.</strong> A blind parent&apos;s screen reader turns an untagged PDF into a jumble or silence. A parent
+            <strong>Why it matters.</strong> A blind parent&apos;s screen reader can turn an untagged PDF into a jumble, and a scanned one into silence. A parent
             who doesn&apos;t read English can&apos;t use an English-only notice. Either way, they may never learn the rights the notice is
             there to explain.
           </p>
