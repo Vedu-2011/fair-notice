@@ -1,0 +1,69 @@
+{
+ "sample": 80,
+ "table": {
+  "Not found online": {
+   "NO": 28,
+   "YES": 7,
+   "CANT_CHECK": 3
+  },
+  "Can't tell": {
+   "YES": 4,
+   "NO": 3,
+   "CANT_CHECK": 2
+  },
+  "Found": {
+   "YES": 30,
+   "CANT_CHECK": 3
+  }
+ },
+ "changed": [
+  {
+   "id": "P03",
+   "district": "Tracy Joint Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P45",
+   "district": "Rio Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P53",
+   "district": "Garvey Elementary",
+   "language": "Chinese",
+   "was": "Can't tell",
+   "now": "Found",
+   "checkers": "YES"
+  }
+ ],
+ "statewide": {
+  "before": {
+   "Not found online": 82,
+   "Can't tell": 563,
+   "Found": 158
+  },
+  "after": {
+   "Not found online": 75,
+   "Can't tell": 544,
+   "Found": 184
+  },
+  "pairsBefore": 803,
+  "pairsAfter": 803
+ },
+ "wrongNotFound": [
+  "P17",
+  "P24",
+  "P28",
+  "P48",
+  "P62",
+  "P70",
+  "P71"
+ ],
+ "wrongFound": []
+}

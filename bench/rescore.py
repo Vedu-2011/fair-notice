@@ -8,6 +8,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "pipeline" / "publish"))
+sys.path.insert(0, str(HERE.parent / "pipeline" / "threshold"))
+from publish import WRITTEN  # the sample keeps CDE's spoken names; findings use the written name
+
+
+def written(lang):
+    return WRITTEN.get(lang, lang)
 VERDICTS = ("Found", "Not found online", "Can't tell")
 
 
@@ -22,7 +29,7 @@ def main(old_p, new_p):
     old, new = index(old_all), index(new_all)
     rows, table = [], defaultdict(Counter)
     for it in sample:
-        k = (it["districtCds"], it["language"])
+        k = (it["districtCds"], written(it["language"]))
         nv = new.get(k, "no longer a pair")
         rows.append(dict(id=it["id"], district=it["district"], language=it["language"], was=it["verdict"], now=nv, checkers=cons[it["id"]]))
         table[nv][cons[it["id"]]] += 1

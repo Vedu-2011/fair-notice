@@ -341,12 +341,15 @@
  {
   "districtCds": "03739810000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "d684efa00330b22b",
+    "url": "https://files.smartsites.parentsquare.com/4612/2026-27_family_handbook-_spanish_final.pdf",
+    "text": "Link on the district's page: \"2026-2027 Manual Familiar - español\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -589,12 +592,15 @@
  {
   "districtCds": "07617390000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "369ddf271f623383",
+    "url": "https://files.smartsites.parentsquare.com/3306/annual_notification_26_27_spanish.pdf",
+    "text": "Link on the district's page: \"Annual Notice to Parents 2026-2027 (Spanish)\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -1380,12 +1386,15 @@
  {
   "districtCds": "13631310000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "6946fc45fee568dd",
+    "url": "https://files.smartsites.parentsquare.com/5516/2026-2027_spanish_annual_parent_notification.pdf",
+    "text": "Link on the district's page: \".pdf 2026-10-05 Annual Parent Notification Spanish Download Annual Parent Notification Spanish, PDF file, add…\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -2588,84 +2597,123 @@
  {
   "districtCds": "19645500000000",
   "language": "Chinese",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Chinese copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "2d94cfbe018f0977",
+    "url": "https://files.smartsites.parentsquare.com/10694/2026-2027_annual_notification_-_chinese.pdf",
+    "text": "Link on the district's page: \"中文\" (school year 2026-27; file not opened)"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "7e94d3401693bc7e",
+    "url": "https://files.smartsites.parentsquare.com/10694/garvey_school_district_annual_notification_2025-2026_chinese1.pdf",
+    "text": "Link on the district's page: \".pdf Garvey School District Annual Notification 2025-2026 Chinese Download Garvey School District Annual Noti…\" (school year 2025-26; file not opened)"
    }
   ]
  },
  {
   "districtCds": "19645500000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "19c5d2f681a5c778",
+    "url": "https://files.smartsites.parentsquare.com/10694/2026-2027_annual_notification_-_spanish.pdf",
+    "text": "Link on the district's page: \"Español\" (school year 2026-27; file not opened)"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "e12e027416f79bdd",
+    "url": "https://files.smartsites.parentsquare.com/10694/garvey_school_district_annual_notification_2025-2026_spanish1.pdf",
+    "text": "Link on the district's page: \".pdf Garvey School District Annual Notification 2025-2026 Spanish Download Garvey School District Annual Noti…\" (school year 2025-26; file not opened)"
    }
   ]
  },
  {
   "districtCds": "19645500000000",
   "language": "Vietnamese",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Vietnamese copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "0406ecd06f63d876",
+    "url": "https://files.smartsites.parentsquare.com/10694/2026-2027_annual_notification_-_vietnamese.pdf",
+    "text": "Link on the district's page: \"Tiếng Việt\" (school year 2026-27; file not opened)"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "b0d21c0e00346309",
+    "url": "https://files.smartsites.parentsquare.com/10694/garvey_school_district_annual_notification_2025-2026_vietnamese.pdf",
+    "text": "Link on the district's page: \".pdf Garvey School District Annual Notification 2025-2026 Vietnamese Download Garvey School District Annual N…\" (school year 2025-26; file not opened)"
    }
   ]
  },
  {
   "districtCds": "19645680000000",
   "language": "Armenian",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Armenian copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "b68afdfed3b551f9",
+    "url": "https://files.smartsites.parentsquare.com/3165/copy_of_arm_final_26-27_parent_guardian_student_handbook_1_1.pdf",
+    "text": "Link on the district's page: \"Armenian\" (school year 2026-27; file not opened)"
    }
   ]
  },
  {
   "districtCds": "19645680000000",
   "language": "Korean",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Korean copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "e0582ff3d01bb7e4",
+    "url": "https://files.smartsites.parentsquare.com/3165/copy_of_kor_26-27_parent_handbook_-docx.pdf",
+    "text": "Link on the district's page: \"Korean\" (school year 2026-27; file not opened)"
    }
   ]
  },
  {
   "districtCds": "19645680000000",
   "language": "Russian",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Russian copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "aa8243d9a71bff36",
+    "url": "https://files.smartsites.parentsquare.com/3165/rus_final_26-27_parent_guardian_student_handbook.pdf",
+    "text": "Link on the district's page: \"Russian\" (school year 2026-27; file not opened)"
    }
   ]
  },
  {
   "districtCds": "19645680000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "d1a6b727310766ac",
+    "url": "https://files.smartsites.parentsquare.com/3165/spa_parent_handbook_2026-27_-_hera_jabarian.pdf",
+    "text": "Link on the district's page: \"Spanish\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -2763,13 +2811,12 @@
  {
   "districtCds": "19647090000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A current notice was found whose language could not be read, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.lennox.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A current notice was found whose language could not be read, so it cannot say about this one."
    }
   ]
  },
@@ -2926,12 +2973,21 @@
  {
   "districtCds": "19648320000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "7f0b19e4e8421d42",
+    "url": "https://files.smartsites.parentsquare.com/7444/parentstudenthandbook26_27sp_nov.pdf",
+    "text": "Link on the district's page: \".pdf 2026-06-15 Parent-Student Handbook 2026-2027 Spanish Download Parent-Student Handbook 2026-2027 Spanish,…\" (school year 2026-27; file not opened)"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "c01c676d0bb2623d",
+    "url": "https://files.smartsites.parentsquare.com/7444/spanish_parent_handbook_26-27.pdf",
+    "text": "Link on the district's page: \".pdf Manual Para Padres 26-27 Download Manual Para Padres 26-27, PDF file\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -2978,11 +3034,11 @@
   "districtCds": "19648810000000",
   "language": "Chinese",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A current notice was found whose language could not be read, so it cannot say about this one.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A current notice was found whose language could not be read, so it cannot say about this one."
    }
   ]
  },
@@ -2990,11 +3046,11 @@
   "districtCds": "19648810000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -3610,11 +3666,11 @@
   "districtCds": "21654580000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -3622,11 +3678,11 @@
   "districtCds": "21654660000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -3792,12 +3848,15 @@
  {
   "districtCds": "23738660000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "92c5631f55e03f83",
+    "url": "https://www.pottervalleyschools.us/_files/ugd/0749c5_4efaf00897c4414b9057cfd8ca0a3be5.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -3957,12 +4016,15 @@
  {
   "districtCds": "24657890000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "c0ae82fcb7b8bb51",
+    "url": "https://docs.google.com/document/d/1arG3rjPCbUU-BeELmoSc4mS8r6X71a2T/edit",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -4197,12 +4259,21 @@
  {
   "districtCds": "27660680000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "5e0b767cbd3c643f",
+    "url": "https://files.smartsites.parentsquare.com/13597/2026-2027_smchsd_student-_parent_handbook_spanish.pdf",
+    "text": "Link on the district's page: \".pdf 2026-08-20 2026 2027 SMCHSD Student Parent Handbook SPANISH Download 2026 2027 SMCHSD Student Parent Han…\" (school year 2026-27; file not opened)"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "b4fcd5ee3267e7c1",
+    "url": "https://files.smartsites.parentsquare.com/13597/2026-2027_smchsd_student-_parent_handbook_spanish_1.pdf",
+    "text": "Link on the district's page: \"2026 2027 SMCHSD Student Parent Handbook SPANISH pdf\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -4667,24 +4738,30 @@
  {
   "districtCds": "30665140000000",
   "language": "Korean",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Korean copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "fe6657468bb31a74",
+    "url": "https://files.smartsites.parentsquare.com/7740/2026_27_district_summer_update_with_principal_designation-korean.pdf",
+    "text": "Link on the district's page: \".pdf 2026-09-29 Korean - Annual Notice 26-27 Download Korean - Annual Notice 26-27, PDF file, added 2026-09-29\" (school year 2026-27; file not opened)"
    }
   ]
  },
  {
   "districtCds": "30665140000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "042dcd7d72abcb16",
+    "url": "https://files.smartsites.parentsquare.com/7740/2026_27_district_summer_update_with_principal_designation-spanish.pdf",
+    "text": "Link on the district's page: \".pdf 2026-09-29 Spanish - Annual Notice 26-27 Download Spanish - Annual Notice 26-27, PDF file, added 2026-09…\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -4769,12 +4846,15 @@
  {
   "districtCds": "30665890000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "b7cc562ac1c9537e",
+    "url": "https://4.files.edl.io/d0ea/08/26/26/232003-6b67688f-ebed-42ca-a8dc-5fbb80e52ed9.pdf",
+    "text": "Link on the district's page: \"2026-2027 Parent Student Handbook-Spanish\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -4835,13 +4915,12 @@
  {
   "districtCds": "30666210000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.orangeusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -4927,11 +5006,11 @@
   "districtCds": "30736430000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -5265,11 +5344,11 @@
   "districtCds": "33672070000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A current notice was found whose language could not be read, so it cannot say about this one.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A current notice was found whose language could not be read, so it cannot say about this one."
    }
   ]
  },
@@ -5586,11 +5665,11 @@
   "districtCds": "34674470000000",
   "language": "Russian",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -5598,11 +5677,11 @@
   "districtCds": "34674470000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -5824,24 +5903,42 @@
  {
   "districtCds": "36676780000000",
   "language": "Chinese",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Chinese copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "d35ae81a47ad8fdf",
+    "url": "https://files.smartsites.parentsquare.com/7144/00_-_2026-2027_-_parent_and_student_handbook_-_mandarin_-_final_062326_1.pdf",
+    "text": "Link on the district's page: \".pdf 2026-06-24 2026-2027 Parent and Student Handbook - Mandarin Download 2026-2027 Parent and Student Handbo…\" (school year 2026-27; file not opened)"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "a97e323e1893f98b",
+    "url": "https://files.smartsites.parentsquare.com/7144/2025-2026_-_final_-_parent_and_student_handbook_-_mandarin_-_071725.pdf",
+    "text": "Link on the district's page: \".pdf 2025-07-18 2025 2026 Parent and Student Handbook - Mandarin Download 2025 2026 Parent and Student Handbo…\" (school year 2025-26; file not opened)"
    }
   ]
  },
  {
   "districtCds": "36676780000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "b4bf66b87cf268d3",
+    "url": "https://files.smartsites.parentsquare.com/7144/00_-_2026-2027_-_parent_and_student_handbook_-_spanish_-_final_062326_1.pdf",
+    "text": "Link on the district's page: \".pdf 2026-06-24 2026-2027 Parent and Student Handbook - Spanish Download 2026-2027 Parent and Student Handboo…\" (school year 2026-27; file not opened)"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "797390580296933e",
+    "url": "https://files.smartsites.parentsquare.com/7144/2025-2026_-_final_-_parent_and_student_handbook-spanish_-_071525.pdf",
+    "text": "Link on the district's page: \".pdf 2025-07-15 2025-2026 Parent and Student Handbook - Spanish Download 2025-2026 Parent and Student Handboo…\" (school year 2025-26; file not opened)"
    }
   ]
  },
@@ -6982,11 +7079,11 @@
   "districtCds": "39685770000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -7092,13 +7189,21 @@
  {
   "districtCds": "39754990000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.tracy.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "ba691cc795f05c2e",
+    "url": "https://resources.finalsite.net/images/v1793902538/tracyk12caus/okxs3piikrdlarxwpqxm/TUSDHSHandbookSpanish2026-2027REVAMPDRREVdone1.pdf",
+    "text": "Spanish notice, school year 2026-27"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "d07fec60b0e89dd5",
+    "url": "https://resources.finalsite.net/images/v1793902598/tracyk12caus/vvo0hjhxzhuxquki8hk9/TUSDK-8HandbookSpanish2026-2027REVMAPDRdone.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -7155,12 +7260,15 @@
  {
   "districtCds": "40104050000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "ecdaade7338587f8",
+    "url": "https://www.slocoe.org/wp-content/uploads/2026/08/2026-27-ANTP-Espanol.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -7258,11 +7366,11 @@
   "districtCds": "40754650000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -7704,12 +7812,15 @@
  {
   "districtCds": "42692290000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "5bbd89a5b7163bdc",
+    "url": "https://files.smartsites.parentsquare.com/7555/annual_notifications_2025-26_spanish.pdf",
+    "text": "Link on the district's page: \".pdf 2026-07-15 Annual Notifications Spanish Download Annual Notifications Spanish , PDF file, added 2026-07-…\" (school year 2025-26; file not opened)"
    }
   ]
  },
@@ -8108,11 +8219,11 @@
   "districtCds": "43694680000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -8502,13 +8613,21 @@
  {
   "districtCds": "45699140000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.cuesd.com",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "118bb4c6249377b2",
+    "url": "https://www.cuesd.com/schools/meadow-lane/students-families/files/documents/ML%20Parent%20Handbook%20-%20FINAL%20Spanish.pdf",
+    "text": "Spanish notice, school year 2025-26"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "602bc89bab7e2649",
+    "url": "https://www.cuesd.com/schools/anderson-heights/students-families/files/documents/AH%20Parent%20Handbook%20-%20FINAL%20Spanish.pdf",
+    "text": "Spanish notice, school year 2025-26"
    }
   ]
  },
@@ -8822,26 +8941,24 @@
  {
   "districtCds": "49708540000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.petalumacityschools.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
  {
   "districtCds": "49708620000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.petalumacityschools.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -8945,12 +9062,15 @@
  {
   "districtCds": "49710350000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "f8593c7036160933",
+    "url": "https://files.smartsites.parentsquare.com/4342/wesd_family_handbook_2026-2027_spanish.pdf",
+    "text": "Link on the district's page: \"WESD Family Handbook 2026-2027 ESPAÑOL pdf\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -8972,12 +9092,13 @@
  {
   "districtCds": "49753580000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Not found online",
+  "reason": "A current English notice was found on the district site, but none in Spanish.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "page-checked",
+    "url": "https://www.wusd.org",
+    "text": "District website checked by the crawler."
    }
   ]
  },
@@ -9201,13 +9322,12 @@
  {
   "districtCds": "50712900000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.sylvan.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -10019,12 +10139,15 @@
  {
   "districtCds": "56724620000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "67dd704995248353",
+    "url": "https://files.smartsites.parentsquare.com/13052/hesd_annual_parent_notif_2026-27_spanish.pdf",
+    "text": "Link on the district's page: \"Notificación Anual de los Derechos de los Padres\" (school year 2026-27; file not opened)"
    }
   ]
  },
@@ -10121,13 +10244,15 @@
  {
   "districtCds": "56725610000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.rioschools.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "f28f9260120bf926",
+    "url": "https://files.smartsites.parentsquare.com/5005/rds_student_handbook_2025-2026spanish.pdf",
+    "text": "Link on the district's page: \"Spanish\" (school year 2025-26; file not opened)"
    }
   ]
  },
