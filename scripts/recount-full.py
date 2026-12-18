@@ -156,6 +156,8 @@ def recount():
             return False
         if years and not any(y in YEARS for y in years):
             return False
+        if any(re.search(rf"\b{re.escape(x)}\b", text or "", re.I) for x in [lang] + (["Español", "Espanol"] if lang == "Spanish" else [])):
+            return True  # the link words name this language ("... (ENGLISH & Spanish)"), whatever single language the file was labeled with
         return not labels or lang in {w(x) for x in labels}
 
     def notfound_blocked(district, lang, notes):
