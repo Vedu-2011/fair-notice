@@ -1,0 +1,445 @@
+{
+ "generatedAt": "2026-12-17T20:40:22-08:00",
+ "seed": 20261219,
+ "n": 1000,
+ "drawn": 1000,
+ "notRead": 0,
+ "frame": 1346,
+ "howDrawn": "Seeded random sample of 1000 of the 1346 documents the first AI labeled (saved copy exists, robots.txt did not block the file), stratified by the language the first AI gave: every language got up to 5 documents first, the rest was filled at random. 21 of 21 languages appear.",
+ "firstReader": "Claude Haiku (the labeler in the pipeline)",
+ "secondReader": "Claude Sonnet, blind: given the same inputs the first AI saw and different instructions, never its answers. 701 of the readings come from the earlier 900-document run (same instructions); the rest were read in this run.",
+ "fields": {
+  "language": {
+   "n": 1000,
+   "agree": 755,
+   "agreementPct": 75.5,
+   "wilson95": [
+    72.7,
+    78.1
+   ],
+   "kappa": 0.614,
+   "bothAnswered": 617,
+   "bothAgree": 613,
+   "bothAgreementPct": 99.4,
+   "bothWilson95": [
+    98.3,
+    99.7
+   ],
+   "bothKappa": 0.986,
+   "confusion": {
+    "labels": [
+     "english",
+     "(can't tell)",
+     "spanish",
+     "chinese",
+     "arabic",
+     "vietnamese",
+     "armenian",
+     "korean",
+     "farsi",
+     "tagalog",
+     "hmong",
+     "punjabi",
+     "hindi",
+     "japanese",
+     "khmer",
+     "samoan"
+    ],
+    "rows": {
+     "english": {
+      "english": 428,
+      "(can't tell)": 217,
+      "spanish": 1,
+      "vietnamese": 1
+     },
+     "(can't tell)": {
+      "english": 17,
+      "(can't tell)": 142,
+      "spanish": 1
+     },
+     "spanish": {
+      "english": 2,
+      "(can't tell)": 3,
+      "spanish": 127
+     },
+     "chinese": {
+      "chinese": 10
+     },
+     "arabic": {
+      "arabic": 9
+     },
+     "vietnamese": {
+      "vietnamese": 8
+     },
+     "armenian": {
+      "armenian": 6
+     },
+     "korean": {
+      "korean": 6
+     },
+     "farsi": {
+      "farsi": 5
+     },
+     "tagalog": {
+      "tagalog": 5
+     },
+     "hmong": {
+      "(can't tell)": 3,
+      "hmong": 2
+     },
+     "punjabi": {
+      "punjabi": 3
+     },
+     "hindi": {
+      "hindi": 1
+     },
+     "japanese": {
+      "japanese": 1
+     },
+     "khmer": {
+      "khmer": 1
+     },
+     "samoan": {
+      "samoan": 1
+     }
+    }
+   }
+  },
+  "kindOfDocument": {
+   "n": 1000,
+   "agree": 696,
+   "agreementPct": 69.6,
+   "wilson95": [
+    66.7,
+    72.4
+   ],
+   "kappa": 0.513,
+   "bothAnswered": 1000,
+   "bothAgree": 696,
+   "bothAgreementPct": 69.6,
+   "bothWilson95": [
+    66.7,
+    72.4
+   ],
+   "bothKappa": 0.513
+  },
+  "schoolYear": {
+   "n": 1000,
+   "agree": 931,
+   "agreementPct": 93.1,
+   "wilson95": [
+    91.4,
+    94.5
+   ],
+   "kappa": 0.814,
+   "bothAnswered": 181,
+   "bothAgree": 178,
+   "bothAgreementPct": 98.3,
+   "bothWilson95": [
+    95.2,
+    99.4
+   ],
+   "bothKappa": 0.978
+  },
+  "holdsParentRightsNotice": {
+   "n": 1000,
+   "agree": 844,
+   "agreementPct": 84.4,
+   "wilson95": [
+    82.0,
+    86.5
+   ],
+   "kappa": 0.467,
+   "bothAnswered": 1000,
+   "bothAgree": 844,
+   "bothAgreementPct": 84.4,
+   "bothWilson95": [
+    82.0,
+    86.5
+   ],
+   "bothKappa": 0.467
+  }
+ },
+ "textChecks": {
+  "language": {
+   "documentsWhereTextDecides": 563,
+   "firstReaderMatchesText": {
+    "n": 563,
+    "match": 538,
+    "matchPct": 95.6,
+    "wilson95": [
+     93.5,
+     97.0
+    ]
+   },
+   "secondReaderMatchesText": {
+    "n": 563,
+    "match": 525,
+    "matchPct": 93.3,
+    "wilson95": [
+     90.9,
+     95.0
+    ]
+   },
+   "bothMatchText": {
+    "n": 563,
+    "match": 519,
+    "matchPct": 92.2,
+    "wilson95": [
+     89.7,
+     94.1
+    ]
+   }
+  },
+  "schoolYear": {
+   "documentsWhereTextDecides": 184,
+   "firstReaderMatchesText": {
+    "n": 184,
+    "match": 163,
+    "matchPct": 88.6,
+    "wilson95": [
+     83.2,
+     92.4
+    ]
+   },
+   "secondReaderMatchesText": {
+    "n": 184,
+    "match": 172,
+    "matchPct": 93.5,
+    "wilson95": [
+     88.9,
+     96.2
+    ]
+   },
+   "bothMatchText": {
+    "n": 184,
+    "match": 160,
+    "matchPct": 87.0,
+    "wilson95": [
+     81.3,
+     91.1
+    ]
+   }
+  }
+ },
+ "publishedDocuments": {
+  "n": 517,
+  "language": {
+   "n": 517,
+   "agree": 468,
+   "agreementPct": 90.5,
+   "wilson95": [
+    87.7,
+    92.8
+   ],
+   "kappa": 0.841,
+   "bothAnswered": 425,
+   "bothAgree": 425,
+   "bothAgreementPct": 100.0,
+   "bothWilson95": [
+    99.1,
+    100.0
+   ],
+   "bothKappa": 1.0
+  },
+  "kindOfDocument": {
+   "n": 517,
+   "agree": 291,
+   "agreementPct": 56.3,
+   "wilson95": [
+    52.0,
+    60.5
+   ],
+   "kappa": 0.423,
+   "bothAnswered": 517,
+   "bothAgree": 291,
+   "bothAgreementPct": 56.3,
+   "bothWilson95": [
+    52.0,
+    60.5
+   ],
+   "bothKappa": 0.423
+  },
+  "schoolYear": {
+   "n": 517,
+   "agree": 468,
+   "agreementPct": 90.5,
+   "wilson95": [
+    87.7,
+    92.8
+   ],
+   "kappa": 0.797,
+   "bothAnswered": 124,
+   "bothAgree": 121,
+   "bothAgreementPct": 97.6,
+   "bothWilson95": [
+    93.1,
+    99.2
+   ],
+   "bothKappa": 0.968
+  }
+ },
+ "examples": [
+  {
+   "url": "https://www.egusd.net/District/About-EGUSD/PoliciesProceduresNotices/documents/District/About-EGUSD/PoliciesProceduresNotices/9120-COMPLAINT-Form-revised-9-6-23-Vietnamese.pdf",
+   "field": "language",
+   "firstReader": "english",
+   "secondReader": "vietnamese",
+   "whatTheTextSays": "english",
+   "secondReaderSureness": "low"
+  },
+  {
+   "url": "https://drive.google.com/file/d/1oEeLWocJr2mvje3rmdvfwh-XC-VmjfRs/view",
+   "field": "language",
+   "firstReader": "english",
+   "secondReader": "spanish",
+   "whatTheTextSays": "spanish",
+   "secondReaderSureness": "low"
+  },
+  {
+   "url": "https://www.egusd.net/StudentsFamilies/ResourcesSupports/District-Handbook/documents/StudentsFamilies/ResourcesSupports/District-Handbook/2020-21-Parent-Handbook-Addendum-Spanish.pdf",
+   "field": "language",
+   "firstReader": "spanish",
+   "secondReader": "english",
+   "whatTheTextSays": "english",
+   "secondReaderSureness": "low"
+  },
+  {
+   "url": "http://eziz.org/assets/docs/IMM-222S_School.pdf",
+   "field": "language",
+   "firstReader": "spanish",
+   "secondReader": "english",
+   "whatTheTextSays": "english",
+   "secondReaderSureness": "medium"
+  },
+  {
+   "url": "https://online.flippingbook.com/view/542751023",
+   "field": "kindOfDocument",
+   "firstReader": "handbook",
+   "secondReader": "annual-parent-rights",
+   "whatTheTextSays": "annual-parent-rights",
+   "secondReaderSureness": "low"
+  },
+  {
+   "url": "https://www.santeesd.net/UserFiles/Servers/Server_27050313/File/Departments & Services/Technology Services/HandBook/TECHNOLOGY HANDBOOK ver 08222022.pdf",
+   "field": "kindOfDocument",
+   "firstReader": "handbook",
+   "secondReader": "other",
+   "whatTheTextSays": "handbook",
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://www.rcoe.us/media/rkyfdlrb/rcoesubstitutehandbook.pdf",
+   "field": "kindOfDocument",
+   "firstReader": "handbook",
+   "secondReader": "other",
+   "whatTheTextSays": "handbook",
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://docs.google.com/presentation/d/1_tdZwGQm5VnK_72vZ7JxZTvtGjZrziqdNmfoRtiD0Oo/edit",
+   "field": "kindOfDocument",
+   "firstReader": "handbook",
+   "secondReader": "other",
+   "whatTheTextSays": "handbook",
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://gusd.com/PDFs/notices/1.8_college_admission_requirements_and_career_technical_education_24-25.pdf",
+   "field": "kindOfDocument",
+   "firstReader": "other",
+   "secondReader": "annual-parent-rights",
+   "whatTheTextSays": "annual-parent-rights",
+   "secondReaderSureness": "low"
+  },
+  {
+   "url": "http://www.elnidoschool.org/tenancy/assets/uploads/page/109/DSGHldJXiesVQbQBbfDqtCxvM4zXla0m26H1hVNI.pdf",
+   "field": "kindOfDocument",
+   "firstReader": "handbook",
+   "secondReader": "other",
+   "whatTheTextSays": "handbook",
+   "secondReaderSureness": "medium"
+  },
+  {
+   "url": "https://resources.finalsite.net/images/v1785958597/gatewayschoolsorg/qml46ektq0e68r9ilznw/GatewayUSDParentStudentInsuranceLetterSPANISH.pdf",
+   "field": "kindOfDocument",
+   "firstReader": "annual-parent-rights",
+   "secondReader": "other",
+   "whatTheTextSays": null,
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://gusd.com/PDFs/notices/1.8_college_admission_requirements_and_career_technical_education_24-25.pdf",
+   "field": "schoolYear",
+   "firstReader": "2024-25",
+   "secondReader": "2025-26",
+   "whatTheTextSays": null,
+   "secondReaderSureness": "low"
+  },
+  {
+   "url": "https://www.maricopaschools.org/files/user/1/file/Parental-Rights-English-21-22.pdf",
+   "field": "schoolYear",
+   "firstReader": "2021-22",
+   "secondReader": "2020-21",
+   "whatTheTextSays": "2020-21",
+   "secondReaderSureness": "low"
+  },
+  {
+   "url": "https://www.maricopaschools.org/files/user/1/file/Parent-Rights-Spanish-21-22.pdf",
+   "field": "schoolYear",
+   "firstReader": "2021-22",
+   "secondReader": "2020-21",
+   "whatTheTextSays": "2020-21",
+   "secondReaderSureness": "low"
+  },
+  {
+   "url": "https://drive.google.com/file/d/1VFT2td6TtGPCxJggx41UXUW_LSSQ65-q/view",
+   "field": "holdsParentRightsNotice",
+   "firstReader": true,
+   "secondReader": false,
+   "whatTheTextSays": null,
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://www.slocoe.org/wp-content/uploads/2026/10/SB88-Notification-of-Student-Transportation-by-School-Employee.pdf",
+   "field": "holdsParentRightsNotice",
+   "firstReader": true,
+   "secondReader": false,
+   "whatTheTextSays": null,
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://content.myconnectsuite.com/api/documents/c57f4d3870d344e7bd040e72777eab30.pdf",
+   "field": "kindOfDocument",
+   "firstReader": "handbook",
+   "secondReader": "other",
+   "whatTheTextSays": "handbook",
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://drive.google.com/file/d/1uAUWdrs86qNJikgRboKAlmHl-O2OrGfs/view",
+   "field": "schoolYear",
+   "firstReader": "2026-27",
+   "secondReader": null,
+   "whatTheTextSays": null,
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://www.cuesd.com/files/documents/24-24/UCP%20Procedures%20%20Eng-Span.pdf",
+   "field": "holdsParentRightsNotice",
+   "firstReader": true,
+   "secondReader": false,
+   "whatTheTextSays": null,
+   "secondReaderSureness": "high"
+  },
+  {
+   "url": "https://www.fuesd.org/wp-content/uploads/2022/06/504-PARENT-RIGHTS-1.pdf",
+   "field": "holdsParentRightsNotice",
+   "firstReader": true,
+   "secondReader": false,
+   "whatTheTextSays": null,
+   "secondReaderSureness": "high"
+  }
+ ],
+ "limits": "The second reader is also an AI (Claude Sonnet, a different model and prompt from the first reader, never shown its answers). No trained human coder has checked these labels yet. Agreement between two AIs shows the labels are stable, not that they are right. The text checks use simple code rules, and they only cover the documents where the text itself names a language or a school year. The sample gives rare languages extra weight (up to 5 documents each), so the pooled percentages describe this sample, not every labeled document; the percentage ranges also ignore that the sample is about three quarters of all labeled documents, so they are a little wider than they need to be. The 299 newest readings ran with the tools switched off; the 701 earlier ones were told in the prompt not to use tools."
+}
