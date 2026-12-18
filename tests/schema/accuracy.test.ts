@@ -43,6 +43,14 @@ describe("Dec 17 follow-ups on /method", () => {
     expect(doc).toContain(`(${f!.found.right} of ${f!.found.settled})`);
     expect(doc).toContain(`(${f!.notFound.right} of ${f!.notFound.settled})`);
   });
+
+  it("says every Not found online pair was Spanish only when the file shows it", () => {
+    const g = { pairs: 3, right: 2, wrong: 1, unsettled: 0 };
+    const base = { scoredPairs: 5, groups: { "Found-all": g, "Not found online": g } };
+    expect(summarizeFresh(FreshFile.parse({ ...base, groupsOther: { "Not found online": { ...g, pairs: 0 } } }))!.nfAllSpanish).toBe(true);
+    expect(summarizeFresh(FreshFile.parse({ ...base, groupsOther: { "Not found online": g } }))!.nfAllSpanish).toBe(false);
+    expect(summarizeFresh(FreshFile.parse(base))!.nfAllSpanish).toBe(false);
+  });
 });
 
 describe("second-reader check of the AI labels (bench/rigor)", () => {

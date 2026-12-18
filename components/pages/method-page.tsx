@@ -158,6 +158,7 @@ function AccuracySection({ acc, follow, locale, m }: { acc: Accuracy; follow: Fo
             n(follow.fresh.notFound.right),
             n(follow.fresh.notFound.settled),
             share(follow.fresh.notFound),
+            follow.fresh.nfAllSpanish,
           )}
         </p>
       ) : null}

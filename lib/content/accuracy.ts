@@ -47,12 +47,14 @@ const FreshGroup = z.object({ pairs: z.number().int(), right: z.number().int(), 
 export const FreshFile = z.object({
   scoredPairs: z.number().int().positive(),
   groups: z.object({ "Found-all": FreshGroup, "Not found online": FreshGroup }),
+  /** Pairs in languages other than Spanish; when its Not found online group is empty, every such pair was Spanish. */
+  groupsOther: z.object({ "Not found online": FreshGroup }).optional(),
 });
 export type FreshFile = z.infer<typeof FreshFile>;
 
 /** Right out of settled (checkers said YES or NO) for one label. */
 export type Settled = { right: number; settled: number };
-export type FollowUp = { rescore: { found: Settled; notFound: Settled } | null; fresh: { pairs: number; found: Settled; notFound: Settled } | null };
+export type FollowUp = { rescore: { found: Settled; notFound: Settled } | null; fresh: { pairs: number; found: Settled; notFound: Settled; nfAllSpanish: boolean } | null };
 
 export function summarizeRescore(file: RescoreFile): FollowUp["rescore"] {
   const row = (label: string) => file.table[label] ?? {};
@@ -66,7 +68,13 @@ export function summarizeRescore(file: RescoreFile): FollowUp["rescore"] {
 
 export function summarizeFresh(file: FreshFile): FollowUp["fresh"] {
   const g = (x: z.infer<typeof FreshGroup>): Settled => ({ right: x.right, settled: x.right + x.wrong });
-  return { pairs: file.scoredPairs, found: g(file.groups["Found-all"]), notFound: g(file.groups["Not found online"]) };
+  const nfOther = file.groupsOther?.["Not found online"].pairs;
+  return {
+    pairs: file.scoredPairs,
+    found: g(file.groups["Found-all"]),
+    notFound: g(file.groups["Not found online"]),
+    nfAllSpanish: nfOther === 0 && file.groups["Not found online"].pairs > 0,
+  };
 }
 
 /** bench/rigor/results.json + swap.json: a second, separate AI reader re-read the first AI's labels (docs/RIGOR.md). */

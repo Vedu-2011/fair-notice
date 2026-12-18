@@ -29,6 +29,8 @@ export function LanguageSwitch({ label }: { label: string }) {
                 hrefLang={c.locale}
                 lang={c.locale}
                 onClick={(e) => {
+                  // Leave new-tab and new-window clicks to the browser.
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   // Keep the reader's place (#section) and search when switching.
                   const extra = `${window.location.search}${window.location.hash}`;
                   if (extra) {

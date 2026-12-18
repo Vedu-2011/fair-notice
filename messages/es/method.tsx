@@ -67,11 +67,11 @@ export const method: Messages["method"] = {
         nueva a ciegas): Encontrado acertó en {fRight} de {fOf}; No encontrado en internet acertó en {nRight} de {nOf} ({pct}).
       </>
     ),
-    fresh: (pairs, fRight, fOf, nRight, nOf, pct) => (
+    fresh: (pairs, fRight, fOf, nRight, nOf, pct, nfAllSpanish) => (
       <>
         Luego hice una prueba nueva a ciegas con {pairs} combinaciones que los arreglos nunca vieron: Encontrado acertó en {fRight}{" "}
-        de {fOf}; No encontrado en internet acertó en {nRight} de {nOf} ({pct}). Todas las combinaciones de No encontrado en
-        internet en esa prueba eran de español. Confíe más en estos números que en la nueva calificación.
+        de {fOf}; No encontrado en internet acertó en {nRight} de {nOf} ({pct}).
+        {nfAllSpanish ? " Todas las combinaciones de No encontrado en internet en esa prueba eran de español." : ""} Confíe más en estos números que en la nueva calificación.
       </>
     ),
     closing:
@@ -203,7 +203,7 @@ export const method: Messages["method"] = {
     },
     checked: (c) =>
       `Cómo revisé la IA: un segundo lector de IA, separado, volvió a leer ${c.read} documentos escogidos al azar que la primera IA había etiquetado, sin ver sus respuestas. Cuando los dos dieron un idioma, coincidieron ${c.langAgree} de ${c.langOf} veces. Cuando los dos dieron un año escolar, ${c.yearAgree} de ${c.yearOf}. En el tipo de documento coincidieron solo ${c.kindAgree} de ${c.kindOf} veces (${c.kindPct}), así que esa es la etiqueta más débil. Con las etiquetas del segundo lector, cambian ${c.marked} de las ${c.dependent} respuestas marcadas${c.unmarked === 0 ? " y ninguna otra" : `, y también ${c.unmarked} sin marcar`}.${c.found === 0 ? " Ninguna respuesta «Encontrado» cambia." : ""} El segundo lector también es una IA, y ninguna persona capacitada ha revisado todavía estas etiquetas. Ese es mi próximo paso.`,
-    body: "Los resultados los calcula el código, pero las etiquetas de la IA pueden influir en ellos. Cuando el código no puede saber qué es un archivo por su nombre, el texto del enlace y la primera página, un modelo de IA pequeño sugiere una etiqueta. La sugerencia queda guardada junto al archivo. Para el idioma, el código compara la sugerencia con el texto mismo, y el código gana cuando no coinciden. Para las otras etiquetas (qué tipo de archivo es, su año escolar y si un manual incluye el aviso), el código no tiene con qué compararlas, así que usa la respuesta de la IA, y la página del distrito lo dice junto a ese archivo.",
+    body: "Los resultados los calcula el código, pero las etiquetas de la IA pueden influir en ellos. Cuando el código no puede saber qué es un archivo por su nombre, el texto del enlace y la primera página, un modelo de IA pequeño sugiere una etiqueta. La sugerencia queda guardada junto al archivo. Para el idioma, el código compara la sugerencia con el texto mismo; si no coinciden, la respuesta es «No se sabe». Para las otras etiquetas (qué tipo de archivo es, su año escolar y si un manual incluye el aviso), el código no tiene con qué compararlas, así que usa la respuesta de la IA, y la página del distrito lo dice junto a ese archivo.",
     documentHas: "documento tiene",
     documentsHave: "documentos tienen",
     labeled: (docs, models) => (

@@ -39,8 +39,8 @@ export const method = {
     rescore: (fRight: string, fOf: string, nRight: string, nOf: string, pct: string): ReactNode => (
       <>After I fixed the gaps this check showed, I re-scored the same pairs (not a fresh blind test): Found right {fRight} of {fOf}, Not found online right {nRight} of {nOf} ({pct}).</>
     ),
-    fresh: (pairs: string, fRight: string, fOf: string, nRight: string, nOf: string, pct: string): ReactNode => (
-      <>Then I ran a fresh blind test on {pairs} new pairs the fixes never saw: Found right {fRight} of {fOf}, Not found online right {nRight} of {nOf} ({pct}). Every Not found online pair in it was Spanish. Trust these numbers over the re-score.</>
+    fresh: (pairs: string, fRight: string, fOf: string, nRight: string, nOf: string, pct: string, nfAllSpanish: boolean): ReactNode => (
+      <>Then I ran a fresh blind test on {pairs} new pairs the fixes never saw: Found right {fRight} of {fOf}, Not found online right {nRight} of {nOf} ({pct}).{nfAllSpanish ? " Every Not found online pair in it was Spanish." : ""} Trust these numbers over the re-score.</>
     ),
     closing: "These are small samples, so treat the numbers as rough. \"Not found online\" is the weakest answer: it can miss a notice that is posted.",
   },
@@ -145,7 +145,7 @@ export const method = {
     },
     checked: (c: { read: string; langAgree: string; langOf: string; yearAgree: string; yearOf: string; kindAgree: string; kindOf: string; kindPct: string; marked: string; dependent: string; unmarked: number; found: number }): string =>
       `How I checked the AI: a second, separate AI reader re-read ${c.read} random documents the first AI had labeled, without seeing its answers. When both named a language, they matched ${c.langAgree} of ${c.langOf} times. When both named a school year, ${c.yearAgree} of ${c.yearOf}. On the kind of document they matched only ${c.kindAgree} of ${c.kindOf} times (${c.kindPct}), so that is the weakest label. With the second reader's labels in place, ${c.marked} of the ${c.dependent} marked answers change${c.unmarked === 0 ? " and no other answer does" : `, and so do ${c.unmarked} unmarked ones`}.${c.found === 0 ? " No Found answer changes." : ""} The second reader is also an AI, and no trained person has checked these labels yet. That is my next step.`,
-    body: "Verdicts are worked out by code, but AI labels can feed into them. When code cannot tell what a file is from its name, link text and first page, a small AI model suggests a label. The suggestion is logged with the file. For language, code checks the suggestion against the text itself and wins when they disagree. For the other labels (what kind of file it is, its school year, and whether a handbook holds the notice) code has nothing to measure them against, so it uses the AI's answer, and the district page says so next to that file.",
+    body: "Verdicts are worked out by code, but AI labels can feed into them. When code cannot tell what a file is from its name, link text and first page, a small AI model suggests a label. The suggestion is logged with the file. For language, code checks the suggestion against the text itself; if they disagree, the answer is \"Can't tell\". For the other labels (what kind of file it is, its school year, and whether a handbook holds the notice) code has nothing to measure them against, so it uses the AI's answer, and the district page says so next to that file.",
     documentHas: "document has",
     documentsHave: "documents have",
     labeled: (docs: string, models: string): ReactNode => (
