@@ -31,7 +31,8 @@ CURRENT_YEARS = ("2026-27", "2025-26")
 DISTRICT_YEAR = "2024-25"  # NCES CCD 2024-25 district list (how_found = nces_ccd_2425)
 LANGUAGE_YEAR = "2025-26"  # school year the engine reads from the CDE files
 ENGLISH = "English"
-AI_MODEL = "claude-haiku (headless, subscription)"  # labels the language only; code decides every verdict
+AI_MODEL = "claude-haiku (headless, subscription)"  # proposes language, kind and school year; code applies the rules (see docs/RIGOR.md)
+AI_FIELD_ORDER = ("kind", "language", "schoolYear", "containsNotice")  # same order as AI_FIELDS in lib/schema/notice.ts
 
 # Spoken (CDE) -> written. Same table as WRITTEN_LANGUAGE in lib/schema/common.ts (a test keeps the two equal).
 # Keys are CDE's own labels from elsch25.txt / fepsch25.txt, plus short names the crawler may use. A label that is
@@ -126,8 +127,29 @@ def clean_notice(row):
         **({"checkSkipped": "robots"} if row.get("_skipped") else {}),
         **({"readability": row["readability"]} if row.get("readability") and not row.get("_skipped") and pdf else {}),
         **({"containsNotice": extra["containsNotice"]} if isinstance(extra.get("containsNotice"), bool) else {}),
-        **({"aiUsed": {"model": AI_MODEL, "fields": ["language"]}} if extra.get("aiUsed") else {}),
+        **({"aiUsed": {"model": AI_MODEL, "fields": ai_fields(extra)}} if extra.get("aiUsed") else {}),
     }
+
+
+def ai_fields(extra):
+    """Fields an AI label stands behind on this notice. The AI is always asked for the language (code checks it against the
+    text); kind or school year are listed only when the AI's answer changed them (export.py's aiFields)."""
+    changed = set(extra.get("aiFields") or [])
+    return [f for f in AI_FIELD_ORDER if f == "language" or f in changed]
+
+
+def code_only_notices(notices, raw_notices):
+    """The same notices as code alone would have published them (no AI label): the fields the AI changed go back to code's
+    value, and a document only the AI called a notice drops out. Used to find answers that rely on an AI label."""
+    extra = {r["id"]: r.get("_extra", {}) for r in raw_notices}
+    out = []
+    for n in notices:
+        e = extra.get(n["id"], {})
+        if not e.get("aiFields"):
+            out.append(n)
+        elif e.get("codeOnly"):
+            out.append({**n, **e["codeOnly"]})
+    return out
 
 
 SPOTLIGHT_CDS = "30736500000000"  # Irvine Unified, the district the demo video opens on
@@ -308,8 +330,14 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
                           "el": p["el"], "fep": p["fep"], "enrollment": p["enrollment"],
                           "percent": round(float(p["percent"]), 2), "meetsThreshold": True,
                           "source": {"file": "elsch25.txt + fepsch25.txt", "year": LANGUAGE_YEAR}})
+        by_district_code = defaultdict(list)
+        for n in code_only_notices(notices, raw_notices):
+            by_district_code[n["districtCds"]].append(n)
         for cds, language in sorted({(n["districtCds"], n["language"]) for n in needs}):
-            findings.append(make_finding(cds, language, districts[cds], by_district[cds], links))
+            f = make_finding(cds, language, districts[cds], by_district[cds], links)
+            # The answer relies on an AI label when code alone (no AI labels) would give a different verdict.
+            f["aiDependent"] = make_finding(cds, language, districts[cds], by_district_code[cds], links)["verdict"] != f["verdict"]
+            findings.append(f)
         engine_totals = {"schoolPairsStatewide": len(merge_pairs(pairs)),
                          "districtsStatewide": len({cds14(p["cds_code"][:7]) for p in pairs}),
                          "schoolPairsInUncrawledDistricts": len(uncrawled),
@@ -330,7 +358,12 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
         "checkedFrom": stamps[0], "checkedTo": stamps[-1], "sources": sources,
         "mode": "FULL" if full else "ACCESS-ONLY",
         "languageData": "full" if full else "pending",
-        "ai": {"model": AI_MODEL, "labeled": sum(1 for n in notices if n.get("aiUsed")), "note": "language labels only"},
+        "ai": {"model": AI_MODEL, "labeled": sum(1 for n in notices if n.get("aiUsed")),
+               "note": ("It suggests each document's language, which code checks against the text. Where code could not tell, "
+                        "its answer on the kind of document or the school year is used. Code applies the same rules to every pair, "
+                        f"but {flat.get('aiDependent', 0)} of {flat.get('pairsRequired', 0)} answers would come out differently "
+                        "without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the "
+                        "labels; no trained person has checked them yet.")},
         "summary": flat,
         "summarySources": detail,
     }
@@ -387,6 +420,8 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
         "heroPdfsTagged": {"value": sum(bool(p.get("tagged")) for p in rpdfs), "source": notes},
         "heroPdfUaTested": {"value": len(rtested), "source": notes},
         "heroPdfUaPassed": {"value": sum(1 for p in rtested if p["verapdf"].get("passed")), "source": notes},
+        "aiChangedKind": {"value": sum(1 for n in notices if "kind" in ((n.get("aiUsed") or {}).get("fields") or [])), "source": notes},
+        "aiChangedSchoolYear": {"value": sum(1 for n in notices if "schoolYear" in ((n.get("aiUsed") or {}).get("fields") or [])), "source": notes},
         "heroSkippedRobots": {"value": sum(1 for n in rights if n.get("checkSkipped")), "source": notes},
         "documentsNotOpenedForRobots": {"value": sum(1 for n in notices if n.get("checkSkipped")), "source": notes},
     }
@@ -421,6 +456,10 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
             "foundLinkOnly": {"value": sum(1 for f in findings if f.get("evidenceBasis") == "link-only"), "source": notes},
             "notFoundOnline": {"value": verdicts["Not found online"], "source": notes},
             "cantTell": {"value": verdicts["Can't tell"], "source": notes},
+            "aiDependent": {"value": sum(1 for f in findings if f.get("aiDependent")), "source": notes},
+            "aiDependentFound": {"value": sum(1 for f in findings if f.get("aiDependent") and f["verdict"] == "Found"), "source": notes},
+            "aiDependentNotFoundOnline": {"value": sum(1 for f in findings if f.get("aiDependent") and f["verdict"] == "Not found online"), "source": notes},
+            "aiDependentCantTell": {"value": sum(1 for f in findings if f.get("aiDependent") and f["verdict"] == "Can't tell"), "source": notes},
             "byLanguage": {"value": {k: dict(v) for k, v in sorted(by_lang.items())}, "source": notes},
             "foundRateNonSpanishPercent": {"value": rate(non_es), "source": notes},
             "foundRateSpanishPercent": {"value": rate(es), "source": notes},

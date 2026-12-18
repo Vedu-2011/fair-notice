@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv, hashlib, json, re, datetime as dt, collections
 import os, pathlib
 from .paths import ROOT
-from .pick import district_docs, best_per_language, RELEVANT, CURRENT, robots_mode
+from .pick import district_docs, doc_row, best_per_language, RELEVANT, CURRENT, robots_mode
 from .ailabel import load_labels
 from .names import LANG_NAMES
 from .readability import readability_for, to_contract
@@ -39,6 +39,17 @@ def normalize_found_via(found_via, page_url):
     if found_via == "sitemap" and not re.search(r"sitemap[^/]*\.xml", page_url or "", re.I): return "district-page"
     return found_via or "district-page"
 
+def ai_change(r, c, mode):
+    """Which published fields the AI label changed on this row, and what code alone would have said (None = code alone would not
+    list it as a notice at all). Found by re-reading the same cached document with no AI label. Empty list = the AI changed nothing."""
+    if not r.get("ai"): return [], None
+    r0 = doc_row(r["url"], None, mode, c)
+    if not r0 or r0.get("kind") not in RELEVANT:
+        return ["kind"], None
+    det0, det = iso_name(r0.get("lang_primary")), (None if r.get("language_verdict") == "Can't tell" else iso_name(r.get("lang_primary")))
+    fields = [f for f, a, b in (("kind", r["kind"], r0["kind"]), ("schoolYear", r.get("school_year"), r0.get("school_year")), ("language", det, det0)) if a != b]
+    return fields, dict(kind=r0["kind"], schoolYear=r0.get("school_year"), languageDetected=det0)
+
 def district_rows(cds, labels, mode=None):
     d, rows = district_docs(cds, labels, mode)
     if d is None: return None, [], []
@@ -63,7 +74,8 @@ def district_rows(cds, labels, mode=None):
             rd = to_contract(readability_for(r["local_pdf"], det))
             if rd: n["readability"] = rd
         notices.append(n)
-        extras.append(dict(id=nid, cds=cds, languages=[iso_name(x) for x in (r.get("languages") or [])], languageVerdict=verdict,
+        ai_fields, code_only = ai_change(r, c, mode)
+        extras.append(dict(aiFields=ai_fields, codeOnly=code_only, id=nid, cds=cds, languages=[iso_name(x) for x in (r.get("languages") or [])], languageVerdict=verdict,
                            bestFor=[iso_name(x) for x in best_ids.get(id(r), [])], containsNotice=bool(r.get("contains_notice")),
                            yearSource=r.get("year_source"), linkText=c.get("link_text"), pageUrl=c.get("page_url"), pages=r.get("pages"),
                            aiUsed=bool(r.get("ai")), robotsOverride=bool(r.get("robots_override") or r.get("robots_blocked")), robotsSkipped=bool(r.get("robots_skipped")), localPdf=r.get("local_pdf")))
