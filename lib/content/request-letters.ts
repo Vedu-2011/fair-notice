@@ -303,7 +303,6 @@ export function letterLangFor(language: string): string | null {
 }
 
 /** Letters for one district: required languages first (when known), then English and Spanish, then the rest. */
-
 export function lettersFor(requiredLanguages: string[]): { required: RequestLetter[]; other: RequestLetter[]; missing: string[] } {
   const fits = (l: RequestLetter, language: string) => l.matches.some((m) => language.toLowerCase().includes(m));
   const required = REQUEST_LETTERS.filter((l) => requiredLanguages.some((lang) => fits(l, lang)));
