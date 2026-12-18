@@ -8,7 +8,7 @@ export const common = {
   skipLink: "Skip to main content",
   tagline: "California parent notices, checked district by district",
   navLabel: "Main",
-  nav: { home: "Find a district", languages: "By language", method: "How it works" },
+  nav: { home: "Find a district", languages: "By language", method: "How it works", research: "For researchers" },
   /** The language switch. Each choice is written in its own language. */
   switchLabel: "Language",
   notTheWholeStory: NOT_THE_WHOLE_STORY,

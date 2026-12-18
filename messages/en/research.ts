@@ -1,0 +1,162 @@
+// Words for the research page (/research). Numbers are filled in by code from the published files.
+// Every sentence that carries a number is a function, so the page can leave it out when the number is missing.
+
+export const research = {
+  /** Spanish only: how the translation was made. Empty in English, so nothing renders. */
+  translationNote: "",
+  title: "Fair Notice for researchers",
+  lead: "I am a high school student working alone. I wrote this page so a researcher can see what I measured, how I measured it, how sure I am, and what I could not answer. Everything here can be checked against files you can download.",
+  contentsLabel: "On this page",
+  contents: {
+    question: "The question",
+    measured: "How it was measured",
+    sure: "How sure I am",
+    limits: "Limits",
+    open: "Open questions a study could test",
+    use: "Use the data",
+  },
+  madeUp: "This is made-up sample data, so the numbers below are not real results. The real numbers are on the live site.",
+
+  question: {
+    heading: "The question",
+    body: "California Education Code 48985 says that when 15% or more of a school's students speak one language other than English, the notices the school or district sends to their parents must also be written in that language. Each year districts also owe parents one big notice, the Annual Notification of Parent Rights (Education Code 48980). My question is narrow and checkable: for each school and language that reaches the 15% line, is that district's yearly notice posted on its own website in that language, and can a screen reader read the file?",
+    notAsking: "I do not ask whether a district follows the law. Posting online is not the only way to send a notice, so a missing copy is not proof that parents were not told.",
+    before: (): string =>
+      "Someone has asked a version of this before. In 2006 the State Auditor surveyed schools and found Spanish translations for 91% of the notices that schools answered about, but only 54% for Mandarin and 48% for Hmong. That was a survey about notices that year, not a count of what is posted today.",
+    auditorLink: "California State Auditor report 2005-137 (2006)",
+  },
+
+  measured: {
+    heading: "How it was measured",
+    intro: "Five steps. Code decides every answer. An AI model only proposes labels for the few documents code cannot settle.",
+    steps: {
+      owe: (year: string, schools: string | null, pairs: string | null): string =>
+        `Who owes which language. I use three California Department of Education (CDE) files for the ${year} school year: English learners by school, fluent English proficient students by school, and Census Day enrollment. A language counts for a school when the students who speak it are 15% or more of enrollment, English learners and fluent English proficient students together. ${
+          schools && pairs ? `${schools} schools reach the line in at least one language, which is ${pairs} district-and-language pairs.` : ""
+        }`.trim(),
+      check:
+        "Check the math. I compared my counts with the threshold table that Fremont Unified publishes for itself: 20 of 20 schools and languages on its list matched mine exactly (docs/THRESHOLD-CHECK.md).",
+      crawl: (from: string, to: string, districts: string | null): string =>
+        `Where each district posts. A crawler I wrote reads each district's own website${districts ? ` (${districts} districts)` : ""} between ${from} and ${to}. It follows each site's robots.txt, and it keeps the link, the date I saw it and how I found it for every document.`,
+      read: (labeled: string | null, dependent: string | null, pairs: string | null): string =>
+        `What each document is. Code reads the text first: language, kind of document, school year. ${
+          labeled ? `Where code could not settle it, an AI model (Claude Haiku) proposed a label for ${labeled} documents, and code checked it against the text.` : ""
+        } ${
+          dependent && pairs ? `${dependent} of ${pairs} answers would come out differently without an AI label, and each of those is marked on its page.` : ""
+        }`.replace(/\s+/g, " ").trim(),
+      verdict:
+        "The verdict. For each district and language: Found (a notice for a current school year is posted), Not found online (I found a current English notice but none in that language), or Can't tell (not enough to say). I never say a district broke the law.",
+      pdf: "Can a screen reader read it. For each yearly notice that is a PDF I record whether it is tagged, has real text, names its language and has a title, and I run the veraPDF checker for the PDF/UA-1 standard.",
+    },
+    sourcesHeading: "Sources",
+    sourceLine: (name: string, file: string, year: string): string => `${name}: ${file}, ${year} school year`,
+    links: {
+      ec48985: "Education Code 48985 (the 15% rule)",
+      ec48980: "Education Code 48980 (the yearly notice)",
+      ccr11316: "5 CCR 11316 (the same rule for English learner notices)",
+      vera: "veraPDF (PDF/UA checker)",
+    },
+    sourcesNote:
+      "The law pages are the official sites; the notes in docs/SOURCES.md say which text I read through a copy and when. CDE's own data page sits behind a bot check, so I downloaded its files by hand in a browser.",
+    methodLink: "The full method, step by step",
+  },
+
+  sure: {
+    heading: "How sure I am",
+    intro:
+      "I tested my answers against what a person would see on the district's website. The checkers are AI agents, not people, and the samples are drawn on purpose to include many Not found online pairs, so each rate below is for one verdict, not for everything together.",
+    cols: { verdict: "Verdict", right: "Right, out of those settled", share: "Share", range: "95% range" },
+    ofText: (right: string, of: string): string => `${right} of ${of}`,
+    rangeNote: "Ranges are 95% Wilson ranges. A small sample gives a wide range.",
+    fresh: (pairs: string): string =>
+      `Fresh test, December 17. ${pairs} pairs that my fixes had never seen, drawn before anyone checked them. Two separate AI checkers looked at each district's site without seeing my answer, and a third settled disagreements.`,
+    freshFound: (right: string, of: string, pct: string, low: string, high: string): string =>
+      `Found: right in ${right} of ${of} pairs the checkers could settle (${pct}%, range ${low}% to ${high}%).`,
+    freshNotFound: (right: string, of: string, pct: string, low: string, high: string, wrong: string): string =>
+      `Not found online: right in ${right} of ${of} (${pct}%, range ${low}% to ${high}%). That means ${wrong} of them were really posted. I did not find them.`,
+    freshSpanish: "Every Not found online pair in this test was Spanish, so it says nothing about the other languages.",
+    first: (pairs: string, foundRight: string, foundOf: string, nfRight: string, nfOf: string): string =>
+      `First test, December 14, before the crawler fixes. ${pairs} pairs. Found was right in ${foundRight} of ${foundOf}. Not found online was right in ${nfRight} of ${nfOf}. I fixed what I could and then ran the fresh test above, because the first sample was the one I had learned from.`,
+    ai: (read: string, langAgree: string, langOf: string, yearAgree: string, yearOf: string, kindAgree: string, kindOf: string): string =>
+      `The AI labels. A second AI reader that never saw the first one's answers re-read ${read} labeled documents. It agreed on the language in ${langAgree} of ${langOf} documents where both gave an answer, on the school year in ${yearAgree} of ${yearOf}, and on the kind of document in only ${kindAgree} of ${kindOf}. The kind of document is the weak label.`,
+    swap: (changed: string, pairs: string, dependent: string, foundChanged: string): string =>
+      `Swap test. When I put the second reader's labels in place of the first one's and ran everything again, ${changed} of ${pairs} answers changed. All ${changed} were among the ${dependent} that I had already marked as depending on an AI label, and ${foundChanged} of the changes involved a Found answer.`,
+    noHuman:
+      "No trained person has coded any of these answers yet. That is the most useful next step, and it is the first open question below.",
+    notRunYet: "A larger random re-check is running. The numbers will appear here when it finishes.",
+    docs: "Every miss and its reason is written out in docs/ACCURACY.md and docs/RIGOR.md.",
+  },
+
+  limits: {
+    heading: "Limits",
+    items: {
+      online: "Online is not the same as sent home. Districts also mail notices, hand them out, or send them in apps. I only see websites.",
+      robots: (files: string | null): string =>
+        `Some sites ask robots not to open their files${files ? `: ${files} documents were not opened for that reason` : ""}. I honored that, so those PDFs have no screen reader checks, and some answers are Can't tell.`,
+      recall: (pct: string | null): string =>
+        `Not found online means my crawler did not find it${pct ? `; in the fresh test, about ${pct}% of the settled pairs with that answer were really posted` : ""}. Files listed on Google Drive or inside long handbooks are the usual misses.`,
+      secondReader: "The second reader and the test checkers are AI, not trained human coders.",
+      year: (year: string): string =>
+        `My 15% list uses the ${year} CDE files. The law says to use the census data from the year before, so a school near 15% can sit on the other side of the line.`,
+      notCrawled: (n: string, of: string): string => `I did not crawl ${n} of the ${of} districts that owe a language.`,
+      older: "A notice older than 2025-26 does not count as Found. A district may have a newer one that I did not find.",
+    },
+  },
+
+  open: {
+    heading: "Open questions a study could test",
+    intro: "These are the questions I cannot answer alone, and what each one would need. None of them has an answer in my data.",
+    needs: "Needs:",
+    questions: [
+      {
+        q: "Do districts that post a translated notice online also send it home?",
+        needs: "District records (a public records request) or a short survey of parents. My data only shows what is posted.",
+      },
+      {
+        q: "How often do trained human coders agree with the AI labels and with my verdicts?",
+        needs: "Two or more bilingual coders labeling a random sample, then agreement scores such as Cohen's kappa. This would replace the AI second reader.",
+      },
+      {
+        q: "How much of Not found online is my crawler missing?",
+        needs: "A second, independent method, such as people browsing the same districts or a different crawler, compared pair by pair.",
+      },
+      {
+        q: "Do tagged PDFs actually work with a screen reader such as NVDA or VoiceOver?",
+        needs: "Blind and low-vision testers using real notices. veraPDF checks the file's structure; it cannot say whether the file is usable.",
+      },
+      {
+        q: "Is the translated notice as hard to read as the English one?",
+        needs: "A reading-level measure for each language. I measured English only, and a second language needs a method that fits it.",
+      },
+      {
+        q: "Does posting change over a year?",
+        needs: "The same crawl run again next school year. My crawler, its dates and the data files are the baseline.",
+      },
+      {
+        q: "How many families speak a language that never reaches 15% at any one school but is common across a district?",
+        needs: "The same CDE files with the count added up by district. The law's line is by school, so this gap would not show up in my verdicts.",
+      },
+    ],
+  },
+
+  use: {
+    heading: "Use the data",
+    intro: "Everything behind the verdicts is open. Each row has its link, the date I checked and how it was found.",
+    files: {
+      findings: "one row per district and language, with the verdict and the evidence",
+      findingsJson: "the same rows, plus the list of notices behind each one",
+      districts: "one row per district",
+      notices: "every notice and document the crawler read, with its PDF checks",
+      dictionary: "what every column means",
+    },
+    fileLabel: (file: string): string => `Download ${file}`,
+    license: "The data comes from the California Department of Education and from district websites. Reuse it freely and say where it came from.",
+    citeHeading: "Cite this",
+    citeIntro: "A plain citation, and a CITATION.cff file that tools such as GitHub and Zotero can read.",
+    citationFile: "Download CITATION.cff",
+    contactHeading: "Want to study this with me?",
+    contactBody: "I would like to work with someone who can code answers by hand, test with screen reader users, or ask districts what they send home. Email me.",
+    subject: "Fair Notice research",
+    safety: "Posting online is not the only way a district can send notices.",
+  },
+};

@@ -7,7 +7,7 @@ export const common: Messages["common"] = {
   skipLink: "Ir al contenido principal",
   tagline: "Avisos para padres en California, revisados distrito por distrito",
   navLabel: "Principal",
-  nav: { home: "Buscar un distrito", languages: "Por idioma", method: "Cómo funciona" },
+  nav: { home: "Buscar un distrito", languages: "Por idioma", method: "Cómo funciona", research: "Para investigadores" },
   switchLabel: "Idioma",
   notTheWholeStory: "Publicar en internet no es la única forma en que un distrito puede enviar los avisos.",
   share: {
