@@ -86,8 +86,8 @@ const rigorChecks = {
 };
 const SOURCES = { a: accuracy, f: freshAccuracy, r: rigorChecks };
 const FULL_ONLY = new Set(["pairsRequired", "found", "notFoundOnline", "cantTell", "foundRateSpanishPercent", "foundRateNonSpanishPercent"]);
-// Facts that are not measurements: the law, screen sizes, event dates, school years, article numbers.
-const FIXED = new Set(["15", "375", "200", "48985", "48980", "11316", "2026", "2026-27", "2025-26", "1", "2", "3", "5", "10", "12", "13", "17", "18", "22", "100", "0"]);
+// Facts that are not measurements: the law, screen sizes, event dates, school years, article numbers, the 95% range level.
+const FIXED = new Set(["15", "375", "200", "48985", "48980", "11316", "2026", "2026-27", "2025-26", "1", "2", "3", "5", "10", "12", "13", "17", "18", "22", "95", "100", "0"]);
 const FILES = ["docs/SCRIPT.md", "docs/DEVPOST.md"];
 const problems = [];
 const render = process.argv.includes("--render");

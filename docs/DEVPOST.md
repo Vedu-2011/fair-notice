@@ -31,7 +31,11 @@ The language side, from CDE's 2025-26 files: [m:schoolLanguagePairs] school-and-
 
 "Can't tell" is the biggest group on purpose. I only say "Not found online" when I could read the district's current English notice on a website I verified. Otherwise I say I can't tell. Chinese is counted the way the law is written ("a single primary language"): each language is counted on its own, and the Method page says so.
 
-How accurate is it? I drew [a:scored] district-and-language pairs at random and had two separate AI checkers look for the notice without seeing my answer. No person checked. Of the Found pairs they could settle, [a:foundConfirmed] of [a:foundSettled] were right. "Not found online" was right [a:notFoundConfirmed] of [a:notFoundSettled] times, so about one in four was wrong, mostly handbooks, Google Drive files or translation links the crawler did not follow. "Can't tell" hid a posted notice in [a:cantTellPosted] of [a:cantTellTotal] pairs. I ran this before I added the link-only rule, so it does not cover those pairs. The Method page shows the whole check. Then I fixed the gaps it showed (translation links, handbooks, Google Drive titles, the year in a heading), re-crawled, and re-scored the same pairs against the checkers' saved answers. That is not a fresh blind test, since these are the pairs that showed me the gaps. Found is still never wrong (thirty-two of thirty-two settled), and wrong "Not found online" fell to 5 of thirty-three settled pairs, about one in seven.
+**How sure am I?** I tested it twice, blind, and I report both. Each time, two separate AI checkers (Claude Sonnet) looked for the notice on the district's website without seeing my answer, and a third was called in when they disagreed. No person checked. Ranges are 95% Wilson ranges; the samples are small, so the ranges are wide.
+- First test, Dec 14 ([a:scored] random pairs, before I fixed the crawler): Found was right [a:foundConfirmed] of [a:foundSettled] times the checkers could settle (range [a:foundLowPct] to 100 percent; this test came before I added link-only finds). "Not found online" was wrong [a:notFoundWrong] of [a:notFoundSettled] times ([a:notFoundWrongPct] percent, range [a:notFoundWrongLowPct] to [a:notFoundWrongHighPct] percent), mostly handbooks, Google Drive files and translation links my crawler did not follow. I fixed those gaps and re-crawled.
+- Fresh test, Dec 17 ([f:scored] new random pairs the fixes never saw): Found was right [f:foundRight] of [f:foundSettled] settled ([f:foundRightPct] percent, range [f:foundLowPct] to [f:foundHighPct] percent). The one wrong Found was a Spanish insurance letter my crawler took for the notice. "Not found online" was wrong [f:notFoundWrong] of [f:notFoundSettled] settled ([f:notFoundWrongPct] percent, range [f:notFoundWrongLowPct] to [f:notFoundWrongHighPct] percent), about one in three, and [f:notFoundUnsettled] more could not be settled. Every "Not found online" pair in this sample was Spanish, so it says nothing about other languages.
+- So: Found holds up. "Not found online" only means my crawler did not find it, and it is wrong often enough that I would not use it alone. Many of the checkers' "yes" answers rest on a file title they could not open, because robots.txt blocked the file.
+- [m:aiDependent] of [m:pairsRequired] answers would come out differently without an AI label, and each one is marked in the published data. "Use of AI" below shows how I checked those labels. Anything here that rests on AI is labeled as AI. The next step is a trained person checking a random set of them by hand.
 
 How hard is the notice to read? For the [m:readabilityEnglishMeasured] English notice PDFs where I could measure it, the middle one reads at about grade [m:readabilityMedianGrade] on the Flesch-Kincaid scale, and [m:readabilityAbove8thGradePercent] percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
 
@@ -43,10 +47,12 @@ I built it alone, from Dec 12 to Dec 17, during the hackathon. The first commit 
 - Python pipeline: the 15 percent engine (school by school, from CDE's enrollment, English learner and fluent-English files), a polite crawler that respects robots.txt, a PDF checker, and a publish step that writes one JSON set the site reads.
 - veraPDF for the PDF/UA test.
 - Claude Code as my coding assistant.
-- AI in the product: Claude Haiku (run headless on a subscription, no paid API) only proposes a label (language, school year or kind) when code can't tell from the file. In the data I published, every AI label is a language label. Code makes the verdict, a validator checks the data, and every AI label is marked on the page.
+- AI in the product: Claude Haiku (run headless on a subscription, no paid API) proposes labels (language, school year, kind of document). Code checks every AI language label against the text. Where code could not tell, the AI's answer set the kind of [m:aiChangedKind] documents and the school year of [m:aiChangedSchoolYear]. Code applies the same rules to every verdict, a validator checks the data, and every AI label is marked on the page.
 
 ## Challenges I ran into
 Many districts host notices on Google Drive or behind scripts, so "not found" can really mean "I couldn't tell", and I made that its own answer. Robots.txt: I could not open some files, so I count them and say so, and they never count as a notice. I also had to keep my own numbers honest: the home page, the data file and this write-up are checked against each other.
+
+The hardest part was measuring how often I am wrong. My first blind test showed "Not found online" was wrong about one time in four. I fixed the gaps it showed and re-scored the same pairs, and the result looked much better. But those were the pairs I had used to find the gaps, so I drew a fresh sample. There, "Not found online" was wrong about one time in three. I report the fresh number, and I changed what the label means: my crawler did not find it, nothing more.
 
 ## Accomplishments that I'm proud of
 Every number on the site comes from a file you can open. A test recounts the headline numbers from the raw notices and they match the site. The whole thing works with a keyboard only.
@@ -54,25 +60,33 @@ Every number on the site comes from a file you can open. A test recounts the hea
 ## What I learned
 Most of the work is deciding what you are allowed to say. "Not found online" is a fact about a website. "Not sent" would be a claim I can't prove.
 
+I also learned that a test on the same examples you used to fix something will flatter you; only a fresh sample is fair, and mine was worse. And "agree" is not "right": two AI readers agreeing shows they are consistent, not that they are correct. So the honest next step is a trained person checking a random set by hand.
+
 ## What's next
 Add Spanish for the site itself, crawl more districts (the language files list districts I did not crawl: [m:districtsNotCrawled] districts with [m:schoolPairsInUncrawledDistricts] school-language pairs), and let a district fix its own page and ask for a re-check.
 
 ## Built with
 Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, zod, vitest, Playwright, axe-core, Python, veraPDF, Claude Code, Claude Haiku, Vercel, California Department of Education public data files, NCES district list.
 
-## Use of AI (for Ryze: what AI does, and what code decides)
-What AI does:
-- **Labels, only where code can't settle it.** When a notice's file name and text don't show its language, school year or kind, Claude Haiku (run headless through my Claude subscription, no paid API) proposes a label. In the data I published, every AI label is a language label. Every prompt and answer is logged, and the site marks AI-labeled files.
-- **The request letter.** The letter a parent can send to ask for a copy is written in English and machine-translated into thirteen other languages. Each translated letter says on the page that it was machine-translated and that no person has checked the wording.
-- **The accuracy check.** Two separate Claude Sonnet agents were the blind checkers described above. They are AI, not people, and I say so on the Method page.
-- **Building it.** I used Claude Code as my coding assistant. I understand each part and can explain it.
-
+## Use of AI (for Ryze: what AI does, what code decides, and how I checked the AI)
 What code decides:
 - Which schools and districts owe which languages: plain integer math on CDE's files.
-- Every verdict: Found, Not found online or Can't tell, by fixed rules. An AI label can feed into a verdict: when code can't read a file's school year or kind, it uses the AI's answer, and the district page says so next to that file. But AI can never overrule a language the code detected. If the two disagree, the answer is Can't tell.
+- Which links to open, and what robots.txt allows. A file robots.txt blocks is never opened and never sent to the AI.
 - Whether a PDF is tagged, has a title, has its language set, and passes veraPDF's PDF/UA test.
-- What the site is allowed to fetch: robots.txt decides, and a file robots.txt blocks is never sent to the AI.
-A validator (zod contracts) checks the published data before the site is built.
+- Whether a document's text holds the parent-rights notice (phrase rules, never AI).
+- Every verdict (Found, Not found online or Can't tell), by the same rules for every pair. A validator (zod contracts) checks the published data before the site is built.
+
+What AI does:
+- **Labels documents.** Claude Haiku (run headless through my Claude subscription, no paid API) reads a document and suggests its language, kind and school year. Its language can never overrule the code: code checks it against the text, and if they disagree the answer is Can't tell. Where code could not tell, the AI's answer set the kind of [m:aiChangedKind] documents and the school year of [m:aiChangedSchoolYear]. Every prompt and answer is logged, and the site marks AI-labeled files.
+- **[m:aiDependent] answers depend on it.** I re-ran the rules with every AI label removed. [m:aiDependent] of [m:pairsRequired] answers come out differently ([m:aiDependentFound] Found, [m:aiDependentNotFoundOnline] Not found online, [m:aiDependentCantTell] Can't tell). Each one is marked in the published data. The other answers do not depend on AI.
+- **The request letter.** The letter a parent can send to ask for a copy is written in English and machine-translated into thirteen other languages. Each translated letter says on the page that it was machine-translated and that no person has checked the wording.
+- **Building it.** I used Claude Code as my coding assistant. I understand each part and can explain it.
+
+How I checked the AI:
+- **A second, blind AI reader.** Claude Sonnet, with a different prompt and never shown the first answers, re-read [r:sampled] documents drawn at random from the [r:frame] AI-labeled documents I had a saved copy of. When both named a language, they matched [r:languageAgree] of [r:languageBoth] times. When both named a school year, [r:yearAgree] of [r:yearBoth]. On the kind of document they matched only [r:kindAgree] of [r:kindN] times ([r:kindPct] percent), so that is the weakest label.
+- **A swap test.** I ran the real pipeline again with the second reader's labels in place of the first AI's. [r:swapSame] of [r:swapPairs] answers stayed the same. [r:swapChanged] changed, all of them among the [m:aiDependent] marked answers, and none of them was a Found.
+- **Two blind tests of the answers themselves** (above), where AI checkers searched district websites without seeing my answer.
+- **What is missing.** Every check here is AI checking AI, and two Claude models can share blind spots. No trained person has checked these labels yet. The next step is two trained people labeling a random set of the same documents by hand, then comparing their answers with each AI's.
 
 ## Accessible Education track (Ryze)
 I am opting in to the Accessible Education track. Fair Notice is about two kinds of access to school: whether a family can read the notice in its own language, and whether a blind or low-vision parent's screen reader can read the file at all.
@@ -89,7 +103,7 @@ Who it helps: families who speak a language other than English at home, blind an
 What I have not done: a full test with a person using a real screen reader.
 
 ## Required items per event
-### Ryze Hacks (ryzehacks.devpost.com) — due Thu Dec 17, 2026, 11:45 PM PT (planned submit 6 PM PT)
+### Ryze Hacks (ryzehacks.devpost.com) — due Fri Dec 18, 2026, 11:45 PM PT (extended)
 - Ryze Submission ID: RYZE-684YEH
 - Project title and short description of the problem and who it helps: above.
 - Demo video, up to 3 minutes, on YouTube or Vimeo: {{VIDEO_URL}} (script: docs/SCRIPT.md, target 2:45 max).
