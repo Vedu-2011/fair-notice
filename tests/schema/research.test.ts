@@ -6,12 +6,14 @@ import {
   BenchResults,
   FreshFile,
   RescoreFile,
+  RigorFile,
   RigorResults,
   RigorSwap,
   summarizeAccuracy,
   summarizeFresh,
   summarizeRescore,
   summarizeRigor,
+  summarizeRigorFile,
 } from "@/lib/content/accuracy";
 import { buildResearchFacts, citationText, share, wilson95 } from "@/lib/content/research";
 import { getMessages } from "@/messages";
@@ -30,6 +32,8 @@ const follow = {
   rescore: summarizeRescore(RescoreFile.parse(bench("rescore-dec17.json"))),
   fresh: summarizeFresh(FreshFile.parse(bench("results-dec17.json"))),
 };
+const rigorRaw = JSON.parse(read("public-data", "live", "rigor.json")) as { n: number; frame: number; fields: Record<string, { agree: number; n: number }> };
+const rigor = summarizeRigorFile(RigorFile.parse(rigorRaw));
 const aiCheck = summarizeRigor(RigorResults.parse(bench(join("rigor", "results.json"))), RigorSwap.parse(bench(join("rigor", "swap.json"))));
 
 describe("wilson95", () => {
@@ -52,7 +56,7 @@ describe("wilson95", () => {
 });
 
 describe("research facts (live data)", () => {
-  const f = buildResearchFacts(live.manifest, accuracy, follow, aiCheck);
+  const f = buildResearchFacts(live.manifest, accuracy, follow, aiCheck, rigor);
   const s = live.manifest.summary ?? {};
 
   it("take the counts straight from the manifest", () => {
@@ -83,11 +87,37 @@ describe("research facts (live data)", () => {
     expect(f.aiCheck!.changedMarked).toBeLessThanOrEqual(f.aiDependent!);
   });
 
+  it("read the 1000-document re-check straight from public-data/live/rigor.json", () => {
+    const r = f.rigor!;
+    expect(r.read).toBe(rigorRaw.n - (rigorRaw as unknown as { notRead: number }).notRead);
+    expect(r.frame).toBe(rigorRaw.frame);
+    expect(r.fields.map((x) => x.key)).toEqual(["language", "schoolYear", "kindOfDocument", "holdsParentRightsNotice"]);
+    for (const { key, value } of r.fields) {
+      expect(value.agree).toBe(rigorRaw.fields[key].agree);
+      expect(value.agree).toBeLessThanOrEqual(value.n);
+      expect(value.bothAgree).toBeLessThanOrEqual(value.bothAnswered);
+      expect(value.wilson95[0]).toBeLessThanOrEqual(value.agreementPct);
+      expect(value.wilson95[1]).toBeGreaterThanOrEqual(value.agreementPct);
+      expect(value.kappa).toBeLessThanOrEqual(1);
+    }
+    expect(r.englishToCantTell).toBeGreaterThan(0);
+    expect(r.languageText.firstReaderMatchesText.match).toBeLessThanOrEqual(r.languageText.documentsWhereTextDecides);
+  });
+
+  it("agree with our own Wilson ranges within rounding", () => {
+    for (const { value } of f.rigor!.fields) {
+      const mine = wilson95(value.agree, value.n)!;
+      expect(Math.abs(mine.low - value.wilson95[0])).toBeLessThanOrEqual(0.15);
+      expect(Math.abs(mine.high - value.wilson95[1])).toBeLessThanOrEqual(0.15);
+    }
+  });
+
   it("leave a test out when its file is missing", () => {
     const none = buildResearchFacts(live.manifest, null, { rescore: null, fresh: null }, null);
     expect(none.firstTest).toBeNull();
     expect(none.freshTest).toBeNull();
     expect(none.aiCheck).toBeNull();
+    expect(none.rigor).toBeNull();
   });
 
   it("flag made-up sample data", () => {
@@ -113,6 +143,12 @@ describe("research words", () => {
       r.sure.first(n, n, n, n, n),
       r.sure.ai(n, n, n, n, n, n, n),
       r.sure.swap(n, n, n, n),
+      r.sure.rigorIntro(n, n),
+      r.sure.rigorCaption(n),
+      r.sure.rigorCell(n, n, n),
+      r.sure.rigorEnglish(n),
+      r.sure.rigorText(n, n, n, n, n, n),
+      r.sure.rigorKappa,
       r.limits.items.robots(null),
       r.limits.items.recall(null),
     ];

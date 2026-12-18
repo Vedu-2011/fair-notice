@@ -1,7 +1,7 @@
 // The numbers on /research. Everything is counted from the published files (manifest, bench/*.json), never typed.
 // Pure: no file reads here, so the tests can feed it small fixtures.
 import type { Manifest } from "@/lib/schema";
-import type { Accuracy, AiCheck, FollowUp, Settled } from "@/lib/content/accuracy";
+import type { Accuracy, AiCheck, FollowUp, RigorSummary, Settled } from "@/lib/content/accuracy";
 
 /** 95% Wilson score range for a share (right out of n), as whole-number percents. null when nothing was settled. */
 export function wilson95(right: number, n: number): { low: number; high: number } | null {
@@ -53,9 +53,11 @@ export type ResearchFacts = {
   firstTest: { pairs: number; found: Settled; notFound: Settled } | null;
   freshTest: { pairs: number; found: Share | null; notFound: Share | null; nfAllSpanish: boolean } | null;
   aiCheck: AiCheck | null;
+  /** The 1000-document re-check from public-data/live/rigor.json; null when the file is missing. */
+  rigor: RigorSummary | null;
 };
 
-export function buildResearchFacts(manifest: Manifest, accuracy: Accuracy | null, follow: FollowUp, aiCheck: AiCheck | null): ResearchFacts {
+export function buildResearchFacts(manifest: Manifest, accuracy: Accuracy | null, follow: FollowUp, aiCheck: AiCheck | null, rigor: RigorSummary | null = null): ResearchFacts {
   const fresh = follow.fresh;
   return {
     madeUp: manifest.madeUp,
@@ -88,6 +90,7 @@ export function buildResearchFacts(manifest: Manifest, accuracy: Accuracy | null
       ? { pairs: fresh.pairs, found: share(fresh.found), notFound: share(fresh.notFound), nfAllSpanish: fresh.nfAllSpanish }
       : null,
     aiCheck,
+    rigor,
   };
 }
 

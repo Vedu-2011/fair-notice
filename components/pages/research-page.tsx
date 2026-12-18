@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 import { localePath, type Locale } from "@/lib/i18n/locale";
 import { getMessages } from "@/messages";
 import { getData } from "@/lib/data/load";
-import { getAccuracy, getAiCheck, getFollowUp } from "@/lib/data/accuracy-load";
+import { getAccuracy, getAiCheck, getFollowUp, getRigor } from "@/lib/data/accuracy-load";
 import { formatDate, formatNumber } from "@/lib/content/format";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
+import type { RigorSummary } from "@/lib/content/accuracy";
 import { buildResearchFacts, citationText, CONTACT_EMAIL, type ResearchFacts } from "@/lib/content/research";
 
 type Words = ReturnType<typeof getMessages>["research"];
@@ -71,6 +72,55 @@ function ResultsTable({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num;
   );
 }
 
+/** The 1000-document second-reader re-check: agreement per label with its 95% range and kappa, then the plain code check. */
+function RigorBlock({ r, w, n }: { r: RigorSummary; w: Words; n: Num }) {
+  const s = w.sure;
+  const read = n(r.read);
+  return (
+    <div className="space-y-3">
+      <h3 className="pt-2 text-2xl">{s.rigorHeading}</h3>
+      <p className="max-w-[65ch]">{s.rigorIntro(read, n(r.frame))}</p>
+      <div role="region" aria-label={s.rigorCaption(read)} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+        <table className="w-full min-w-[44rem] text-lg">
+          <caption className="sr-only">{s.rigorCaption(read)}</caption>
+          <thead className="bg-muted">
+            <tr>
+              <th scope="col" className="px-4 py-3 text-left">{s.rigorCols.label}</th>
+              <th scope="col" className="px-4 py-3 text-right">{s.rigorCols.all}</th>
+              <th scope="col" className="px-4 py-3 text-right">{s.rigorCols.range}</th>
+              <th scope="col" className="px-4 py-3 text-right">{s.rigorCols.kappa}</th>
+              <th scope="col" className="px-4 py-3 text-right">{s.rigorCols.both}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {r.fields.map(({ key, value: v }) => (
+              <tr key={key} className="even:bg-muted/50">
+                <th scope="row" className="px-4 py-3 text-left font-semibold">{s.rigorFields[key]}</th>
+                <td className="px-4 py-3 text-right tabular-nums">{s.rigorCell(n(v.agree), n(v.n), pct(v.agreementPct))}</td>
+                <td className="px-4 py-3 text-right tabular-nums">{pct(v.wilson95[0])}% – {pct(v.wilson95[1])}%</td>
+                <td className="px-4 py-3 text-right tabular-nums">{v.kappa.toFixed(2)}</td>
+                <td className="px-4 py-3 text-right tabular-nums">{s.rigorCell(n(v.bothAgree), n(v.bothAnswered), pct(v.bothAgreementPct))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="max-w-[65ch] text-muted-foreground">{s.rigorKappa}</p>
+      {r.englishToCantTell > 0 ? <p className="max-w-[65ch]">{s.rigorEnglish(n(r.englishToCantTell))}</p> : null}
+      <p className="max-w-[65ch]">
+        {s.rigorText(
+          n(r.languageText.documentsWhereTextDecides),
+          pct(r.languageText.firstReaderMatchesText.matchPct),
+          pct(r.languageText.secondReaderMatchesText.matchPct),
+          n(r.yearText.documentsWhereTextDecides),
+          pct(r.yearText.firstReaderMatchesText.matchPct),
+          pct(r.yearText.secondReaderMatchesText.matchPct),
+        )}
+      </p>
+    </div>
+  );
+}
+
 function HowSure({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num; locale: Locale }) {
   const s = w.sure;
   const fresh = f.freshTest;
@@ -78,7 +128,8 @@ function HowSure({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num; loca
   const ai = f.aiCheck;
   const firstFound = first ? first.found : null;
   const firstNotFound = first ? first.notFound : null;
-  const nothingYet = !fresh && !first && !ai;
+  const rigor = f.rigor;
+  const nothingYet = !fresh && !first && !ai && !rigor;
   const changed = ai ? ai.changedMarked + ai.changedUnmarked : 0;
   const nf = fresh?.notFound ?? null;
   return (
@@ -97,9 +148,12 @@ function HowSure({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num; loca
       {first && firstFound && firstNotFound ? (
         <p className="max-w-[65ch]">{s.first(n(first.pairs), n(firstFound.right), n(firstFound.settled), n(firstNotFound.right), n(firstNotFound.settled))}</p>
       ) : null}
+      {rigor ? <RigorBlock r={rigor} w={w} n={n} /> : null}
       {ai ? (
         <>
-          <p className="max-w-[65ch]">{s.ai(n(ai.read), n(ai.language.agree), n(ai.language.of), n(ai.year.agree), n(ai.year.of), n(ai.kind.agree), n(ai.kind.of))}</p>
+          {rigor ? null : (
+            <p className="max-w-[65ch]">{s.ai(n(ai.read), n(ai.language.agree), n(ai.language.of), n(ai.year.agree), n(ai.year.of), n(ai.kind.agree), n(ai.kind.of))}</p>
+          )}
           {f.pairs !== null && f.aiDependent !== null ? (
             <p className="max-w-[65ch]">{s.swap(n(changed), n(f.pairs), n(f.aiDependent), n(ai.foundChanged))}</p>
           ) : null}
@@ -116,7 +170,7 @@ export function ResearchPage({ locale }: { locale: Locale }) {
   const n: Num = (x) => formatNumber(x, locale);
   const data = getData();
   const real = !data.manifest.madeUp;
-  const f = buildResearchFacts(data.manifest, real ? getAccuracy() : null, real ? getFollowUp() : { rescore: null, fresh: null }, real ? getAiCheck() : null);
+  const f = buildResearchFacts(data.manifest, real ? getAccuracy() : null, real ? getFollowUp() : { rescore: null, fresh: null }, real ? getAiCheck() : null, real ? getRigor() : null);
   const opt = (x: number | null): string | null => (x === null ? null : n(x));
   const from = formatDate(f.checkedFrom, locale);
   const to = formatDate(f.checkedTo, locale);

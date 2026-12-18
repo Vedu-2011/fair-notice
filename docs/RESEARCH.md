@@ -13,10 +13,11 @@ Nothing is typed into the page. `lib/content/research.ts` (`buildResearchFacts`)
 | First test (Dec 14): Found and Not found online right, out of settled | `bench/results.json` |
 | Fresh blind test (Dec 17): pairs, right out of settled, **95% Wilson ranges** | `bench/results-dec17.json`; ranges computed by `wilson95()` |
 | AI second reader agreement (language, school year, kind) and the swap test | `bench/rigor/results.json`, `bench/rigor/swap.json` |
+| The larger random re-check: 1000 documents, agreement + 95% range + kappa per label, text checks | `public-data/live/rigor.json` (built by `pipeline/rigor/build.py`) |
 | Download links | `public/data/*` (written by `scripts/data-export`, owed3's job 520) |
 | Cite-as line | `manifest.publishedAt` + `CITATION.cff` |
 
-If a file is missing the sentence is left out. With no test files at all the page says "A larger random re-check is running."
+If a file is missing the sentence is left out. With no test files at all the page says "No test results are loaded in this copy of the site."
 On the made-up sample data the page shows a banner and no test numbers. `tests/schema/research.test.ts` checks that the
 ranges equal the ones printed in `docs/ACCURACY.md` (85.8–99.5 and 50.1–81.4), that the counts equal the manifest, and that
 `CITATION.cff` equals `public/data/CITATION.cff`.

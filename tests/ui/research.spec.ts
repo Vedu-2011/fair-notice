@@ -99,9 +99,12 @@ test("the made-up sample banner and the real numbers never show together", async
     await expect(main).toContainText("21 of 31");
     await expect(main).toContainText("85.8% – 99.5%");
     await expect(main).toContainText("50.1% – 81.4%");
+    await expect(main).toContainText("The larger random re-check");
+    await expect(main.locator("section#sure table")).toHaveCount(2);
+    await expect(main).toContainText("1,000 documents");
   } else {
     await expect(main).toContainText("This is made-up sample data");
     await expect(main).not.toContainText("Fresh test, December 17");
-    await expect(main).toContainText("A larger random re-check is running.");
+    await expect(main).toContainText("No test results are loaded in this copy of the site.");
   }
 });

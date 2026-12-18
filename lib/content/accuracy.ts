@@ -120,3 +120,66 @@ export function summarizeRigor(results: z.infer<typeof RigorResults>, swap: z.in
     foundChanged: changed.filter((c) => c.published === "Found" || c.withSecondReader === "Found").length,
   };
 }
+
+/** public-data/live/rigor.json: the larger random re-check (1000 documents, second AI reader, kappa, text checks). */
+const Range = z.tuple([z.number(), z.number()]);
+const FieldAgreement = z.object({
+  n: z.number().int().positive(),
+  agree: z.number().int(),
+  agreementPct: z.number(),
+  wilson95: Range,
+  kappa: z.number(),
+  bothAnswered: z.number().int(),
+  bothAgree: z.number().int(),
+  bothAgreementPct: z.number(),
+  bothWilson95: Range,
+});
+const TextMatch = z.object({ n: z.number().int(), match: z.number().int(), matchPct: z.number(), wilson95: Range });
+const TextCheck = z.object({
+  documentsWhereTextDecides: z.number().int(),
+  firstReaderMatchesText: TextMatch,
+  secondReaderMatchesText: TextMatch,
+});
+export const RigorFile = z.object({
+  n: z.number().int().positive(),
+  notRead: z.number().int().min(0),
+  frame: z.number().int().positive(),
+  fields: z.object({
+    language: FieldAgreement.extend({ confusion: z.object({ rows: z.record(z.string(), z.record(z.string(), z.number())) }) }),
+    schoolYear: FieldAgreement,
+    kindOfDocument: FieldAgreement,
+    holdsParentRightsNotice: FieldAgreement,
+  }),
+  textChecks: z.object({ language: TextCheck, schoolYear: TextCheck }),
+});
+export type RigorFile = z.infer<typeof RigorFile>;
+export type RigorField = z.infer<typeof FieldAgreement>;
+
+export type RigorSummary = {
+  read: number;
+  notRead: number;
+  frame: number;
+  fields: { key: "language" | "schoolYear" | "kindOfDocument" | "holdsParentRightsNotice"; value: RigorField }[];
+  /** Documents the first reader called English and the second reader would not call (the main reason language agreement is lower overall). */
+  englishToCantTell: number;
+  languageText: z.infer<typeof TextCheck>;
+  yearText: z.infer<typeof TextCheck>;
+};
+
+export function summarizeRigorFile(file: RigorFile): RigorSummary {
+  const f = file.fields;
+  return {
+    read: file.n - file.notRead,
+    notRead: file.notRead,
+    frame: file.frame,
+    fields: [
+      { key: "language", value: f.language },
+      { key: "schoolYear", value: f.schoolYear },
+      { key: "kindOfDocument", value: f.kindOfDocument },
+      { key: "holdsParentRightsNotice", value: f.holdsParentRightsNotice },
+    ],
+    englishToCantTell: f.language.confusion.rows.english?.["(can't tell)"] ?? 0,
+    languageText: file.textChecks.language,
+    yearText: file.textChecks.schoolYear,
+  };
+}

@@ -79,11 +79,23 @@ export const research: Messages["research"] = {
       `Primera prueba, 14 de diciembre, antes de arreglar el rastreador. ${pairs} combinaciones. Encontrado fue correcto en ${foundRight} de ${foundOf}. No encontrado en internet fue correcto en ${nfRight} de ${nfOf}. Arreglé lo que pude y luego hice la prueba nueva de arriba, porque la primera muestra era la que me había enseñado.`,
     ai: (read: string, langAgree: string, langOf: string, yearAgree: string, yearOf: string, kindAgree: string, kindOf: string): string =>
       `Las clasificaciones de la IA. Un segundo lector de IA que nunca vio las respuestas del primero volvió a leer ${read} documentos clasificados. Coincidió en el idioma en ${langAgree} de ${langOf} documentos donde ambos dieron respuesta, en el año escolar en ${yearAgree} de ${yearOf}, y en el tipo de documento solo en ${kindAgree} de ${kindOf}. El tipo de documento es la clasificación débil.`,
+    rigorHeading: "La revisión más grande, al azar",
+    rigorIntro: (read: string, frame: string): string =>
+      `Un segundo lector de IA (Claude Sonnet) volvió a leer ${read} documentos sacados al azar de los ${frame} que clasificó la primera IA (Claude Haiku). Nunca vio las respuestas del primer lector y tenía otras instrucciones. Los idiomas poco comunes tuvieron más peso, así que estos porcentajes describen esta muestra, no todos los documentos.`,
+    rigorCols: { label: "Qué se clasificó", all: "Misma respuesta, todos los documentos", range: "Rango al 95%", kappa: "Kappa", both: "Misma respuesta cuando ambos dieron una" },
+    rigorFields: { language: "Idioma", schoolYear: "Año escolar", kindOfDocument: "Tipo de documento", holdsParentRightsNotice: "Contiene el aviso de derechos de los padres" },
+    rigorCaption: (read: string): string => `Coincidencia entre los dos lectores de IA en ${read} documentos`,
+    rigorCell: (agree: string, of: string, pct: string): string => `${agree} de ${of} (${pct}%)`,
+    rigorKappa: "Kappa quita la coincidencia que dos lectores tendrían por pura suerte. Más de 0.80 suele llamarse muy fuerte, de 0.61 a 0.80 fuerte, de 0.41 a 0.60 moderada.",
+    rigorEnglish: (n: string): string =>
+      `La coincidencia en el idioma parece baja en general sobre todo por una cosa: en ${n} documentos el primer lector dijo inglés y el segundo lector no quiso decirlo. Cuando ambos dieron un idioma, coincidieron casi siempre.`,
+    rigorText: (langN: string, langFirst: string, langSecond: string, yearN: string, yearFirst: string, yearSecond: string): string =>
+      `Una revisión simple con código. En ${langN} documentos donde el propio texto dice el idioma, el primer lector coincidió con el texto el ${langFirst}% de las veces y el segundo el ${langSecond}%. En ${yearN} documentos donde el texto dice un año escolar, coincidieron el ${yearFirst}% y el ${yearSecond}%.`,
     swap: (changed: string, pairs: string, dependent: string, foundChanged: string): string =>
       `Prueba de intercambio. Cuando puse las clasificaciones del segundo lector en lugar de las del primero y volví a correr todo, ${changed} de ${pairs} respuestas cambiaron. Las ${changed} estaban entre las ${dependent} que ya había marcado como dependientes de una clasificación de IA, y ${foundChanged} de los cambios tenían que ver con una respuesta Encontrado.`,
     noHuman:
       "Ninguna persona capacitada ha codificado todavía ninguna de estas respuestas. Ese es el siguiente paso más útil, y es la primera pregunta abierta de abajo.",
-    notRunYet: "Se está haciendo una nueva revisión al azar, más grande. Los números aparecerán aquí cuando termine.",
+    notRunYet: "En esta copia del sitio no hay resultados de pruebas cargados.",
     docs: "Cada error y su razón están escritos en docs/ACCURACY.md y docs/RIGOR.md.",
   },
 

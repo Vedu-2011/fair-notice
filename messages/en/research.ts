@@ -79,11 +79,23 @@ export const research = {
       `First test, December 14, before the crawler fixes. ${pairs} pairs. Found was right in ${foundRight} of ${foundOf}. Not found online was right in ${nfRight} of ${nfOf}. I fixed what I could and then ran the fresh test above, because the first sample was the one I had learned from.`,
     ai: (read: string, langAgree: string, langOf: string, yearAgree: string, yearOf: string, kindAgree: string, kindOf: string): string =>
       `The AI labels. A second AI reader that never saw the first one's answers re-read ${read} labeled documents. It agreed on the language in ${langAgree} of ${langOf} documents where both gave an answer, on the school year in ${yearAgree} of ${yearOf}, and on the kind of document in only ${kindAgree} of ${kindOf}. The kind of document is the weak label.`,
+    rigorHeading: "The larger random re-check",
+    rigorIntro: (read: string, frame: string): string =>
+      `A second AI reader (Claude Sonnet) re-read ${read} documents drawn at random from the ${frame} that the first AI (Claude Haiku) labeled. It never saw the first reader's answers and had different instructions. Rare languages got extra weight, so these percentages describe this sample, not every document.`,
+    rigorCols: { label: "What was labeled", all: "Same answer, all documents", range: "95% range", kappa: "Kappa", both: "Same answer when both gave one" },
+    rigorFields: { language: "Language", schoolYear: "School year", kindOfDocument: "Kind of document", holdsParentRightsNotice: "Holds the parent rights notice" },
+    rigorCaption: (read: string): string => `Agreement between the two AI readers on ${read} documents`,
+    rigorCell: (agree: string, of: string, pct: string): string => `${agree} of ${of} (${pct}%)`,
+    rigorKappa: "Kappa takes out the agreement two readers would reach by luck. Above 0.80 is usually called very strong, 0.61 to 0.80 strong, 0.41 to 0.60 moderate.",
+    rigorEnglish: (n: string): string =>
+      `Language agreement looks low overall mostly because of one thing: on ${n} documents the first reader said English and the second reader would not say. When both gave a language, they matched almost every time.`,
+    rigorText: (langN: string, langFirst: string, langSecond: string, yearN: string, yearFirst: string, yearSecond: string): string =>
+      `A plain code check. On ${langN} documents where the text itself names the language, the first reader matched the text ${langFirst}% of the time and the second ${langSecond}%. On ${yearN} documents where the text names a school year, they matched ${yearFirst}% and ${yearSecond}%.`,
     swap: (changed: string, pairs: string, dependent: string, foundChanged: string): string =>
       `Swap test. When I put the second reader's labels in place of the first one's and ran everything again, ${changed} of ${pairs} answers changed. All ${changed} were among the ${dependent} that I had already marked as depending on an AI label, and ${foundChanged} of the changes involved a Found answer.`,
     noHuman:
       "No trained person has coded any of these answers yet. That is the most useful next step, and it is the first open question below.",
-    notRunYet: "A larger random re-check is running. The numbers will appear here when it finishes.",
+    notRunYet: "No test results are loaded in this copy of the site.",
     docs: "Every miss and its reason is written out in docs/ACCURACY.md and docs/RIGOR.md.",
   },
 
