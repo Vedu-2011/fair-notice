@@ -9,6 +9,7 @@ const root = process.cwd();
 const live = join(root, "public-data", "live");
 const sample = join(root, "public-data", "sample");
 const dataDir = process.argv[2] ?? (existsSync(join(live, "manifest.json")) ? live : sample);
+if (dataDir === sample) console.warn("data-export: WARNING public-data/live is missing; writing the SAMPLE data set to the download files.");
 const outDir = process.argv[3] ?? join(root, "public", "data");
 const dictionaryFile = process.argv[4] ?? join(root, "docs", "DATA-DICTIONARY.md");
 
