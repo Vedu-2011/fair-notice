@@ -6,12 +6,27 @@ Numbers are tagged with m: and a manifest key in square brackets and proved by `
 Fair Notice
 
 ## Tagline
-Which California school districts post parents' rights notices in the languages families speak, and can a screen reader read them?
+I checked [m:districtsCrawled] California school district websites. Of the [m:pairsRequired] languages districts owe parents by law, I found the rights notice online in [m:found].
 
 ## Inspiration
+**Fair Notice checks whether California school districts post parents' rights notices in the languages their families speak, and whether a screen reader can read them. I found the notice online for [m:found] of the [m:pairsRequired] languages the law requires.**
+
 California law says that when 15 percent or more of a school's students speak one language other than English, notices to
 parents must also be sent in that language (Education Code 48985). Every district also has to send an Annual Notification of
 Parent Rights. I wondered who checks. I could not find anyone who did it across the whole state, so I tried.
+
+**Why it matters for students.** When a school letter only comes in English, a child is often the one who reads it to the family.
+In one survey of teens who translate for their families, notes and letters from school were the thing they translated most
+(Tse, [s:tseYear], [s:tseSurveyed] teens, as summarized in a UC Berkeley dissertation). In that dissertation, translating in high-stakes situations
+was linked to lower school results (everyday translating was linked to better ones). In a study of [s:shenTeens] Mexican American teens,
+stress from translating went with more anxiety and depression. So a missing notice can land on a student. In the
+"Not found online" pairs alone, [m:studentsInNotFoundPairs] students speak that language.
+
+**Why now.** In [s:guidanceWithdrawnYear] the U.S. Education Department withdrew its [s:guidanceYear] guidance that said schools must, "to the extent
+practicable, translate certain notices for parents into a language they can understand" (Chalkbeat). That was guidance, not law,
+and the laws behind it did not change. But California's 15 percent rule is a plain, written rule families here can point to, and
+nobody was checking it. On the screen-reader side, a federal rule says state and local governments' web content, public schools
+and current PDFs included, must meet WCAG [s:wcagVersion] AA by [s:adaBigDate] (governments serving [s:adaPopulationCut] people or more) or [s:adaSmallDate] (smaller ones).
 
 ## What it does
 Fair Notice works out which schools and districts owe which languages, using the state's own data files. Then it looks for each
@@ -40,6 +55,26 @@ The language side, from CDE's 2025-26 files: [m:schoolLanguagePairs] school-and-
 How hard is the notice to read? For the [m:readabilityEnglishMeasured] English notice PDFs where I could measure it, the middle one reads at about grade [m:readabilityMedianGrade] on the Flesch-Kincaid scale, and [m:readabilityAbove8thGradePercent] percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
 
 The PDF/UA rule that most notices fail: [m:pdfUaTopRule1Pdfs] of [m:pdfUaRulesTested] fail "Content shall be marked as Artifact or tagged as real content" and [m:pdfUaTopRule2Pdfs] fail "The PDF/UA version and conformance level of a file shall be specified…". Links without a description fail in [m:pdfUaTopRule3Pdfs].
+
+**How that compares.** I did not find a published study that tested the PDFs on US school district websites, so I can only compare
+with checks of government PDFs elsewhere. In [s:luxYear], Luxembourg checked [s:luxPdfs] PDFs on its [s:luxSites] busiest public websites and found
+[s:luxUntaggedPct] percent of the ones that had to be accessible were untagged. A [s:germanyYear] study of German public-sector PDFs, by a PDF-software
+company, found [s:germanyPassedPct] percent passed its checker. They used different tools from mine, so the numbers are not directly comparable.
+Here, [m:heroPdfsTagged] of [m:heroPdfsChecked] yearly notices are tagged, and [m:heroPdfUaPassed] passed the full PDF/UA test.
+
+## How it fits the judging
+### Ryze Hacks
+- **Innovation and Creativity.** Nobody I could find checks EC 48985 statewide. Fair Notice joins two kinds of access, language and screen readers, for the same notice.
+- **Impact and Relevance.** [m:pairsRequired] district-and-language pairs owe a notice; [m:studentsInRequiredPairs] students speak those languages at those schools. A family gets a request letter in its own language.
+- **Technical Execution.** A Python pipeline (15 percent engine, polite crawler, veraPDF), two blind accuracy tests reported with their misses, a recount test, and every number checked against one data file.
+- **Design and User Experience.** The answer comes first on every district page, every status is a word (not only a color), and the whole site is in Spanish too.
+- **Presentation and Demo.** The video, in my own voice, starts with one real district (Irvine Unified: what it owes and what I found), then shows the statewide answers and how often they are wrong.
+- **Use of AI.** AI only labels documents; code decides every answer, and the [m:aiDependent] answers that depend on an AI label are marked. See "Use of AI" below.
+### Hack4Service AccessHack
+- **Impact & Relevance.** Language access and screen-reader access to the one notice that tells parents their rights, checked for [m:districtsCrawled] districts.
+- **Creativity & Originality.** It checks the law's own threshold from state data, instead of asking districts to report on themselves.
+- **Execution & Functionality.** It works on real data for the whole state, with search, district pages, a by-language view and a method page.
+- **Accessibility & Inclusive Design.** Keyboard only, axe tests with no serious or critical problems, a reading font for low vision, plain language, Spanish, and a letter in fourteen languages. Details below.
 
 ## How I built it
 I built it alone, from Dec 12 to Dec 17, during the hackathon. The first commit is from Dec 12.

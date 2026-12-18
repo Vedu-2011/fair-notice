@@ -1,5 +1,5 @@
 // Proves every number in docs/SCRIPT.md and docs/DEVPOST.md comes from public-data/live/manifest.json.
-// Tags: [m:key] manifest summary · [a:key] Dec 14 blind test · [f:key] fresh Dec 17 blind test · [r:key] AI-label rigor check.
+// Tags: [s:key] outside story fact (docs/story-facts.json) · [m:key] manifest summary · [a:key] Dec 14 blind test · [f:key] fresh Dec 17 blind test · [r:key] AI-label rigor check.
 // Usage: node scripts/script-check.mjs [--render]   (--render prints the files with [m:key] tags replaced by values)
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -84,7 +84,10 @@ const rigorChecks = {
   swapFoundChanged: swap.pairsChanged.filter((c) => c.published === "Found" || c.withSecondReader === "Found").length,
   swapNotFoundToCantTell: swap.changedMoves["Not found online -> Can't tell"] ?? 0,
 };
-const SOURCES = { a: accuracy, f: freshAccuracy, r: rigorChecks };
+// Outside facts (law dates, studies) used in the story: docs/story-facts.json, tagged [s:key]; each one is quoted in docs/SOURCES.md "Story sources".
+const storyRaw = JSON.parse(readFileSync(join(root, "docs/story-facts.json"), "utf8"));
+const story = Object.fromEntries(Object.entries(storyRaw).filter(([k]) => !k.startsWith("_")).map(([k, v]) => [k, v.value]));
+const SOURCES = { a: accuracy, f: freshAccuracy, r: rigorChecks, s: story };
 const FULL_ONLY = new Set(["pairsRequired", "found", "notFoundOnline", "cantTell", "foundRateSpanishPercent", "foundRateNonSpanishPercent"]);
 // Facts that are not measurements: the law, screen sizes, event dates, school years, article numbers, the 95% range level.
 const FIXED = new Set(["15", "375", "200", "48985", "48980", "11316", "2026", "2026-27", "2025-26", "1", "2", "3", "5", "10", "12", "13", "17", "18", "22", "95", "100", "0"]);
@@ -97,14 +100,14 @@ for (const f of FILES) {
   // Only the spoken / published text is checked: drop the lookup table and the event-rule section of DEVPOST.
   text = text.split("## Numbers used")[0].split("## Required items")[0];
   const tagged = [...text.matchAll(/\[m:([A-Za-z0-9]+)\]/g)];
-  for (const [, src, key] of text.matchAll(/\[([afr]):([A-Za-z0-9]+)\]/g)) {
+  for (const [, src, key] of text.matchAll(/\[([afrs]):([A-Za-z0-9]+)\]/g)) {
     if (!(key in SOURCES[src])) problems.push(`${f}: [${src}:${key}] is not a key in that results file`);
   }
   for (const [, key] of tagged) {
     if (!(key in summary) && !FULL_ONLY.has(key)) problems.push(`${f}: [m:${key}] is not in the manifest summary`);
   }
   const bare = text
-    .replace(/\[[mafr]:[A-Za-z0-9]+\]/g, "")
+    .replace(/\[[mafrs]:[A-Za-z0-9]+\]/g, "")
     .replace(/\{\{[^}]*\}\}/g, "")
     .replace(/^.*\(\d+:\d\d.*$/gm, "") // timing headings
     .replace(/^.*(?:target|hard max|Ryze allows).*$/gim, "")
@@ -117,7 +120,7 @@ for (const f of FILES) {
     const values = new Set(Object.values(summary).map(String));
     if (!FIXED.has(token) && !values.has(token)) problems.push(`${f}: bare number "${token}" is not tagged or allowed`);
   }
-  if (render) console.log(`===== ${f}\n` + text.replace(/\[m:([A-Za-z0-9]+)\]/g, (_, k) => String(summary[k] ?? `{{${k}}}`)).replace(/\[([afr]):([A-Za-z0-9]+)\]/g, (_, src, k) => String(SOURCES[src][k] ?? `{{${k}}}`)));
+  if (render) console.log(`===== ${f}\n` + text.replace(/\[m:([A-Za-z0-9]+)\]/g, (_, k) => String(summary[k] ?? `{{${k}}}`)).replace(/\[([afrs]):([A-Za-z0-9]+)\]/g, (_, src, k) => String(SOURCES[src][k] ?? `{{${k}}}`)));
 }
 
 if (problems.length) {
