@@ -11,7 +11,8 @@ const STYLE: Record<Verdict, { cls: string; mark: MarkShape }> = {
   "Can't tell": { cls: "bg-unknown-bg text-unknown", mark: "question" },
 };
 
-const BASE = "inline-flex items-center gap-2 rounded-sm px-2.5 py-0.5 font-semibold";
+/** The one badge shape every status uses (verdicts here, screen-reader results in access-badge.tsx). */
+export const BADGE_BASE = "inline-flex items-center gap-2 rounded-sm px-2.5 py-0.5 font-semibold";
 
 /** Said next to a link-only "Found" wherever there is room (English; Spanish is in messages/es/words.ts). */
 export const LINK_ONLY_NOTE = getMessages("en").words.linkOnlyNote;
@@ -23,7 +24,7 @@ export function VerdictBadge({ verdict, basis, className, locale = "en" }: Props
   const w = getMessages(locale).words;
   if (!verdict) {
     return (
-      <span className={cn(BASE, "bg-muted text-muted-foreground", className)}>
+      <span className={cn(BADGE_BASE, "bg-muted text-muted-foreground", className)}>
         <StatusMark shape="dash" />
         {w.notCheckedYet}
       </span>
@@ -31,7 +32,7 @@ export function VerdictBadge({ verdict, basis, className, locale = "en" }: Props
   }
   const s = STYLE[verdict];
   return (
-    <span className={cn(BASE, s.cls, className)}>
+    <span className={cn(BADGE_BASE, s.cls, className)}>
       <StatusMark shape={s.mark} />
       {verdict === "Found" && basis === "link-only" ? w.foundLinkOnly : w.verdict[verdict]}
     </span>
