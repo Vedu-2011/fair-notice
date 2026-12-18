@@ -135,6 +135,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   {h.cantTellLine(
                     m.words.verdict["Can't tell"],
                     topCauses.map((c) => `${h.cantTellCause[c.cause]} (${formatNumber(c.count, locale)})`).join(", "),
+                    topCauses.length > 1,
                   )}
                 </p>
               ) : null}

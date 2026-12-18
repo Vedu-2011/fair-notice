@@ -114,8 +114,8 @@ export const home: Messages["home"] = {
   summary:
     "Fair Notice revisa si cada distrito escolar de California publica su aviso anual de los derechos de los padres en los idiomas que exige la ley, y si un lector de pantalla lo puede leer.",
   splitSr: (label, found, required, pct) => `${label}: ${found} de ${required} encontrados (${pct}%)`,
-  cantTellLine: (word, reasons) =>
-    `«${word}» quiere decir que mi herramienta no lo pudo resolver, no que el distrito hiciera algo mal. Las razones más comunes: ${reasons}.`,
+  cantTellLine: (word, reasons, many) =>
+    `«${word}» quiere decir que mi herramienta no lo pudo resolver, no que el distrito hiciera algo mal. ${many ? "Las razones más comunes" : "La razón"}: ${reasons}.`,
   cantTellCause: {
     blocked: "el sitio web no dejó descargar los archivos",
     "no-year": "el archivo no dice el año escolar",

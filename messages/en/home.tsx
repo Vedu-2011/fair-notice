@@ -121,8 +121,8 @@ export const home = {
     "Fair Notice checks whether each California school district posts its yearly parent rights notice in the languages the law requires, and whether a screen reader can read it.",
   /** "Spanish: 167 of 677 found (25%)" for screen readers; the big percent comes first on screen. */
   splitSr: (label: string, found: string, required: string, pct: number): string => `${label}: ${found} of ${required} found (${pct}%)`,
-  cantTellLine: (word: string, reasons: string): string =>
-    `${word} means my tool could not settle it, not that the district failed. Most common reasons: ${reasons}.`,
+  cantTellLine: (word: string, reasons: string, many: boolean): string =>
+    `${word} means my tool could not settle it, not that the district failed. ${many ? "Most common reasons" : "The reason"}: ${reasons}.`,
   cantTellCause: {
     blocked: "the website blocked downloads",
     "no-year": "no school year on the file",
