@@ -95,13 +95,20 @@
   * {
     @apply border-border;
   }
+  /* One focus look everywhere: a solid ring with a soft halo of the same color, so it reads as part of the design. */
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 3px;
     border-radius: 4px;
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--ring) 18%, transparent);
   }
+  /* One link look: the same underline weight and gap everywhere, heavier on hover. */
   a {
     text-underline-offset: 0.2em;
+    text-decoration-thickness: 0.09em;
+  }
+  a:hover {
+    text-decoration-thickness: 0.15em;
   }
   /* On the county map the focused county gets a heavy outline drawn on its own shape (county-map.tsx), not a box. */
   .county-map a:focus-visible {
@@ -141,5 +148,27 @@
   }
   p {
     text-wrap: pretty;
+  }
+}
+/* Printing a district page prints only the request letter, in black on white, so a parent can hand it to the school office. */
+@media print {
+  body:has(.print-letter) *:not(:has(.print-letter)):not(.print-letter):not(.print-letter *) {
+    display: none !important;
+  }
+  body:has(.print-letter) :has(.print-letter) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  body:has(.print-letter) .print-letter {
+    padding: 0;
+    background: white;
+    color: black;
+    font-size: 13pt;
+    line-height: 1.5;
+  }
+  @page {
+    margin: 2cm;
   }
 }

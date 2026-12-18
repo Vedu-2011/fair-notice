@@ -8,23 +8,24 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const to = (path: string) => localePath(locale, path);
   return (
     <header className="bg-background">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-x-8 gap-y-3 px-5 pb-4 pt-5">
+      {/* Phones: name and English/Español on one row, the three links on the next. Wider: one row. */}
+      <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-end gap-x-6 gap-y-3 px-5 pb-4 pt-5 sm:flex sm:flex-wrap sm:gap-x-8">
         <div>
-          <Link href={to("/")} className="block font-serif text-3xl font-bold leading-none tracking-tight no-underline hover:underline">
+          <Link href={to("/")} className="block font-serif text-[1.625rem] font-bold leading-none tracking-tight no-underline hover:underline sm:text-3xl">
             {m.siteName}
           </Link>
-          <p className="mt-1 text-base text-muted-foreground">{m.tagline}</p>
+          <p className="mt-1 hidden text-base text-muted-foreground sm:block">{m.tagline}</p>
         </div>
-        <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
-          <nav aria-label={m.navLabel}>
-            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-lg font-semibold">
-              <li><Link href={to("/")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.home}</Link></li>
-              <li><Link href={to("/languages")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.languages}</Link></li>
-              <li><Link href={to("/method")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.method}</Link></li>
-            </ul>
-          </nav>
+        <div className="sm:order-last">
           <LanguageSwitch label={m.switchLabel} />
         </div>
+        <nav aria-label={m.navLabel} className="col-span-2 sm:ml-auto">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base font-semibold sm:gap-x-6 sm:text-lg">
+            <li><Link href={to("/")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.home}</Link></li>
+            <li><Link href={to("/languages")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.languages}</Link></li>
+            <li><Link href={to("/method")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.method}</Link></li>
+          </ul>
+        </nav>
       </div>
       <div aria-hidden="true" className="mx-auto h-1 max-w-5xl bg-foreground/85 px-5 [background-clip:content-box]" />
     </header>

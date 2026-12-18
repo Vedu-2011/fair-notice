@@ -4,6 +4,7 @@ import { alternatesFor, localePath, type Locale } from "@/lib/i18n/locale";
 import { notFound } from "next/navigation";
 import { VerdictBadge } from "@/components/site/verdict-badge";
 import { NoticeItem } from "@/components/district/notice-item";
+import { StatusMark } from "@/components/site/status-mark";
 import { AccessBadge } from "@/components/site/access-badge";
 import { getData, getThumbIds } from "@/lib/data/load";
 import { ParentView, pickOrder } from "@/components/district/parent-view";
@@ -253,10 +254,10 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
                     {n ? (
                       <a href={n.url} className="text-primary underline" rel="noopener noreferrer">{linkText(n, locale)}</a>
                     ) : (
-                      <span className="text-muted-foreground">{why.get(r.language) ?? t.noneFound}</span>
+                      <span className="inline-flex items-baseline gap-2 text-muted-foreground"><StatusMark shape="dash" />{why.get(r.language) ?? t.noneFound}</span>
                     )}
                   </td>
-                  <td className={th}>{n ? <AccessBadge status={accessStatus(n)} className="whitespace-nowrap" locale={locale} /> : <span className="text-muted-foreground">{t.noFile}</span>}</td>
+                  <td className={th}>{n ? <AccessBadge status={accessStatus(n)} className="whitespace-nowrap" locale={locale} /> : <span className="inline-flex items-center gap-2 text-muted-foreground"><StatusMark shape="dash" />{t.noFile}</span>}</td>
                 </tr>
               );
             })}

@@ -39,8 +39,7 @@ export const home: Messages["home"] = {
   intro: (pct) => (
     <>
       Cada distrito escolar debe enviar a las familias un aviso anual de sus derechos. Cuando el {pct}% de los estudiantes de una
-      escuela hablan un solo idioma que no es el inglés, el aviso también debe estar en ese idioma. Revisé si cada distrito lo
-      publica en internet en esos idiomas, y si un lector de pantalla puede leerlo.
+      escuela hablan un solo idioma que no es el inglés, el aviso también debe estar en ese idioma.
     </>
   ),
   factsHeading: "Lo que encontré en todo California",
@@ -81,7 +80,7 @@ export const home: Messages["home"] = {
     ),
   whyItMatters: (
     <>
-      <strong>Por qué importa.</strong> El lector de pantalla de un padre ciego o de una madre ciega puede convertir un PDF sin etiquetas en
+      El lector de pantalla de un padre ciego o de una madre ciega puede convertir un PDF sin etiquetas en
       un revoltijo, y uno escaneado en silencio. Un padre o una madre que no lee inglés no puede usar un aviso que está solo en
       inglés. En los dos casos, tal vez nunca conozca los derechos que el aviso debe explicarle.
     </>

@@ -42,8 +42,7 @@ export const home = {
   intro: (pct: number): ReactNode => (
     <>
       Every school district must send families a yearly notice of their rights. When {pct}% of a school&apos;s students
-      speak one language other than English, the notice must be in that language too. I checked whether each district posts it
-      online in those languages, and whether a screen reader can read it.
+      speak one language other than English, the notice must be in that language too.
     </>
   ),
   factsHeading: "What I found across California",
@@ -81,7 +80,7 @@ export const home = {
   ),
   whyItMatters: (
     <>
-      <strong>Why it matters.</strong> A blind parent&apos;s screen reader can turn an untagged PDF into a jumble, and a scanned one into silence. A parent
+      A blind parent&apos;s screen reader can turn an untagged PDF into a jumble, and a scanned one into silence. A parent
       who doesn&apos;t read English can&apos;t use an English-only notice. Either way, they may never learn the rights the notice is
       there to explain.
     </>

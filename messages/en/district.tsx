@@ -284,6 +284,7 @@ export const district = {
     machineWords: "Machine-translated. Code checked that it uses common words of this language. No person has checked the wording.",
     machineText: "Machine-translated. Code checked that it is written in this language. No person has checked the wording.",
     copy: "Copy the request",
+    print: "Print the letter",
     copied: "Copied. Paste it into an email or a note to the school office.",
     copyFailed: "Copying did not work here. Select the text below and copy it yourself.",
     /** The picker label for one ready-made request, by its lang tag. English keeps the label from request-letters.ts. */

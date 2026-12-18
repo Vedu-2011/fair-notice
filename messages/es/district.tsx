@@ -292,6 +292,7 @@ export const district: Messages["district"] = {
     machineWords: "Traducción automática. El código revisó que usa palabras comunes de este idioma. Ninguna persona revisó la redacción.",
     machineText: "Traducción automática. El código revisó que está escrita en este idioma. Ninguna persona revisó la redacción.",
     copy: "Copiar la solicitud",
+    print: "Imprimir la carta",
     copied: "Copiada. Péguela en un correo electrónico o en una nota para la oficina de la escuela.",
     copyFailed: "No se pudo copiar aquí. Seleccione el texto de abajo y cópielo usted.",
     letterLabel: (lang, label) => LETTER_LABEL[lang] ?? label,
