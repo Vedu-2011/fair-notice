@@ -9,6 +9,7 @@ import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
 import { getAccuracy, getAiCheck, getFollowUp } from "@/lib/data/accuracy-load";
 import { RightChart, type RightRow } from "@/components/site/right-chart";
+import { CorrectionsSection, DataSection, FaqSection } from "@/components/method/trust-sections";
 import type { Accuracy, AiCheck, FollowUp, Settled } from "@/lib/content/accuracy";
 import { getMessages, type Messages } from "@/messages";
 
@@ -278,7 +279,11 @@ export function MethodPage({ locale }: { locale: Locale }) {
         {m.translationNote ? <p className="max-w-[65ch] rounded-md bg-muted p-4">{m.translationNote}</p> : null}
       </section>
 
+      {manifest.madeUp ? null : <FaqSection manifest={manifest} locale={locale} />}
+
       {accuracy ? <AccuracySection acc={accuracy} follow={getFollowUp()} locale={locale} m={m} /> : null}
+
+      {accuracy ? <CorrectionsSection manifest={manifest} acc={accuracy} follow={getFollowUp()} aiCheck={aiCheck} locale={locale} /> : null}
 
       <section aria-labelledby="law-heading" className="space-y-4">
         <h2 id="law-heading" className="text-3xl sm:text-4xl">{m.law.heading}</h2>
@@ -406,6 +411,8 @@ export function MethodPage({ locale }: { locale: Locale }) {
           <li>{m.design.tests}</li>
         </ul>
       </section>
+
+      <DataSection locale={locale} />
 
       <section aria-labelledby="limits-heading" className="space-y-4">
         <h2 id="limits-heading" className="text-3xl sm:text-4xl">{m.limits.heading}</h2>

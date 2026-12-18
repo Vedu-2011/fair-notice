@@ -18,6 +18,7 @@ try {
   for (const [name, text] of Object.entries(result.files)) writeFileSync(join(outDir, name), text);
   mkdirSync(dirname(dictionaryFile), { recursive: true });
   writeFileSync(dictionaryFile, result.dictionary);
+  writeFileSync(join(outDir, "DATA-DICTIONARY.md"), result.dictionary);
   const r = result.about.rows;
   console.log(`data-export: ${dataDir} -> ${outDir} (findings ${r.findings}, districts ${r.districts}, notices ${r.notices})`);
 } catch (err) {

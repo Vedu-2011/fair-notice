@@ -25,6 +25,7 @@ export function SiteFooter({ manifest, locale }: { manifest: Manifest; locale: L
           <dt className="text-muted-foreground">{m.footer.published}</dt>
           <dd>{formatDate(manifest.publishedAt, locale)}</dd>
         </dl>
+        <p><a href="/data/findings.csv" download className="text-primary underline">{m.footer.download}</a></p>
         {manifest.madeUp ? <p className="font-semibold">{m.footer.madeUp}</p> : null}
         {m.footer.translationNote ? <p className="max-w-[65ch]">{m.footer.translationNote}</p> : null}
       </div>

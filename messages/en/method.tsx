@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 /** The data files keep a run note next to the model name; the page shows only the name. */
 const modelName = (model: string): string => model.replace(/\s*\(headless, subscription\)$/, "");
 
+/** Numbers the FAQ quotes (from manifest.summary). notCrawled is null when the data does not carry it. */
+export type FaqCounts = { dependent: string; pairs: string; owing: string; notCrawled: string | null };
+
 export const method = {
   /** Spanish only: how the translation was made. Empty in English, so nothing renders. */
   translationNote: "",
@@ -215,6 +218,88 @@ export const method = {
     font: "The body text is Atkinson Hyperlegible Next, a free font from the Braille Institute made for readers with low vision. Letters that often look alike, like capital I, small l and the number 1, are drawn differently on purpose. Headlines use Source Serif 4.",
     status: "Every status is written out in words. Its color and its small shape (a check, a square with an x, a dashed circle with a question mark) only repeat the word, so nothing depends on seeing color.",
     tests: "Every page has real headings for screen readers. Automated tests check the main pages at phone size (375 pixels wide) and desktop size: axe finds no serious or critical problems, nothing scrolls sideways at 200% zoom, and a keyboard alone can search and open a district.",
+  },
+
+  /** "Questions people ask": the answer starts with Yes or No. */
+  faq: {
+    heading: "Questions people ask",
+    items: (c: FaqCounts): { q: string; a: ReactNode }[] => [
+      {
+        q: "Does \"Not found online\" mean the district broke the law?",
+        a: <><strong>No.</strong> Posting online is not the only way a district can send notices. It can mail them, hand them out or send them through an app. &quot;Not found online&quot; only means I did not find the notice on the pages I checked.</>,
+      },
+      {
+        q: "Did a person check every answer?",
+        a: <><strong>No.</strong> Code produced every answer. I tested samples with blind checks, and the checkers were AI agents, not people. No trained person has checked these answers yet. That is my next step.</>,
+      },
+      {
+        q: "Is \"Can't tell\" a failure by the district?",
+        a: <><strong>No.</strong> It means my tool could not settle the answer, for example because a site blocks automated checks. Each district page says why.</>,
+      },
+      {
+        q: "Does an AI decide the answers?",
+        a: <><strong>No.</strong> Code applies the same rules to every answer. An AI model only helps label some files, and {c.dependent} of {c.pairs} answers would come out differently without an AI label. Each one is marked on its district page.</>,
+      },
+      ...(c.notCrawled === null
+        ? []
+        : [{
+            q: "Does this cover every district that owes a language?",
+            a: <><strong>No.</strong> {c.owing} California districts have a school at 15% or more in some language. I did not check {c.notCrawled} of them, so they are not here.</>,
+          }]),
+      {
+        q: "Can I reuse the data?",
+        a: <><strong>Yes.</strong> Every file is free to download. <a href="#data-heading" className="text-primary underline">See the downloads below.</a></>,
+      },
+    ],
+  },
+
+  /** A dated list of what checking changed. Numbers come from the data files. */
+  corrections: {
+    heading: "What I changed after checking",
+    intro: "Checking my own work changed my answers. Here is what changed and when.",
+    caption: "What I changed after checking, by date",
+    cols: { date: "Date", found: "What I found", changed: "What I changed" },
+    law: {
+      date: "December 13, 2026",
+      found: "I had cited the wrong law for the translation rule. The yearly notice law (Education Code 48980) says nothing about language.",
+      changed: "The site now says the translation rule is Education Code 48985, and 48980 is only the notice I look for.",
+    },
+    first: {
+      date: "December 14, 2026",
+      found: (wrong: string, settled: string): ReactNode => <>My first blind test: &quot;Not found online&quot; was wrong {wrong} of {settled} times the checkers could settle. Most misses were handbooks, Google Drive files and translation links my crawler did not follow.</>,
+      changed: "I taught the crawler to follow translation links, read long handbooks, read Google Drive file titles, and use the school year in a heading. Then I crawled those districts again.",
+    },
+    crawler: {
+      date: "December 17, 2026",
+      found: "After those fixes, a code review showed the crawler was lending a heading's words to unrelated links, like a brochure under \"Annual Notices\".",
+      changed: (now: string, before: string): ReactNode => <>Headings now lend only their school year. I crawled again and republished. With both rounds of fixes, from December 15 to December 17: {now} (before: {before}).</>,
+    },
+    fresh: {
+      date: "December 17, 2026",
+      found: (wrong: string, settled: string, pct: string): ReactNode => <>A fresh blind test, on pairs the fixes never saw: &quot;Not found online&quot; was still wrong {wrong} of {settled} times the checkers could settle ({pct}).</>,
+      changed: "I report the fresh number, not the better one from the old sample. \"Not found online\" only means my crawler did not find it.",
+    },
+    ai: {
+      date: "December 17, 2026",
+      found: (dependent: string, pairs: string, changed: string, others: number): ReactNode => (
+        <>I checked how much the answers lean on AI. {dependent} of {pairs} answers would come out differently without an AI label. With a second AI reader&apos;s labels, {changed} of those {dependent} changed{others === 0 ? " and no other answer did" : `, and ${others} unmarked ones did too`}.</>
+      ),
+      changed: (dependent: string, mark: string): ReactNode => <>Each of the {dependent} is marked on its district page: &quot;{mark}&quot;.</>,
+    },
+  },
+
+  /** The download block (files live in public/data, rebuilt on every build). */
+  data: {
+    heading: "Download the data",
+    intro: "Everything I found is free to reuse. It comes from CDE's files and from district websites. The data dictionary explains every column.",
+    files: [
+      ["findings.csv", "one row per district and language"],
+      ["findings.json", "the same rows, with the list of evidence"],
+      ["districts.csv", "one row per district"],
+      ["notices.csv", "one row per document I found"],
+      ["DATA-DICTIONARY.md", "what every column means"],
+    ] as [string, string][],
+    note: "No PDF text, staff names, emails or phone numbers are in these files.",
   },
 
   limits: {

@@ -22,6 +22,7 @@ export const common: Messages["common"] = {
       `${madeUp ? "Números inventados" : "Departamento de Educación de California"}, año escolar ${year}`,
     notLoaded: "Todavía no se ha cargado",
     websitesChecked: "Sitios web de los distritos revisados",
+    download: "Descargar los datos (CSV)",
     published: "Datos publicados",
     dateRange: (from, to) => `del ${from} al ${to}`,
     madeUp: "Estos son datos de ejemplo inventados.",

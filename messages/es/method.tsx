@@ -287,6 +287,85 @@ export const method: Messages["method"] = {
       "Cada página tiene títulos de verdad para lectores de pantalla. Unas pruebas automáticas revisan las páginas principales en tamaño de teléfono (375 píxeles de ancho) y de computadora: axe no encuentra problemas graves ni críticos, nada se desplaza hacia los lados con zoom al 200%, y se puede buscar y abrir un distrito usando solo el teclado.",
   },
 
+  faq: {
+    heading: "Preguntas frecuentes",
+    items: (c) => [
+      {
+        q: "¿«No encontrado en internet» quiere decir que el distrito violó la ley?",
+        a: <><strong>No.</strong> Publicarlo en internet no es la única forma de enviar un aviso. Un distrito puede mandarlo por correo, entregarlo en mano o enviarlo por una aplicación. «No encontrado en internet» solo quiere decir que no encontré el aviso en las páginas que revisé.</>,
+      },
+      {
+        q: "¿Una persona revisó cada respuesta?",
+        a: <><strong>No.</strong> Cada respuesta la produjo el código. Probé muestras con revisiones a ciegas, y quienes revisaron fueron agentes de IA, no personas. Ninguna persona capacitada ha revisado todavía estas respuestas. Ese es mi próximo paso.</>,
+      },
+      {
+        q: "¿«No se sabe» es una falla del distrito?",
+        a: <><strong>No.</strong> Quiere decir que mi herramienta no pudo decidir la respuesta, por ejemplo porque un sitio bloquea las revisiones automáticas. La página de cada distrito dice por qué.</>,
+      },
+      {
+        q: "¿Una IA decide las respuestas?",
+        a: <><strong>No.</strong> El código aplica las mismas reglas a cada respuesta. Un modelo de IA solo ayuda a clasificar algunos archivos, y {c.dependent} de {c.pairs} respuestas saldrían distintas sin una clasificación de la IA. Cada una está marcada en la página de su distrito.</>,
+      },
+      ...(c.notCrawled === null
+        ? []
+        : [{
+            q: "¿Aparecen todos los distritos que deben usar otro idioma?",
+            a: <><strong>No.</strong> {c.owing} distritos de California tienen una escuela donde el 15% o más de los estudiantes hablan un mismo idioma que no es el inglés. No revisé {c.notCrawled} de ellos, así que no aparecen aquí.</>,
+          }]),
+      {
+        q: "¿Puedo reutilizar los datos?",
+        a: <><strong>Sí.</strong> Todos los archivos se pueden descargar gratis. <a href="#data-heading" className="text-primary underline">Vea las descargas más abajo.</a></>,
+      },
+    ],
+  },
+
+  corrections: {
+    heading: "Lo que cambié después de revisar",
+    intro: "Revisar mi propio trabajo cambió mis respuestas. Esto fue lo que cambió y cuándo.",
+    caption: "Lo que cambié después de revisar, por fecha",
+    cols: { date: "Fecha", found: "Lo que encontré", changed: "Lo que cambié" },
+    law: {
+      date: "13 de diciembre de 2026",
+      found: "Había citado la ley equivocada para la regla de traducción. La ley del aviso anual (Código de Educación 48980) no dice nada sobre el idioma.",
+      changed: "Ahora el sitio dice que la regla de traducción es el Código de Educación 48985, y que el 48980 es solo el aviso que busco.",
+    },
+    first: {
+      date: "14 de diciembre de 2026",
+      found: (wrong, settled) => <>Mi primera prueba a ciegas: «No encontrado en internet» estuvo equivocado {wrong} de {settled} veces que quienes revisaron pudieron decidir. La mayoría de los errores fueron en manuales, archivos de Google Drive y enlaces de traducción que mi herramienta de búsqueda no siguió.</>,
+      changed: "Enseñé a la herramienta de búsqueda a seguir los enlaces de traducción, leer manuales largos, leer los títulos de los archivos de Google Drive y usar el año escolar que aparece en un encabezado. Luego volví a revisar esos distritos.",
+    },
+    crawler: {
+      date: "17 de diciembre de 2026",
+      found: "Después de esos arreglos, una revisión del código mostró que la herramienta de búsqueda le prestaba las palabras de un encabezado a enlaces que no tenían que ver, como un folleto bajo «Avisos anuales».",
+      changed: (now, before) => <>Ahora los encabezados prestan solo su año escolar. Volví a revisar y a publicar. Con las dos rondas de arreglos, del 15 al 17 de diciembre: {now} (antes: {before}).</>,
+    },
+    fresh: {
+      date: "17 de diciembre de 2026",
+      found: (wrong, settled, pct) => <>Una prueba nueva a ciegas, con combinaciones que los arreglos nunca vieron: «No encontrado en internet» seguía equivocado {wrong} de {settled} veces que quienes revisaron pudieron decidir ({pct}).</>,
+      changed: "Publico el número de la prueba nueva, no el mejor de la muestra vieja. «No encontrado en internet» solo quiere decir que mi herramienta de búsqueda no lo encontró.",
+    },
+    ai: {
+      date: "17 de diciembre de 2026",
+      found: (dependent, pairs, changed, others) => (
+        <>Revisé cuánto dependen las respuestas de la IA. {dependent} de {pairs} respuestas saldrían distintas sin una clasificación de la IA. Con las clasificaciones de un segundo lector de IA, cambiaron {changed} de esas {dependent}{others === 0 ? " y ninguna otra" : `, y también ${others} sin marcar`}.</>
+      ),
+      changed: (dependent, mark) => <>Cada una de las {dependent} está marcada en la página de su distrito: «{mark}».</>,
+    },
+  },
+
+  data: {
+    heading: "Descargar los datos",
+    intro: "Todo lo que encontré se puede reutilizar gratis. Viene de los archivos de CDE y de los sitios web de los distritos. El diccionario de datos explica cada columna.",
+    files: [
+      ["findings.csv", "una fila por distrito e idioma"],
+      ["findings.json", "las mismas filas, con la lista de pruebas"],
+      ["districts.csv", "una fila por distrito"],
+      ["notices.csv", "una fila por cada documento que encontré"],
+      ["DATA-DICTIONARY.md", "qué significa cada columna (en inglés)"],
+    ],
+    note: "Estos archivos no tienen texto de PDF, nombres de empleados, correos electrónicos ni teléfonos.",
+  },
+
   limits: {
     heading: "Lo que esta revisión no puede ver",
     notWholeStory: (lead) => (
