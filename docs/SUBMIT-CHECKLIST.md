@@ -49,24 +49,24 @@ Devpost's caption box under each one. Alt text for each: docs/GALLERY.md.
 | 2 | `docs/gallery/1-irvine-story.png` | Irvine owes Chinese at 20 schools. I found only English online. |
 | 3 | `docs/gallery/2-district-report.png` | Each district's report: the languages it owes, and what I found. |
 | 4 | `docs/gallery/3-by-language.png` | I found the notice online for 195 of 803 required languages. |
-| 5 | `docs/gallery/4-screen-reader.png` | Only 1 of 455 yearly notices passed the strict PDF/UA test; 138 of 455 passed all three plain checks (tags, title, language). **The headline inside this picture says "full screen-reader test" — that is the strict PDF/UA test, so the caption corrects it. If you want the picture to match, skip this one or ask the planner to rebuild it.** |
+| 5 | `docs/gallery/4-screen-reader.png` | 1 of 455 yearly notices passed the strict PDF/UA test; 138 of 455 passed all three plain checks (tags, title, language). |
 | 6 | `docs/gallery/5-request-letter.png` | A request any parent can send, in their own language. |
 | 7 | `docs/gallery/6-accuracy.png` | How often is it right? A blind check, misses included. |
 
-Then add these straight screenshots from `docs/screenshots/final4/` (live data, next 00a5f77). They show the phone layout and the
+Then add these straight screenshots from `docs/screenshots/final-polish/` (live data, production build of next 5123248; the link-preview image is from `final4/`, nothing about it changed since). They show the phone layout and the
 Spanish site, which the gallery images don't. They are full-page shots (tall); Devpost shows them scaled down, which is fine.
 
 | # | File | Caption to paste |
 |---|---|---|
-| 8 | `home-375.png` | The home page on a phone (375 pixels wide). Nothing scrolls sideways. |
-| 9 | `district-30736500000000-375.png` | Irvine Unified's page on a phone: the answer comes first. |
-| 10 | `es-home-1440.png` | The whole site is also in Spanish. AI helped translate it, and the How it works page says so. |
-| 11 | `es-district-30736500000000-1440.png` | Irvine Unified's page in Spanish. |
-| 12 | `method-1440.png` | How it works: the 15 percent math, where AI is used, and how often it is wrong. |
-| 13 | `share-image-en.png` | The link preview: 195 of 803 required languages, notice found online. Posting online is not the only way to send it. |
+| 8 | `home-en-375.png` | The home page on a phone (375 pixels wide). Nothing scrolls sideways. |
+| 9 | `district-irvine-en-375.png` | Irvine Unified's page on a phone: the answer comes first. |
+| 10 | `home-es-1440.png` | The whole site is also in Spanish. AI helped translate it, and the How it works page says so. |
+| 11 | `district-irvine-es-1440.png` | Irvine Unified's page in Spanish. |
+| 12 | `method-en-1440.png` | How it works: the 15 percent math, where AI is used, and how often it is wrong. |
+| 13 | `../final4/share-image-en.png` | The link preview: 195 of 803 required languages, notice found online. Posting online is not the only way to send it. |
 
 Hack4Service needs at least three; Ryze says optional but encouraged. Upload the same set to both (it is one Devpost project).
-(`docs/screenshots/final/`, `final2/` and `final3/` are older looks; don't use them.) Caption numbers are from public-data/live/manifest.json
+(`docs/screenshots/final/`, `final2/`, `final3/` and `final4/` (except the share image) are older looks; don't use them.) Caption numbers are from public-data/live/manifest.json
 (found, pairsRequired, spotlightChineseSchools, heroPdfUaPassed, heroPdfUaTested, heroPdfsThreeChecks). The gallery images were rebuilt
 on the round-2 design from manifest 2026-12-17 16:30 PT.
 

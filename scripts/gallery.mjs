@@ -6,10 +6,10 @@ const W = 1500, H = 1000;
 // Caption numbers come from the manifest, so a republish only needs a rerun.
 const m = JSON.parse(readFileSync("public-data/live/manifest.json", "utf8")).summary;
 const shots = [
-  ["1-irvine-story", "/", "text:Irvine Unified", 50, `Irvine owes Chinese at ${m.spotlightChineseSchools} schools. I found only English online.`],
+  ["1-irvine-story", "/", "text:Irvine Unified", 8, `Irvine owes Chinese at ${m.spotlightChineseSchools} schools. I found only English online.`],
   ["2-district-report", "/district/30736500000000", "#answer-heading", 70, "Each district's report: the languages it owes, and what I found."],
   ["3-by-language", "/languages", "#by-language-heading", 50, `I found the notice online for ${m.found} of ${m.pairsRequired} required languages.`],
-  ["4-screen-reader", "/district/30736500000000", "#hear-heading", 40, `${m.heroPdfUaPassed} of ${m.heroPdfUaTested} yearly notices passed the full screen-reader test.`],
+  ["4-screen-reader", "/district/30736500000000", "#hear-heading", 40, `${m.heroPdfUaPassed} of ${m.heroPdfUaTested} yearly notices passed the strict PDF/UA test; ${m.heroPdfsThreeChecks} passed three plain checks.`],
   ["5-request-letter", "/district/30736500000000", "#do-heading", 40, "A request any parent can send, in their own language."],
   ["6-accuracy", "/method", "#accuracy-heading", 50, "How often is it right? A blind check, misses included."],
 ];
