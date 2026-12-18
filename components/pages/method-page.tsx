@@ -7,8 +7,8 @@ import { plainRuleFor, type PdfUaRules } from "@/lib/content/pdfua-rules";
 import { accessFacts, methodCounts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
-import { getAccuracy } from "@/lib/data/accuracy-load";
-import type { Accuracy } from "@/lib/content/accuracy";
+import { getAccuracy, getFollowUp } from "@/lib/data/accuracy-load";
+import type { Accuracy, FollowUp, Settled } from "@/lib/content/accuracy";
 import { getMessages, type Messages } from "@/messages";
 
 type MethodWords = Messages["method"];
@@ -67,6 +67,16 @@ function LawQuotes({ locale, m }: { locale: Locale; m: MethodWords }) {
   );
 }
 
+/** Exact quotes stay one click away, so the plain steps come first. Closed until opened. */
+function RuleText({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="rounded-md bg-muted p-4">
+      <summary className="cursor-pointer text-lg font-semibold text-primary underline">{label}</summary>
+      <div className="space-y-4 pt-4">{children}</div>
+    </details>
+  );
+}
+
 /** Plain wording for a veraPDF rule. A rule with no wording in this language shows veraPDF's English text, marked as English. */
 function PlainRule({ rule, description, locale }: { rule: string; description: string; locale: Locale }): ReactNode {
   const plain = plainRuleFor(rule, locale);
@@ -77,29 +87,37 @@ function PlainRule({ rule, description, locale }: { rule: string; description: s
 function CommonRules({ rules, locale, m }: { rules: PdfUaRules; locale: Locale; m: MethodWords }) {
   if (rules.rules.length === 0) return null;
   const n = (x: number) => formatNumber(x, locale);
+  const sorted = [...rules.rules].sort((a, b) => a.rank - b.rank);
   return (
     <div className="space-y-3">
       <h3 id="rules-heading" className="pt-2 text-2xl">{m.pdf.rulesHeading}</h3>
       <p>{m.pdf.rulesIntro(n(rules.tested))}</p>
       <ol className="space-y-3">
-        {[...rules.rules].sort((a, b) => a.rank - b.rank).map((r) => (
-          <li key={r.rule} className="space-y-1 rounded-md bg-card p-4">
+        {sorted.map((r) => (
+          <li key={r.rule} className="rounded-md bg-card p-4">
             <p className="text-lg"><strong>{m.pdf.ruleCount(n(r.pdfsFailing), n(rules.tested))}</strong> <PlainRule rule={r.rule} description={r.description} locale={locale} /></p>
-            <p className="text-muted-foreground">{m.pdf.veraRule(r.rule, r.description)}</p>
           </li>
         ))}
       </ol>
+      <RuleText label={m.showRuleText}>
+        <ol className="space-y-2">
+          {sorted.map((r) => (
+            <li key={r.rule}>{m.pdf.veraRule(r.rule, r.description)}</li>
+          ))}
+        </ol>
+      </RuleText>
     </div>
   );
 }
 
 /** Headline of the blind check (docs/ACCURACY.md), counted from bench/results.json. Live data only. */
-function AccuracySection({ acc, locale, m }: { acc: Accuracy; locale: Locale; m: MethodWords }) {
+function AccuracySection({ acc, follow, locale, m }: { acc: Accuracy; follow: FollowUp; locale: Locale; m: MethodWords }) {
   const { found, notFound, cantTell } = acc;
   const w = m.accuracy;
   const n = (x: number) => formatNumber(x, locale);
   const morePairs = (x: number) => plural(x, w.morePair, w.morePairs, locale);
   const pct = (part: number, whole: number) => (whole > 0 ? `${Math.round((part / whole) * 100)}%` : w.noPairs);
+  const share = (s: Settled) => pct(s.right, s.settled);
   const foundSettled = found.yes + found.no;
   const nfSettled = notFound.yes + notFound.no;
   return (
@@ -120,6 +138,29 @@ function AccuracySection({ acc, locale, m }: { acc: Accuracy; locale: Locale; m:
           <p>{w.cantTellBody(n(cantTell.no), n(cantTell.cantCheck))}</p>
         </li>
       </ul>
+      {follow.rescore ? (
+        <p className="max-w-[65ch]">
+          {w.rescore(
+            n(follow.rescore.found.right),
+            n(follow.rescore.found.settled),
+            n(follow.rescore.notFound.right),
+            n(follow.rescore.notFound.settled),
+            share(follow.rescore.notFound),
+          )}
+        </p>
+      ) : null}
+      {follow.fresh ? (
+        <p id="fresh-test" className="max-w-[65ch] text-lg font-semibold">
+          {w.fresh(
+            n(follow.fresh.pairs),
+            n(follow.fresh.found.right),
+            n(follow.fresh.found.settled),
+            n(follow.fresh.notFound.right),
+            n(follow.fresh.notFound.settled),
+            share(follow.fresh.notFound),
+          )}
+        </p>
+      ) : null}
       <p className="max-w-[65ch]">{w.closing}</p>
     </section>
   );
@@ -141,15 +182,20 @@ export function MethodPage({ locale }: { locale: Locale }) {
       <section className="space-y-3">
         <h1 className="text-4xl sm:text-6xl">{m.title}</h1>
         <p className="max-w-[65ch] text-xl">{m.lead}</p>
+        <ol aria-label={m.stepsLabel} className="max-w-[65ch] list-decimal space-y-1 pl-6 text-xl font-semibold">
+          {m.steps.map((step) => <li key={step}>{step}</li>)}
+        </ol>
         {m.translationNote ? <p className="max-w-[65ch] rounded-md bg-muted p-4">{m.translationNote}</p> : null}
       </section>
 
-      {accuracy ? <AccuracySection acc={accuracy} locale={locale} m={m} /> : null}
+      {accuracy ? <AccuracySection acc={accuracy} follow={getFollowUp()} locale={locale} m={m} /> : null}
 
       <section aria-labelledby="law-heading" className="space-y-4">
         <h2 id="law-heading" className="text-3xl sm:text-4xl">{m.law.heading}</h2>
-        <LawQuotes locale={locale} m={m} />
         <p>{m.law.body(THRESHOLD_PERCENT)}</p>
+        <RuleText label={m.showRuleText}>
+          <LawQuotes locale={locale} m={m} />
+        </RuleText>
       </section>
 
       <section aria-labelledby="math-heading" className="space-y-4">

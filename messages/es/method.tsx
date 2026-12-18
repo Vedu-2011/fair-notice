@@ -15,6 +15,13 @@ export const method: Messages["method"] = {
   translationNote:
     "Traducción hecha con ayuda de IA y revisada por código. El código revisa que cada texto tenga su versión en español y que no quede texto en inglés en estas páginas. Ningún traductor profesional la ha revisado.",
   title: "Cómo funciona Fair Notice",
+  steps: [
+    "Contar los idiomas con los archivos del estado.",
+    "Buscar en el sitio web de cada distrito.",
+    "Probar cada PDF.",
+  ],
+  stepsLabel: "Los tres pasos",
+  showRuleText: "Mostrar el texto exacto de las reglas",
   lead: "El código toma todas las decisiones en este sitio. La IA solo ayuda a ordenar archivos, y el código revisa sus respuestas. Aquí están la ley, las cuentas, cómo busco los avisos y lo que esta revisión no puede ver.",
   aiField: {
     kind: "qué tipo de documento es",
@@ -33,7 +40,7 @@ export const method: Messages["method"] = {
       </>
     ),
     morePair: "combinación más",
-    morePairs: "pares más",
+    morePairs: "combinaciones más",
     found: (yes, of) => <>Encontrado: acertó en {yes} de {of}</>,
     notChecked: (pairs) => <>No se pudo revisar {pairs}.</>,
     notFound: (no, of, pct) => <>No encontrado en internet: acertó en {no} de {of} ({pct})</>,
@@ -52,8 +59,21 @@ export const method: Messages["method"] = {
         que no lo sé.
       </>
     ),
+    rescore: (fRight, fOf, nRight, nOf, pct) => (
+      <>
+        Después de arreglar las fallas que mostró esta revisión, volví a calificar las mismas combinaciones (no fue una prueba
+        nueva a ciegas): Encontrado acertó en {fRight} de {fOf}; No encontrado en internet acertó en {nRight} de {nOf} ({pct}).
+      </>
+    ),
+    fresh: (pairs, fRight, fOf, nRight, nOf, pct) => (
+      <>
+        Luego hice una prueba nueva a ciegas con {pairs} combinaciones que los arreglos nunca vieron: Encontrado acertó en {fRight}{" "}
+        de {fOf}; No encontrado en internet acertó en {nRight} de {nOf} ({pct}). Todas las combinaciones de No encontrado en
+        internet en esa prueba eran de español. Confíe más en estos números que en la nueva calificación.
+      </>
+    ),
     closing:
-      "Es una muestra pequeña, así que tome estos números como aproximados. \"No encontrado en internet\" es la respuesta más débil: puede pasar por alto un aviso que sí está publicado. No cambié ninguna respuesta de este sitio a causa de esta revisión.",
+      "Son muestras pequeñas, así que tome estos números como aproximados. \"No encontrado en internet\" es la respuesta más débil: puede pasar por alto un aviso que sí está publicado.",
   },
 
   law: {

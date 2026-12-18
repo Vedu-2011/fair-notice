@@ -1,7 +1,16 @@
 import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BenchResults, summarizeAccuracy, type Accuracy } from "@/lib/content/accuracy";
+import {
+  BenchResults,
+  FreshFile,
+  RescoreFile,
+  summarizeAccuracy,
+  summarizeFresh,
+  summarizeRescore,
+  type Accuracy,
+  type FollowUp,
+} from "@/lib/content/accuracy";
 
 let cache: Accuracy | null | undefined;
 
@@ -12,4 +21,24 @@ export function getAccuracy(): Accuracy | null {
     cache = existsSync(file) ? summarizeAccuracy(BenchResults.parse(JSON.parse(readFileSync(file, "utf8")))) : null;
   }
   return cache;
+}
+
+const benchJson = (name: string): unknown => {
+  const file = join(process.cwd(), "bench", name);
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+};
+
+let followUp: FollowUp | undefined;
+
+/** The Dec 17 re-score of the same pairs and the fresh blind test; each is null when its file is missing. */
+export function getFollowUp(): FollowUp {
+  if (followUp === undefined) {
+    const rescore = benchJson("rescore-dec17.json");
+    const fresh = benchJson("results-dec17.json");
+    followUp = {
+      rescore: rescore === null ? null : summarizeRescore(RescoreFile.parse(rescore)),
+      fresh: fresh === null ? null : summarizeFresh(FreshFile.parse(fresh)),
+    };
+  }
+  return followUp;
 }

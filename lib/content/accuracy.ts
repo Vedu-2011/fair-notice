@@ -34,3 +34,37 @@ export function summarizeAccuracy(results: BenchResults): Accuracy {
     cantTell: tally(results.rows, "Can't tell"),
   };
 }
+
+/** bench/rescore-dec17.json: the same 80 pairs, re-scored against the fixed crawler (not a fresh blind test). */
+export const RescoreFile = z.object({
+  sample: z.number().int().positive(),
+  table: z.record(z.string(), z.record(z.string(), z.number().int().nonnegative())),
+});
+export type RescoreFile = z.infer<typeof RescoreFile>;
+
+/** bench/results-dec17.json: the fresh blind test on new pairs the fixes never saw. */
+const FreshGroup = z.object({ pairs: z.number().int(), right: z.number().int(), wrong: z.number().int(), unsettled: z.number().int() });
+export const FreshFile = z.object({
+  scoredPairs: z.number().int().positive(),
+  groups: z.object({ "Found-all": FreshGroup, "Not found online": FreshGroup }),
+});
+export type FreshFile = z.infer<typeof FreshFile>;
+
+/** Right out of settled (checkers said YES or NO) for one label. */
+export type Settled = { right: number; settled: number };
+export type FollowUp = { rescore: { found: Settled; notFound: Settled } | null; fresh: { pairs: number; found: Settled; notFound: Settled } | null };
+
+export function summarizeRescore(file: RescoreFile): FollowUp["rescore"] {
+  const row = (label: string) => file.table[label] ?? {};
+  const found = row("Found");
+  const nf = row("Not found online");
+  return {
+    found: { right: found.YES ?? 0, settled: (found.YES ?? 0) + (found.NO ?? 0) },
+    notFound: { right: nf.NO ?? 0, settled: (nf.NO ?? 0) + (nf.YES ?? 0) },
+  };
+}
+
+export function summarizeFresh(file: FreshFile): FollowUp["fresh"] {
+  const g = (x: z.infer<typeof FreshGroup>): Settled => ({ right: x.right, settled: x.right + x.wrong });
+  return { pairs: file.scoredPairs, found: g(file.groups["Found-all"]), notFound: g(file.groups["Not found online"]) };
+}

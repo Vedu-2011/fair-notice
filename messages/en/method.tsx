@@ -5,6 +5,10 @@ export const method = {
   /** Spanish only: how the translation was made. Empty in English, so nothing renders. */
   translationNote: "",
   title: "How Fair Notice works",
+  /** The whole method in three steps, before the details. */
+  steps: ["Count languages from state files.", "Search each district's website.", "Test each PDF."],
+  stepsLabel: "The three steps",
+  showRuleText: "Show the exact rule text",
   lead: "Code makes every decision on this site. AI only helps sort files, and code checks its answers. Here is the law, the math, how I look for notices, and what the check cannot see.",
   aiField: {
     kind: "what kind of document it is",
@@ -32,7 +36,13 @@ export const method = {
     cantTellBody: (no: string, cantCheck: string): ReactNode => (
       <>Not posted in {no}; {cantCheck} could not be checked. So &quot;Can&apos;t tell&quot; really means I don&apos;t know.</>
     ),
-    closing: "This is a small sample, so treat the numbers as rough. \"Not found online\" is the weakest answer: it can miss a notice that is posted. I did not change any answer on this site because of this check.",
+    rescore: (fRight: string, fOf: string, nRight: string, nOf: string, pct: string): ReactNode => (
+      <>After I fixed the gaps this check showed, I re-scored the same pairs (not a fresh blind test): Found right {fRight} of {fOf}, Not found online right {nRight} of {nOf} ({pct}).</>
+    ),
+    fresh: (pairs: string, fRight: string, fOf: string, nRight: string, nOf: string, pct: string): ReactNode => (
+      <>Then I ran a fresh blind test on {pairs} new pairs the fixes never saw: Found right {fRight} of {fOf}, Not found online right {nRight} of {nOf} ({pct}). Every Not found online pair in it was Spanish. Trust these numbers over the re-score.</>
+    ),
+    closing: "These are small samples, so treat the numbers as rough. \"Not found online\" is the weakest answer: it can miss a notice that is posted.",
   },
 
   law: {

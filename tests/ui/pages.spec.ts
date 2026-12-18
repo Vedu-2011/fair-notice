@@ -184,8 +184,14 @@ test("reading level shows in plain words; Spanish gets a score, not a grade", as
 
 test("/method lists the most common failed PDF/UA rules in plain words", async ({ page }) => {
   await page.goto("/method");
-  const list = page.locator("ol").filter({ has: page.getByText("veraPDF rule 7.1-3") });
+  const list = page.locator("ol").filter({ hasText: "4 of 6 files:" });
   await expect(list.getByRole("listitem")).toHaveCount(3);
   await expect(list.getByRole("listitem").first()).toContainText("4 of 6 files: Some text or pictures are neither tagged nor marked");
   await expect(list.getByRole("listitem").last()).toContainText("1 of 6 files: A made-up rule with no plain wording yet");
+  // veraPDF's own rule text sits in a closed "Show the exact rule text" box under the plain list.
+  const exact = page.locator("#pdf-heading ~ div details").filter({ hasText: "veraPDF rule 7.1-3" });
+  await expect(exact.locator("summary")).toHaveText("Show the exact rule text");
+  await expect(exact.getByText("veraPDF rule 7.1-3")).toBeHidden();
+  await exact.locator("summary").click();
+  await expect(exact.getByText("veraPDF rule 7.1-3")).toBeVisible();
 });
