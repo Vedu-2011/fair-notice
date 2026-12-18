@@ -35,7 +35,7 @@ export const research: Messages["research"] = {
           schools && pairs ? `${schools} escuelas llegan a ese 15% en al menos un idioma, que son ${pairs} combinaciones de distrito e idioma.` : ""
         }`.trim(),
       check:
-        "Comprobar las cuentas. Comparé mis conteos con la tabla de umbrales que publica el Distrito Escolar Unificado de Fremont: 20 de 20 escuelas e idiomas de su lista coincidieron exactamente con los míos (docs/THRESHOLD-CHECK.md).",
+        "Comprobar las cuentas. Comparé mis conteos con la tabla de umbrales que publica el Distrito Escolar Unificado de Fremont: 20 de 20 escuelas e idiomas de su lista coincidieron exactamente con los míos.",
       crawl: (from: string, to: string, districts: string | null): string =>
         `Dónde publica cada distrito. Un rastreador que escribí lee el sitio web de cada distrito${districts ? ` (${districts} distritos)` : ""} entre el ${from} y el ${to}. Respeta el archivo robots.txt de cada sitio y guarda, para cada documento, el enlace, la fecha en que lo vi y cómo lo encontré.`,
       read: (labeled: string | null, dependent: string | null, pairs: string | null): string =>
@@ -49,7 +49,7 @@ export const research: Messages["research"] = {
       pdf: "Si un lector de pantalla puede leerlo. Para cada aviso anual en PDF anoto si está etiquetado, si tiene texto real, si indica su idioma y si tiene título, y paso el verificador veraPDF para la norma PDF/UA-1.",
     },
     sourcesHeading: "Fuentes",
-    sourceLine: (name: string, file: string, year: string): string => `${name}: ${file}, año escolar ${year}`,
+    sourceYear: (year: string): string => `año escolar ${year}`,
     links: {
       ec48985: "Código de Educación 48985 (la regla del 15%)",
       ec48980: "Código de Educación 48980 (el aviso anual)",

@@ -35,7 +35,7 @@ export const research = {
           schools && pairs ? `${schools} schools reach the line in at least one language, which is ${pairs} district-and-language pairs.` : ""
         }`.trim(),
       check:
-        "Check the math. I compared my counts with the threshold table that Fremont Unified publishes for itself: 20 of 20 schools and languages on its list matched mine exactly (docs/THRESHOLD-CHECK.md).",
+        "Check the math. I compared my counts with the threshold table that Fremont Unified publishes for itself: 20 of 20 schools and languages on its list matched mine exactly.",
       crawl: (from: string, to: string, districts: string | null): string =>
         `Where each district posts. A crawler I wrote reads each district's own website${districts ? ` (${districts} districts)` : ""} between ${from} and ${to}. It follows each site's robots.txt, and it keeps the link, the date I saw it and how I found it for every document.`,
       read: (labeled: string | null, dependent: string | null, pairs: string | null): string =>
@@ -49,7 +49,7 @@ export const research = {
       pdf: "Can a screen reader read it. For each yearly notice that is a PDF I record whether it is tagged, has real text, names its language and has a title, and I run the veraPDF checker for the PDF/UA-1 standard.",
     },
     sourcesHeading: "Sources",
-    sourceLine: (name: string, file: string, year: string): string => `${name}: ${file}, ${year} school year`,
+    sourceYear: (year: string): string => `${year} school year`,
     links: {
       ec48985: "Education Code 48985 (the 15% rule)",
       ec48980: "Education Code 48980 (the yearly notice)",

@@ -161,7 +161,7 @@ export function ResearchPage({ locale }: { locale: Locale }) {
         </ol>
         <h3 className="pt-2 text-2xl">{m.sourcesHeading}</h3>
         <ul className="max-w-[65ch] list-disc space-y-1 pl-6">
-          {f.sources.map((s) => <li key={`${s.name}|${s.file}`}>{m.sourceLine(s.name, s.file, s.year)}</li>)}
+          {f.sources.map((s) => <li key={`${s.name}|${s.file}`}><span lang="en">{s.name}: {s.file}</span>, {m.sourceYear(s.year)}</li>)}
           <li><a href={EC_48985.url} className={LINK} {...external}>{m.links.ec48985}</a></li>
           <li><a href={EC_48980_URL} className={LINK} {...external}>{m.links.ec48980}</a></li>
           <li><a href={CCR_11316.url} className={LINK} {...external}>{m.links.ccr11316}</a></li>
