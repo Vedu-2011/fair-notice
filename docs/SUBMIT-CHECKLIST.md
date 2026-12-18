@@ -17,7 +17,7 @@ re-read both Devpost pages on Dec 17 and Devpost showed a bot check to scripts, 
 | Field | Paste this |
 |---|---|
 | Project name | `Fair Notice` |
-| Elevator pitch / short description (problem + who it helps) | `Which California school districts post parents' rights notices in the languages families speak, and can a screen reader read them?` |
+| Elevator pitch / short description (problem + who it helps) | `I checked 966 California school district websites. Of the 803 languages districts owe parents by law, I found the rights notice online in 195.` (the Tagline in docs/DEVPOST.md, rendered; 142 characters) |
 | About the project | The block under "Paste-ready About text" at the end of this file. |
 | Built with (tools, APIs, AI models) | `Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, zod, vitest, Playwright, axe-core, Python, veraPDF, Claude Code, Claude Haiku, Vercel, California Department of Education public data files, NCES district list` |
 | Try it out links | `{{DEMO_URL}}` and `https://github.com/Vedu-2011/fair-notice` (after it is public) |
@@ -40,13 +40,53 @@ re-read both Devpost pages on Dec 17 and Devpost showed a bot check to scripts, 
 | Note | The same project is entered in Ryze Hacks too. The rules page mentions "relevance to neurodiversity"; the About text answers that in its own bullet. |
 
 ## Screenshots to upload (newest look, real data)
-From `docs/screenshots/final2/` (FN_DATA=live build of next 69c43b4, the same code as the preview):
-1. `home-1440.png` — home page with the Irvine story and the statewide numbers
-2. `district-30736500000000-1440.png` — Irvine Unified's district page (answer first, each language, screen-reader section)
-3. `method-1440.png` — how it works, accuracy check, where AI helps
-4. `languages-1440.png` — every required language
-5. `home-375.png` and `district-30736500000000-375.png` — the same pages on a phone (shows the 375 px layout)
-(`docs/screenshots/final/` is the older look; don't use it.)
+Upload the captioned gallery images first. They are 1500 × 1000 (3:2, so Devpost does not crop them). Paste the caption into
+Devpost's caption box under each one. Alt text for each: docs/GALLERY.md.
+
+| # | File | Caption to paste |
+|---|---|---|
+| 1 | `docs/gallery/cover.png` | Fair Notice: can every California parent read the notice of their rights? |
+| 2 | `docs/gallery/1-irvine-story.png` | Irvine owes Chinese at 20 schools. I found only English online. |
+| 3 | `docs/gallery/2-district-report.png` | Each district's report: the languages it owes, and what I found. |
+| 4 | `docs/gallery/3-by-language.png` | I found the notice online for 195 of 803 required languages. |
+| 5 | `docs/gallery/4-screen-reader.png` | 1 of 455 yearly notices passed the full screen-reader test. |
+| 6 | `docs/gallery/5-request-letter.png` | A request any parent can send, in their own language. |
+| 7 | `docs/gallery/6-accuracy.png` | How often is it right? A blind check, misses included. |
+
+Then add these straight screenshots from `docs/screenshots/final3/` (live data, next c60019b). They show the phone layout and the
+Spanish site, which the gallery images don't:
+
+| # | File | Caption to paste |
+|---|---|---|
+| 8 | `home-375.png` | The home page on a phone (375 pixels wide). Nothing scrolls sideways. |
+| 9 | `district-30736500000000-375.png` | Irvine Unified's page on a phone: the answer comes first. |
+| 10 | `es-home-1440.png` | The whole site is also in Spanish. An AI helped translate it, and the page says so. |
+| 11 | `es-district-30736500000000-1440.png` | Irvine Unified's page in Spanish. |
+| 12 | `method-1440.png` | How it works: the 15 percent math, where AI is used, and how often it is wrong. |
+
+Hack4Service needs at least three; Ryze says optional but encouraged. Upload the same set to both (it is one Devpost project).
+(`docs/screenshots/final/` and `final2/` are older looks; don't use them.) Caption numbers are from public-data/live/manifest.json
+(found, pairsRequired, spotlightChineseSchools, heroPdfUaPassed, heroPdfUaTested).
+
+## YouTube (Vedhanth)
+- **File:** `_video/final/fair-notice-demo.mp4` (2:39, under Ryze's 3:00 and inside Hack4Service's 1–5 min).
+- **Title:** `Fair Notice: do California school districts post parents' rights notices in their languages?`
+- **Description** (paste as is):
+  ```
+  I checked 966 California school district websites. Of the 803 languages districts owe parents by law, I found the parents' rights notice online in 195.
+
+  Fair Notice uses the state's own data to work out which schools owe notices in which languages (California Education Code 48985: 15 percent or more of students speak one language other than English). Then it looks for each district's yearly parent rights notice online, and tests whether a screen reader can read each PDF. Each answer is Found, Not found online, or Can't tell. Posting online is not the only way a district can send a notice, so it never says a district broke the law.
+
+  Built solo for Ryze Hacks 2026 (Accessible Education track) and Hack4Service AccessHack.
+  Live site: {{DEMO_URL}}
+  Code: https://github.com/Vedu-2011/fair-notice
+  ```
+- **Captions (closed captions, not just burned in):** YouTube Studio → the video → **Subtitles** → **Add language: English** →
+  under Subtitles click **Add** → **Upload file** → **With timing** → pick `_video/final/fair-notice-demo.srt` → **Publish**.
+  Why: the captions burned into the picture can't be read by a screen reader, resized or auto-translated. The .srt has 39 lines,
+  matches the final cut (2:39, the "Hear it" sentence is already removed) and uses the script's spelling.
+- **Visibility:** Unlisted is fine. Check it plays in a private window, logged out.
+- Paste the link in place of `{{VIDEO_URL}}` in both forms.
 
 ## Secret and privacy scan (Dec 17, 2026)
 - **Tool:** gitleaks 8.30.1 (installed with Homebrew), `gitleaks git --log-opts="--all"` over every branch on GitHub plus local
@@ -77,13 +117,28 @@ From `docs/screenshots/final2/` (FN_DATA=live build of next 69c43b4, the same co
 
 ## Paste-ready About text
 <!-- RENDERED:START -->
-Rendered by `npm run script:check -- --render` from public-data/live/manifest.json published 2026-12-17T16:30:45-08:00 (and bench/results.json, bench/results-dec17.json, bench/rigor/results.json + swap.json). If any of them changes, render again. Paste everything inside the fence.
+Rendered by `npm run script:check -- --render` from public-data/live/manifest.json published 2026-12-17T16:30:45-08:00 (and bench/results.json, bench/results-dec17.json, bench/rigor/results.json + swap.json, docs/story-facts.json). If any of them changes, render again (take the DEVPOST part from "## Inspiration" to the end). Paste everything inside the fence.
 
 ````markdown
 ## Inspiration
+**Fair Notice checks whether California school districts post parents' rights notices in the languages their families speak, and whether a screen reader can read them. I found the notice online for 195 of the 803 languages the law requires.**
+
 California law says that when 15 percent or more of a school's students speak one language other than English, notices to
 parents must also be sent in that language (Education Code 48985). Every district also has to send an Annual Notification of
 Parent Rights. I wondered who checks. I could not find anyone who did it across the whole state, so I tried.
+
+**Why it matters for students.** When a school letter only comes in English, a child may be the one who reads it to the family.
+In one survey of teens who translate for their families, notes and letters from school were the thing they translated most
+(Tse, 1995, 35 teens, as summarized in a UC Berkeley dissertation). In that dissertation, translating in high-stakes situations
+was linked to lower school results (everyday translating was linked to better ones). In a study of 604 Mexican American teens,
+stress from translating went with more anxiety and depression. So a missing notice can land on a student. In the
+"Not found online" pairs alone, 69128 students speak that language.
+
+**Why now.** In 2025 the U.S. Education Department withdrew its 2015 guidance that said schools must, "to the extent
+practicable, translate certain notices for parents into a language they can understand" (Chalkbeat). That was guidance, not law,
+and the laws behind it did not change. But California's 15 percent rule is a plain, written rule families here can point to, and
+nobody was checking it. On the screen-reader side, a federal rule says state and local governments' web content, public schools
+and current PDFs included, must meet WCAG 2.1 AA by April 26, 2027 (governments serving 50,000 people or more) or April 26, 2028 (smaller ones).
 
 ## What it does
 Fair Notice works out which schools and districts owe which languages, using the state's own data files. Then it looks for each
@@ -113,6 +168,26 @@ How hard is the notice to read? For the 256 English notice PDFs where I could me
 
 The PDF/UA rule that most notices fail: 310 of 455 fail "Content shall be marked as Artifact or tagged as real content" and 307 fail "The PDF/UA version and conformance level of a file shall be specified…". Links without a description fail in 298.
 
+**How that compares.** I did not find a published study that tested the PDFs on US school district websites, so I can only compare
+with checks of government PDFs elsewhere. In 2023, Luxembourg checked 25,398 PDFs on its 17 busiest public websites and found
+59 percent of the ones that had to be accessible were untagged. A 2026 study of German public-sector PDFs, by a PDF-software
+company, found 9.5 percent passed its checker. They used different tools from mine, so the numbers are not directly comparable.
+Here, 284 of 455 yearly notices are tagged, and 1 passed the full PDF/UA test.
+
+## How it fits the judging
+### Ryze Hacks
+- **Innovation and Creativity.** Nobody I could find checks EC 48985 statewide. Fair Notice joins two kinds of access, language and screen readers, for the same notice.
+- **Impact and Relevance.** 803 district-and-language pairs owe a notice; 1480865 students speak those languages at those schools. A family gets a request letter in its own language.
+- **Technical Execution.** A Python pipeline (15 percent engine, polite crawler, veraPDF), two blind accuracy tests reported with their misses, a recount test, and every number checked against one data file.
+- **Design and User Experience.** The answer comes first on every district page, every status is a word (not only a color), and the whole site is in Spanish too.
+- **Presentation and Demo.** The video, in my own voice, starts with one real district (Irvine Unified: what it owes and what I found), then shows the statewide answers and how often they are wrong.
+- **Use of AI.** AI only labels documents; code decides every answer, and the 13 answers that depend on an AI label are marked. See "Use of AI" below.
+### Hack4Service AccessHack
+- **Impact & Relevance.** Language access and screen-reader access to the one notice that tells parents their rights, checked for 966 districts.
+- **Creativity & Originality.** It checks the law's own threshold from state data, instead of asking districts to report on themselves.
+- **Execution & Functionality.** It works on real data for the whole state, with search, district pages, a by-language view and a method page.
+- **Accessibility & Inclusive Design.** Keyboard only, axe tests with no serious or critical problems, a reading font for low vision, plain language, Spanish, and a letter in fourteen languages. Details below.
+
 ## How I built it
 I built it alone, from Dec 12 to Dec 17, during the hackathon. The first commit is from Dec 12.
 - Next.js (App Router, TypeScript), Tailwind, shadcn/ui, zod for the data contract, vitest, Playwright and axe.
@@ -136,6 +211,9 @@ I also learned that a test on the same examples you used to fix something will f
 
 ## What's next
 Have a professional translator review the Spanish site, crawl more districts (the language files list districts I did not crawl: 21 districts with 24 school-language pairs), and let a district fix its own page and ask for a re-check.
+
+## Built with
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, zod, vitest, Playwright, axe-core, Python, veraPDF, Claude Code, Claude Haiku, Vercel, California Department of Education public data files, NCES district list.
 
 ## Use of AI (for Ryze: what AI does, what code decides, and how I checked the AI)
 What code decides:

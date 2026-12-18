@@ -13,7 +13,7 @@ Built solo, Dec 12–17, 2026, for **Ryze Hacks 2026** (Accessible Education tra
 
 ## Why it matters
 
-- **For students.** When a school letter only comes in English, a child is often the one who reads it to the family. In one survey
+- **For students.** When a school letter only comes in English, a child may be the one who reads it to the family. In one survey
   of teens who translate for their families, notes and letters from school were what they translated most (Tse 1995, summarized in
   [Anguiano 2012, UC Berkeley](https://escholarship.org/uc/item/9kg1z5gh)). Stress from translating has been linked to more anxiety
   and depression ([Shen et al. 2020](https://par.nsf.gov/servlets/purl/10149671)). In the "Not found online" pairs alone, 69,128

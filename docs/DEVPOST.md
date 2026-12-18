@@ -15,7 +15,7 @@ California law says that when 15 percent or more of a school's students speak on
 parents must also be sent in that language (Education Code 48985). Every district also has to send an Annual Notification of
 Parent Rights. I wondered who checks. I could not find anyone who did it across the whole state, so I tried.
 
-**Why it matters for students.** When a school letter only comes in English, a child is often the one who reads it to the family.
+**Why it matters for students.** When a school letter only comes in English, a child may be the one who reads it to the family.
 In one survey of teens who translate for their families, notes and letters from school were the thing they translated most
 (Tse, [s:tseYear], [s:tseSurveyed] teens, as summarized in a UC Berkeley dissertation). In that dissertation, translating in high-stakes situations
 was linked to lower school results (everyday translating was linked to better ones). In a study of [s:shenTeens] Mexican American teens,
