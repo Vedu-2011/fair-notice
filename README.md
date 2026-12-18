@@ -29,7 +29,7 @@ is required somewhere, with its counts.
 
 ## What it found (CDE 2025-26 language files)
 
-<!-- NUMBERS:START (rebuilt from public-data/live/manifest.json, published 2026-12-17T13:45:41-08:00) -->
+<!-- NUMBERS:START (rebuilt from public-data/live/manifest.json, published 2026-12-17T16:30:45-08:00) -->
 - 966 district websites crawled; a current (2025-26 or 2026-27) yearly notice found for 244 of them.
 - 803 district-and-language pairs are required by the 15 percent rule, in 692 districts. Found: 195
   (113 where I opened the file, 82 where I only saw a link that names the language and the year).
