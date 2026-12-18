@@ -155,3 +155,28 @@ test("unknown Spanish district gives the Spanish not-found page", async ({ page 
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("No se encontró la página");
 });
+
+test("/es/method: the expert quote stays in his English words, with my translation marked as mine", async ({ page }) => {
+  await page.goto("/es/method");
+  const quote = page.locator("#expert-quote");
+  await expect(quote.locator('blockquote[lang="en"]')).toContainText("Some checks can be determined with strong reliability");
+  await expect(quote).toContainText("traducción mía, no del autor");
+  await expect(quote.locator("figcaption")).toHaveText(
+    "Royce Kimmons, PhD, Brigham Young University (correo electrónico que me envió el 17 de diciembre de 2026, citado con su permiso)",
+  );
+  await expect(page.locator("#plain-counts")).toContainText("tienen las tres cosas");
+});
+
+test("/es home: the screen reader fact leads with the three plain checks in Spanish", async ({ page }) => {
+  await page.goto("/es");
+  await expect(page.locator("#fact-reader")).toContainText("pasan las tres pruebas sencillas");
+  const fact = page.locator('li[aria-labelledby="fact-reader"]');
+  for (const label of ["Tiene etiquetas (orden de lectura)", "Tiene título", "Dice en qué idioma está"]) {
+    await expect(fact).toContainText(label);
+  }
+});
+
+test("/es/method: says the plain checks do not judge whether a title or language is right", async ({ page }) => {
+  await page.goto("/es/method");
+  await expect(page.locator("#pdf-heading").locator("..")).toContainText("no si son correctos");
+});

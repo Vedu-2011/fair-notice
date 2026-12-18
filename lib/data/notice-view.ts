@@ -1,5 +1,5 @@
 // Pure helpers for the district page: one plain status per file, unique link text, grouping, and the answer-first summary.
-import { countsAsAnnualNotice, FOUND_SCHOOL_YEARS, screenReaderReady, type Notice } from "@/lib/schema";
+import { countsAsAnnualNotice, FOUND_SCHOOL_YEARS, PLAIN_CHECKS, plainChecksPassed, screenReaderReady, type Notice, type PdfCheck } from "@/lib/schema";
 import { noticeLanguage } from "./derive";
 import { getMessages } from "@/messages";
 import type { Locale } from "@/lib/i18n/locale";
@@ -19,21 +19,35 @@ export function accessStatus(n: Notice): AccessStatus {
 /** English status words. Both languages live in messages/<lang>/words.ts. */
 export const STATUS_WORD: Record<AccessStatus, string> = getMessages("en").words.access;
 
-/** One plain sentence behind the status word. */
+/** The three plain checks in one sentence: which pass, and what is missing. */
+function plainSentence(pdf: PdfCheck, locale: Locale): string {
+  const t = getMessages(locale).district.files.status;
+  const passed = plainChecksPassed(pdf);
+  if (passed === PLAIN_CHECKS.length) return t.plainAll;
+  if (passed === 0) return t.plainNone;
+  return t.plainSome(passed, PLAIN_CHECKS.filter((k) => !pdf[k]).map((k) => t.missing[k]));
+}
+
+/** One plain sentence behind the status word. For an opened PDF it leads with the three plain checks. */
 export function statusSentence(n: Notice, locale: Locale = "en"): string {
   const t = getMessages(locale).district.files.status;
-  switch (accessStatus(n)) {
-    case "readable":
-      return t.readable;
-    case "partly":
-      return n.pdf?.verapdf ? t.partly(n.pdf.verapdf.failedRules) : t.partlyNotTested;
-    case "not-readable":
-      return n.pdf && !n.pdf.hasText ? t.pictures : t.noTags;
-    case "not-checked":
-      return n.checkSkipped === "robots" ? t.robots : t.couldNotOpen;
-    case "web-page":
-      return t.webPage;
-  }
+  if (n.format === "html") return t.webPage;
+  if (!n.pdf) return n.checkSkipped === "robots" ? t.robots : t.couldNotOpen;
+  const plain = plainSentence(n.pdf, locale);
+  return n.pdf.hasText ? plain : `${t.pictures} ${plain}`;
+}
+
+/** The full PDF/UA result as a short second line. null for a file that was not opened as a PDF. */
+export function fullTestLine(n: Notice, locale: Locale = "en"): string | null {
+  if (!n.pdf) return null;
+  const t = getMessages(locale).district.files.status;
+  return n.pdf.verapdf ? t.fullTest(n.pdf.verapdf.passed, n.pdf.verapdf.failedRules) : t.fullTestNotRun;
+}
+
+/** How many of these files are opened PDFs, and how many of those pass all three plain checks. */
+export function plainSummary(list: Notice[]): { pdfs: number; all: number } {
+  const pdfs = list.flatMap((n) => (n.pdf ? [n.pdf] : []));
+  return { pdfs: pdfs.length, all: pdfs.filter((p) => plainChecksPassed(p) === PLAIN_CHECKS.length).length };
 }
 
 const isCurrentYear = (year: string | null) => !!year && (FOUND_SCHOOL_YEARS as readonly string[]).includes(year);

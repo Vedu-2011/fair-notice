@@ -4,6 +4,7 @@ import { CCR_11316, EC_48985, LAW_ES } from "@/lib/content/law";
 import { THRESHOLD_PERCENT } from "@/lib/schema";
 import { getData, getPdfUaRules } from "@/lib/data/load";
 import { plainRuleFor, type PdfUaRules } from "@/lib/content/pdfua-rules";
+import { KIMMONS_QUOTE } from "@/lib/content/expert-quote";
 import { accessFacts, methodCounts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
@@ -42,6 +43,26 @@ function Quote({ text, cite, url, note, original }: {
         {note ? <span className="block text-muted-foreground">{note}</span> : null}
       </figcaption>
     </figure>
+  );
+}
+
+/** The one expert quote, word for word in English (with permission), then what I did because of it. */
+function ExpertQuote({ m }: { m: MethodWords }) {
+  const q = KIMMONS_QUOTE;
+  return (
+    <>
+      <figure id="expert-quote" className="max-w-[70ch] space-y-3 border-l-[6px] border-primary py-1 pl-5">
+        <blockquote lang="en" className="font-serif text-xl">“{q.text}”</blockquote>
+        {m.ai.expertTranslation ? (
+          <>
+            <p className="text-muted-foreground">{m.ai.expertTranslationLabel}</p>
+            <p className="font-serif text-lg">“{m.ai.expertTranslation}”</p>
+          </>
+        ) : null}
+        <figcaption>{m.ai.expertAttribution(q.name, q.org)}</figcaption>
+      </figure>
+      <p className="max-w-[65ch]">{m.ai.expertDid}</p>
+    </>
   );
 }
 
@@ -340,7 +361,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
             <h4 className="text-xl font-bold">{m.find.yearlyOnly}</h4>
             <ul className="space-y-2">
               <li>{m.find.yearlyPdfs(n(a.pdfsChecked))}</li>
-              <li>{m.find.yearlyTagged(n(a.tagged))}</li>
+              <li>{m.find.yearlyPlain(n(a.threeChecks))}</li>
               <li>{m.find.yearlyUa(n(a.pdfUaTested), n(a.pdfUaPassed))}</li>
               <li>{m.find.yearlyRobots(n(a.skippedRobots))}</li>
               <li>{m.find.yearlyCurrent(n(a.districtsWithCurrentNotice))}</li>
@@ -381,19 +402,25 @@ export function MethodPage({ locale }: { locale: Locale }) {
           </p>
         ) : null}
         <p>{m.ai.letters(REQUEST_LETTERS.filter((l) => l.machineTranslated).length)}</p>
+        <ExpertQuote m={m} />
       </section>
 
       <section aria-labelledby="pdf-heading" className="space-y-4">
         <h2 id="pdf-heading" className="text-3xl sm:text-4xl">{m.pdf.heading}</h2>
         <p>{m.pdf.intro}</p>
-        <ul className="list-disc space-y-2 pl-6">
-          <li>{m.pdf.check1}</li>
+        <ol className="list-decimal space-y-2 pl-6">
           <li>{m.pdf.check2}</li>
-          <li>{m.pdf.check3}</li>
           <li>{m.pdf.check4}</li>
-        </ul>
-        <p>{m.pdf.basic}</p>
-        <p>{m.pdf.strict}</p>
+          <li>{m.pdf.check3}</li>
+        </ol>
+        {a.pdfsChecked > 0 ? (
+          <p id="plain-counts" className="rounded-md bg-muted p-4 text-lg">
+            {m.pdf.plainCounts(n(a.pdfsChecked), n(a.tagged), n(a.titled), n(a.langSet), n(a.threeChecks))}
+          </p>
+        ) : null}
+        <p>{m.pdf.plainLimit}</p>
+        <p>{m.pdf.check1}</p>
+        {a.pdfUaTested > 0 ? <p className="text-muted-foreground">{m.pdf.strict(n(a.pdfUaPassed), n(a.pdfUaTested))}</p> : null}
         {rules ? <CommonRules rules={rules} locale={locale} m={m} /> : null}
       </section>
 

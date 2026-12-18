@@ -117,7 +117,12 @@ test("method shows counts, AI section, robots rule and the 48980 point", async (
 test("home numbers are computed and the sample banner shows", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("note")).toContainText("Made-up sample data");
-  await expect(page.locator("#fact-reader")).toHaveText("1 of 6 yearly parent rights PDFs pass the full test for screen readers (PDF/UA).");
+  await expect(page.locator("#fact-reader")).toHaveText("2 of 6 yearly parent rights PDFs pass all three plain checks a screen reader needs.");
+  const reader = page.getByRole("listitem", { name: /plain checks/ });
+  await expect(reader).toContainText("Has tags (reading order)4 of 6");
+  await expect(reader).toContainText("Has a title3 of 6");
+  await expect(reader).toContainText("Says its language3 of 6");
+  await expect(reader).toContainText("Full PDF/UA test (very strict): 1 of 6 pass.");
   await expect(page.locator("#fact-language")).toHaveText("4 of 7 required languages: notice found online.");
   const split = page.getByRole("listitem", { name: /required languages/ });
   await expect(split).toContainText("Spanish100%3 of 3 found");
@@ -225,4 +230,29 @@ test("home: one-line summary under the title, then the search, then the story; s
   await expect(page.locator("#cant-tell-causes")).toContainText("Can't tell means my tool could not settle it, not that the district failed.");
   await expect(page.locator(".sr-only", { hasText: "Spanish: 3 of 3 found (100%)" })).toHaveCount(1);
   await expect(page.locator(".sr-only", { hasText: "Found: 4 languages (57%)" })).toHaveCount(1);
+});
+
+test("/method leads the PDF section with the three plain checks and quotes one expert word for word", async ({ page }) => {
+  await page.goto("/method");
+  await expect(page.locator("#plain-counts")).toHaveText(
+    "Of the 6 yearly parent rights PDFs I opened, 4 have tags, 3 have a title and 3 say their language. 2 have all three.",
+  );
+  const quote = page.locator("#expert-quote");
+  await expect(quote.locator("blockquote")).toHaveText(
+    "“Some checks can be determined with strong reliability (such as the Flesch-Kincaid reading level or whether an alt text for an image exists), while others are more subjective”",
+  );
+  await expect(quote.locator("blockquote")).toHaveAttribute("lang", "en");
+  await expect(quote.locator("figcaption")).toHaveText(
+    "Royce Kimmons, PhD, Brigham Young University (email to me, Dec 17 2026, quoted with permission)",
+  );
+  // The quote sits in the AI section, and it is the only quote from a person on the page.
+  await expect(page.locator("#ai-heading ~ #expert-quote")).toHaveCount(1);
+  await expect(page.locator("figure#expert-quote")).toHaveCount(1);
+});
+
+test("district page: each opened file leads with the plain checks; the strict test is a smaller second line", async ({ page }) => {
+  await page.goto("/district/99000010000000");
+  await expect(page.locator("#plain-summary")).toContainText(/\d+ of \d+ PDFs? below pass(es)? all 3 plain checks/);
+  await expect(page.getByText(/Passes (all 3|\d of 3|none of the 3) plain checks/).first()).toBeVisible();
+  await expect(page.getByText(/^Full PDF\/UA test \(very strict\):/).first()).toBeVisible();
 });

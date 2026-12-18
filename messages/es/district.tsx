@@ -64,6 +64,8 @@ export const district: Messages["district"] = {
         exige avisos traducidos en este distrito.
       </>
     ),
+    plainSummary: (all, pdfs) =>
+      `${all} de ${pdfs} ${pdfs === 1 ? "archivo PDF" : "archivos PDF"} de abajo ${all === 1 ? "pasa" : "pasan"} las 3 pruebas sencillas que necesita un lector de pantalla: etiquetas de orden de lectura, un título y el idioma.`,
     rowsIntro: (named) => (
       <>
         Aviso anual de los derechos de los padres para 2026-27 o 2025-26 que encontré en el sitio web de este distrito
@@ -193,12 +195,14 @@ export const district: Messages["district"] = {
       return `${capitalize(l.kind)}${l.language ? ` en ${l.language}` : ", idioma no identificado"}, ${year} (${size})`;
     },
     status: {
-      readable: "Un lector de pantalla lo puede leer en orden, y pasa la prueba completa de accesibilidad (PDF/UA).",
-      partlyNotTested: "Un lector de pantalla lo puede leer en orden. No hice la prueba completa de accesibilidad (PDF/UA) con este archivo.",
-      partly: (failed) =>
-        `Un lector de pantalla lo puede leer en orden, pero no pasa la prueba completa de accesibilidad (PDF/UA)${failed ? `: falla en ${failed} ${failed === 1 ? "regla" : "reglas"}` : ""}.`,
+      plainAll: "Pasa las 3 pruebas sencillas: tiene etiquetas de orden de lectura, un título y dice en qué idioma está.",
+      plainSome: (passed, missing) => `Pasa ${passed} de 3 pruebas sencillas. Le falta: ${joinList(missing)}.`,
+      plainNone: "No pasa ninguna de las 3 pruebas sencillas: no tiene etiquetas de orden de lectura, ni título, ni dice en qué idioma está.",
+      missing: { tagged: "etiquetas de orden de lectura", titleSet: "un título", langSet: "decir en qué idioma está" },
+      fullTest: (passed, failed) =>
+        `Prueba completa PDF/UA (muy estricta): ${passed ? "la pasó" : `no la pasó, falla en ${failed} ${failed === 1 ? "regla" : "reglas"}`}.`,
+      fullTestNotRun: "Prueba completa PDF/UA (muy estricta): no la hice con este archivo.",
       pictures: "Las páginas son imágenes, así que un lector de pantalla no tiene palabras que leer.",
-      noTags: "No tiene etiquetas de orden de lectura, así que un lector de pantalla tiene que adivinar en qué orden leerlo.",
       robots: "No lo abrí: el sitio web pidió que las herramientas automáticas no descargaran este archivo.",
       couldNotOpen: "No se pudo abrir este PDF, así que no lo pude revisar.",
       webPage: "Es una página web, así que las pruebas de PDF no aplican.",
@@ -207,14 +211,16 @@ export const district: Messages["district"] = {
 
   pdfChecks: {
     hasText: "tiene texto de verdad (no solo imágenes de las páginas)",
-    tagged: "tiene etiquetas que le dicen al lector de pantalla el orden de lectura",
+    tagged: "tiene etiquetas (orden de lectura)",
     langSet: "dice en qué idioma está",
     titleSet: "tiene un título",
+    plainHeading: "3 pruebas sencillas",
+    alsoHeading: "También revisé",
     yes: "Sí: ",
     no: "No: ",
     strict: (passed, failed) => (
       <>
-        Prueba estricta (PDF/UA): {passed ? "la pasó" : `no la pasó, falla en ${failed} ${failed === 1 ? "regla" : "reglas"}`}.
+        Prueba completa PDF/UA (muy estricta): {passed ? "la pasó" : `no la pasó, falla en ${failed} ${failed === 1 ? "regla" : "reglas"}`}.
       </>
     ),
   },

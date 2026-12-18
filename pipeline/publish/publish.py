@@ -391,6 +391,20 @@ def flatten(detail):
     return flat
 
 
+def three_checks(pdf):
+    """The three plain checks: tags for reading order, a title, and a language set. Same rule as plainChecksPassed() in lib/schema."""
+    return bool(pdf.get("tagged")) and bool(pdf.get("titleSet")) and bool(pdf.get("langSet"))
+
+
+def plain_check_counts(rpdfs, source):
+    """Three plain checks a parent can follow (expert advice, Dec 17): tags for reading order, a title, a language set."""
+    return {
+        "heroPdfsTitled": {"value": sum(bool(p.get("titleSet")) for p in rpdfs), "source": source},
+        "heroPdfsLangSet": {"value": sum(bool(p.get("langSet")) for p in rpdfs), "source": source},
+        "heroPdfsThreeChecks": {"value": sum(1 for p in rpdfs if three_checks(p)), "source": source},
+    }
+
+
 def pct(a, b):
     return round(100 * a / b, 1) if b else None
 
@@ -418,6 +432,7 @@ def summarize(districts, notices, findings, needs, full, sources, nulled, skippe
         "pdfChecksDroppedForRobots": {"value": nulled, "source": notes},
         "heroPdfsChecked": {"value": len(rpdfs), "source": notes},
         "heroPdfsTagged": {"value": sum(bool(p.get("tagged")) for p in rpdfs), "source": notes},
+        **plain_check_counts(rpdfs, notes),
         "heroPdfUaTested": {"value": len(rtested), "source": notes},
         "heroPdfUaPassed": {"value": sum(1 for p in rtested if p["verapdf"].get("passed")), "source": notes},
         "aiChangedKind": {"value": sum(1 for n in notices if "kind" in ((n.get("aiUsed") or {}).get("fields") or [])), "source": notes},
