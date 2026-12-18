@@ -11,6 +11,21 @@ says so.
 
 Built solo, Dec 12–17, 2026, for **Ryze Hacks 2026** (Accessible Education track) and **Hack4Service AccessHack**.
 
+## Why it matters
+
+- **For students.** When a school letter only comes in English, a child may be the one who reads it to the family. In one survey
+  of teens who translate for their families, notes and letters from school were what they translated most (Tse 1995, summarized in
+  [Anguiano 2012, UC Berkeley](https://escholarship.org/uc/item/9kg1z5gh)). Stress from translating has been linked to more anxiety
+  and depression ([Shen et al. 2020](https://par.nsf.gov/servlets/purl/10149671)). In the "Not found online" pairs alone, 69,128
+  students speak that language (manifest `studentsInNotFoundPairs`).
+- **Why now.** In August 2025 the U.S. Education Department withdrew its 2015 guidance that said schools must, "to the extent
+  practicable, translate certain notices for parents" ([Chalkbeat](https://www.chalkbeat.org/2025/08/20/trump-administration-rescinds-school-guidance-for-serving-english-learners/)).
+  It was guidance, not law, but California's 15 percent rule is the plain written rule families here can point to. And a federal
+  rule says public schools' web content, including many PDFs, must meet WCAG 2.1 AA by April 26, 2027 or April 26, 2028,
+  depending on size ([ADA.gov](https://www.ada.gov/resources/2024-03-08-web-rule/), [dates](https://www.ada.gov/title-ii-web-rule/)).
+
+Every outside fact here is quoted with its link in [docs/SOURCES.md](docs/SOURCES.md) ("Story sources").
+
 ## Try it in 60 seconds
 
 Live site: `{{DEMO_URL}}` (see docs/SUBMIT-CHECKLIST.md for the link to paste). The full judge path, with what to look for at each

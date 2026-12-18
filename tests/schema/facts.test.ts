@@ -50,9 +50,22 @@ describe("home facts read the manifest", () => {
   });
 
   it("uses the manifest numbers when the manifest has them", () => {
-    const summary = { heroPdfsChecked: 7, heroPdfsTagged: 5, heroPdfUaTested: 6, heroPdfUaPassed: 1, heroSkippedRobots: 2, districtsWithCurrentNotice: 3 };
+    const summary = {
+      heroPdfsChecked: 7, heroPdfsTagged: 5, heroPdfsTitled: 4, heroPdfsLangSet: 3, heroPdfsThreeChecks: 2,
+      heroPdfUaTested: 6, heroPdfUaPassed: 1, heroSkippedRobots: 2, districtsWithCurrentNotice: 3,
+    };
     const withSummary = { ...sample, manifest: { ...sample.manifest, summary } };
-    expect(accessFacts(withSummary)).toEqual({ pdfsChecked: 7, tagged: 5, pdfUaTested: 6, pdfUaPassed: 1, skippedRobots: 2, districtsWithCurrentNotice: 3 });
+    expect(accessFacts(withSummary)).toEqual({
+      pdfsChecked: 7, tagged: 5, titled: 4, langSet: 3, threeChecks: 2, pdfUaTested: 6, pdfUaPassed: 1, skippedRobots: 2, districtsWithCurrentNotice: 3,
+    });
+  });
+
+  it("live: the three plain checks are counted from the rows, and all three is never more than any one", () => {
+    const a = countAccessFacts(live);
+    const pdfs = live.notices.filter((n) => n.kind === "annual-parent-rights" && n.pdf).map((n) => n.pdf!);
+    expect(a.threeChecks).toBe(pdfs.filter((p) => p.tagged && p.titleSet && p.langSet).length);
+    expect(a.threeChecks).toBeLessThanOrEqual(Math.min(a.tagged, a.titled, a.langSet));
+    expect(a.threeChecks).toBeGreaterThanOrEqual(a.pdfUaPassed);
   });
 
   it("counts from the rows when the manifest has no summary (sample)", () => {

@@ -31,8 +31,7 @@ export const home = {
     </>
   ),
   storyLink: (name: string): ReactNode => <>Read what I found for {name}</>,
-  readerPassRest: (tested: string) => `of ${tested} yearly parent rights PDFs pass the full test for screen readers (PDF/UA).`,
-  readerTaggedRest: (checked: string) => `of ${checked} yearly parent rights PDFs have the basic tags a screen reader needs.`,
+  readerThreeRest: (checked: string) => `of ${checked} yearly parent rights PDFs pass all three plain checks a screen reader needs.`,
   heroLine: (count: string, dates: string): ReactNode => (
     <>
       {count} California school districts · websites checked {dates}
@@ -41,7 +40,7 @@ export const home = {
   title: "Can every California parent read the notice of their rights?",
   intro: (pct: number): ReactNode => (
     <>
-      Every school district must send families a yearly notice of their rights. When {pct}% of a school&apos;s students
+      Every school district must send families a yearly notice of their rights. When {pct}% or more of a school&apos;s students
       speak one language other than English, the notice must be in that language too.
     </>
   ),
@@ -59,18 +58,15 @@ export const home = {
   splitFound: (found: string, required: string): ReactNode => <>{found} of {required} found</>,
   noneOwed: "None owed",
   readerOpened: (checked: string, tested: string) => `I opened ${checked} of these PDFs and ran the full test on ${tested}. `,
-  readerTags: (opened: string, tagged: string, checked: string): ReactNode => (
-    <>
-      {opened}
-      {tagged} of the {checked} have tags, which let a screen reader read them in
-      order.
-    </>
-  ),
-  whyNonePass: "Why none pass",
-  whyMostFail: "Why most do not pass",
-  fullTestRules: ": the full test has many small rules.",
-  typicalFile: (n: string) => ` A typical file breaks ${n} of them.`,
-  untitled: (untitled: string, checked: string) => ` ${untitled} of ${checked} have no title, so a screen reader reads out the file name.`,
+  /** The three plain checks, in the order they are listed. */
+  plainCheck: { tagged: "Has tags (reading order)", titleSet: "Has a title", langSet: "Says its language" },
+  plainCheckOf: (n: string, of: string) => `${n} of ${of}`,
+  plainCheckSr: (label: string, n: string, of: string) => `${label}: ${n} of ${of} PDFs.`,
+  plainWhy:
+    "Tags tell a screen reader what order to read the page in. The title is the first thing it says, instead of a file name. The language tells it which voice to use.",
+  whyThree: "That is why I lead with the three plain checks above: each one changes what a screen reader user hears.",
+  fullTestLine: (passed: string, tested: string) => `Full PDF/UA test (very strict): ${passed} of ${tested} pass.`,
+  typicalFile: (n: string) => ` It has many small rules, and a typical file breaks ${n} of them.`,
   notRunYet: "The full screen reader test (PDF/UA) has not been run on this data yet.",
   notOpened: (n: number, count: string): ReactNode => (
     <>

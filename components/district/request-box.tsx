@@ -73,7 +73,7 @@ export function RequestBox({ districtName, required, other, missing, locale = "e
           </optgroup>
         </select>
         {missing.length > 0 ? (
-          <p>{t.missingLead}{missing.join(", ")}{t.missingTail}</p>
+          <p>{t.missingLead}{t.joinMissing(missing)}{t.missingTail}</p>
         ) : null}
       </div>
       {note ? <p className="font-semibold">{note}</p> : null}
@@ -85,7 +85,7 @@ export function RequestBox({ districtName, required, other, missing, locale = "e
         <button type="button" onClick={copy} className="rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground hover:opacity-90">
           {t.copy}
         </button>
-        <button type="button" onClick={() => window.print()} className="rounded-md bg-accent px-5 py-3 text-lg font-semibold text-foreground hover:bg-muted">
+        <button type="button" onClick={() => window.print()} className="rounded-md bg-card px-5 py-3 text-lg font-semibold text-primary shadow-[0_1px_2px_rgb(29_27_24/0.08),0_4px_12px_-6px_rgb(29_27_24/0.25)] hover:bg-muted">
           {t.print}
         </button>
         <p role="status" aria-live="polite" className="text-lg">{status}</p>

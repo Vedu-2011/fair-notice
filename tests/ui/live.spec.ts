@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 // Runs only against a server started with FN_DATA=live (set FN_LIVE=1 when running Playwright).
 test.skip(!process.env.FN_LIVE, "live-data checks: run with FN_LIVE=1 against an FN_DATA=live server");
@@ -46,7 +48,11 @@ test("live 200% zoom (640px wide) keeps everything on screen", async ({ page }) 
 
 test("live home shows the language facts that match the manifest", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#fact-reader")).toContainText(/\d+ of \d+ yearly parent rights PDFs pass the full test for screen readers/);
+  await expect(page.locator("#fact-reader")).toContainText(/\d+ of \d+ yearly parent rights PDFs pass all three plain checks a screen reader needs/);
+  const m = JSON.parse(readFileSync(join(process.cwd(), "public-data", "live", "manifest.json"), "utf8")).summary;
+  const reader = page.getByRole("listitem", { name: /plain checks/ });
+  await expect(reader).toContainText(`${m.heroPdfsThreeChecks.toLocaleString("en-US")} of ${m.heroPdfsChecked.toLocaleString("en-US")} yearly`);
+  await expect(reader).toContainText(`Full PDF/UA test (very strict): ${m.heroPdfUaPassed} of ${m.heroPdfUaTested} pass.`);
   const lang = page.locator("#fact-language");
   if ((await lang.innerText()).includes("required languages")) {
     // FULL mode: the big number is "found of required" and both sides of the Spanish split are shown.
@@ -133,4 +139,58 @@ test("live /method shows the blind accuracy check", async ({ page }) => {
 test("live home names the most common Can't tell reasons, with counts", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#cant-tell-causes")).toHaveText(/^Can't tell means my tool could not settle it, not that the district failed\. Most common reasons: [^()]+ \(\d[\d,]*\), [^()]+ \(\d[\d,]*\), [^()]+ \(\d[\d,]*\)\.$/);
+});
+
+test("district page: compared-with-the-state line, right-of-reply link and data-checked date (en + es)", async ({ page }) => {
+  for (const [prefix, compare, reply, checked] of [
+    ["", /Across the districts I checked, I found the notice online for \d+% of required languages \([\d,]+ of [\d,]+\)/, "Is something here wrong? Tell me", /Data checked /],
+    ["/es", /En los distritos que revisé, encontré el aviso en internet para el \d+% de los idiomas exigidos/, "¿Hay algo equivocado aquí? Dígamelo", /Datos revisados el /],
+  ] as const) {
+    await page.goto(`${prefix}${SF}`);
+    await expect(page.getByText(compare)).toBeVisible();
+    await expect(page.getByRole("heading", { name: reply })).toBeVisible();
+    await expect(page.getByText(checked)).toBeVisible();
+    const href = await page.getByRole("link", { name: /Report a problem|Informar de un problema/ }).getAttribute("href");
+    expect(href).toContain("https://github.com/Vedu-2011/fair-notice/issues/new?");
+    expect(href).toContain("38684780000000");
+    expect(href).not.toMatch(/@/);
+  }
+});
+
+test("method page: questions people ask, corrections log and data downloads (en + es)", async ({ page, request }) => {
+  await page.goto("/method");
+  await expect(page.getByRole("heading", { name: "Questions people ask" })).toBeVisible();
+  await expect(page.locator("#faq-heading ~ div").getByText("No.", { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What I changed after checking" })).toBeVisible();
+  await expect(page.getByRole("table", { name: /changed/i })).toBeVisible();
+  await expect(page.locator("#data-heading")).toBeVisible();
+  for (const file of ["findings.csv", "findings.json", "districts.csv", "notices.csv", "DATA-DICTIONARY.md"]) {
+    const res = await request.get(`/data/${file}`);
+    expect(res.status(), file).toBe(200);
+  }
+  await page.goto("/es/method");
+  await expect(page.locator("#faq-heading")).toBeVisible();
+  await expect(page.locator("#corrections-heading")).toBeVisible();
+  await expect(page.locator("#data-heading")).toBeVisible();
+  await expect(page.locator("footer").getByRole("link", { name: "Descargar los datos (CSV)" })).toHaveAttribute("href", "/data/findings.csv");
+});
+
+test("live /method 'How sure I am' reads the 1,000-document re-check from rigor.json (en + es)", async ({ page }) => {
+  const r = JSON.parse(readFileSync(join(process.cwd(), "public-data", "live", "rigor.json"), "utf8"));
+  const { language: lang, schoolYear: year, kindOfDocument: kind } = r.fields;
+  const n = (x: number) => x.toLocaleString("en-US");
+  for (const [path, of, kindWord] of [["/method", " of ", "weak label"], ["/es/method", " de ", "clasificación débil"]] as const) {
+    await page.goto(path);
+    const sure = page.locator("#how-sure");
+    await expect(sure.getByRole("heading", { level: 3 })).toBeVisible();
+    await expect(sure).toContainText(`${n(r.n - r.notRead)}`);
+    await expect(sure).toContainText(`${lang.bothAgreementPct.toFixed(1)}%`);
+    await expect(sure).toContainText(`${n(lang.bothAgree)}${of}${n(lang.bothAnswered)}`);
+    await expect(sure).toContainText(`${lang.agreementPct.toFixed(1)}%`);
+    await expect(sure).toContainText(`kappa ${lang.kappa.toFixed(2)}`);
+    await expect(sure).toContainText(`${year.agreementPct.toFixed(1)}%`);
+    await expect(sure).toContainText(`${kind.agreementPct.toFixed(1)}%`);
+    await expect(sure).toContainText(`kappa ${kind.kappa.toFixed(2)}`);
+    await expect(sure).toContainText(kindWord);
+  }
 });

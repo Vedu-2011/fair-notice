@@ -58,7 +58,7 @@ export const words: Messages["words"] = {
   kind: {
     "annual-parent-rights": "aviso anual de los derechos de los padres",
     handbook: "manual para familias",
-    "uniform-complaint": "aviso de procedimientos de quejas",
+    "uniform-complaint": "aviso de procedimientos uniformes de quejas",
     other: "documento",
   },
   noLanguage: "Idioma no identificado",

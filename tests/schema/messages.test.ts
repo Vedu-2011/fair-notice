@@ -52,7 +52,7 @@ describe("messages", () => {
     for (const lang of ["en", "es"]) {
       for (const f of readdirSync(join(dir, lang))) {
         const text = readFileSync(join(dir, lang, f), "utf8");
-        expect(text, `${lang}/${f}`).not.toMatch(/\billegal|noncomplian|\bviolat|\bilegal|incumpl|\bviola\b|\bviolan?\b/i);
+        expect(text, `${lang}/${f}`).not.toMatch(/\billegal|noncomplian|\bviolat|\bilegal|incumpl|\bviola\b|\bviolan?\b|\bviol\u00f3(?!\w)/iu);
       }
     }
   });

@@ -45,3 +45,10 @@ rows plus rounded corners (the designer flagged it) and puts "0" and "0%" on two
 - Polish: one status-mark system, one link style, designed focus rings, a tighter type scale, a shorter 375 header,
   print stylesheet for the letter, favicon and an Open Graph image with the real headline number.
 - The same in /es.
+
+## Left for later (after the reviews, Dec 17)
+- Spot 3 is only partly fixed: Irvine still lists its English file in the table and again in the file list below.
+- /method is still one long page of stacked sections; /languages still opens each language in an expander.
+- The map legend's 0% and 1–24% shades are close. The ramp passed the color check, so I kept it.
+- The printed letter has no date or "To:" line. All 14 letters are checked translations, so adding lines changes all of them.
+- The slashed zero stays: Atkinson Hyperlegible Next draws it on purpose so 0 and O never look alike.

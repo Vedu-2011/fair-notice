@@ -93,6 +93,15 @@ export function screenReaderReady(pdf: PdfCheck): boolean {
   return pdf.tagged && pdf.hasText;
 }
 
+/** The three plain checks a parent can follow, in the order the site shows them. */
+export const PLAIN_CHECKS = ["tagged", "titleSet", "langSet"] as const;
+export type PlainCheck = (typeof PLAIN_CHECKS)[number];
+
+/** How many of the three plain checks (tags for reading order, a title, a language set) a PDF passes. */
+export function plainChecksPassed(pdf: Pick<PdfCheck, PlainCheck>): number {
+  return PLAIN_CHECKS.filter((k) => pdf[k]).length;
+}
+
 /** Passed the full PDF/UA-1 check (veraPDF). undefined = that check was not run. */
 export function passesPdfUa(pdf: PdfCheck): boolean | undefined {
   return pdf.verapdf ? pdf.verapdf.passed : undefined;

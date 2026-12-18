@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 /** The data files keep a run note next to the model name; the page shows only the name. */
 const modelName = (model: string): string => model.replace(/\s*\(headless, subscription\)$/, "");
 
+/** Numbers the FAQ quotes (from manifest.summary). notCrawled is null when the data does not carry it. */
+export type FaqCounts = { dependent: string; pairs: string; owing: string; notCrawled: string | null };
+
 export const method = {
   /** Spanish only: how the translation was made. Empty in English, so nothing renders. */
   translationNote: "",
@@ -117,9 +120,9 @@ export const method = {
     other: (n: string): ReactNode => <><strong>{n}</strong> more were web pages, or PDFs that could not be opened</>,
     yearlyOnly: "Only the yearly parent rights notice (the home page)",
     yearlyPdfs: (n: string): ReactNode => <><strong>{n}</strong> yearly notice PDFs opened and checked, from any year</>,
-    yearlyTagged: (n: string): ReactNode => <><strong>{n}</strong> of them have tags</>,
+    yearlyPlain: (all: string): ReactNode => <><strong>{all}</strong> of them pass all three plain checks (tags, title, language)</>,
     yearlyUa: (tested: string, passed: string): ReactNode => (
-      <><strong>{tested}</strong> got the strict PDF/UA test, and <strong>{passed}</strong> passed</>
+      <><strong>{tested}</strong> got the full PDF/UA test (very strict), and <strong>{passed}</strong> passed</>
     ),
     yearlyRobots: (n: string): ReactNode => <><strong>{n}</strong> yearly notices not opened because of the robots rule</>,
     yearlyCurrent: (n: string): ReactNode => (
@@ -159,6 +162,38 @@ export const method = {
     },
     checked: (c: { read: string; langAgree: string; langOf: string; yearAgree: string; yearOf: string; kindAgree: string; kindOf: string; kindPct: string; marked: string; dependent: string; unmarked: number; found: number }): string =>
       `How I checked the AI: a second, separate AI reader re-read ${c.read} random documents the first AI had labeled, without seeing its answers. When both named a language, they matched ${c.langAgree} of ${c.langOf} times. When both named a school year, ${c.yearAgree} of ${c.yearOf}. On the kind of document they matched only ${c.kindAgree} of ${c.kindOf} times (${c.kindPct}), so that is the weakest label. With the second reader's labels in place, ${c.marked} of the ${c.dependent} marked answers change${c.unmarked === 0 ? " and no other answer does" : `, and so do ${c.unmarked} unmarked ones`}.${c.found === 0 ? " No Found answer changes." : ""} The second reader is also an AI, and no trained person has checked these labels yet. That is my next step.`,
+    sure: {
+      heading: "How sure I am",
+      intro: (read: string, frame: string): string =>
+        `To test the AI's labels, a second AI reader (Claude Sonnet) re-read ${read} documents picked at random from the ${frame} that the first AI (Claude Haiku) labeled and that I have a saved copy of. It got the same file but different instructions, and it never saw the first reader's answers.`,
+      cardsLabel: "How often the two AI readers gave the same label",
+      language: "Language",
+      year: "School year",
+      kind: "Kind of document",
+      languageMain: (agree: string, of: string, kappa: string | null): string =>
+        `gave the same language when both named one (${agree} of ${of}${kappa ? `, kappa ${kappa}` : ""}).`,
+      languageAll: (pct: string, agree: string, of: string, kappa: string, english: string): string =>
+        `Across all ${of} documents it is ${pct}% (${agree} of ${of}, kappa ${kappa}). Most of the gap is ${english} documents where the first reader said English and the second said it couldn't tell.`,
+      yearMain: (agree: string, of: string, kappa: string): string =>
+        `gave the same school year, or agreed there was none (${agree} of ${of}, kappa ${kappa}).`,
+      yearBoth: (pct: string, agree: string, of: string): string => `When both named a year: ${pct}% (${agree} of ${of}).`,
+      kindMain: (agree: string, of: string, kappa: string): string =>
+        `gave the same kind: yearly notice, handbook or something else (${agree} of ${of}, kappa ${kappa}).`,
+      kindWeak:
+        "This is the weak label. So code decides the kind first, and the AI's answer is used only when code said \"other\".",
+      kappa:
+        "Kappa takes out the agreement two readers would reach by luck. 1 is perfect and 0 is luck. Above 0.80 is usually called very strong, 0.61 to 0.80 strong, 0.41 to 0.60 moderate.",
+      swap: (read: string, marked: string, dependent: string, unmarked: number, found: number): string =>
+        `In an earlier swap test on ${read} documents, I put the second reader's labels in place of the first one's and ran everything again. ${marked} of the ${dependent} marked answers changed${unmarked === 0 ? " and no other answer did" : `, and so did ${unmarked} unmarked ones`}.${found === 0 ? " No Found answer changed." : ""}`,
+      limit:
+        "The second reader is also an AI. Two AIs agreeing shows the labels are steady, not that they are right. No trained person has checked these labels yet. That is my next step.",
+      more: "All four labels, with 95% ranges, on the research page",
+    },
+    expertAttribution: (name: string, org: string) => `${name}, ${org} (email to me, Dec 17 2026, quoted with permission)`,
+    expertTranslationLabel: "",
+    expertTranslation: "",
+    expertDid:
+      "So I kept the two kinds of work apart. Code measures what can be measured, like reading level and the PDF checks. An AI only suggests labels, every answer that would change without one is marked, and a second AI reader re-checked a random sample of those labels.",
     body: "Verdicts are worked out by code, but AI labels can feed into them. When code cannot tell what a file is from its name, link text and first page, a small AI model suggests a label. The suggestion is logged with the file. For language, code checks the suggestion against the text itself; if they disagree, the answer is \"Can't tell\". For the other labels (what kind of file it is, its school year, and whether a handbook holds the notice) code has nothing to measure them against, so it uses the AI's answer, and the district page says so next to that file.",
     documentHas: "document has",
     documentsHave: "documents have",
@@ -189,13 +224,25 @@ export const method = {
 
   pdf: {
     heading: "The screen reader check",
-    intro: "For every notice that is a PDF, I check four things:",
-    check1: "It has real text, not just pictures of pages.",
-    check2: "It is tagged: it is marked as tagged and has a structure tree, which tells a screen reader what to read and in what order. I count only files that have both.",
+    intro: "For every notice that is a PDF, I start with three plain checks. Each one changes what a screen reader user hears:",
+    check2: "It has tags: it is marked as tagged and has a structure tree, which tells a screen reader what to read and in what order. I count only files that have both.",
+    check4: "It has a title, so a screen reader says the title instead of a file name.",
     check3: "It says which language it is in, so the screen reader uses the right voice.",
-    check4: "It has a title.",
-    basic: "A PDF passes the basic screen reader checks only if it has both real text and tags.",
-    strict: "Then a stricter test: veraPDF, a free, open-source checker, tests each PDF against PDF/UA-1, the international standard for accessible PDFs. A file passes only if it breaks none of the rules veraPDF can test by machine. This is the number on the home page.",
+    plainCounts: (pdfs: string, tagged: string, titled: string, lang: string, all: string): ReactNode => (
+      <>
+        Of the {pdfs} yearly parent rights PDFs I opened, {tagged} have tags, {titled} have a title and {lang} say their language.{" "}
+        <strong>{all} have all three.</strong>
+      </>
+    ),
+    plainLimit: "These checks only look at whether a title and a language are set, not whether they are right. A title like a Word file name still counts.",
+    check1: "I also check that it has real text, not just pictures of pages. A PDF passes the basic screen reader checks only if it has both real text and tags.",
+    strict: (passed: string, tested: string): ReactNode => (
+      <>
+        Then a much stricter test, shown smaller on the home page: veraPDF, a free, open-source checker, tests each PDF against PDF/UA-1, the
+        international standard for accessible PDFs. A file passes only if it breaks none of the rules veraPDF can test by machine. {passed} of{" "}
+        {tested} pass. A single pass or fail cannot show which files are close and which are far off. The three plain checks can.
+      </>
+    ),
     rulesHeading: "The rules files break most often",
     rulesIntro: (tested: string): ReactNode => (
       <>Out of {tested} yearly parent rights PDFs that went through the full test, these are the rules the most files break. One file usually breaks several.</>
@@ -217,13 +264,96 @@ export const method = {
     tests: "Every page has real headings for screen readers. Automated tests check the main pages at phone size (375 pixels wide) and desktop size: axe finds no serious or critical problems, nothing scrolls sideways at 200% zoom, and a keyboard alone can search and open a district.",
   },
 
+  /** "Questions people ask": the answer starts with Yes or No. */
+  faq: {
+    heading: "Questions people ask",
+    items: (c: FaqCounts): { q: string; a: ReactNode }[] => [
+      {
+        q: "Does \"Not found online\" mean the district did something wrong?",
+        a: <><strong>No.</strong> Posting online is not the only way a district can send notices. It can mail them, hand them out or send them through an app. &quot;Not found online&quot; only means I did not find the notice on the pages I checked.</>,
+      },
+      {
+        q: "Did a person check every answer?",
+        a: <><strong>No.</strong> Code produced every answer. I tested samples with blind checks, and the checkers were AI agents, not people. No trained person has checked these answers yet. That is my next step.</>,
+      },
+      {
+        q: "Is \"Can't tell\" a failure by the district?",
+        a: <><strong>No.</strong> It means my tool could not settle the answer, for example because a site blocks automated checks. Each district page says why.</>,
+      },
+      {
+        q: "Does an AI decide the answers?",
+        a: <><strong>No.</strong> Code applies the same rules to every answer. An AI model only helps label some files, and {c.dependent} of {c.pairs} answers would come out differently without an AI label. Each one is marked on its district page.</>,
+      },
+      ...(c.notCrawled === null
+        ? []
+        : [{
+            q: "Does this cover every district that owes a language?",
+            a: <><strong>No.</strong> {c.owing} California districts have a school at 15% or more in some language. I did not check {c.notCrawled} of them, so they are not here.</>,
+          }]),
+      {
+        q: "Can I reuse the data?",
+        a: <><strong>Yes.</strong> Every file is free to download. <a href="#data-heading" className="text-primary underline">See the downloads below.</a></>,
+      },
+    ],
+  },
+
+  /** A dated list of what checking changed. Numbers come from the data files. */
+  corrections: {
+    heading: "What I changed after checking",
+    intro: "Checking my own work changed my answers. Here is what changed and when.",
+    caption: "What I changed after checking, by date",
+    cols: { date: "Date", found: "What I found", changed: "What I changed" },
+    law: {
+      date: "December 13, 2026",
+      found: "I had cited the wrong law for the translation rule. The yearly notice law (Education Code 48980) says nothing about language.",
+      changed: "The site now says the translation rule is Education Code 48985, and 48980 is only the notice I look for.",
+    },
+    first: {
+      date: "December 14, 2026",
+      found: (wrong: string, settled: string): ReactNode => <>My first blind test: &quot;Not found online&quot; was wrong {wrong} of {settled} times the checkers could settle. Most misses were handbooks, Google Drive files and translation links my crawler did not follow.</>,
+      changed: "I taught the crawler to follow translation links, read long handbooks, read Google Drive file titles, and use the school year in a heading. Then I crawled those districts again.",
+    },
+    crawler: {
+      date: "December 17, 2026",
+      found: "After those fixes, a code review showed the crawler was lending a heading's words to unrelated links, like a brochure under \"Annual Notices\".",
+      changed: (now: string, before: string): ReactNode => <>Headings now lend only their school year. I crawled again and republished. With both rounds of fixes, from December 15 to December 17: {now} (before: {before}).</>,
+    },
+    fresh: {
+      date: "December 17, 2026",
+      found: (wrong: string, settled: string, pct: string): ReactNode => <>A fresh blind test, on pairs the fixes never saw: &quot;Not found online&quot; was still wrong {wrong} of {settled} times the checkers could settle ({pct}).</>,
+      changed: "I report the fresh number, not the better one from the old sample. \"Not found online\" only means my crawler did not find it.",
+    },
+    ai: {
+      date: "December 17, 2026",
+      found: (dependent: string, pairs: string, changed: string, others: number): ReactNode => (
+        <>I checked how much the answers lean on AI. {dependent} of {pairs} answers would come out differently without an AI label. With a second AI reader&apos;s labels, {changed} of those {dependent} changed{others === 0 ? " and no other answer did" : `, and ${others} unmarked ones did too`}.</>
+      ),
+      changed: (dependent: string, mark: string): ReactNode => <>Each of the {dependent} is marked on its district page: &quot;{mark}&quot;.</>,
+    },
+  },
+
+  /** The download block (files live in public/data, rebuilt on every build). */
+  data: {
+    heading: "Download the data",
+    intro: "Everything I found is free to reuse. It comes from CDE's files and from district websites. The data dictionary explains every column.",
+    /** One note per file, in the order of DATA_FILES in components/method/trust-sections.tsx. */
+    notes: [
+      "one row per district and language",
+      "the same rows, with the list of evidence",
+      "one row per district",
+      "one row per document I found",
+      "what every column means",
+    ] as string[],
+    note: "No PDF text, staff names, emails or phone numbers are in these files.",
+  },
+
   limits: {
     heading: "What this check cannot see",
     notWholeStory: (lead: string): ReactNode => <>{lead} Districts also mail notices, hand them out, or send them through apps. Fair Notice only sees websites.</>,
-    notFound: "\"Not found online\" means I did not find it on the pages I checked. It does not mean the district broke the law.",
+    notFound: "\"Not found online\" means I did not find it on the pages I checked. It does not mean the district did something wrong.",
     blocked: "Some sites block automated checks. Those show as \"Can't tell\".",
     lastYear: (pct: number): ReactNode => <>The {pct}% list uses last year&apos;s counts. A school near {pct}% can move above or below it.</>,
-    fourChecks: "Passing the four PDF checks does not prove a file is fully accessible. Failing them means a screen reader will likely struggle.",
+    fourChecks: "Passing the three plain checks and the real-text check does not prove a file is fully accessible. Failing them means a screen reader will likely struggle.",
     vera: "Even veraPDF cannot check everything PDF/UA asks for, such as whether alt text is accurate. A person still has to read the file for that.",
     robots: "Files covered by a site's robots.txt are not downloaded, so their screen reader checks are missing.",
     older: "A notice older than 2025-26 does not count as Found. A district may have a newer one I did not find.",

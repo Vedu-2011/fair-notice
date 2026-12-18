@@ -8,7 +8,7 @@ export const common = {
   skipLink: "Skip to main content",
   tagline: "California parent notices, checked district by district",
   navLabel: "Main",
-  nav: { home: "Find a district", languages: "By language", method: "How it works" },
+  nav: { home: "Find a district", languages: "By language", method: "How it works", research: "For researchers" },
   /** The language switch. Each choice is written in its own language. */
   switchLabel: "Language",
   notTheWholeStory: NOT_THE_WHOLE_STORY,
@@ -26,6 +26,7 @@ export const common = {
     notLoaded: "Not loaded yet",
     websitesChecked: "District websites checked",
     published: "Data published",
+    download: "Download the data (CSV)",
     /** "December 12, 2026 to December 13, 2026" */
     dateRange: (from: string, to: string) => `${from} to ${to}`,
     madeUp: "This is made-up sample data.",

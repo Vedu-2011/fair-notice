@@ -134,7 +134,10 @@
   "schoolPairsStatewide": 6535,
   "districtsStatewide": 713,
   "schoolPairsInUncrawledDistricts": 24,
-  "districtsNotCrawled": 21
+  "districtsNotCrawled": 21,
+  "heroPdfsTitled": 229,
+  "heroPdfsLangSet": 257,
+  "heroPdfsThreeChecks": 138
  },
  "summarySources": {
   "districtsCrawled": {
@@ -454,6 +457,18 @@
   "districtsNotCrawled": {
    "value": 21,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "heroPdfsTitled": {
+   "value": 229,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "heroPdfsLangSet": {
+   "value": 257,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "heroPdfsThreeChecks": {
+   "value": 138,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   }
  }
 }

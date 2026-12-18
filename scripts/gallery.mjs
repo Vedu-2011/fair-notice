@@ -3,11 +3,13 @@ import { chromium } from "@playwright/test";
 import { readFileSync } from "node:fs";
 const B = "http://localhost:3035";
 const W = 1500, H = 1000;
+// Caption numbers come from the manifest, so a republish only needs a rerun.
+const m = JSON.parse(readFileSync("public-data/live/manifest.json", "utf8")).summary;
 const shots = [
-  ["1-irvine-story", "/", "#page-title", 90, "Irvine owes Chinese at 20 schools. I found only English online."],
+  ["1-irvine-story", "/", "text:Irvine Unified", 8, `Irvine owes Chinese at ${m.spotlightChineseSchools} schools. I found only English online.`],
   ["2-district-report", "/district/30736500000000", "#answer-heading", 70, "Each district's report: the languages it owes, and what I found."],
-  ["3-by-language", "/languages", "#by-language-heading", 50, "I found the notice online for 195 of 803 required languages."],
-  ["4-screen-reader", "/district/30736500000000", "#hear-heading", 40, "1 of 455 yearly notices passed the full screen-reader test."],
+  ["3-by-language", "/languages", "#by-language-heading", 50, `I found the notice online for ${m.found} of ${m.pairsRequired} required languages.`],
+  ["4-screen-reader", "/district/30736500000000", "#hear-heading", 40, `${m.heroPdfUaPassed} of ${m.heroPdfUaTested} yearly notices passed the strict PDF/UA test; ${m.heroPdfsThreeChecks} passed three plain checks.`],
   ["5-request-letter", "/district/30736500000000", "#do-heading", 40, "A request any parent can send, in their own language."],
   ["6-accuracy", "/method", "#accuracy-heading", 50, "How often is it right? A blind check, misses included."],
 ];
@@ -23,7 +25,7 @@ const compose = async (html) => {
 const kicker = `font-family:var(--font-sans);font-weight:700;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#0b5650`;
 for (const [name, path, sel, pad, caption] of shots) {
   await raw.goto(B + path, { waitUntil: "networkidle" });
-  await raw.evaluate(([s, pad]) => { const e = document.querySelector(s); window.scrollTo(0, e.getBoundingClientRect().top + scrollY - pad); }, [sel, pad]);
+  await raw.evaluate(([s, pad]) => { const e = s.startsWith("text:") ? [...document.querySelectorAll("main strong")].find((x) => x.textContent === s.slice(5)).closest("div") : document.querySelector(s); window.scrollTo(0, e.getBoundingClientRect().top + scrollY - pad); }, [sel, pad]);
   await raw.waitForTimeout(300);
   const png = (await raw.screenshot()).toString("base64");
   await compose(`<div style="width:${W}px;height:${H}px;background:#efeae0;position:relative;overflow:hidden">
@@ -39,7 +41,6 @@ for (const [name, path, sel, pad, caption] of shots) {
   console.log("wrote", name);
 }
 // Cover: project name + one real number (manifest found / pairsRequired).
-const m = JSON.parse(readFileSync("public-data/live/manifest.json", "utf8")).summary;
 await compose(`<div style="width:${W}px;height:${H}px;background:#f8f5ee;position:relative;overflow:hidden">
   <div style="position:absolute;left:110px;top:120px;right:110px">
     <div style="font-family:var(--font-serif);font-weight:700;font-size:64px;color:#1d1b18">Fair Notice</div>

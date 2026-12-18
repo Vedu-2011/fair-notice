@@ -5,7 +5,7 @@ import { notice } from "./fixtures";
 
 vi.mock("server-only", () => ({}));
 const { readDataSet } = await import("@/lib/data/load");
-const { accessStatus, districtAnswer, dedupeByUrl, groupNotices, linkText, statusSentence } = await import("@/lib/data/notice-view");
+const { accessStatus, districtAnswer, dedupeByUrl, fullTestLine, groupNotices, linkText, plainSummary, statusSentence } = await import("@/lib/data/notice-view");
 
 const base: Notice = { ...notice, kind: "annual-parent-rights", schoolYear: "2026-27", languageClaimed: "English", languageDetected: "English" };
 const pdf = (over: Partial<NonNullable<Notice["pdf"]>>) => ({ ...base.pdf!, ...over });
@@ -20,14 +20,27 @@ describe("accessStatus", () => {
     expect(accessStatus(make("e", { format: "html", pdf: null }))).toBe("web-page");
   });
 
-  it("never says passes and failed in one breath", () => {
-    const partly = make("b", { pdf: pdf({ tagged: true, hasText: true, verapdf: { profile: "PDF/UA-1", passed: false, failedRules: 4 } }) });
-    expect(statusSentence(partly)).toContain("in order, but it does not pass");
-    expect(statusSentence(partly)).not.toMatch(/probably cannot/);
-    const untested = make("c", { pdf: pdf({ tagged: true, hasText: true }) });
-    expect(accessStatus(untested)).toBe("partly");
-    expect(statusSentence(untested)).toContain("did not run the full accessibility test");
-    expect(statusSentence(untested)).not.toMatch(/does not pass/);
+  it("leads with the three plain checks; the full PDF/UA test is a separate line", () => {
+    const all = make("b", { pdf: pdf({ tagged: true, hasText: true, titleSet: true, langSet: true, verapdf: { profile: "PDF/UA-1", passed: false, failedRules: 4 } }) });
+    expect(statusSentence(all)).toBe("Passes all 3 plain checks: it has tags for reading order, a title, and says its language.");
+    expect(fullTestLine(all)).toBe("Full PDF/UA test (very strict): not passed, 4 rules broken.");
+    const two = make("c", { pdf: pdf({ tagged: true, hasText: true, titleSet: false, langSet: true }) });
+    expect(statusSentence(two)).toBe("Passes 2 of 3 plain checks. Missing: a title.");
+    expect(fullTestLine(two)).toBe("Full PDF/UA test (very strict): not run on this file.");
+    const none = make("d", { pdf: pdf({ tagged: false, hasText: false, titleSet: false, langSet: false }) });
+    expect(statusSentence(none)).toMatch(/^The pages are pictures.*Passes none of the 3 plain checks/);
+    expect(statusSentence(make("e", { pdf: pdf({ tagged: false, hasText: true, titleSet: false, langSet: true }) }), "es"))
+      .toBe("Pasa 1 de 3 pruebas sencillas. Le falta: etiquetas de orden de lectura y un título.");
+    expect(fullTestLine(make("f", { format: "html", pdf: null }))).toBeNull();
+  });
+
+  it("counts the plain checks over a district's files", () => {
+    const files = [
+      make("a", { pdf: pdf({ tagged: true, titleSet: true, langSet: true }) }),
+      make("b", { pdf: pdf({ tagged: true, titleSet: false, langSet: true }) }),
+      make("c", { pdf: null, checkSkipped: "robots" }),
+    ];
+    expect(plainSummary(files)).toEqual({ pdfs: 2, all: 1 });
   });
 });
 

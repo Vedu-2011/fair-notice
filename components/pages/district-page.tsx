@@ -9,7 +9,7 @@ import { AccessBadge } from "@/components/site/access-badge";
 import { getData, getThumbIds } from "@/lib/data/load";
 import { ParentView, pickOrder } from "@/components/district/parent-view";
 import { districtView, type RequiredLanguage } from "@/lib/data/derive";
-import { accessStatus, districtAnswer, groupNotices, linkText, NO_LANGUAGE, statusSentence } from "@/lib/data/notice-view";
+import { accessStatus, districtAnswer, fullTestLine, groupNotices, linkText, NO_LANGUAGE, plainSummary, statusSentence } from "@/lib/data/notice-view";
 import { formatNumber, formatPercent } from "@/lib/content/format";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
@@ -20,6 +20,8 @@ import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 import { cantTellCause, cantTellNext, cantTellWhy } from "@/lib/data/cant-tell";
 import { translateDataText } from "@/lib/i18n/data-text";
+import { issueUrl } from "@/lib/content/report-issue";
+import { formatDate } from "@/lib/content/format";
 import { getMessages } from "@/messages";
 
 type Words = ReturnType<typeof getMessages>;
@@ -107,7 +109,7 @@ function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | u
   const reason = r.finding ? r.finding.reason : null;
   const checked = r.finding?.evidence.filter((e) => e.kind !== "notice" && e.text !== r.finding?.reason) ?? [];
   return (
-    <li id={`lang-${slug(r.language)}`} className={`space-y-4 rounded-r-lg border-l-[6px] bg-card p-6 ${barColor(r)}`}>
+    <li id={`lang-${slug(r.language)}`} className={`space-y-4 rounded-r-lg border-l-[6px] bg-card p-4 [overflow-wrap:anywhere] sm:p-6 ${barColor(r)}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-3xl">{m.words.language(r.language)}</h3>
         <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="text-lg" locale={locale} />
@@ -268,12 +270,30 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
   );
 }
 
-type AnswerBoxProps = { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null; why: WhyMap; thumbs: Set<string>; locale: Locale };
+type StateShare = { pct: string; found: string; pairs: string; notFound: string; cantTell: string };
 
-function AnswerBox({ notices, required, pending, year, why, thumbs, locale }: AnswerBoxProps) {
+/** Statewide Found share, straight from the manifest summary. Null for sample data or when a count is missing. */
+function stateShare(manifest: { madeUp: boolean; summary?: Record<string, unknown> }, locale: Locale): StateShare | null {
+  if (manifest.madeUp) return null;
+  const n = (k: string) => (typeof manifest.summary?.[k] === "number" ? (manifest.summary[k] as number) : null);
+  const found = n("found"), pairs = n("pairsRequired"), notFound = n("notFoundOnline"), cantTell = n("cantTell");
+  if (found === null || pairs === null || pairs === 0 || notFound === null || cantTell === null) return null;
+  return {
+    pct: `${Math.round((found / pairs) * 100)}%`,
+    found: formatNumber(found, locale),
+    pairs: formatNumber(pairs, locale),
+    notFound: formatNumber(notFound, locale),
+    cantTell: formatNumber(cantTell, locale),
+  };
+}
+
+type AnswerBoxProps = { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null; why: WhyMap; thumbs: Set<string>; locale: Locale; state: StateShare | null };
+
+function AnswerBox({ notices, required, pending, year, why, thumbs, locale, state }: AnswerBoxProps) {
   const t = getMessages(locale).district.answer;
   const { rows, notOpened } = districtAnswer(notices);
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
+  const plain = plainSummary(rows.map((r) => r.notice));
   const found = required.filter((r) => r.finding?.verdict === "Found").length;
   const linkOnly = required.filter(isLinkOnly).length;
   // Red only when a language is missing; "Can't tell" alone is not a miss.
@@ -288,6 +308,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale }: An
             {t.foundOf(required.length)}
           </p>
           {linkOnly > 0 ? <p className="text-xl">{t.linkOnlyShare(linkOnly, found)}</p> : null}
+          {state ? <p className="max-w-[65ch] text-lg text-muted-foreground">{t.compare(state.pct, state.found, state.pairs, state.notFound, state.cantTell)}</p> : null}
           <ParentView required={required} english={rows.find((r) => r.language === "English")?.notice ?? null} thumbs={thumbs} locale={locale} />
           {found === required.length ? <p><a href="#do-heading" className={BUTTON_LINK}>{t.getLetter}</a></p> : null}
           <LanguageTable required={required} year={year} why={why} locale={locale} />
@@ -300,6 +321,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale }: An
       ) : null}
       {rows.length > 0 ? (
         <>
+          {plain.pdfs > 0 ? <p id="plain-summary" className="text-lg font-semibold">{t.plainSummary(plain.all, plain.pdfs)}</p> : null}
           <p className="text-xl">
             {t.rowsIntro(namedLanguages)}
           </p>
@@ -311,6 +333,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale }: An
                   <AccessBadge status={r.status} locale={locale} />
                 </p>
                 <p>{statusSentence(r.notice, locale)}</p>
+                {fullTestLine(r.notice, locale) ? <p className="text-base text-muted-foreground">{fullTestLine(r.notice, locale)}</p> : null}
                 {readingLine(r.notice, locale) ? <p>{readingLine(r.notice, locale)}</p> : null}
               </li>
             ))}
@@ -400,7 +423,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         </p>
       </section>
 
-      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} thumbs={getThumbIds()} locale={locale} />
+      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} thumbs={getThumbIds()} locale={locale} state={pending ? null : stateShare(data.manifest, locale)} />
 
       {pending ? (
         <FileList
@@ -437,6 +460,21 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
           // English pages pass no locale, so the English page sends the browser the same props as before.
           {...(locale === "en" ? {} : { locale })}
         />
+      </section>
+
+      <section aria-labelledby="reply-heading" className="space-y-3">
+        <h2 id="reply-heading" className="text-3xl sm:text-4xl">{t.reply.heading}</h2>
+        <p className="max-w-[65ch]">{t.reply.intro}</p>
+        <p>
+          <a
+            href={issueUrl({ title: t.reply.issueTitle(district.name), body: t.reply.issueBody(district.name, cds) })}
+            className="text-xl font-semibold text-primary underline"
+            rel="noopener noreferrer"
+          >
+            {t.reply.link}
+          </a>
+        </p>
+        <p className="text-muted-foreground">{t.reply.checked(formatDate(data.manifest.checkedTo, locale))}</p>
       </section>
 
       <details className="space-y-4">

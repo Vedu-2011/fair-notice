@@ -6,12 +6,27 @@ Numbers are tagged with m: and a manifest key in square brackets and proved by `
 Fair Notice
 
 ## Tagline
-Which California school districts post parents' rights notices in the languages families speak, and can a screen reader read them?
+I checked [m:districtsCrawled] California school district websites. Of the [m:pairsRequired] languages districts owe parents by law, I found the rights notice online in [m:found].
 
 ## Inspiration
+**Fair Notice checks whether California school districts post parents' rights notices in the languages their families speak, and whether a screen reader can read them. I found the notice online for [m:found] of the [m:pairsRequired] languages the law requires.**
+
 California law says that when 15 percent or more of a school's students speak one language other than English, notices to
 parents must also be sent in that language (Education Code 48985). Every district also has to send an Annual Notification of
 Parent Rights. I wondered who checks. I could not find anyone who did it across the whole state, so I tried.
+
+**Why it matters for students.** When a school letter only comes in English, a child may be the one who reads it to the family.
+In one survey of teens who translate for their families, notes and letters from school were the thing they translated most
+(Tse, [s:tseYear], [s:tseSurveyed] teens, as summarized in a UC Berkeley dissertation). In that dissertation, translating in high-stakes situations
+was linked to lower school results (everyday translating was linked to better ones). In a study of [s:shenTeens] Mexican American teens,
+stress from translating went with more anxiety and depression. So a missing notice can land on a student. In the
+"Not found online" pairs alone, [m:studentsInNotFoundPairs] students speak that language.
+
+**Why now.** In [s:guidanceWithdrawnYear] the U.S. Education Department withdrew its [s:guidanceYear] guidance that said schools must, "to the extent
+practicable, translate certain notices for parents into a language they can understand" (Chalkbeat). That was guidance, not law,
+and the laws behind it did not change. But California's 15 percent rule is a plain, written rule families here can point to, and
+I could not find anyone checking it. On the screen-reader side, a federal rule says the web content of state and local governments, public schools
+included, must meet WCAG [s:wcagVersion] AA by [s:adaBigDate] (governments serving [s:adaPopulationCut] people or more) or [s:adaSmallDate] (smaller ones; a school district's date follows the city or county it serves). That covers many PDFs, not just web pages.
 
 ## What it does
 Fair Notice works out which schools and districts owe which languages, using the state's own data files. Then it looks for each
@@ -19,13 +34,15 @@ district's annual notice on its website and opens every PDF it finds. For each d
 answers: Found, Not found online, or Can't tell. It never says a district broke the law, because posting online is not the only
 way a district can send notices, and every page says so.
 
-It also checks whether a screen reader can read each PDF: is it tagged, does it have a title, is the language set, does it pass the
-full PDF/UA test. A "What a screen reader does with these files" section explains in plain words what a screen reader will probably do with each file, and a request box
+It also checks whether a screen reader can read each PDF, with three plain checks: does it have tags (so the reading order is marked),
+does it have a title, and does it say which language it is in. Those three lead on the home page, on every district page and on the Method page. The full PDF/UA test, a very
+strict international standard, is a smaller second line. A "What a screen reader does with these files" section explains in plain words what a screen reader will probably do with each file, and a request box
 writes the letter a family can send to ask for a copy.
 
 So far my crawler visited [m:districtsCrawled] districts. It found a current notice for [m:districtsWithCurrentNotice]. Of the
-[m:heroPdfsChecked] annual-notice PDFs it opened, [m:heroPdfsTagged] are tagged, and [m:heroPdfUaPassed] of [m:heroPdfUaTested]
-passed the full PDF/UA test. [m:heroSkippedRobots] notices were not opened because the district's robots.txt asked robots to stay out, and the site shows that number openly.
+[m:heroPdfsChecked] annual-notice PDFs it opened, [m:heroPdfsTagged] have tags, [m:heroPdfsTitled] have a title and [m:heroPdfsLangSet] say their language.
+[m:heroPdfsThreeChecks] of the [m:heroPdfsChecked] have all three. On the strict second line, the full PDF/UA test, [m:heroPdfUaPassed] of
+[m:heroPdfUaTested] passed. These checks only look at whether a title and a language are set, not whether they are right: a title that is just a Word file name still counts. [m:heroSkippedRobots] notices were not opened because the district's robots.txt asked robots to stay out, and the site shows that number openly.
 
 The language side, from CDE's 2025-26 files: [m:schoolLanguagePairs] school-and-language pairs are at 15 percent or more, in [m:schoolsAt15Percent] schools. Counted by district, that is [m:pairsRequired] district-and-language pairs in [m:districtsOwingALanguage] districts. I found a posted notice for [m:found] of them ([m:foundOpened] where I opened the file, and [m:foundLinkOnly] where I only saw a link whose words name the language and the school year, and the page says "file not opened"), did not find one online for [m:notFoundOnline], and can't tell for [m:cantTell]. Spanish was Found [m:foundRateSpanishPercent] percent of the time; every other language [m:foundRateNonSpanishPercent] percent. In the "Not found online" pairs, [m:studentsInNotFoundPairs] students speak that language (English learners plus fluent-English students at those schools; this counts students, not parents).
 
@@ -40,6 +57,26 @@ The language side, from CDE's 2025-26 files: [m:schoolLanguagePairs] school-and-
 How hard is the notice to read? For the [m:readabilityEnglishMeasured] English notice PDFs where I could measure it, the middle one reads at about grade [m:readabilityMedianGrade] on the Flesch-Kincaid scale, and [m:readabilityAbove8thGradePercent] percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
 
 The PDF/UA rule that most notices fail: [m:pdfUaTopRule1Pdfs] of [m:pdfUaRulesTested] fail "Content shall be marked as Artifact or tagged as real content" and [m:pdfUaTopRule2Pdfs] fail "The PDF/UA version and conformance level of a file shall be specified…". Links without a description fail in [m:pdfUaTopRule3Pdfs].
+
+**How that compares.** I did not find a published study that tested the PDFs on US school district websites, so I can only compare
+with checks of government PDFs elsewhere. In [s:luxYear], Luxembourg checked [s:luxPdfs] PDFs on its [s:luxSites] busiest public websites and found
+[s:luxUntaggedPct] percent of the ones that had to be accessible were untagged. A [s:germanyYear] study of German public-sector PDFs, by a PDF-software
+company, found [s:germanyPassedPct] percent passed its checker. They used different tools from mine, so the numbers are not directly comparable.
+Here, [m:heroPdfsThreeChecks] of [m:heroPdfsChecked] yearly notices pass all three plain checks ([m:heroPdfsTagged] are tagged), and [m:heroPdfUaPassed] passed the full PDF/UA test.
+
+## How it fits the judging
+### Ryze Hacks
+- **Innovation and Creativity.** Nobody I could find checks EC 48985 statewide. Fair Notice joins two kinds of access, language and screen readers, for the same notice.
+- **Impact and Relevance.** [m:pairsRequired] district-and-language pairs owe a notice; [m:studentsInRequiredPairs] students speak those languages at those schools. A family gets a request letter in its own language.
+- **Technical Execution.** A Python pipeline (15 percent engine, polite crawler, veraPDF), two blind accuracy tests reported with their misses, a second AI reader that re-read [j:n] AI-labeled documents, a recount test, and every number checked against one data file.
+- **Design and User Experience.** The answer comes first on every district page, every status is a word (not only a color), and the whole site is in Spanish too.
+- **Presentation and Demo.** The video, in my own voice, starts with one real district (Irvine Unified: what it owes and what I found), then shows the statewide answers and how often they are wrong.
+- **Use of AI.** AI only labels documents; code decides every answer, and the [m:aiDependent] answers that depend on an AI label are marked. See "Use of AI" below.
+### Hack4Service AccessHack
+- **Impact & Relevance.** Language access and screen-reader access to the one notice that tells parents their rights, checked for [m:districtsCrawled] districts.
+- **Creativity & Originality.** It checks the law's own threshold from state data, instead of asking districts to report on themselves.
+- **Execution & Functionality.** It works on real data for the whole state, with search, district pages, a by-language view, a method page, a research page and a free data download.
+- **Accessibility & Inclusive Design.** Keyboard only, axe tests with no serious or critical problems, a reading font for low vision, plain language, Spanish, and a letter in fourteen languages. Details below.
 
 ## How I built it
 I built it alone, from Dec 12 to Dec 17, during the hackathon. The first commit is from Dec 12.
@@ -61,6 +98,16 @@ Every number on the site comes from a file you can open. A test recounts the hea
 Most of the work is deciding what you are allowed to say. "Not found online" is a fact about a website. "Not sent" would be a claim I can't prove.
 
 I also learned that a test on the same examples you used to fix something will flatter you; only a fresh sample is fair, and mine was worse. And "agree" is not "right": two AI readers agreeing shows they are consistent, not that they are correct. So the honest next step is a trained person checking a random set by hand.
+
+## Experts I asked
+I wrote to researchers who study this, and two answered. I name only them, and I quote only the one who said I could.
+- **Royce Kimmons, PhD, Brigham Young University** (email to me, Dec 17, 2026, quoted with permission): "Some checks can be determined with strong reliability (such as the Flesch-Kincaid reading level or whether an alt text for an image exists), while others are more subjective". What changed: the Method page now puts his words next to the split I use. Code measures what can be measured (which languages a school owes, reading level, the PDF checks). An AI only suggests labels, every answer that would change without an AI label is marked, and a second AI re-read a random sample of those labels. That split was already in the build. I put his words on the Method page next to it.
+- **Jonathan Lazar, University of Maryland** advised me to report a few key PDF features instead of only PDF/UA, which very few files pass. What changed: the home page, every district page and the Method page now lead with the three plain checks ([m:heroPdfsThreeChecks] of [m:heroPdfsChecked] yearly notices have all three), and the full PDF/UA result ([m:heroPdfUaPassed] of [m:heroPdfUaTested]) is a smaller second line.
+
+## For researchers: the Research page and the open data
+The site has a Research page (/research) for people who want to study this. It gives the method, the limits, the numbers from the checks above, and a list of questions I cannot answer alone. Three of them: do districts that post a translated notice online also send it home; how often do trained human coders agree with the AI labels and with my verdicts; and how much of "Not found online" is my crawler missing.
+
+Everything behind the verdicts is a free download, linked from the Method page: findings.csv (one row for each of the [m:pairsRequired] district-and-language pairs), findings.json (the same rows with the list of notices behind each), districts.csv ([m:districtsCrawled] rows), notices.csv (every notice and document the crawler read, with its PDF checks), and a data dictionary. Each row has its link, the date I checked and how it was found. There is no PDF text, staff name, email or phone number in them. There is also a CITATION.cff file. I would like to work with someone who can code answers by hand, test with screen reader users, or ask districts what they send home.
 
 ## What's next
 Have a professional translator review the Spanish site, crawl more districts (the language files list districts I did not crawl: [m:districtsNotCrawled] districts with [m:schoolPairsInUncrawledDistricts] school-language pairs), and let a district fix its own page and ask for a re-check.
@@ -84,8 +131,11 @@ What AI does:
 - **Building it.** I used Claude Code as my coding assistant. I understand each part and can explain it.
 
 How I checked the AI:
-- **A second, blind AI reader.** Claude Sonnet, with a different prompt and never shown the first answers, re-read [r:sampled] documents drawn at random from the [r:frame] AI-labeled documents I had a saved copy of. When both named a language, they matched [r:languageAgree] of [r:languageBoth] times. When both named a school year, [r:yearAgree] of [r:yearBoth]. On the kind of document they matched only [r:kindAgree] of [r:kindN] times ([r:kindPct] percent), so that is the weakest label.
-- **A swap test.** I ran the real pipeline again with the second reader's labels in place of the first AI's. [r:swapSame] of [r:swapPairs] answers stayed the same. [r:swapChanged] changed, all of them among the [m:aiDependent] marked answers, and none of them was a Found.
+- **A second, blind AI reader.** Claude Sonnet, with different instructions and never shown the first answers, re-read [j:n] documents drawn at random from the [j:frame] AI-labeled documents I had a saved copy of (every language got a few first, so small languages show up). The second reader is also an AI. No trained human coder has checked these labels yet.
+  - **Language:** when both readers named a language, they matched [j:languageBothAgree] of [j:languageBothAnswered] times ([j:languageBothPct] percent; 95% range [j:languageBothLowPct] to [j:languageBothHighPct]). Across all [j:n] documents they matched [j:languageAgree] times ([j:languageAgreePct] percent). Most of that gap is [j:englishVsCantTell] documents where the first reader said English and the second said it could not tell.
+  - **School year:** when both named a year, they matched [j:yearBothAgree] of [j:yearBothAnswered] times ([j:yearBothPct] percent; range [j:yearBothLowPct] to [j:yearBothHighPct]). Across all [j:n], they matched [j:yearAgree] times ([j:yearAgreePct] percent).
+  - **Kind of document:** this is the weak label. They matched [j:kindAgree] of [j:n] times ([j:kindPct] percent; range [j:kindLowPct] to [j:kindHighPct]). That is why code decides the kind first, and the AI's answer is used only where code could not.
+- **A swap test**, on the earlier [r:sampled]-document sample. I ran the real pipeline again with the second reader's labels in place of the first AI's. [r:swapSame] of [r:swapPairs] answers stayed the same. [r:swapChanged] changed, all of them among the [m:aiDependent] marked answers, and none of them was a Found.
 - **Two blind tests of the answers themselves** (above), where AI checkers searched district websites without seeing my answer.
 - **What is missing.** Every check here is AI checking AI, and two Claude models can share blind spots. No trained person has checked these labels yet. The next step is two trained people labeling a random set of the same documents by hand, then comparing their answers with each AI's.
 

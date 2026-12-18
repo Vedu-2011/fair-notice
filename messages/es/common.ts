@@ -7,7 +7,7 @@ export const common: Messages["common"] = {
   skipLink: "Ir al contenido principal",
   tagline: "Avisos para padres en California, revisados distrito por distrito",
   navLabel: "Principal",
-  nav: { home: "Buscar un distrito", languages: "Por idioma", method: "Cómo funciona" },
+  nav: { home: "Buscar un distrito", languages: "Por idioma", method: "Cómo funciona", research: "Para investigadores" },
   switchLabel: "Idioma",
   notTheWholeStory: "Publicar en internet no es la única forma en que un distrito puede enviar los avisos.",
   share: {
@@ -22,6 +22,7 @@ export const common: Messages["common"] = {
       `${madeUp ? "Números inventados" : "Departamento de Educación de California"}, año escolar ${year}`,
     notLoaded: "Todavía no se ha cargado",
     websitesChecked: "Sitios web de los distritos revisados",
+    download: "Descargar los datos (CSV)",
     published: "Datos publicados",
     dateRange: (from, to) => `del ${from} al ${to}`,
     madeUp: "Estos son datos de ejemplo inventados.",
