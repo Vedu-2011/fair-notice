@@ -27,12 +27,12 @@ export const method: Messages["method"] = {
     heading: "¿Qué tan seguido acierta?",
     intro: (scored) => (
       <>
-        Escogí al azar {scored} pares de distrito e idioma antes de revisar cualquiera de ellos. Dos agentes de IA separados
-        (Claude Sonnet, ninguna persona) revisaron cada par en el sitio web del distrito, sin ver mi respuesta. Cuando no
+        Escogí al azar {scored} combinaciones de distrito e idioma antes de revisar cualquiera de ellos. Dos agentes de IA separados
+        (Claude Sonnet, no personas) revisaron cada combinación en el sitio web del distrito, sin ver mi respuesta. Cuando no
         estaban de acuerdo, un tercero decidió.
       </>
     ),
-    morePair: "par más",
+    morePair: "combinación más",
     morePairs: "pares más",
     found: (yes, of) => <>Encontrado: acertó en {yes} de {of}</>,
     notChecked: (pairs) => <>No se pudo revisar {pairs}.</>,
@@ -53,7 +53,7 @@ export const method: Messages["method"] = {
       </>
     ),
     closing:
-      "Es una muestra pequeña, así que tome estos números como aproximados. \"No encontrado en internet\" es la respuesta más débil: puede pasar por alto un aviso que sí está publicado. No cambié ninguna respuesta de este sitio por esta revisión.",
+      "Es una muestra pequeña, así que tome estos números como aproximados. \"No encontrado en internet\" es la respuesta más débil: puede pasar por alto un aviso que sí está publicado. No cambié ninguna respuesta de este sitio a causa de esta revisión.",
   },
 
   law: {
@@ -66,7 +66,7 @@ export const method: Messages["method"] = {
       <>
         El aviso que busco es la notificación anual de los derechos de los padres que cada distrito envía al comienzo del año
         escolar (Código de Educación, § 48980). La § 48980 no dice nada sobre traducciones. La obligación de traducir viene de la
-        § 48985(a): el aviso anual se envía a todas las familias, así que donde una escuela llega al {pct}%, es uno de los avisos
+        § 48985(a): el aviso anual se envía a todas las familias, así que en una escuela que llega al {pct}%, es uno de los avisos
         que también deben estar en ese idioma. (El título 5 del Código de Reglamentos, § 11316, dice lo mismo para los avisos
         de las reglas del estado sobre estudiantes que aprenden inglés).
       </>
@@ -81,7 +81,7 @@ export const method: Messages["method"] = {
       "Para un idioma, sumo los estudiantes que aprenden inglés y los que antes aprendían inglés o que ya lo dominan (\"fluent English proficient\", con dominio del inglés). El CDE cuenta los dos grupos según el idioma que se habla en casa.",
     step3: (pct) => (
       <>
-        La ley dice &quot;un mismo idioma principal&quot;, así que la sigo al pie de la letra: cada idioma se cuenta solo. En
+        La ley dice &quot;un solo idioma principal&quot;, así que la sigo al pie de la letra: cada idioma se cuenta solo. En
         una escuela, el mandarín y el cantonés se suman como chino solo cuando cada uno ya llega al {pct}% por sí mismo. Los
         archivos del CDE separan el mandarín y el cantonés, y la lista del propio distrito de Fremont coincidió con la mía (20 de
         20).
@@ -94,7 +94,7 @@ export const method: Messages["method"] = {
       </>
     ),
     step5:
-      "Un distrito debe tener un idioma si por lo menos una de sus escuelas lo debe tener. El aviso anual se envía a todas las familias, así que el distrito necesita la versión en ese idioma.",
+      "Un distrito debe enviar el aviso en un idioma si por lo menos una de sus escuelas debe hacerlo. El aviso anual se envía a todas las familias, así que el distrito necesita la versión en ese idioma.",
     formula: (pct) => <>(estudiantes que aprenden inglés + con dominio del inglés) ÷ inscritos × 100 ≥ {pct}</>,
     year: (year) => <>Los conteos son del año escolar {year}. La ley usa el año anterior al envío del aviso.</>,
     notLoaded:
@@ -126,7 +126,7 @@ export const method: Messages["method"] = {
       </>
     ),
     countsHeading: "Cómo encajan los números",
-    countsIntro: "La página principal y esta página cuentan cosas distintas, así que los números no son iguales. Los dos están bien.",
+    countsIntro: "La página principal y esta página cuentan cosas distintas, así que los números no son iguales. Los dos son correctos.",
     everyFile: "Todos los archivos que encontré",
     districts: (n) => <><strong>{n}</strong> distritos en este conjunto de datos</>,
     withDocuments: (n) => <><strong>{n}</strong> de ellos tenían por lo menos un archivo para padres en su sitio web</>,
@@ -140,7 +140,7 @@ export const method: Messages["method"] = {
     yearlyPdfs: (n) => <><strong>{n}</strong> PDF del aviso anual abiertos y revisados, de cualquier año</>,
     yearlyTagged: (n) => <><strong>{n}</strong> de ellos tienen etiquetas</>,
     yearlyUa: (tested, passed) => (
-      <><strong>{tested}</strong> pasaron por la prueba estricta de PDF/UA, y <strong>{passed}</strong> la aprobaron</>
+      <><strong>{tested}</strong> se sometieron a la prueba estricta de PDF/UA, y <strong>{passed}</strong> la pasaron</>
     ),
     yearlyRobots: (n) => <><strong>{n}</strong> avisos anuales que no abrí por la regla para robots</>,
     yearlyCurrent: (n) => (
@@ -150,7 +150,7 @@ export const method: Messages["method"] = {
     robotsBody: (marked) => (
       <>
         Algunos sitios web tienen un archivo robots.txt que les pide a los programas automáticos que no descarguen ciertos
-        archivos. Yo lo respeto. Un archivo que esté cubierto por esa regla sigue en la lista, con el texto del enlace y la página
+        archivos. Yo lo respeto. Un archivo cubierto por esa regla sigue en la lista, con el texto del enlace y la página
         donde estaba, pero aparece marcado como &quot;No revisado: el sitio les pidió a los robots que no lo descargaran.&quot;{" "}
         {marked}{" "}
         El rastreador también espera un rato entre una visita y otra al mismo sitio.
@@ -210,7 +210,7 @@ export const method: Messages["method"] = {
     rulesHeading: "Las reglas que los archivos rompen más seguido",
     rulesIntro: (tested) => (
       <>
-        De los {tested} PDF del aviso anual de los derechos de los padres que pasaron por la prueba completa, estas son las reglas
+        De los {tested} PDF del aviso anual de los derechos de los padres que se sometieron a la prueba completa, estas son las reglas
         que más archivos rompen. Un archivo casi siempre rompe varias.
       </>
     ),
@@ -224,15 +224,15 @@ export const method: Messages["method"] = {
 
   reading: {
     heading: "Qué tan difícil es leer el texto",
-    p1: "Para cada PDF que abrí, cuento sus páginas y palabras a partir del texto del propio archivo. Para los archivos en inglés también calculo un grado escolar de Estados Unidos con la fórmula Flesch-Kincaid, que mira el largo de las oraciones y las sílabas por palabra. El grado 13 o más es texto de nivel universitario. Para los archivos en español uso el índice Fernández-Huerta: un número del 0 al 100 donde más alto es más fácil. No es un grado, así que no lo muestro como uno. Los otros idiomas solo muestran las páginas.",
-    p2: "Estas fórmulas son aproximadas. Las palabras legales son largas, así que el texto legal sale alto, y el resultado cubre todo el archivo, formularios incluidos. Léalo como \"cómo se compara con una carta corta para la casa\", no como un grado exacto.",
+    p1: "Para cada PDF que abrí, cuento sus páginas y palabras a partir del texto del propio archivo. Para los archivos en inglés también calculo un grado escolar de Estados Unidos con la fórmula Flesch-Kincaid, que mira el largo de las oraciones y las sílabas por palabra. El grado 13 o más es texto de nivel universitario. Para los archivos en español uso el índice Fernández-Huerta: un número del 0 al 100 donde un número más alto es más fácil. No es un grado, así que no lo muestro como uno. Los otros idiomas solo muestran las páginas.",
+    p2: "Estas fórmulas son aproximadas. Las palabras legales son largas, así que el texto legal sale alto, y el resultado cubre todo el archivo, formularios incluidos. Léalo como \"cómo se compara con una carta corta que se manda a casa\", no como un grado exacto.",
   },
 
   design: {
     heading: "Cómo está hecho este sitio para que se pueda leer",
     font: "El texto principal usa Atkinson Hyperlegible Next, una fuente gratuita del Braille Institute hecha para personas con baja visión. Las letras que suelen parecerse, como la I mayúscula, la l minúscula y el número 1, se dibujan distintas a propósito. Los títulos usan Source Serif 4.",
     status:
-      "Cada estado está escrito con palabras. Su color y su pequeña forma (una marca de visto, un cuadro con una x, un círculo de línea punteada con un signo de pregunta) solo repiten la palabra, así que nada depende de ver el color.",
+      "Cada estado está escrito con palabras. Su color y su pequeña forma (una palomita, un cuadro con una x, un círculo de línea punteada con un signo de pregunta) solo repiten la palabra, así que nada depende de ver el color.",
     tests:
       "Cada página tiene títulos de verdad para lectores de pantalla. Unas pruebas automáticas revisan las páginas principales en tamaño de teléfono (375 píxeles de ancho) y de computadora: axe no encuentra problemas graves ni críticos, nada se desplaza hacia los lados con zoom al 200%, y se puede buscar y abrir un distrito usando solo el teclado.",
   },
@@ -246,7 +246,7 @@ export const method: Messages["method"] = {
       </>
     ),
     notFound:
-      "\"No encontrado en internet\" quiere decir que no lo encontré en las páginas que revisé. No quiere decir que el distrito no cumplió con la ley.",
+      "\"No encontrado en internet\" quiere decir que no lo encontré en las páginas que revisé. No quiere decir que el distrito haya hecho algo mal.",
     blocked: "Algunos sitios bloquean las revisiones automáticas. Esos aparecen como \"No se sabe\".",
     lastYear: (pct) => (
       <>La lista del {pct}% usa los conteos del año pasado. Una escuela cerca del {pct}% puede quedar por encima o por debajo.</>

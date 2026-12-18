@@ -13,15 +13,12 @@ export type ReadingParts = { pages: number; grade: number | null; score: number 
 
 /** Above US grade 12 is college-level text by definition of the grade scale. */
 const COLLEGE_AFTER_GRADE = 12;
-/** Past this the formula is measuring forms and tables with no sentence breaks, not prose: the number is not shown. */
-const NO_NUMBER_AFTER_GRADE = 20;
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const joinList = (items: string[]) => (items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 
 function gradeWords(grade: number): string {
   const g = Math.round(grade);
-  if (g > NO_NUMBER_AFTER_GRADE) return "reads at college level";
-  if (g > COLLEGE_AFTER_GRADE) return `reads at college level (about grade ${g})`;
+  if (g > COLLEGE_AFTER_GRADE) return "very hard to read (college level)";
   if (g < 1) return "reads at about grade 1";
   return `reads at about grade ${g}`;
 }
@@ -83,6 +80,14 @@ export const district = {
       </>
     ) as ReactNode,
     askLink: "Ask the district for the notice in your language",
+    getLetter: "Get a letter asking for this notice",
+    /** Under the big number when Found answers rest on links I could not open. */
+    linkOnlyShare: (linkOnly: number, found: number): string =>
+      linkOnly === found
+        ? found === 1 ? "It rests on a link I could not open." : `All ${found} rest on links I could not open.`
+        : `${linkOnly} of them ${linkOnly === 1 ? "rests on a link" : "rest on links"} I could not open.`,
+    noneOpened:
+      "I could not open a 2026-27 or 2025-26 yearly parent rights notice on this district's website. The Found (link only) answers above rest on links on the district's own page that name the file.",
   },
 
   table: {
@@ -98,6 +103,11 @@ export const district = {
     file: "The file",
     reader: "Can a screen reader read it?",
     couldNotOpen: "I could not open the file.",
+    linkOnlyDefinition: (word: string): ReactNode => (
+      <>
+        <strong>{word}</strong> means a link on the district&apos;s page names the file; I did not open it.
+      </>
+    ),
     schoolsAtLine: (threshold: number, line: string): ReactNode => <>Schools at {threshold}% or more: {line}</>,
     noFileFound: "No file found.",
     noneFound: "None found",
@@ -118,6 +128,7 @@ export const district = {
     whyLabel: "Why I can't tell:",
     whatToDoLabel: "What you can do:",
     goToRequest: "Go to the request",
+    handbookLink: "The link names a family handbook, which may include the yearly notice. I did not open it to check.",
     notChecked: "This language has not been checked yet.",
     whatWasChecked: "What was checked",
     schoolsSummary: (threshold: number, language: string): ReactNode => (
@@ -155,7 +166,7 @@ export const district = {
       partly: (failed: number | null | undefined): string =>
         `A screen reader can read it in order, but it does not pass the full accessibility test (PDF/UA)${failed ? `: ${failed} ${failed === 1 ? "rule" : "rules"} broken` : ""}.`,
       pictures: "The pages are pictures, so a screen reader has no words to read.",
-      noTags: "It has no tags, so a screen reader has to guess the reading order.",
+      noTags: "It has no reading-order tags, so a screen reader has to guess the reading order.",
       robots: "Not opened: the website asked automated tools not to download this file, so I did not.",
       couldNotOpen: "This PDF could not be opened, so I could not check it.",
       webPage: "This is a web page, so the PDF checks do not apply.",
@@ -222,7 +233,7 @@ export const district = {
     pictures: { lead: "The pages are pictures.", heard: "The reader says nothing, or \"blank\", on every page. There are no words to read." },
     tags: { lead: "It has tags.", heard: "The reader follows the order the author set." },
     noTags: {
-      lead: "It has no tags.",
+      lead: "It has no reading-order tags.",
       heard: "The reader guesses the order. Columns, page numbers and headers can come out mixed together.",
     },
     lang: { lead: "It says which language it is in.", heard: "The reader picks the right voice." },

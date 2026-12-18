@@ -55,7 +55,7 @@ const RULES: Rule[] = [
   // sample data
   {
     re: /^A (\d{4}-\d{2}) (.+) annual notice is posted on the district's parent rights page\.$/,
-    es: (m, lang) => [`El aviso anual ${m[1]} en ${lang(m[2])} está publicado en la página de derechos de los padres del distrito.`],
+    es: (m, lang) => [`El aviso anual de ${m[1]} en ${lang(m[2])} está publicado en la página de derechos de los padres del distrito.`],
   },
   {
     re: /^The parent rights page and the site search showed (.+) and (.+) only\.$/,
@@ -63,7 +63,7 @@ const RULES: Rule[] = [
   },
   {
     re: /^A (\d{4}-\d{2}) (.+) annual notice is posted next to the English one\.$/,
-    es: (m, lang) => [`El aviso anual ${m[1]} en ${lang(m[2])} está publicado al lado del de inglés.`],
+    es: (m, lang) => [`El aviso anual de ${m[1]} en ${lang(m[2])} está publicado al lado del aviso en inglés.`],
   },
   {
     re: /^The district website blocked the checker, so nothing could be read\.$/,
@@ -71,7 +71,7 @@ const RULES: Rule[] = [
   },
   {
     re: /^An? (.+) annual notice is posted, but it is the (\d{4}-\d{2}) edition, not (\d{4}-\d{2})\.$/,
-    es: (m, lang) => [`Hay un aviso anual en ${lang(m[1])} publicado, pero es la edición ${m[2]}, no la ${m[3]}.`],
+    es: (m, lang) => [`Hay un aviso anual en ${lang(m[1])} publicado, pero es el de ${m[2]}, no el de ${m[3]}.`],
   },
   {
     re: /^No (.+) version on the notice page or in a site search\.$/,

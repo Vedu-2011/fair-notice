@@ -10,7 +10,7 @@ export const home: Messages["home"] = {
   countySummary: (county) => <>Condado de {county} </>,
   storyOwes: (name, pct, where, owedList) => (
     <>
-      {name} tiene escuelas donde el {pct}% o más de los estudiantes hablan un mismo idioma que no es el inglés:{" "}
+      {name} tiene escuelas donde el {pct}% o más de los estudiantes hablan un solo idioma que no es el inglés:{" "}
       {where}. La ley dice que su aviso anual de los derechos de los padres también debe enviarse en {owedList}.
     </>
   ),
@@ -40,7 +40,7 @@ export const home: Messages["home"] = {
   intro: (pct) => (
     <>
       Cada distrito escolar debe enviar a las familias un aviso anual de sus derechos. Cuando el {pct}% de los estudiantes de una
-      escuela hablan un mismo idioma que no es el inglés, el aviso también debe estar en ese idioma. Revisé si cada distrito lo
+      escuela hablan un solo idioma que no es el inglés, el aviso también debe estar en ese idioma. Revisé si cada distrito lo
       publica en internet en esos idiomas, y si un lector de pantalla puede leerlo.
     </>
   ),
@@ -59,7 +59,7 @@ export const home: Messages["home"] = {
   noLanguageData:
     "Los idiomas que debe usar cada distrito salen del conteo anual que hace el estado de los idiomas que hablan los estudiantes. Esos conteos todavía no están cargados en esta versión, así que esta página no dice qué traducciones faltan.",
   splitFound: (found, required) => <>{found} de {required} encontrados</>,
-  noneOwed: "No debe ninguno",
+  noneOwed: "Ningún idioma requerido",
   readerOpened: (checked, tested) => `Abrí ${checked} de estos archivos PDF y les hice la prueba completa a ${tested}. `,
   readerTags: (opened, tagged, checked) => (
     <>
@@ -82,7 +82,7 @@ export const home: Messages["home"] = {
     ),
   whyItMatters: (
     <>
-      <strong>Por qué importa.</strong> El lector de pantalla de un padre o una madre ciega puede convertir un PDF sin etiquetas en
+      <strong>Por qué importa.</strong> El lector de pantalla de un padre ciego o de una madre ciega puede convertir un PDF sin etiquetas en
       un revoltijo, y uno escaneado en silencio. Un padre o una madre que no lee inglés no puede usar un aviso que está solo en
       inglés. En los dos casos, tal vez nunca conozca los derechos que el aviso debe explicarle.
     </>

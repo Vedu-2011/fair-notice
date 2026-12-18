@@ -11,7 +11,7 @@ describe("readingLine", () => {
   });
   it("calls anything over grade 12 college level", () => {
     expect(readingLine(r({ fkGrade: 15.3, longSentencePct: 41.2 }))).toBe(
-      "30 pages, reads at college level (about grade 15). 41% of its sentences are longer than 25 words.",
+      "30 pages, very hard to read (college level). 41% of its sentences are longer than 25 words.",
     );
   });
   it("gives the Spanish score as a score, never a grade", () => {
@@ -38,9 +38,10 @@ describe("very high grades (forms and tables, not prose)", () => {
   it("says college level with no number above grade 20", async () => {
     const { readingLine } = await import("@/lib/content/readability");
     const line = readingLine({ readability: { pages: 40, words: 9000, fkGrade: 72.4, longSentencePct: 50, method: "fk" } });
-    expect(line).toContain("reads at college level.");
+    expect(line).toContain("very hard to read (college level).");
     expect(line).not.toMatch(/grade 72/);
     const irvine = readingLine({ readability: { pages: 80, words: 30000, fkGrade: 17.2, longSentencePct: 43, method: "fk" } });
-    expect(irvine).toContain("about grade 17");
+    expect(irvine).toContain("very hard to read (college level)");
+    expect(irvine).not.toMatch(/grade 17/);
   });
 });

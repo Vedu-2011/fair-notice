@@ -295,6 +295,11 @@ export function fillLetter(letter: RequestLetter, districtName: string): string 
 }
 
 /** Letters for one district: required languages first (when known), then English and Spanish, then the rest. */
+/** The request letter's code for one language ("Chinese (Simplified)" -> "zh"), or null when there is no letter for it. */
+export function letterLangFor(language: string): string | null {
+  return REQUEST_LETTERS.find((l) => l.matches.some((m) => language.toLowerCase().includes(m)))?.lang ?? null;
+}
+
 export function lettersFor(requiredLanguages: string[]): { required: RequestLetter[]; other: RequestLetter[]; missing: string[] } {
   const fits = (l: RequestLetter, language: string) => l.matches.some((m) => language.toLowerCase().includes(m));
   const required = REQUEST_LETTERS.filter((l) => requiredLanguages.some((lang) => fits(l, lang)));

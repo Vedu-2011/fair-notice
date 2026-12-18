@@ -6,16 +6,14 @@ import type { LinkParts, ReadingParts, SchoolCount, TopSchool } from "../en/dist
 import { plural } from "@/lib/content/format";
 
 const COLLEGE_AFTER_GRADE = 12;
-const NO_NUMBER_AFTER_GRADE = 20;
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const joinList = (items: string[]) => (items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} y ${items.at(-1)}`);
 
 function gradeWords(grade: number): string {
   const g = Math.round(grade);
-  if (g > NO_NUMBER_AFTER_GRADE) return "se lee a nivel universitario";
-  if (g > COLLEGE_AFTER_GRADE) return `se lee a nivel universitario (más o menos grado ${g})`;
+  if (g > COLLEGE_AFTER_GRADE) return "muy difícil de leer (nivel universitario)";
   if (g < 1) return "se lee a nivel de más o menos primer grado";
-  return `se lee a nivel de más o menos grado ${g}`;
+  return `se lee más o menos al nivel de grado ${g}`;
 }
 
 const AI_FIELD_LABEL: Record<string, string> = {
@@ -57,7 +55,7 @@ export const district: Messages["district"] = {
     heading: "Lo que encontré",
     foundOf: (count) => (
       <>
-        de {plural(count, "idioma obligatorio", "idiomas obligatorios", "es")}: aviso encontrado en internet.
+        de {plural(count, "idioma requerido", "idiomas requeridos", "es")}: aviso encontrado en internet.
       </>
     ),
     noneRequired: (threshold, year) => (
@@ -98,6 +96,13 @@ export const district: Messages["district"] = {
       </>
     ) as ReactNode,
     askLink: "Pida al distrito el aviso en su idioma",
+    getLetter: "Obtener una carta para pedir este aviso",
+    linkOnlyShare: (linkOnly, found) =>
+      linkOnly === found
+        ? found === 1 ? "Se basa en un enlace que no pude abrir." : `Los ${found} se basan en enlaces que no pude abrir.`
+        : `${linkOnly} de ellos ${linkOnly === 1 ? "se basa en un enlace" : "se basan en enlaces"} que no pude abrir.`,
+    noneOpened:
+      "No pude abrir un aviso anual de los derechos de los padres de 2026-27 o 2025-26 en el sitio web de este distrito. Las respuestas «Encontrado (solo el enlace)» de arriba se basan en enlaces de la propia página del distrito que nombran el archivo.",
   },
 
   table: {
@@ -114,6 +119,11 @@ export const district: Messages["district"] = {
     file: "El archivo",
     reader: "¿Lo puede leer un lector de pantalla?",
     couldNotOpen: "No pude abrir el archivo.",
+    linkOnlyDefinition: (word) => (
+      <>
+        <strong>{word}</strong> quiere decir que un enlace en la página del distrito nombra el archivo; no lo abrí.
+      </>
+    ),
     schoolsAtLine: (threshold, line) => <>Escuelas con el {threshold}% o más: {line}</>,
     noFileFound: "No encontré ningún archivo.",
     noneFound: "No encontré ninguno",
@@ -122,17 +132,18 @@ export const district: Messages["district"] = {
   },
 
   card: {
-    sectionHeading: "Cada idioma obligatorio, en detalle",
+    sectionHeading: "Cada idioma requerido, en detalle",
     requiredBecause: (count: number, threshold: number, top: TopSchool, spoken: string[] | null, language: string) => (
       <>
-        Es obligatorio porque {count === 1 ? "1 escuela está" : `${count} escuelas están`} en el {threshold}% o más
+        Es requerido porque {count === 1 ? "1 escuela está" : `${count} escuelas están`} en el {threshold}% o más
         {top ? ` (la más alta: ${top.school}, ${top.percent})` : ""}.
         {spoken ? ` El estado lo cuenta como ${spoken.join(" y ")}; el aviso se escribe en ${language}.` : ""}
       </>
     ),
-    whyLabel: "Por qué no se sabe:",
+    whyLabel: "Por qué no lo puedo saber:",
     whatToDoLabel: "Lo que puede hacer:",
     goToRequest: "Ir a la solicitud",
+    handbookLink: "El enlace nombra un manual para familias, que puede incluir el aviso anual. No lo abrí para revisarlo.",
     notChecked: "Todavía no revisé este idioma.",
     whatWasChecked: "Lo que se revisó",
     schoolsSummary: (threshold, language) => (
@@ -167,9 +178,9 @@ export const district: Messages["district"] = {
       readable: "Un lector de pantalla lo puede leer en orden, y pasa la prueba completa de accesibilidad (PDF/UA).",
       partlyNotTested: "Un lector de pantalla lo puede leer en orden. No hice la prueba completa de accesibilidad (PDF/UA) con este archivo.",
       partly: (failed) =>
-        `Un lector de pantalla lo puede leer en orden, pero no pasa la prueba completa de accesibilidad (PDF/UA)${failed ? `: no cumple ${failed} ${failed === 1 ? "regla" : "reglas"}` : ""}.`,
+        `Un lector de pantalla lo puede leer en orden, pero no pasa la prueba completa de accesibilidad (PDF/UA)${failed ? `: falla en ${failed} ${failed === 1 ? "regla" : "reglas"}` : ""}.`,
       pictures: "Las páginas son imágenes, así que un lector de pantalla no tiene palabras que leer.",
-      noTags: "No tiene etiquetas, así que un lector de pantalla tiene que adivinar el orden de lectura.",
+      noTags: "No tiene etiquetas de orden de lectura, así que un lector de pantalla tiene que adivinar el orden de lectura.",
       robots: "No lo abrí: el sitio web pidió que las herramientas automáticas no descargaran este archivo, así que no lo hice.",
       couldNotOpen: "No se pudo abrir este PDF, así que no lo pude revisar.",
       webPage: "Es una página web, así que las pruebas de PDF no aplican.",
@@ -185,7 +196,7 @@ export const district: Messages["district"] = {
     no: "No: ",
     strict: (passed, failed) => (
       <>
-        Prueba estricta (PDF/UA): {passed ? "la pasó" : `no la pasó, no cumple ${failed} ${failed === 1 ? "regla" : "reglas"}`}.
+        Prueba estricta (PDF/UA): {passed ? "la pasó" : `no la pasó, falla en ${failed} ${failed === 1 ? "regla" : "reglas"}`}.
       </>
     ),
   },
@@ -223,18 +234,18 @@ export const district: Messages["district"] = {
 
   hearIt: {
     heading: "Lo que hace un lector de pantalla con estos archivos",
-    intro: "Esto no es una grabación. Revisé cada archivo, y las líneas de abajo dicen lo que suele hacer un lector de pantalla por lo que encontré.",
+    intro: "Esto no es una grabación. Revisé cada archivo, y las líneas de abajo dicen lo que suele hacer un lector de pantalla, según lo que encontré.",
     harder: "Más difícil de escuchar",
     easier: "Más fácil de escuchar",
-    elsewhere: "De otro distrito: este no tiene un ejemplo de este tipo.",
+    elsewhere: "Es de otro distrito: este distrito no tiene un ejemplo de este tipo.",
     notYearly: "Este no es el aviso anual de los derechos de los padres. Es el archivo más parecido de este tipo que pude revisar.",
     reading: "Largo y nivel de lectura: ",
     title: { lead: "Tiene un título.", heard: "El lector dice el título cuando se abre." },
-    noTitle: { lead: "No tiene título.", heard: "El lector dice el nombre del archivo, que muchas veces es una fila de letras y números." },
+    noTitle: { lead: "No tiene título.", heard: "El lector dice el nombre del archivo, que muchas veces es una serie de letras y números." },
     pictures: { lead: "Las páginas son imágenes.", heard: "El lector no dice nada, o dice \"en blanco\", en cada página. No hay palabras que leer." },
     tags: { lead: "Tiene etiquetas.", heard: "El lector sigue el orden que puso el autor." },
     noTags: {
-      lead: "No tiene etiquetas.",
+      lead: "No tiene etiquetas de orden de lectura.",
       heard: "El lector adivina el orden. Las columnas, los números de página y los encabezados pueden salir mezclados.",
     },
     lang: { lead: "Dice en qué idioma está.", heard: "El lector escoge la voz correcta." },
@@ -249,9 +260,9 @@ export const district: Messages["district"] = {
     intro: (ec, ccr) => (
       <>
         Pida al distrito el aviso en su idioma y en una forma que su lector de pantalla pueda leer. Aquí hay una solicitud corta que puede
-        copiar y enviar a la oficina de la escuela o al distrito. Cita el{" "}
+        copiar y enviar a la oficina de la escuela o al distrito. La solicitud cita el{" "}
         {ec} y el{" "}
-        {ccr}. Puede contestar cualquier aviso en inglés o en su idioma.
+        {ccr}. Usted puede responder a cualquier aviso en inglés o en su idioma.
       </>
     ),
     ecCite: "Código de Educación de California, § 48985",
@@ -279,7 +290,7 @@ export const district: Messages["district"] = {
     found: "Hay un aviso de 2026-27 o 2025-26 en ese idioma publicado en el sitio web del distrito. El año aparece al lado.",
     foundLinkOnly:
       "No pude abrir el archivo, pero un enlace en la propia página del distrito dice el idioma y el año 2026-27 o 2025-26. Esta prueba es más débil que un archivo que abrí.",
-    notFound: "Busqué en las páginas de la lista y no encontré uno. Es posible que lo envíen a casa en papel o por una aplicación.",
+    notFound: "Busqué en las páginas que revisé y no encontré el aviso. Es posible que lo envíen a casa en papel o por una aplicación.",
     cantTell:
       "No pude revisarlo con seguridad. El sitio web bloqueó las descargas, un archivo no decía el año escolar, solo había un aviso viejo, o no encontré el aviso. Cada idioma dice cuál fue el caso.",
   },

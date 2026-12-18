@@ -31,6 +31,12 @@ export function RequestBox({ districtName, required, other, missing, locale = "e
   const selectId = useId();
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  // "Go to the request" on a language card links here with ?lang=<code>, so the box opens on that language's letter.
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("lang");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only known in the browser, after hydration
+    if (asked && [...required, ...other].some((l) => l.lang === asked)) setLang(asked);
+  }, [required, other]);
   const letter = all.find((l) => l.lang === lang) ?? all[0];
   if (!letter) return null;
   const text = `${letter.subject}\n\n${fillLetter(letter, districtName)}`;

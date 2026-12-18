@@ -3,7 +3,7 @@ import type { Messages } from "../types";
 export const common: Messages["common"] = {
   siteName: "Fair Notice",
   description:
-    "Revisa si los distritos escolares de California publican los avisos para padres en los idiomas que hablan sus familias, y si un lector de pantalla puede leerlos.",
+    "Este sitio revisa si los distritos escolares de California publican los avisos para padres en los idiomas que hablan sus familias, y si un lector de pantalla puede leerlos.",
   skipLink: "Ir al contenido principal",
   tagline: "Avisos para padres en California, revisados distrito por distrito",
   navLabel: "Principal",

@@ -12,7 +12,7 @@ import { formatNumber, formatPercent } from "@/lib/content/format";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
 import { RequestBox } from "@/components/district/request-box";
-import { lettersFor } from "@/lib/content/request-letters";
+import { letterLangFor, lettersFor } from "@/lib/content/request-letters";
 import { readingLine } from "@/lib/content/readability";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
@@ -42,6 +42,18 @@ export function districtMetadata(locale: Locale, cds: string): Metadata {
 type WhyMap = Map<string, string>;
 
 const isLinkOnly = (r: RequiredLanguage) => r.finding?.verdict === "Found" && r.finding.evidenceBasis === "link-only";
+
+/** Every file behind this Found (link only) is a family handbook, not the yearly notice itself. */
+const linksOnlyHandbooks = (r: RequiredLanguage) => isLinkOnly(r) && r.notices.length > 0 && r.notices.every((n) => n.kind === "handbook");
+
+/** "Go to the request" for one language: the letter box opens on that language's letter (?lang=zh). */
+function requestHref(language: string): string {
+  const code = letterLangFor(language);
+  return code ? `?lang=${code}#do-heading` : "#do-heading";
+}
+
+const BUTTON_LINK =
+  "inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:opacity-90 focus-visible:outline-3";
 
 function whyMap(required: RequiredLanguage[], districtNotices: Notice[], locale: Locale): WhyMap {
   const m = getMessages(locale);
@@ -98,12 +110,15 @@ function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | u
       {why ? (
         <div className="space-y-2 rounded-md bg-muted p-4">
           <p className="text-lg"><strong>{t.whyLabel}</strong> {why}</p>
-          <p><strong>{t.whatToDoLabel}</strong> {cantTellNext(inSentence(r.language), locale)}{" "}<a href="#do-heading" className="text-primary underline">{t.goToRequest}</a></p>
+          <p><strong>{t.whatToDoLabel}</strong> {cantTellNext(inSentence(r.language), locale)}{" "}<a href={requestHref(r.language)} className="text-primary underline">{t.goToRequest}</a></p>
         </div>
       ) : reason ? (
         <>
           <p className="text-lg"><DataText text={reason} locale={locale} /></p>
-          {isLinkOnly(r) ? <p className="rounded-md bg-muted p-4"><strong>{`${m.words.foundLinkOnly}:`}</strong> {m.words.linkOnlyNote}</p> : null}
+          {linksOnlyHandbooks(r) ? <p className="rounded-md bg-muted p-4">{t.handbookLink}</p> : null}
+          {r.finding?.verdict === "Not found online" ? (
+            <p><a href={requestHref(r.language)} className="text-primary underline">{t.goToRequest}</a></p>
+          ) : null}
         </>
       ) : (
         <p>{t.notChecked}</p>
@@ -166,7 +181,6 @@ function LanguageCardsSmall({ required, why, locale }: { required: RequiredLangu
               <a href={`#lang-${slug(r.language)}`} className="font-semibold text-primary underline">{m.words.language(r.language)}</a>
               <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} locale={locale} />
             </p>
-            {isLinkOnly(r) ? <p>{t.couldNotOpen}</p> : null}
             <p>{t.schoolsAtLine(THRESHOLD_PERCENT, schoolsLine(r, m))}</p>
             {n ? (
               <p className="flex flex-wrap items-center gap-2">
@@ -194,6 +208,7 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
       <p>
         {t.intro(THRESHOLD_PERCENT, year)}
       </p>
+      {required.some(isLinkOnly) ? <p>{t.linkOnlyDefinition(m.words.foundLinkOnly)}</p> : null}
       <LanguageCardsSmall required={required} why={why} locale={locale} />
       <div role="region" aria-labelledby="must-use-heading" tabIndex={0} className="hidden overflow-x-auto rounded-md bg-muted focus-visible:outline-3 sm:block">
         <table className="w-full min-w-[44rem] text-lg">
@@ -216,7 +231,6 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
                   </th>
                   <td className={th}>
                     <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="whitespace-nowrap" locale={locale} />
-                    {isLinkOnly(r) ? <span className="mt-1 block text-base">{t.couldNotOpen}</span> : null}
                   </td>
                   <td className={th}>{schoolsLine(r, m)}</td>
                   <td className={th}>
@@ -242,6 +256,7 @@ function AnswerBox({ notices, required, pending, year, why, locale }: { notices:
   const { rows, notOpened } = districtAnswer(notices);
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
   const found = required.filter((r) => r.finding?.verdict === "Found").length;
+  const linkOnly = required.filter(isLinkOnly).length;
   return (
     <section aria-labelledby="answer-heading" className="space-y-6 border-t-4 border-foreground pt-6">
       <h2 id="answer-heading" className="text-3xl sm:text-4xl">{t.heading}</h2>
@@ -251,6 +266,8 @@ function AnswerBox({ notices, required, pending, year, why, locale }: { notices:
             <span className={`mr-2 inline-block text-6xl font-bold leading-none ${found === 0 ? "text-ink" : "text-primary"}`}>{formatNumber(found, locale)}</span>{" "}
             {t.foundOf(required.length)}
           </p>
+          {linkOnly > 0 ? <p className="text-xl">{t.linkOnlyShare(linkOnly, found)}</p> : null}
+          <p><a href="#do-heading" className={BUTTON_LINK}>{t.getLetter}</a></p>
           <LanguageTable required={required} year={year} why={why} locale={locale} />
         </>
       ) : null}
@@ -282,6 +299,8 @@ function AnswerBox({ notices, required, pending, year, why, locale }: { notices:
             </p>
           ) : null}
         </>
+      ) : linkOnly > 0 ? (
+        <p className="text-xl">{t.noneOpened}</p>
       ) : (
         <p className="text-xl">
           {t.noneFound(notOpened)}
@@ -397,9 +416,11 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         />
       </section>
 
-      <section aria-labelledby="meaning-heading" className="space-y-4">
-        <h2 id="meaning-heading" className="text-3xl sm:text-4xl">{t.meaning.heading}</h2>
-        <dl className="grid max-w-[75ch] gap-x-6 gap-y-4 sm:grid-cols-[auto_1fr]">
+      <details className="space-y-4">
+        <summary className="cursor-pointer">
+          <h2 id="meaning-heading" className="inline text-3xl sm:text-4xl">{t.meaning.heading}</h2>
+        </summary>
+        <dl className="mt-4 grid max-w-[75ch] gap-x-6 gap-y-4 sm:grid-cols-[auto_1fr]">
           <Term badge={<AccessBadge status="readable" locale={locale} />}>{t.meaning.readable}</Term>
           <Term badge={<AccessBadge status="partly" locale={locale} />}>{t.meaning.partly}</Term>
           <Term badge={<AccessBadge status="not-readable" locale={locale} />}>{t.meaning.notReadable}</Term>
@@ -413,7 +434,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
             </>
           )}
         </dl>
-      </section>
+      </details>
 
       <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">
         {m.common.notTheWholeStory}{t.closing}
