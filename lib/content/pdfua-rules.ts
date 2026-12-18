@@ -29,6 +29,25 @@ export const PLAIN_RULE: Record<string, string> = {
   "7.1-9": "The title is missing from the file's built-in information.",
 };
 
-export function plainRule(rule: string, description: string): string {
-  return PLAIN_RULE[rule] ?? description;
+/** The same plain words in Spanish, for /es. Written with AI help from the English lines above. */
+export const PLAIN_RULE_ES: Record<string, string> = {
+  "5-1": "El archivo no dice que sigue la norma PDF/UA.",
+  "7.1-3": "Hay texto o imágenes sin etiqueta y sin marca de decoración, así que un lector de pantalla puede saltarlos o leerlos en otro orden.",
+  "7.18.5-2": "Los enlaces no tienen descripción, así que un lector de pantalla no puede decir a dónde lleva un enlace.",
+  "7.18.1-2": "Los enlaces y otras partes donde se puede hacer clic no tienen descripción.",
+  "7.1-10": "El archivo no pide mostrar su título, así que se muestra el nombre del archivo.",
+  "6.2-1": "El archivo no está marcado como etiquetado.",
+  "7.3-1": "Las imágenes no tienen texto alternativo, así que un lector de pantalla no puede decir qué muestran.",
+  "7.2-34": "No se indica el idioma del texto, así que un lector de pantalla puede usar la voz equivocada.",
+  "7.21.4.2-2": "La lista de letras de una fuente está incompleta (un problema técnico de la fuente).",
+  "7.1-9": "Falta el título en la información interna del archivo.",
+};
+
+/** Plain words for a rule, or null in Spanish when there are none (the page then shows veraPDF's English text, marked lang="en"). */
+export function plainRuleFor(rule: string, locale: "en" | "es"): string | null {
+  return (locale === "es" ? PLAIN_RULE_ES : PLAIN_RULE)[rule] ?? null;
+}
+
+export function plainRule(rule: string, description: string, locale: "en" | "es" = "en"): string {
+  return plainRuleFor(rule, locale) ?? description;
 }

@@ -1,7 +1,8 @@
 // Pure helpers for the district page: one plain status per file, unique link text, grouping, and the answer-first summary.
 import { countsAsAnnualNotice, FOUND_SCHOOL_YEARS, screenReaderReady, type Notice } from "@/lib/schema";
-import { KIND_LABEL } from "@/lib/content/notice-labels";
 import { noticeLanguage } from "./derive";
+import { getMessages } from "@/messages";
+import type { Locale } from "@/lib/i18n/locale";
 
 export type AccessStatus = "readable" | "partly" | "not-readable" | "not-checked" | "web-page";
 
@@ -15,46 +16,39 @@ export function accessStatus(n: Notice): AccessStatus {
   return screenReaderReady(n.pdf) ? "partly" : "not-readable";
 }
 
-export const STATUS_WORD: Record<AccessStatus, string> = {
-  readable: "Readable",
-  partly: "Partly readable",
-  "not-readable": "Not readable",
-  "not-checked": "Not checked",
-  "web-page": "Web page",
-};
+/** English status words. Both languages live in messages/<lang>/words.ts. */
+export const STATUS_WORD: Record<AccessStatus, string> = getMessages("en").words.access;
 
 /** One plain sentence behind the status word. */
-export function statusSentence(n: Notice): string {
+export function statusSentence(n: Notice, locale: Locale = "en"): string {
+  const t = getMessages(locale).district.files.status;
   switch (accessStatus(n)) {
     case "readable":
-      return "A screen reader can read it in order, and it passes the full accessibility test (PDF/UA).";
-    case "partly": {
-      if (!n.pdf?.verapdf) return "A screen reader can read it in order. I did not run the full accessibility test (PDF/UA) on this file.";
-      const failed = n.pdf?.verapdf?.failedRules;
-      return `A screen reader can read it in order, but it does not pass the full accessibility test (PDF/UA)${failed ? `: ${failed} ${failed === 1 ? "rule" : "rules"} broken` : ""}.`;
-    }
+      return t.readable;
+    case "partly":
+      return n.pdf?.verapdf ? t.partly(n.pdf.verapdf.failedRules) : t.partlyNotTested;
     case "not-readable":
-      return n.pdf && !n.pdf.hasText
-        ? "The pages are pictures, so a screen reader has no words to read."
-        : "It has no tags, so a screen reader has to guess the reading order.";
+      return n.pdf && !n.pdf.hasText ? t.pictures : t.noTags;
     case "not-checked":
-      return n.checkSkipped === "robots"
-        ? "Not opened: the website asked automated tools not to download this file, so I did not."
-        : "This PDF could not be opened, so I could not check it.";
+      return n.checkSkipped === "robots" ? t.robots : t.couldNotOpen;
     case "web-page":
-      return "This is a web page, so the PDF checks do not apply.";
+      return t.webPage;
   }
 }
 
 const isCurrentYear = (year: string | null) => !!year && (FOUND_SCHOOL_YEARS as readonly string[]).includes(year);
 
 /** Link text that tells two files apart: language, kind, year, and size. */
-export function linkText(n: Notice): string {
-  const kind = KIND_LABEL[n.kind];
-  const language = noticeLanguage(n) ?? NO_LANGUAGE;
-  const year = n.schoolYear ?? "year not shown";
-  const size = n.pdf ? `PDF, ${n.pdf.pages} ${n.pdf.pages === 1 ? "page" : "pages"}` : n.format === "pdf" ? "PDF" : "web page";
-  return `${language} ${kind}, ${year} (${size})`;
+export function linkText(n: Notice, locale: Locale = "en"): string {
+  const m = getMessages(locale);
+  const name = noticeLanguage(n);
+  return m.district.files.linkText({
+    language: name ? m.words.languageInSentence(name) : null,
+    kind: m.words.kind[n.kind],
+    year: n.schoolYear,
+    pages: n.pdf ? n.pdf.pages : null,
+    format: n.format,
+  });
 }
 
 /** The same URL listed twice is one file: keep the row that has PDF checks. */

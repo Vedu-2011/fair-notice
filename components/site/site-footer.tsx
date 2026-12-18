@@ -1,33 +1,32 @@
 import type { Manifest } from "@/lib/schema";
 import { formatDate } from "@/lib/content/format";
-import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
+import type { Locale } from "@/lib/i18n/locale";
+import { getMessages } from "@/messages";
 
 /** "December 12, 2026 to December 13, 2026", or one date when the crawl took a single day. */
-export function checkedDates(manifest: Manifest): string {
-  return formatDate(manifest.checkedFrom) === formatDate(manifest.checkedTo)
-    ? formatDate(manifest.checkedTo)
-    : `${formatDate(manifest.checkedFrom)} to ${formatDate(manifest.checkedTo)}`;
+export function checkedDates(manifest: Manifest, locale: Locale = "en"): string {
+  const from = formatDate(manifest.checkedFrom, locale);
+  const to = formatDate(manifest.checkedTo, locale);
+  return from === to ? to : getMessages(locale).common.footer.dateRange(from, to);
 }
 
-export function SiteFooter({ manifest }: { manifest: Manifest }) {
-  const checked = checkedDates(manifest);
+export function SiteFooter({ manifest, locale }: { manifest: Manifest; locale: Locale }) {
+  const m = getMessages(locale).common;
+  const checked = checkedDates(manifest, locale);
   return (
     <footer className="mt-20 bg-secondary">
       <div className="mx-auto max-w-5xl space-y-3 px-5 py-8 text-lg">
-        <p className="max-w-[65ch] font-serif text-xl font-semibold">{NOT_THE_WHOLE_STORY}</p>
+        <p className="max-w-[65ch] font-serif text-xl font-semibold">{m.notTheWholeStory}</p>
         <dl className="grid gap-x-8 gap-y-1 sm:grid-cols-[auto_1fr]">
-          <dt className="text-muted-foreground">Language counts</dt>
-          <dd>
-            {manifest.languageDataYear
-              ? `${manifest.madeUp ? "Made-up numbers" : "California Department of Education"}, ${manifest.languageDataYear} school year`
-              : "Not loaded yet"}
-          </dd>
-          <dt className="text-muted-foreground">District websites checked</dt>
+          <dt className="text-muted-foreground">{m.footer.languageCounts}</dt>
+          <dd>{manifest.languageDataYear ? m.footer.languageSource(manifest.madeUp, manifest.languageDataYear) : m.footer.notLoaded}</dd>
+          <dt className="text-muted-foreground">{m.footer.websitesChecked}</dt>
           <dd>{checked}</dd>
-          <dt className="text-muted-foreground">Data published</dt>
-          <dd>{formatDate(manifest.publishedAt)}</dd>
+          <dt className="text-muted-foreground">{m.footer.published}</dt>
+          <dd>{formatDate(manifest.publishedAt, locale)}</dd>
         </dl>
-        {manifest.madeUp ? <p className="font-semibold">This is made-up sample data.</p> : null}
+        {manifest.madeUp ? <p className="font-semibold">{m.footer.madeUp}</p> : null}
+        {m.footer.translationNote ? <p className="max-w-[65ch]">{m.footer.translationNote}</p> : null}
       </div>
     </footer>
   );

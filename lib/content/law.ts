@@ -17,3 +17,20 @@ export const CCR_11316 = {
 } as const;
 
 export const NOT_THE_WHOLE_STORY = "Posting online is not the only way a district can send notices.";
+
+/**
+ * Spanish versions for /es. These are NOT official: California publishes these laws in English only. Each Spanish quote is
+ * shown with the official English text next to it (marked lang="en"). Written with AI help; no lawyer or translator checked them.
+ */
+export const LAW_ES = {
+  ec48985: {
+    cite: "Código de Educación de California, § 48985",
+    a: "(a) Si el 15 por ciento o más de los alumnos inscritos en una escuela pública que enseña kínder o cualquier grado del 1 al 12, inclusive, hablan un solo idioma principal que no es el inglés, según los datos del censo enviados al departamento conforme a la Sección 52164 el año anterior, todos los avisos, informes, declaraciones o expedientes que la escuela pública o el distrito escolar envíe al padre, la madre o el tutor de cualquiera de esos alumnos deberán estar escritos en inglés y también en el idioma principal, y se podrán contestar en inglés o en el idioma principal.",
+    c: "(c) Según los datos del censo enviados al departamento conforme a la Sección 52164 en el año fiscal anterior, el departamento deberá avisar a cada distrito escolar, a más tardar el 1 de agosto de cada año, qué escuelas del distrito, y qué idioma principal que no es el inglés, requieren la traducción de documentos según la subdivisión (a). El departamento deberá dar ese aviso por medios electrónicos.",
+  },
+  ccr11316: {
+    cite: "Código de Reglamentos de California, título 5, § 11316",
+    text: "Todos los avisos y otras comunicaciones a los padres que exigen o permiten estos reglamentos deben darse en inglés y en el idioma principal de los padres, en la medida que lo exige la sección 48985 del Código de Educación.",
+    history: "Enmienda del título de la sección, de la sección y de la NOTA presentada el 18 de mayo de 2018; vigente desde el 1 de julio de 2018 (Register 2018, No. 20).",
+  },
+} as const;

@@ -1,6 +1,8 @@
 import type { EvidenceBasis, Verdict } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 import { StatusMark, type MarkShape } from "@/components/site/status-mark";
+import type { Locale } from "@/lib/i18n/locale";
+import { getMessages } from "@/messages";
 
 // "Not found online" is the one status printed in solid ink: it is the finding the site exists to show.
 const STYLE: Record<Verdict, { cls: string; mark: MarkShape }> = {
@@ -11,18 +13,19 @@ const STYLE: Record<Verdict, { cls: string; mark: MarkShape }> = {
 
 const BASE = "inline-flex items-center gap-2 rounded-sm px-2.5 py-0.5 font-semibold";
 
-/** Said next to a link-only "Found" wherever there is room. */
-export const LINK_ONLY_NOTE = "I could not open the file. A link on the district's page names the language and the school year.";
+/** Said next to a link-only "Found" wherever there is room (English; Spanish is in messages/es/words.ts). */
+export const LINK_ONLY_NOTE = getMessages("en").words.linkOnlyNote;
 
-type Props = { verdict: Verdict | null; basis?: EvidenceBasis; className?: string };
+type Props = { verdict: Verdict | null; basis?: EvidenceBasis; className?: string; locale?: Locale };
 
 /** The verdict word is always shown; color and shape only repeat it. A link-only Found says so in words. */
-export function VerdictBadge({ verdict, basis, className }: Props) {
+export function VerdictBadge({ verdict, basis, className, locale = "en" }: Props) {
+  const w = getMessages(locale).words;
   if (!verdict) {
     return (
       <span className={cn(BASE, "bg-muted text-muted-foreground", className)}>
         <StatusMark shape="dash" />
-        Not checked yet
+        {w.notCheckedYet}
       </span>
     );
   }
@@ -30,7 +33,7 @@ export function VerdictBadge({ verdict, basis, className }: Props) {
   return (
     <span className={cn(BASE, s.cls, className)}>
       <StatusMark shape={s.mark} />
-      {verdict === "Found" && basis === "link-only" ? "Found (link only)" : verdict}
+      {verdict === "Found" && basis === "link-only" ? w.foundLinkOnly : w.verdict[verdict]}
     </span>
   );
 }
