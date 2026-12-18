@@ -258,6 +258,9 @@ def could_hold(language, text, languages, years):
         return False
     if years and not any(y in CURRENT_YEARS for y in years):
         return False  # labeled with an older year only
+    names = [written(language)] + (["Español", "Espanol"] if written(language) == "Spanish" else [])
+    if any(re.search(rf"\b{re.escape(w)}\b", text or "", re.I) for w in names):
+        return True  # the link words name this language ("... (ENGLISH & Spanish)"), whatever single language the file was labeled with
     if languages and written(language) not in {written(x) for x in languages}:
         return False  # labeled with a different language
     return True

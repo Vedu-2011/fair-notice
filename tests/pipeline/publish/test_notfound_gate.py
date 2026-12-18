@@ -84,6 +84,12 @@ def test_robots_blocked_file_in_english_does_not_block_a_spanish_verdict():
     assert verdict(notices=ENGLISH + [blocked])["verdict"] == "Not found online"
 
 
+def test_robots_blocked_handbook_whose_link_names_both_languages_blocks_a_spanish_verdict():
+    blocked = notice("hb", "English", kind="handbook", detected=False, skipped=True)
+    f = verdict(notices=ENGLISH + [blocked], links={"hb": {"text": "STUDENT AND FAMILY HANDBOOK (ENGLISH & Spanish)", "page": "https://d.example/p", "yearSource": "link-text"}})
+    assert f["verdict"] == "Can't tell" and "robots.txt" in f["reason"]
+
+
 def test_arabic_script_mix_up_is_cant_tell():
     f = verdict(language="Arabic", notices=ENGLISH + [notice("ur", "Urdu")])
     assert f["verdict"] == "Can't tell" and "Urdu" in f["reason"]
