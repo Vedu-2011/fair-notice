@@ -103,6 +103,15 @@
   a {
     text-underline-offset: 0.2em;
   }
+  /* On the county map the focused county gets a heavy outline drawn on its own shape (county-map.tsx), not a box. */
+  .county-map a:focus-visible {
+    outline: none;
+  }
+  @media (forced-colors: active) {
+    .county-map a:focus-visible {
+      outline: 3px solid CanvasText;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;

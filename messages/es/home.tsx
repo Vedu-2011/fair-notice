@@ -7,7 +7,6 @@ export const home: Messages["home"] = {
   page: ["página", "páginas"],
   district: ["distrito", "distritos"],
   owedAt: (language, schools) => `${language} en ${schools}`,
-  countySummary: (county) => <>Condado de {county} </>,
   storyOwes: (name, pct, where, owedList) => (
     <>
       {name} tiene escuelas donde el {pct}% o más de los estudiantes hablan un solo idioma que no es el inglés:{" "}
@@ -94,7 +93,31 @@ export const home: Messages["home"] = {
     </>
   ),
   howItWorks: "Cómo funciona",
-  allHeading: "Todos los distritos por condado",
+  map: {
+    heading: "Condado por condado",
+    intro: (pct) =>
+      `Cada condado tiene un tono según la parte de sus idiomas requeridos que encontré publicada en línea. Más oscuro quiere decir que encontré más. Los condados con rayas no tienen ninguna escuela donde el ${pct}% o más de los estudiantes hable un mismo idioma que no sea inglés, así que allí la ley pide solo inglés.`,
+    label: "Mapa de los 58 condados de California. Cada condado es un enlace a su fila en la lista de abajo.",
+    skip: "Saltar el mapa e ir a la lista de condados",
+    hint: "Ponga el cursor sobre un condado, o use la tecla Tab para pasar de uno a otro, y aquí verá sus números. Haga clic en uno para abrir su lista de distritos.",
+    countyName: (county) => `Condado de ${county}`,
+    linkLabel: (county, found, required, pct) =>
+      `Condado de ${county}: se encontraron en línea ${found} de ${required} idiomas requeridos (${pct}%)`,
+    linkLabelNone: (county) => `Condado de ${county}: no se exige ningún idioma además del inglés`,
+    linkLabelMissing: (county) => `Condado de ${county}: no hay distritos en estos datos`,
+    readoutFound: (found, required, pct) => `Se encontraron en línea ${found} de ${required} idiomas requeridos (${pct}%)`,
+    readoutDistricts: (owing, total, one) =>
+      `${owing} de ${total} distritos ${one ? "debe" : "deben"} enviarlo en otro idioma además del inglés`,
+    readoutNone: "No se exige ningún idioma además del inglés",
+    readoutMissing: "No hay distritos en estos datos",
+    legendTitle: "Parte de los idiomas requeridos encontrada en línea",
+    legendNone: "Solo se exige inglés",
+    smallNote: (n, pairs) =>
+      `${n} condados deben menos de ${pairs} idiomas en total, así que un solo aviso puede cambiar su tono. La lista da los números reales.`,
+    listHeading: "Todos los distritos por condado",
+    rowFound: (found, required) => `${found} de ${required} encontrados`,
+    rowNone: "solo se exige inglés",
+  },
   methodLink: "Cómo funciona la revisión, y sus límites",
   search: {
     ariaLabel: "Buscar un distrito",
