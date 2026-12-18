@@ -137,8 +137,8 @@ stress from translating went with more anxiety and depression. So a missing noti
 **Why now.** In 2025 the U.S. Education Department withdrew its 2015 guidance that said schools must, "to the extent
 practicable, translate certain notices for parents into a language they can understand" (Chalkbeat). That was guidance, not law,
 and the laws behind it did not change. But California's 15 percent rule is a plain, written rule families here can point to, and
-nobody was checking it. On the screen-reader side, a federal rule says state and local governments' web content, public schools
-and current PDFs included, must meet WCAG 2.1 AA by April 26, 2027 (governments serving 50,000 people or more) or April 26, 2028 (smaller ones).
+I could not find anyone checking it. On the screen-reader side, a federal rule says the web content of state and local governments, public schools
+included, must meet WCAG 2.1 AA by April 26, 2027 (governments serving 50,000 people or more) or April 26, 2028 (smaller ones; a school district's date follows the city or county it serves). That covers many PDFs, not just web pages.
 
 ## What it does
 Fair Notice works out which schools and districts owe which languages, using the state's own data files. Then it looks for each
