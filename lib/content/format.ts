@@ -19,3 +19,8 @@ export function formatPercent(n: number): string {
 export function plural(n: number, one: string, many: string, locale: Locale = "en"): string {
   return `${formatNumber(n, locale)} ${n === 1 ? one : many}`;
 }
+
+/** A number with a fixed count of decimals in the site language (0.614 → "0.61"). */
+export function formatDecimal(n: number, digits: number, locale: Locale = "en"): string {
+  return new Intl.NumberFormat(INTL[locale], { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+}

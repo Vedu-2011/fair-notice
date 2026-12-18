@@ -214,6 +214,33 @@ export const method: Messages["method"] = {
     },
     checked: (c) =>
       `Cómo revisé la IA: un segundo lector de IA, separado, volvió a leer ${c.read} documentos escogidos al azar que la primera IA había clasificado, sin ver sus respuestas. Cuando los dos dieron un idioma, coincidieron ${c.langAgree} de ${c.langOf} veces. Cuando los dos dieron un año escolar, ${c.yearAgree} de ${c.yearOf}. En el tipo de documento coincidieron solo ${c.kindAgree} de ${c.kindOf} veces (${c.kindPct}), así que esa es la clasificación más débil. Con las clasificaciones del segundo lector, cambian ${c.marked} de las ${c.dependent} respuestas marcadas${c.unmarked === 0 ? " y ninguna otra" : `, y también ${c.unmarked} sin marcar`}.${c.found === 0 ? " Ninguna respuesta «Encontrado» cambia." : ""} El segundo lector también es una IA, y ninguna persona capacitada ha revisado todavía estas clasificaciones. Ese es mi próximo paso.`,
+    sure: {
+      heading: "Qué tan seguro estoy",
+      intro: (read, frame) =>
+        `Para probar las clasificaciones de la IA, un segundo lector de IA (Claude Sonnet) volvió a leer ${read} documentos escogidos al azar entre los ${frame} que la primera IA (Claude Haiku) clasificó y de los que tengo una copia guardada. Recibió el mismo archivo con otras instrucciones, y nunca vio las respuestas del primer lector.`,
+      cardsLabel: "Qué tan seguido los dos lectores de IA dieron la misma clasificación",
+      language: "Idioma",
+      year: "Año escolar",
+      kind: "Tipo de documento",
+      languageMain: (agree, of, kappa) =>
+        `dieron el mismo idioma cuando los dos nombraron uno (${agree} de ${of}${kappa ? `, kappa ${kappa}` : ""}).`,
+      languageAll: (pct, agree, of, kappa, english) =>
+        `En los ${of} documentos es ${pct}% (${agree} de ${of}, kappa ${kappa}). La mayor parte de la diferencia son ${english} documentos en los que el primer lector dijo inglés y el segundo dijo que no podía saberlo.`,
+      yearMain: (agree, of, kappa) =>
+        `dieron el mismo año escolar, o estuvieron de acuerdo en que no había ninguno (${agree} de ${of}, kappa ${kappa}).`,
+      yearBoth: (pct, agree, of) => `Cuando los dos nombraron un año: ${pct}% (${agree} de ${of}).`,
+      kindMain: (agree, of, kappa) =>
+        `dieron el mismo tipo: aviso anual, manual u otra cosa (${agree} de ${of}, kappa ${kappa}).`,
+      kindWeak:
+        "Esta es la clasificación débil. Por eso el código decide el tipo primero, y la respuesta de la IA se usa solo cuando el código dijo «otro».",
+      kappa:
+        "Kappa quita la coincidencia que dos lectores tendrían por pura suerte. 1 es perfecto y 0 es suerte. Más de 0.80 suele llamarse muy fuerte, de 0.61 a 0.80 fuerte, de 0.41 a 0.60 moderada.",
+      swap: (read, marked, dependent, unmarked, found) =>
+        `En una prueba anterior con ${read} documentos, puse las clasificaciones del segundo lector en lugar de las del primero y volví a correr todo. Cambiaron ${marked} de las ${dependent} respuestas marcadas${unmarked === 0 ? " y ninguna otra" : `, y también ${unmarked} sin marcar`}.${found === 0 ? " Ninguna respuesta «Encontrado» cambió." : ""}`,
+      limit:
+        "El segundo lector también es una IA. Que dos IA coincidan muestra que las clasificaciones son estables, no que sean correctas. Ninguna persona capacitada ha revisado todavía estas clasificaciones. Ese es mi próximo paso.",
+      more: "Las cuatro clasificaciones, con rangos del 95%, en la página de investigación",
+    },
     expertAttribution: (name, org) => `${name}, ${org} (correo electrónico que me envió el 17 de diciembre de 2026, citado con su permiso)`,
     expertTranslationLabel: "En español (traducción mía, no del autor):",
     expertTranslation:

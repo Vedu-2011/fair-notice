@@ -162,6 +162,33 @@ export const method = {
     },
     checked: (c: { read: string; langAgree: string; langOf: string; yearAgree: string; yearOf: string; kindAgree: string; kindOf: string; kindPct: string; marked: string; dependent: string; unmarked: number; found: number }): string =>
       `How I checked the AI: a second, separate AI reader re-read ${c.read} random documents the first AI had labeled, without seeing its answers. When both named a language, they matched ${c.langAgree} of ${c.langOf} times. When both named a school year, ${c.yearAgree} of ${c.yearOf}. On the kind of document they matched only ${c.kindAgree} of ${c.kindOf} times (${c.kindPct}), so that is the weakest label. With the second reader's labels in place, ${c.marked} of the ${c.dependent} marked answers change${c.unmarked === 0 ? " and no other answer does" : `, and so do ${c.unmarked} unmarked ones`}.${c.found === 0 ? " No Found answer changes." : ""} The second reader is also an AI, and no trained person has checked these labels yet. That is my next step.`,
+    sure: {
+      heading: "How sure I am",
+      intro: (read: string, frame: string): string =>
+        `To test the AI's labels, a second AI reader (Claude Sonnet) re-read ${read} documents picked at random from the ${frame} that the first AI (Claude Haiku) labeled and that I have a saved copy of. It got the same file but different instructions, and it never saw the first reader's answers.`,
+      cardsLabel: "How often the two AI readers gave the same label",
+      language: "Language",
+      year: "School year",
+      kind: "Kind of document",
+      languageMain: (agree: string, of: string, kappa: string | null): string =>
+        `gave the same language when both named one (${agree} of ${of}${kappa ? `, kappa ${kappa}` : ""}).`,
+      languageAll: (pct: string, agree: string, of: string, kappa: string, english: string): string =>
+        `Across all ${of} documents it is ${pct}% (${agree} of ${of}, kappa ${kappa}). Most of the gap is ${english} documents where the first reader said English and the second said it couldn't tell.`,
+      yearMain: (agree: string, of: string, kappa: string): string =>
+        `gave the same school year, or agreed there was none (${agree} of ${of}, kappa ${kappa}).`,
+      yearBoth: (pct: string, agree: string, of: string): string => `When both named a year: ${pct}% (${agree} of ${of}).`,
+      kindMain: (agree: string, of: string, kappa: string): string =>
+        `gave the same kind: yearly notice, handbook or something else (${agree} of ${of}, kappa ${kappa}).`,
+      kindWeak:
+        "This is the weak label. So code decides the kind first, and the AI's answer is used only when code said \"other\".",
+      kappa:
+        "Kappa takes out the agreement two readers would reach by luck. 1 is perfect and 0 is luck. Above 0.80 is usually called very strong, 0.61 to 0.80 strong, 0.41 to 0.60 moderate.",
+      swap: (read: string, marked: string, dependent: string, unmarked: number, found: number): string =>
+        `In an earlier swap test on ${read} documents, I put the second reader's labels in place of the first one's and ran everything again. ${marked} of the ${dependent} marked answers changed${unmarked === 0 ? " and no other answer did" : `, and so did ${unmarked} unmarked ones`}.${found === 0 ? " No Found answer changed." : ""}`,
+      limit:
+        "The second reader is also an AI. Two AIs agreeing shows the labels are steady, not that they are right. No trained person has checked these labels yet. That is my next step.",
+      more: "All four labels, with 95% ranges, on the research page",
+    },
     expertAttribution: (name: string, org: string) => `${name}, ${org} (email to me, Dec 17 2026, quoted with permission)`,
     expertTranslationLabel: "",
     expertTranslation: "",

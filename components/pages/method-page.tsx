@@ -8,10 +8,11 @@ import { KIMMONS_QUOTE } from "@/lib/content/expert-quote";
 import { accessFacts, methodCounts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
-import { getAccuracy, getAiCheck, getFollowUp } from "@/lib/data/accuracy-load";
+import { getAccuracy, getAiCheck, getFollowUp, getRigor } from "@/lib/data/accuracy-load";
+import { HowSure } from "@/components/method/how-sure";
 import { RightChart, type RightRow } from "@/components/site/right-chart";
 import { CorrectionsSection, DataSection, FaqSection } from "@/components/method/trust-sections";
-import type { Accuracy, AiCheck, FollowUp, Settled } from "@/lib/content/accuracy";
+import type { Accuracy, AiCheck, FollowUp, RigorSummary, Settled } from "@/lib/content/accuracy";
 import { getMessages, type Messages } from "@/messages";
 
 type MethodWords = Messages["method"];
@@ -230,7 +231,14 @@ function rigorCounts(summary: Record<string, number> | undefined): RigorCounts |
 }
 
 /** "What code measures vs what AI decided": one row per step, then how the AI labels were checked. */
-function WhoDecides({ counts, check, m, n }: { counts: RigorCounts; check: AiCheck | null; m: MethodWords; n: (x: number) => string }) {
+function WhoDecides({ counts, check, sure, locale, m, n }: {
+  counts: RigorCounts;
+  check: AiCheck | null;
+  sure: RigorSummary | null;
+  locale: Locale;
+  m: MethodWords;
+  n: (x: number) => string;
+}) {
   const t = m.ai.table;
   const pct = (a: number, of: number) => `${Math.round((a / of) * 100)}%`;
   return (
@@ -254,7 +262,7 @@ function WhoDecides({ counts, check, m, n }: { counts: RigorCounts; check: AiChe
           </tbody>
         </table>
       </div>
-      {check ? (
+      {sure ? <HowSure rigor={sure} swap={check} locale={locale} /> : check ? (
         <p id="ai-check" className="max-w-[65ch]">
           {m.ai.checked({
             read: n(check.read),
@@ -289,6 +297,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
   const accuracy = manifest.madeUp ? null : getAccuracy();
   const rigor = rigorCounts(manifest.summary);
   const aiCheck = manifest.madeUp ? null : getAiCheck();
+  const sure = manifest.madeUp ? null : getRigor();
   return (
     <div className="space-y-12">
       <section className="space-y-3">
@@ -380,7 +389,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
 
       <section aria-labelledby="ai-heading" className="space-y-4">
         <h2 id="ai-heading" className="text-3xl sm:text-4xl">{m.ai.heading}</h2>
-        {rigor ? <WhoDecides counts={rigor} check={aiCheck} m={m} n={n} /> : <p>{m.ai.body}</p>}
+        {rigor ? <WhoDecides counts={rigor} check={aiCheck} sure={sure} locale={locale} m={m} n={n} /> : <p>{m.ai.body}</p>}
         {c.aiLabeled > 0 ? (
           <>
             <p>{m.ai.labeled(plural(c.aiLabeled, m.ai.documentHas, m.ai.documentsHave, locale), m.ai.models(c.aiModels))}</p>

@@ -174,3 +174,23 @@ test("method page: questions people ask, corrections log and data downloads (en 
   await expect(page.locator("#data-heading")).toBeVisible();
   await expect(page.locator("footer").getByRole("link", { name: "Descargar los datos (CSV)" })).toHaveAttribute("href", "/data/findings.csv");
 });
+
+test("live /method 'How sure I am' reads the 1,000-document re-check from rigor.json (en + es)", async ({ page }) => {
+  const r = JSON.parse(readFileSync(join(process.cwd(), "public-data", "live", "rigor.json"), "utf8"));
+  const { language: lang, schoolYear: year, kindOfDocument: kind } = r.fields;
+  const n = (x: number) => x.toLocaleString("en-US");
+  for (const [path, of, kindWord] of [["/method", " of ", "weak label"], ["/es/method", " de ", "clasificación débil"]] as const) {
+    await page.goto(path);
+    const sure = page.locator("#how-sure");
+    await expect(sure.getByRole("heading", { level: 3 })).toBeVisible();
+    await expect(sure).toContainText(`${n(r.n - r.notRead)}`);
+    await expect(sure).toContainText(`${lang.bothAgreementPct.toFixed(1)}%`);
+    await expect(sure).toContainText(`${n(lang.bothAgree)}${of}${n(lang.bothAnswered)}`);
+    await expect(sure).toContainText(`${lang.agreementPct.toFixed(1)}%`);
+    await expect(sure).toContainText(`kappa ${lang.kappa.toFixed(2)}`);
+    await expect(sure).toContainText(`${year.agreementPct.toFixed(1)}%`);
+    await expect(sure).toContainText(`${kind.agreementPct.toFixed(1)}%`);
+    await expect(sure).toContainText(`kappa ${kind.kappa.toFixed(2)}`);
+    await expect(sure).toContainText(kindWord);
+  }
+});

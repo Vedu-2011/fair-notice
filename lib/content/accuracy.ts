@@ -133,6 +133,7 @@ const FieldAgreement = z.object({
   bothAgree: z.number().int(),
   bothAgreementPct: z.number(),
   bothWilson95: Range.optional(),
+  bothKappa: z.number().optional(),
 });
 const TextMatch = z.object({ n: z.number().int(), match: z.number().int(), matchPct: z.number(), wilson95: Range });
 const TextCheck = z.object({
