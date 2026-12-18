@@ -95,6 +95,8 @@ export const district: Messages["district"] = {
         no están cargados, así que no puedo decir qué traducciones faltan.
       </>
     ) as ReactNode,
+    compare: (pct, found, pairs, notFound, cantTell) =>
+      `En todo el estado, encontré el aviso en internet para el ${pct} de los idiomas exigidos (${found} de ${pairs}). El resto es «No encontrado en internet» (${notFound}) o «No se sabe» (${cantTell}).`,
     askLink: "Pida al distrito el aviso en su idioma",
     getLetter: "Obtener una carta para pedir este aviso",
     linkOnlyShare: (linkOnly, found) =>
@@ -271,6 +273,15 @@ export const district: Messages["district"] = {
     },
   },
 
+  reply: {
+    heading: "¿Hay algo equivocado aquí? Dígamelo",
+    intro: "Si un aviso que no encontré está en el sitio web de este distrito, o un número de aquí parece estar mal, dígamelo. Se abre un reporte público en GitHub con este distrito ya escrito. Necesita una cuenta gratuita de GitHub.",
+    link: "Informar de un problema en esta página",
+    checked: (date) => `Datos revisados el ${date}.`,
+    issueTitle: (name) => `Problema en la página de ${name}`,
+    issueBody: (name, cds) =>
+      `Distrito: ${name}\nCódigo CDS: ${cds}\n\nQué parece estar mal (y un enlace al aviso si lo tiene):\n`,
+  },
   request: {
     heading: "Lo que puede hacer",
     intro: (ec, ccr) => (

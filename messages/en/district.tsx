@@ -79,6 +79,9 @@ export const district = {
         loaded yet, so I can&apos;t say which translations are missing.
       </>
     ) as ReactNode,
+    /** Under the big number: how this compares with the whole state. Numbers come from the manifest. */
+    compare: (pct: string, found: string, pairs: string, notFound: string, cantTell: string): string =>
+      `Statewide, I found the notice online for ${pct} of required languages (${found} of ${pairs}). The rest are Not found online (${notFound}) or Can't tell (${cantTell}).`,
     askLink: "Ask the district for the notice in your language",
     getLetter: "Get a letter asking for this notice",
     /** Under the big number when Found answers rest on links I could not open. */
@@ -261,6 +264,15 @@ export const district = {
     },
   },
 
+  reply: {
+    heading: "Is something here wrong? Tell me",
+    intro: "If a notice I missed is on this district's website, or a number here looks wrong, tell me. It opens a public GitHub issue with this district already filled in. You will need a free GitHub account.",
+    link: "Report a problem with this page",
+    checked: (date: string): string => `Data checked ${date}.`,
+    issueTitle: (name: string): string => `Problem on the page for ${name}`,
+    issueBody: (name: string, cds: string): string =>
+      `District: ${name}\nCDS code: ${cds}\n\nWhat looks wrong (and a link to the notice if you have one):\n`,
+  },
   request: {
     heading: "What you can do",
     intro: (ec: ReactNode, ccr: ReactNode): ReactNode => (
