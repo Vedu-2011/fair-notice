@@ -99,8 +99,8 @@ export function CorrectionsSection({ manifest, acc, follow, aiCheck, locale }: C
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr key={r.date + String(typeof r.found === "string" ? r.found : r.date)} className="odd:bg-card">
+            {rows.map((r, i) => (
+              <tr key={i} className="odd:bg-card">
                 <th scope="row" className={`${th} whitespace-nowrap font-semibold`}>{r.date}</th>
                 <td className={th}>{r.found}</td>
                 <td className={th}>{r.changed}</td>

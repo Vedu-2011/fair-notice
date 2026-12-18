@@ -96,7 +96,7 @@ export const district: Messages["district"] = {
       </>
     ) as ReactNode,
     compare: (pct, found, pairs, notFound, cantTell) =>
-      `En todo el estado, encontré el aviso en internet para el ${pct} de los idiomas exigidos (${found} de ${pairs}). El resto es «No encontrado en internet» (${notFound}) o «No se sabe» (${cantTell}).`,
+      `En los distritos que revisé, encontré el aviso en internet para el ${pct} de los idiomas exigidos (${found} de ${pairs}). El resto es «No encontrado en internet» (${notFound}) o «No se sabe» (${cantTell}).`,
     askLink: "Pida al distrito el aviso en su idioma",
     getLetter: "Obtener una carta para pedir este aviso",
     linkOnlyShare: (linkOnly, found) =>

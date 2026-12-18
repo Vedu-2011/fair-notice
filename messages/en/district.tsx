@@ -81,7 +81,7 @@ export const district = {
     ) as ReactNode,
     /** Under the big number: how this compares with the whole state. Numbers come from the manifest. */
     compare: (pct: string, found: string, pairs: string, notFound: string, cantTell: string): string =>
-      `Statewide, I found the notice online for ${pct} of required languages (${found} of ${pairs}). The rest are Not found online (${notFound}) or Can't tell (${cantTell}).`,
+      `Across the districts I checked, I found the notice online for ${pct} of required languages (${found} of ${pairs}). The rest are Not found online (${notFound}) or Can't tell (${cantTell}).`,
     askLink: "Ask the district for the notice in your language",
     getLetter: "Get a letter asking for this notice",
     /** Under the big number when Found answers rest on links I could not open. */

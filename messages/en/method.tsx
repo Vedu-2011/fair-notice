@@ -225,7 +225,7 @@ export const method = {
     heading: "Questions people ask",
     items: (c: FaqCounts): { q: string; a: ReactNode }[] => [
       {
-        q: "Does \"Not found online\" mean the district broke the law?",
+        q: "Does \"Not found online\" mean the district did something wrong?",
         a: <><strong>No.</strong> Posting online is not the only way a district can send notices. It can mail them, hand them out or send them through an app. &quot;Not found online&quot; only means I did not find the notice on the pages I checked.</>,
       },
       {
@@ -306,7 +306,7 @@ export const method = {
   limits: {
     heading: "What this check cannot see",
     notWholeStory: (lead: string): ReactNode => <>{lead} Districts also mail notices, hand them out, or send them through apps. Fair Notice only sees websites.</>,
-    notFound: "\"Not found online\" means I did not find it on the pages I checked. It does not mean the district broke the law.",
+    notFound: "\"Not found online\" means I did not find it on the pages I checked. It does not mean the district did something wrong.",
     blocked: "Some sites block automated checks. Those show as \"Can't tell\".",
     lastYear: (pct: number): ReactNode => <>The {pct}% list uses last year&apos;s counts. A school near {pct}% can move above or below it.</>,
     fourChecks: "Passing the four PDF checks does not prove a file is fully accessible. Failing them means a screen reader will likely struggle.",

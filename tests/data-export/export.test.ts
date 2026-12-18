@@ -16,7 +16,7 @@ const FILES = ["findings.csv", "findings.json", "districts.csv", "notices.csv"] 
 
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
 const PHONE = /(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/;
-const FORBIDDEN = /\billegal\b|noncompliant|non-compliant|\bviolat/i;
+const FORBIDDEN = /\billegal\b|\bilegal\b|noncompliant|non-compliant|\bviolat|\bviol[óo]\b|incumpl/i;
 
 /** Parse a CSV file with Python's csv module (the check the job asks for). Returns header + row count + longest row. */
 function pythonCsv(file: string): { header: string[]; rows: number; badWidth: number } {

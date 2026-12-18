@@ -291,7 +291,7 @@ export const method: Messages["method"] = {
     heading: "Preguntas frecuentes",
     items: (c) => [
       {
-        q: "¿«No encontrado en internet» quiere decir que el distrito violó la ley?",
+        q: "¿«No encontrado en internet» quiere decir que el distrito hizo algo mal?",
         a: <><strong>No.</strong> Publicarlo en internet no es la única forma de enviar un aviso. Un distrito puede mandarlo por correo, entregarlo en mano o enviarlo por una aplicación. «No encontrado en internet» solo quiere decir que no encontré el aviso en las páginas que revisé.</>,
       },
       {
