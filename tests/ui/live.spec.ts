@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 // Runs only against a server started with FN_DATA=live (set FN_LIVE=1 when running Playwright).
 test.skip(!process.env.FN_LIVE, "live-data checks: run with FN_LIVE=1 against an FN_DATA=live server");
@@ -46,7 +48,11 @@ test("live 200% zoom (640px wide) keeps everything on screen", async ({ page }) 
 
 test("live home shows the language facts that match the manifest", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#fact-reader")).toContainText(/\d+ of \d+ yearly parent rights PDFs pass the full test for screen readers/);
+  await expect(page.locator("#fact-reader")).toContainText(/\d+ of \d+ yearly parent rights PDFs pass all three plain checks a screen reader needs/);
+  const m = JSON.parse(readFileSync(join(process.cwd(), "public-data", "live", "manifest.json"), "utf8")).summary;
+  const reader = page.getByRole("listitem", { name: /plain checks/ });
+  await expect(reader).toContainText(`${m.heroPdfsThreeChecks.toLocaleString("en-US")} of ${m.heroPdfsChecked.toLocaleString("en-US")} yearly`);
+  await expect(reader).toContainText(`Full PDF/UA test (very strict): ${m.heroPdfUaPassed} of ${m.heroPdfUaTested} pass.`);
   const lang = page.locator("#fact-language");
   if ((await lang.innerText()).includes("required languages")) {
     // FULL mode: the big number is "found of required" and both sides of the Spanish split are shown.

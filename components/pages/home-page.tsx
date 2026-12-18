@@ -7,11 +7,11 @@ import { VerdictBars } from "@/components/site/verdict-bars";
 import { CountySection } from "@/components/site/county-section";
 import { getData } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
-import { accessDetail, accessFacts, cantTellCauses, languageFacts } from "@/lib/data/facts";
+import { accessDetail, accessFacts, cantTellCauses, languageFacts, type AccessFacts } from "@/lib/data/facts";
 import { leadStory, type LeadStory } from "@/lib/data/lead-story";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
-import { THRESHOLD_PERCENT } from "@/lib/schema";
+import { PLAIN_CHECKS, THRESHOLD_PERCENT, type PlainCheck } from "@/lib/schema";
 
 /** One finding written as a sentence, its first number set large. The sentence keeps the id the tests and video clips use. */
 function Fact({ id, num, rest, children }: { id: string; num: string; rest: string; children: React.ReactNode }) {
@@ -46,6 +46,23 @@ function SplitStat({ label, found, required, locale }: { label: string; found: n
             <span className="text-base">{m.noneOwed}</span>
           )}
         </span>
+      </span>
+    </li>
+  );
+}
+
+/** Which AccessFacts count goes with each plain check. */
+const PLAIN_FACT = { tagged: "tagged", titleSet: "titled", langSet: "langSet" } as const satisfies Record<PlainCheck, keyof AccessFacts>;
+
+/** One plain check: "Has a title   229 of 455". A screen reader hears it as one sentence. */
+function PlainStat({ label, n, of, locale }: { label: string; n: number; of: number; locale: Locale }) {
+  const h = getMessages(locale).home;
+  return (
+    <li>
+      <span className="sr-only">{h.plainCheckSr(label, formatNumber(n, locale), formatNumber(of, locale))}</span>
+      <span aria-hidden="true" className="grid grid-cols-[minmax(7rem,1fr)_auto] items-baseline gap-x-4">
+        <span className="font-semibold">{label}</span>
+        <span className="text-lg font-bold tabular-nums">{h.plainCheckOf(formatNumber(n, locale), formatNumber(of, locale))}</span>
       </span>
     </li>
   );
@@ -91,10 +108,6 @@ export function HomePage({ locale }: { locale: Locale }) {
   const story = leadStory(data);
   const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
   const items = searchIndex(data).map((i) => ({ ...i, href: localePath(locale, i.href), place: placeIn(locale, i.place) }));
-  const reader =
-    access.pdfUaTested > 0
-      ? { num: formatNumber(access.pdfUaPassed, locale), rest: h.readerPassRest(formatNumber(access.pdfUaTested, locale)) }
-      : { num: formatNumber(access.tagged, locale), rest: h.readerTaggedRest(formatNumber(access.pdfsChecked, locale)) };
 
   return (
     <div className="space-y-16">
@@ -149,28 +162,27 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p>{h.noLanguageData}</p>
             </Fact>
           )}
-          <Fact id="fact-reader" num={reader.num} rest={reader.rest}>
-            {access.pdfUaTested > 0 ? (
-              <>
-                <p>
-                  {h.readerTags(
-                    access.pdfUaTested < access.pdfsChecked
-                      ? h.readerOpened(formatNumber(access.pdfsChecked, locale), formatNumber(access.pdfUaTested, locale))
-                      : "",
-                    formatNumber(access.tagged, locale),
-                    formatNumber(access.pdfsChecked, locale),
-                  )}
-                </p>
-                <p>
-                  {access.pdfUaPassed === 0 ? h.whyNonePass : h.whyMostFail}
-                  {h.fullTestRules}
-                  {detail.typicalFailedRules !== null ? h.typicalFile(formatNumber(detail.typicalFailedRules, locale)) : ""}
-                  {h.untitled(formatNumber(detail.untitled, locale), formatNumber(access.pdfsChecked, locale))}
-                </p>
-              </>
-            ) : (
-              <p>{h.notRunYet}</p>
-            )}
+          <Fact id="fact-reader" num={formatNumber(access.threeChecks, locale)} rest={h.readerThreeRest(formatNumber(access.pdfsChecked, locale))}>
+            {access.pdfUaTested > 0 && access.pdfUaTested < access.pdfsChecked ? (
+              <p>{h.readerOpened(formatNumber(access.pdfsChecked, locale), formatNumber(access.pdfUaTested, locale))}</p>
+            ) : null}
+            <ul className="space-y-2 rounded-md bg-muted p-4">
+              {PLAIN_CHECKS.map((key) => (
+                <PlainStat key={key} label={h.plainCheck[key]} n={access[PLAIN_FACT[key]]} of={access.pdfsChecked} locale={locale} />
+              ))}
+            </ul>
+            <p>{h.plainWhy}</p>
+            <p className="text-base text-muted-foreground">
+              {access.pdfUaTested > 0 ? (
+                <>
+                  {h.fullTestLine(formatNumber(access.pdfUaPassed, locale), formatNumber(access.pdfUaTested, locale))}
+                  {detail.typicalFailedRules !== null ? h.typicalFile(formatNumber(detail.typicalFailedRules, locale)) : ""}{" "}
+                  {h.whyThree}
+                </>
+              ) : (
+                h.notRunYet
+              )}
+            </p>
             {access.skippedRobots > 0 ? <p>{h.notOpened(access.skippedRobots, formatNumber(access.skippedRobots, locale))}</p> : null}
           </Fact>
         </ul>

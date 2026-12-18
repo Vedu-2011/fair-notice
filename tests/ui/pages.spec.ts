@@ -117,7 +117,12 @@ test("method shows counts, AI section, robots rule and the 48980 point", async (
 test("home numbers are computed and the sample banner shows", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("note")).toContainText("Made-up sample data");
-  await expect(page.locator("#fact-reader")).toHaveText("1 of 6 yearly parent rights PDFs pass the full test for screen readers (PDF/UA).");
+  await expect(page.locator("#fact-reader")).toHaveText("2 of 6 yearly parent rights PDFs pass all three plain checks a screen reader needs.");
+  const reader = page.getByRole("listitem", { name: /plain checks/ });
+  await expect(reader).toContainText("Has tags (reading order)4 of 6");
+  await expect(reader).toContainText("Has a title3 of 6");
+  await expect(reader).toContainText("Says its language3 of 6");
+  await expect(reader).toContainText("Full PDF/UA test (very strict): 1 of 6 pass.");
   await expect(page.locator("#fact-language")).toHaveText("4 of 7 required languages: notice found online.");
   const split = page.getByRole("listitem", { name: /required languages/ });
   await expect(split).toContainText("Spanish100%3 of 3 found");

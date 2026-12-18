@@ -26,10 +26,8 @@ export const home: Messages["home"] = {
     </>
   ),
   storyLink: (name) => <>Lea lo que encontré sobre {name}</>,
-  readerPassRest: (tested) =>
-    `de ${tested} archivos PDF del aviso anual de los derechos de los padres pasan la prueba completa para lectores de pantalla (PDF/UA).`,
-  readerTaggedRest: (checked) =>
-    `de ${checked} archivos PDF del aviso anual de los derechos de los padres tienen las etiquetas básicas que necesita un lector de pantalla.`,
+  readerThreeRest: (checked) =>
+    `de ${checked} archivos PDF del aviso anual de los derechos de los padres pasan las tres pruebas sencillas que necesita un lector de pantalla.`,
   heroLine: (count, dates) => (
     <>
       {count} distritos escolares de California · sitios web revisados: {dates}
@@ -59,18 +57,14 @@ export const home: Messages["home"] = {
   splitFound: (found, required) => <>{found} de {required} encontrados</>,
   noneOwed: "Ningún idioma requerido",
   readerOpened: (checked, tested) => `Abrí ${checked} de estos archivos PDF y les hice la prueba completa a ${tested}. `,
-  readerTags: (opened, tagged, checked) => (
-    <>
-      {opened}
-      {tagged} de los {checked} tienen etiquetas, que le permiten a un lector de pantalla leerlos en orden.
-    </>
-  ),
-  whyNonePass: "Por qué ninguno pasa",
-  whyMostFail: "Por qué la mayoría no pasa",
-  fullTestRules: ": la prueba completa tiene muchas reglas pequeñas.",
-  typicalFile: (n) => ` Un archivo típico falla en ${n} de ellas.`,
-  untitled: (untitled, checked) =>
-    ` ${untitled} de ${checked} no tienen título, así que un lector de pantalla lee en voz alta el nombre del archivo.`,
+  plainCheck: { tagged: "Tiene etiquetas (orden de lectura)", titleSet: "Tiene título", langSet: "Dice en qué idioma está" },
+  plainCheckOf: (n, of) => `${n} de ${of}`,
+  plainCheckSr: (label, n, of) => `${label}: ${n} de ${of} archivos PDF.`,
+  plainWhy:
+    "Las etiquetas le dicen a un lector de pantalla en qué orden leer la página. El título es lo primero que dice, en lugar del nombre del archivo. El idioma le dice qué voz usar.",
+  whyThree: "Por eso empiezo con las tres pruebas sencillas de arriba: cada una cambia lo que oye quien usa un lector de pantalla.",
+  fullTestLine: (passed, tested) => `Prueba completa PDF/UA (muy estricta): pasan ${passed} de ${tested}.`,
+  typicalFile: (n) => ` Tiene muchas reglas pequeñas, y un archivo típico falla en ${n} de ellas.`,
   notRunYet: "La prueba completa para lectores de pantalla (PDF/UA) todavía no se ha hecho con estos datos.",
   notOpened: (n, count) =>
     n === 1 ? (
