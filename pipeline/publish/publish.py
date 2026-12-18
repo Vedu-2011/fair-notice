@@ -31,7 +31,7 @@ CURRENT_YEARS = ("2026-27", "2025-26")
 DISTRICT_YEAR = "2024-25"  # NCES CCD 2024-25 district list (how_found = nces_ccd_2425)
 LANGUAGE_YEAR = "2025-26"  # school year the engine reads from the CDE files
 ENGLISH = "English"
-AI_MODEL = "claude-haiku (headless, subscription)"  # proposes language, kind and school year; code decides every verdict
+AI_MODEL = "claude-haiku (headless, subscription)"  # proposes language, kind and school year; code applies the rules (see docs/RIGOR.md)
 AI_FIELD_ORDER = ("kind", "language", "schoolYear", "containsNotice")  # same order as AI_FIELDS in lib/schema/notice.ts
 
 # Spoken (CDE) -> written. Same table as WRITTEN_LANGUAGE in lib/schema/common.ts (a test keeps the two equal).
@@ -360,7 +360,10 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
         "languageData": "full" if full else "pending",
         "ai": {"model": AI_MODEL, "labeled": sum(1 for n in notices if n.get("aiUsed")),
                "note": ("It suggests each document's language, which code checks against the text. Where code could not tell, "
-                        "its answer on the kind of document or the school year is used. Code decides every verdict.")},
+                        "its answer on the kind of document or the school year is used. Code applies the same rules to every pair, "
+                        f"but {flat.get('aiDependent', 0)} of {flat.get('pairsRequired', 0)} answers would come out differently "
+                        "without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the "
+                        "labels; no trained person has checked them yet.")},
         "summary": flat,
         "summarySources": detail,
     }
