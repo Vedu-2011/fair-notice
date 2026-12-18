@@ -90,6 +90,22 @@ export const district = {
       "I could not open a 2026-27 or 2025-26 yearly parent rights notice on this district's website. The Found (link only) answers above rest on links on the district's own page that name the file.",
   },
 
+  parent: {
+    heading: (language: string) => `What a parent who reads ${language} finds online`,
+    headingFound: "What a parent finds online",
+    english: "English",
+    /** Under a picture: "Yearly notice, 2026-27, 24 pages". */
+    fileLine: (kind: "annual" | "handbook", year: string | null, pages: number | null) =>
+      [kind === "annual" ? "Yearly notice" : "Family handbook", year, pages ? plural(pages, "page", "pages") : null].filter(Boolean).join(", "),
+    picture: (language: string) => `Small, blurred picture of the first page of the ${language} notice`,
+    notFound: (language: string) => `No ${language} version found online`,
+    cantTell: (language: string) => `Can't tell if a ${language} version is online`,
+    noEnglish: "No English notice found online",
+    requiredAt: (schools: number, pct: number) => `Required: ${plural(schools, "school", "schools")} at ${pct}% or more`,
+    alsoMissing: (list: string) => `Also not found online: ${list}.`,
+    askFor: (language: string) => `Get a letter asking for it in ${language}`,
+    otherWays: "Posting online is not the only way to send the notice. It may still go home on paper or by app.",
+  },
   table: {
     heading: "Languages this district must use",
     intro: (threshold: number, year: string | null): ReactNode => (

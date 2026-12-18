@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { VerdictBadge } from "@/components/site/verdict-badge";
 import { NoticeItem } from "@/components/district/notice-item";
 import { AccessBadge } from "@/components/site/access-badge";
-import { getData } from "@/lib/data/load";
+import { getData, getThumbIds } from "@/lib/data/load";
+import { ParentView, pickOrder } from "@/components/district/parent-view";
 import { districtView, type RequiredLanguage } from "@/lib/data/derive";
 import { accessStatus, districtAnswer, groupNotices, linkText, NO_LANGUAGE, statusSentence } from "@/lib/data/notice-view";
 import { formatNumber, formatPercent } from "@/lib/content/format";
@@ -266,7 +267,9 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
   );
 }
 
-function AnswerBox({ notices, required, pending, year, why, locale }: { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null; why: WhyMap; locale: Locale }) {
+type AnswerBoxProps = { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null; why: WhyMap; thumbs: Set<string>; locale: Locale };
+
+function AnswerBox({ notices, required, pending, year, why, thumbs, locale }: AnswerBoxProps) {
   const t = getMessages(locale).district.answer;
   const { rows, notOpened } = districtAnswer(notices);
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
@@ -282,7 +285,8 @@ function AnswerBox({ notices, required, pending, year, why, locale }: { notices:
             {t.foundOf(required.length)}
           </p>
           {linkOnly > 0 ? <p className="text-xl">{t.linkOnlyShare(linkOnly, found)}</p> : null}
-          <p><a href="#do-heading" className={BUTTON_LINK}>{t.getLetter}</a></p>
+          <ParentView required={required} english={rows.find((r) => r.language === "English")?.notice ?? null} thumbs={thumbs} locale={locale} />
+          {found === required.length ? <p><a href="#do-heading" className={BUTTON_LINK}>{t.getLetter}</a></p> : null}
           <LanguageTable required={required} year={year} why={why} locale={locale} />
         </>
       ) : null}
@@ -377,7 +381,8 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   const pair = hearItPair(data, cds);
   const districtNotices = data.notices.filter((n) => n.districtCds === cds);
   const rest = [...englishNotices, ...otherNotices];
-  const letters = lettersFor(required.map((r) => r.language));
+  // Missing languages first, so the letter box opens on one the parent could not find.
+  const letters = lettersFor(pickOrder(required).map((r) => r.language));
   const why = whyMap(required, districtNotices, locale);
   const m = getMessages(locale);
   const t = m.district;
@@ -392,7 +397,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         </p>
       </section>
 
-      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} locale={locale} />
+      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} thumbs={getThumbIds()} locale={locale} />
 
       {pending ? (
         <FileList

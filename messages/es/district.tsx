@@ -105,6 +105,21 @@ export const district: Messages["district"] = {
       "No pude abrir un aviso anual de los derechos de los padres de 2026-27 o 2025-26 en el sitio web de este distrito. Las respuestas «Encontrado (solo el enlace)» de arriba se basan en enlaces de la propia página del distrito que nombran el archivo.",
   },
 
+  parent: {
+    heading: (language) => `Lo que encuentra en línea una familia que lee ${language}`,
+    headingFound: "Lo que encuentra en línea una familia",
+    english: "Inglés",
+    fileLine: (kind, year, pages) =>
+      [kind === "annual" ? "Aviso anual" : "Manual para familias", year, pages ? plural(pages, "página", "páginas", "es") : null].filter(Boolean).join(", "),
+    picture: (language) => `Imagen pequeña y borrosa de la primera página del aviso en ${language}`,
+    notFound: (language) => `No se encontró una versión en ${language} en línea`,
+    cantTell: (language) => `No se puede saber si hay una versión en ${language} en línea`,
+    noEnglish: "No se encontró el aviso en inglés en línea",
+    requiredAt: (schools, pct) => `Se exige: ${plural(schools, "escuela", "escuelas", "es")} con el ${pct}% o más`,
+    alsoMissing: (list) => `Tampoco se encontró en línea: ${list}.`,
+    askFor: (language) => `Obtener una carta para pedirlo en ${language}`,
+    otherWays: "Publicarlo en línea no es la única forma de enviar el aviso. Puede llegar a casa en papel o por una aplicación.",
+  },
   table: {
     heading: "Idiomas que este distrito debe usar",
     intro: (threshold, year) => (
