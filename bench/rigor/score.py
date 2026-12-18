@@ -122,16 +122,25 @@ def main():
     sample = json.loads((HERE / "sample.json").read_text())
     ids = [it["id"] for it in sample["items"]]
     url = {it["id"]: it["url"] for it in sample["items"]}
-    for ext in sorted(HERE.glob("sample-*.json")):
+    for ext in sorted(HERE.glob("sample-random-*.json")):
         s = json.loads(ext.read_text())
         ids += [it["id"] for it in s["items"]]
         url.update({it["id"]: it["url"] for it in s["items"]})
+    census = []  # not random: only scored in the "labels that changed published data" table
+    for ext in sorted(HERE.glob("sample-census*.json")):
+        s = json.loads(ext.read_text())
+        census += [it["id"] for it in s["items"]]
+        url.update({it["id"]: it["url"] for it in s["items"]})
     items, first, second = load_rows()
-    missing = [i for i in ids if i not in second]
+    missing = [i for i in ids + census if i not in second]
     used = used_fields()
-    rows = [dict(id=i, url=url[i], ai1=first_ai(first[i]), ai2=second_ai(second[i]), code=by_code(items[i]),
-                 hasText=len(items[i]["text"].strip()) >= 50, used=used.get(url[i], [])) for i in ids if i in second]
-    res = dict(sampled=len(ids), read=len(rows), notRead=missing, fields={})
+
+    def row(i):
+        return dict(id=i, url=url[i], ai1=first_ai(first[i]), ai2=second_ai(second[i]), code=by_code(items[i]),
+                    hasText=len(items[i]["text"].strip()) >= 50, used=used.get(url[i], []))
+    rows = [row(i) for i in ids if i in second]
+    census_rows = [row(i) for i in census if i in second]
+    res = dict(sampled=len(ids), read=len(rows), census=len(census), censusRead=len(census_rows), notRead=missing, fields={})
     for f in FIELDS:
         res["fields"][f] = dict(ai1_vs_ai2=agreement(rows, "ai1", "ai2", f, False))
         if f != "notice":
@@ -141,13 +150,13 @@ def main():
     res["withText"] = {f: agreement(text_rows, "ai1", "ai2", f, False) for f in FIELDS}
     res["withText"]["n"] = len(text_rows)
     # The labels that actually changed a published value: does the second reader give the same value?
-    used_rows = [r for r in rows if r["used"]]
+    used_rows = [r for r in rows + census_rows if r["used"]]
     res["usedLabels"] = {f: agreement([r for r in used_rows if f in r["used"]], "ai1", "ai2", f, False)
                          for f in ("kind", "schoolYear", "language") if any(f in r["used"] for r in used_rows)}
     res["usedLabels"]["documents"] = len(used_rows)
     res["disagreements"] = [dict(id=r["id"], url=r["url"], field=f, firstAI=r["ai1"][f], secondAI=r["ai2"][f], code=r["code"][f],
                                  confidence=r["ai2"]["confidence"], usedInPublishedData=f in r["used"])
-                            for r in rows for f in FIELDS if r["ai1"][f] != r["ai2"][f]]
+                            for r in rows + census_rows for f in FIELDS if r["ai1"][f] != r["ai2"][f]]
     res["confidence"] = dict(Counter(r["ai2"]["confidence"] for r in rows))
     (HERE / "results.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print_md(res)
