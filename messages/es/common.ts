@@ -10,6 +10,12 @@ export const common: Messages["common"] = {
   nav: { home: "Buscar un distrito", languages: "Por idioma", method: "Cómo funciona" },
   switchLabel: "Idioma",
   notTheWholeStory: "Publicar en internet no es la única forma en que un distrito puede enviar los avisos.",
+  share: {
+    alt: "Fair Notice: cuántos de los idiomas requeridos publican en internet los distritos escolares de California",
+    found: (found, required) => `${found} de ${required}`,
+    line: "idiomas requeridos: aviso de derechos encontrado en internet.",
+    note: "Publicar en internet no es la única forma en que un distrito puede enviar el aviso.",
+  },
   footer: {
     languageCounts: "Conteo de idiomas",
     languageSource: (madeUp, year) =>

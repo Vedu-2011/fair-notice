@@ -8,6 +8,7 @@ import { accessFacts, methodCounts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
 import { getAccuracy, getAiCheck, getFollowUp } from "@/lib/data/accuracy-load";
+import { RightChart, type RightRow } from "@/components/site/right-chart";
 import type { Accuracy, AiCheck, FollowUp, Settled } from "@/lib/content/accuracy";
 import { getMessages, type Messages } from "@/messages";
 
@@ -110,6 +111,35 @@ function CommonRules({ rules, locale, m }: { rules: PdfUaRules; locale: Locale; 
   );
 }
 
+/** The blind test, the re-score and the fresh blind test as two bar charts: "Found" and "Not found online". */
+function AccuracyCharts({ acc, follow, locale, m }: { acc: Accuracy; follow: FollowUp; locale: Locale; m: MethodWords }) {
+  const c = m.accuracy.chart;
+  const v = getMessages(locale).words.verdict;
+  const say = (right: number, of: number, pct: number) => c.right(formatNumber(right, locale), formatNumber(of, locale), pct);
+  const found: RightRow[] = [
+    { label: c.first, right: acc.found.yes, of: acc.found.yes + acc.found.no },
+    ...(follow.rescore ? [{ label: c.rescore, ...asRow(follow.rescore.found) }] : []),
+    ...(follow.fresh ? [{ label: c.fresh, ...asRow(follow.fresh.found) }] : []),
+  ];
+  const notFound: RightRow[] = [
+    { label: c.first, right: acc.notFound.no, of: acc.notFound.yes + acc.notFound.no },
+    ...(follow.rescore ? [{ label: c.rescore, ...asRow(follow.rescore.notFound) }] : []),
+    ...(follow.fresh ? [{ label: c.fresh, ...asRow(follow.fresh.notFound) }] : []),
+  ];
+  return (
+    <div className="space-y-6 rounded-lg bg-card p-5 shadow-[0_1px_2px_rgb(29_27_24/0.06),0_6px_20px_-8px_rgb(29_27_24/0.18)] sm:p-8">
+      <h3 id="accuracy-charts" className="text-2xl">{c.heading}</h3>
+      <div className="max-w-[46rem] space-y-8">
+        <RightChart title={c.title(v.Found)} rows={found} testCol={c.testCol} rightCol={c.rightCol} say={say} />
+        <RightChart title={c.title(v["Not found online"])} rows={notFound} testCol={c.testCol} rightCol={c.rightCol} say={say} />
+      </div>
+      <p className="max-w-[65ch] text-base text-muted-foreground">{c.note}</p>
+    </div>
+  );
+}
+
+const asRow = (s: Settled) => ({ right: s.right, of: s.settled });
+
 /** Headline of the blind check (docs/ACCURACY.md), counted from bench/results.json. Live data only. */
 function AccuracySection({ acc, follow, locale, m }: { acc: Accuracy; follow: FollowUp; locale: Locale; m: MethodWords }) {
   const { found, notFound, cantTell } = acc;
@@ -162,6 +192,7 @@ function AccuracySection({ acc, follow, locale, m }: { acc: Accuracy; follow: Fo
           )}
         </p>
       ) : null}
+      <AccuracyCharts acc={acc} follow={follow} locale={locale} m={m} />
       <p className="max-w-[65ch]">{w.closing}</p>
     </section>
   );

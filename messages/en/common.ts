@@ -12,6 +12,13 @@ export const common = {
   /** The language switch. Each choice is written in its own language. */
   switchLabel: "Language",
   notTheWholeStory: NOT_THE_WHOLE_STORY,
+  /** The picture a link preview shows (Open Graph). The numbers come from the data. */
+  share: {
+    alt: "Fair Notice: how many required parent notice languages California school districts post online",
+    found: (found: string, required: string) => `${found} of ${required}`,
+    line: "required languages: parent rights notice found online.",
+    note: "Posting online is not the only way a district can send the notice.",
+  },
   footer: {
     languageCounts: "Language counts",
     languageSource: (madeUp: boolean, year: string) =>

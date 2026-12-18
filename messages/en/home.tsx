@@ -12,8 +12,6 @@ export const home = {
   district: ["district", "districts"] as [string, string],
   /** "Spanish at 12 schools" in the story's list. */
   owedAt: (language: string, schools: string) => `${language} at ${schools}`,
-  /** The county name in a list: "Alameda County ". The space before the count is part of it. */
-  countySummary: (county: string): ReactNode => <>{county} County </>,
   storyOwes: (name: ReactNode, pct: number, where: string, owedList: string): ReactNode => (
     <>
       {name} has schools where {pct}% or more of students speak one language other than English:{" "}
@@ -44,8 +42,7 @@ export const home = {
   intro: (pct: number): ReactNode => (
     <>
       Every school district must send families a yearly notice of their rights. When {pct}% of a school&apos;s students
-      speak one language other than English, the notice must be in that language too. I checked whether each district posts it
-      online in those languages, and whether a screen reader can read it.
+      speak one language other than English, the notice must be in that language too.
     </>
   ),
   factsHeading: "What I found across California",
@@ -83,7 +80,7 @@ export const home = {
   ),
   whyItMatters: (
     <>
-      <strong>Why it matters.</strong> A blind parent&apos;s screen reader can turn an untagged PDF into a jumble, and a scanned one into silence. A parent
+      A blind parent&apos;s screen reader can turn an untagged PDF into a jumble, and a scanned one into silence. A parent
       who doesn&apos;t read English can&apos;t use an English-only notice. Either way, they may never learn the rights the notice is
       there to explain.
     </>
@@ -96,7 +93,31 @@ export const home = {
     </>
   ),
   howItWorks: "How it works",
-  allHeading: "All districts by county",
+  map: {
+    heading: "County by county",
+    intro: (pct: number) =>
+      `Each county is shaded by the share of its required languages I found posted online. Darker means more found. Striped counties have no school where ${pct}% or more of students speak one language other than English, so the law asks only for English there.`,
+    label: "Map of California's 58 counties. Each county is a link to its row in the list below.",
+    skip: "Skip the map and go to the county list",
+    hint: "Point at a county, or move to it with the Tab key, to see its numbers here. Click or tap a county to open its district list.",
+    countyName: (county: string) => `${county} County`,
+    linkLabel: (county: string, found: string, required: string, pct: number) =>
+      `${county} County: ${found} of ${required} required languages found online (${pct}%)`,
+    linkLabelNone: (county: string) => `${county} County: no language besides English is owed`,
+    linkLabelMissing: (county: string) => `${county} County: no districts in this data`,
+    readoutFound: (found: string, required: string, pct: number) => `${found} of ${required} required languages found online (${pct}%)`,
+    readoutDistricts: (owing: string, total: string, one: boolean) =>
+      `${owing} of ${total} ${one ? "district owes" : "districts owe"} a language besides English`,
+    readoutNone: "No language besides English is owed",
+    readoutMissing: "No districts in this data",
+    legendTitle: "Share of required languages found online",
+    legendNone: "Nothing owed besides English",
+    smallNote: (n: string, pairs: number) =>
+      `${n} counties owe fewer than ${pairs} languages in all, so one notice can move them a whole shade. The list gives the real counts.`,
+    listHeading: "All districts by county",
+    rowFound: (found: string, required: string) => `${found} of ${required} found`,
+    rowNone: "only English owed",
+  },
   methodLink: "How the check works, and its limits",
   search: {
     ariaLabel: "District search",

@@ -41,3 +41,18 @@ export function getPdfUaRules(): PdfUaRules | null {
   }
   return rulesCache;
 }
+
+let thumbsCache: Set<string> | undefined;
+
+/**
+ * Notice ids that have a small first-page picture at /thumbs/<id>.webp (thumbs.json, made by
+ * scripts/thumbs/make-thumbs.py). Empty when the file is missing: the page then draws a plain page instead.
+ */
+export function getThumbIds(): Set<string> {
+  if (thumbsCache === undefined) {
+    const file = join(process.cwd(), "public-data", dataSetName(), "thumbs.json");
+    const ids: unknown = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
+    thumbsCache = new Set(Array.isArray(ids) ? ids.filter((x): x is string => typeof x === "string" && /^[a-z0-9-]+$/i.test(x)) : []);
+  }
+  return thumbsCache;
+}

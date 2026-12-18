@@ -105,6 +105,21 @@ export const district: Messages["district"] = {
       "No pude abrir un aviso anual de los derechos de los padres de 2026-27 o 2025-26 en el sitio web de este distrito. Las respuestas «Encontrado (solo el enlace)» de arriba se basan en enlaces de la propia página del distrito que nombran el archivo.",
   },
 
+  parent: {
+    heading: (language) => `Lo que encuentra en internet una familia que lee ${language}`,
+    headingFound: "Lo que encuentra en internet una familia",
+    english: "Inglés",
+    fileLine: (kind, year, pages) =>
+      [kind === "annual" ? "Aviso anual" : "Manual para familias", year, pages ? plural(pages, "página", "páginas", "es") : null].filter(Boolean).join(", "),
+    picture: (language) => `Imagen pequeña y borrosa de la primera página del aviso en ${language}`,
+    notFound: (language) => `No se encontró una versión en ${language} en internet`,
+    cantTell: (language) => `No se puede saber si hay una versión en ${language} en internet`,
+    noEnglish: "No se encontró el aviso en inglés en internet",
+    requiredAt: (schools, pct) => `Se exige: ${plural(schools, "escuela", "escuelas", "es")} con el ${pct}% o más`,
+    alsoMissing: (list) => `Tampoco se encontró en internet: ${list}.`,
+    askFor: (language) => `Obtener una carta para pedirlo en ${language}`,
+    otherWays: "Publicarlo en internet no es la única forma de enviar el aviso. Puede llegar a casa en papel o por una aplicación.",
+  },
   table: {
     heading: "Idiomas que este distrito debe usar",
     intro: (threshold, year) => (
@@ -143,7 +158,7 @@ export const district: Messages["district"] = {
     ),
     whyLabel: "Por qué no lo puedo saber:",
     whatToDoLabel: "Lo que puede hacer:",
-    goToRequest: "Ir a la solicitud",
+    goToRequest: "Ver la carta",
     handbookLink: "El enlace nombra un manual para familias, que puede incluir el aviso anual. No lo abrí para revisarlo.",
     notChecked: "Todavía no revisé este idioma.",
     whatWasChecked: "Lo que se revisó",
@@ -277,6 +292,7 @@ export const district: Messages["district"] = {
     machineWords: "Traducción automática. El código revisó que usa palabras comunes de este idioma. Ninguna persona revisó la redacción.",
     machineText: "Traducción automática. El código revisó que está escrita en este idioma. Ninguna persona revisó la redacción.",
     copy: "Copiar la solicitud",
+    print: "Imprimir la carta",
     copied: "Copiada. Péguela en un correo electrónico o en una nota para la oficina de la escuela.",
     copyFailed: "No se pudo copiar aquí. Seleccione el texto de abajo y cópielo usted.",
     letterLabel: (lang, label) => LETTER_LABEL[lang] ?? label,

@@ -130,3 +130,59 @@ turn "Can't tell" into "Not found online": that answer still needs an English no
    Flesch Reading Ease Formula specifically for spanish. The results can be interpreted similarly".
 12. **CDE pages** — still behind a bot check on Dec 17 (curl and headless browser). Not worked around. CDE page text stays NOT VERIFIED; the
    CDE files are checked by recount (docs/THRESHOLD-CHECK.md, docs/FACTCHECK.md §2 and §8).
+
+## Story sources (fn4, job 520, Thu Dec 17, 2026, ~7:30 PM PT)
+Every outside fact in DEVPOST / README "why it matters", "why now" and "PDF numbers in context". I opened each page or file myself on
+Dec 17, 2026 (WebFetch; PDFs read as text). Quotes are exact. Numbers used in DEVPOST are tagged `[s:key]` and live in
+docs/story-facts.json, which `npm run script:check` reads. Anything I could not open is listed at the end and NOT used.
+
+S1. **Children translate school letters for their parents.** Anguiano, R. M. (2012). *Language Brokering among Latino Immigrant
+    Families: Measurement Validation, Moderating Variables, and Youth Outcomes* (PhD dissertation, UC Berkeley).
+    https://escholarship.org/uc/item/9kg1z5gh.pdf — her summary of Tse (1995), a survey of 35 Latino teen language brokers:
+    "Tse's sample of language brokers reported translating most frequently for friends (91%), parents (89%), relatives (74%), and
+    neighbors (69%)." · "Many kinds of texts were also translated, and the most frequent included notes and letters from school (97%),
+    job applications (74%), credit card statements (47%), bank statements (44%), and rental agreements (44%)."
+    CAUTION: small (35) and old (1995) sample, read second-hand through Anguiano. Used only as "in one survey of teens who translate
+    for their families, notes and letters from school were the thing they translated most".
+S2. **High-stakes translating can hurt school results.** Same dissertation, abstract: "Model-testing results indicated that translating
+    in High-Stakes situations negatively affected the academic achievement of language-brokering youth, while translating in Everyday
+    situations positively affected it." CAUTION: mixed result (everyday translating helped). Say "can", and say both halves.
+S3. **Brokering stress goes with anxiety and depression.** Shen, Y., Seo, E., Walt, D. C., & Kim, S. Y. (2020). "Stress of Language
+    Brokering and Mexican American Adolescents' Adjustment: The Role of Cumulative Risk." *Journal of Early Adolescence* 40(3), 400–425.
+    doi:10.1177/0272431619847526 · author copy https://par.nsf.gov/servlets/purl/10149671 — abstract: "Data came from self-reports of
+    604 low-income Mexican American adolescent language brokers" · "brokering stress, but not frequency, was positively associated
+    with adolescents' adjustment problems, including depressive symptoms, anxiety, and delinquency." · p. 403: brokering is stressful
+    "when they are pressured to translate correctly (e.g., school report cards)". CAUTION: correlation, one region (central Texas).
+S4. **Federal guidance on translating parent notices was withdrawn (why now).** Chalkbeat, Aug 20, 2025,
+    https://www.chalkbeat.org/2025/08/20/trump-administration-rescinds-school-guidance-for-serving-english-learners/ —
+    "a Dear Colleague letter issued in 2015 by the Education Department and Department of Justice" · "The 2015 guidance document says
+    that schools must, to the extent practicable, translate certain notices for parents into a language they can understand" ·
+    "An Education Department spokesperson told Chalkbeat on Tuesday that the department had rescinded the guidance." ·
+    "Rescinding the guidance doesn't change those laws." CAUTION: it was guidance, not law; the federal laws behind it still stand.
+    Never say "the federal rule is gone".
+S5. **Federal web rule: WCAG 2.1 AA, PDFs and public schools included, new dates.** ADA.gov fact sheet,
+    https://www.ada.gov/resources/2024-03-08-web-rule/ — "Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the
+    technical standard" · "Public schools, community colleges, and public universities" (examples of who is covered) · a current PDF
+    posted on a government site: "the PDF would probably have to comply with WCAG 2.1, Level AA" (older PDFs posted before the date are
+    usually exempt unless still used to get a service). ADA.gov rule page, https://www.ada.gov/title-ii-web-rule/ — the April 20, 2026
+    interim final rule extends the date for "State and local government entities with a total population of 50,000 or more to April 26,
+    2027", and for "public entities with a total population of less than 50,000" (and "any special district government") to April 26,
+    2028. Also per the fact sheet: "A school district is not a special district government"; its date follows the population of the
+    city or county it serves. CAUTION: veraPDF's PDF/UA test is not the same test as WCAG 2.1 AA. Never say a district "violates" or
+    "fails" the ADA rule; only "a federal rule says this kind of file must be accessible by 2027 or 2028".
+    (Federal Register 2026-07663 itself redirected to a bot check; the dates above are from ADA.gov.)
+S6. **Luxembourg government PDF check (2023).** https://accessibilite.public.lu/en/news/2023-04-28-des-pdf-majoritairement-inaccessibles.html
+    — "In April 2023" · "We analysed 25,398 PDF files" from "the 17 most frequently visited public websites in Luxembourg" · of the PDFs
+    that had to be accessible, "59% are untagged" · "The tests do not verify the presence of an accessible alternative."
+S7. **German public-sector PDF study (2026, by a PDF-software company).** axes4 blog, Apr 28, 2026,
+    https://www.axes4.com/en/blog/post/2026-1/only-9-5-pac-compliant-what-the-new-study-on-pdf-accessibility-in-the-public-sector-reveals
+    — "A total of 76 websites, approximately 929,000 URLs, and 126,880 PDF documents were collected" · "Only 9.5% of the analyzed PDF
+    documents are PAC-compliant" · 37.4% untagged. CAUTION: vendor study, its own tool; PAC is a different checker from veraPDF. Always say
+    "by a PDF-software company".
+S8. **No US school-district PDF study found (a search result, not a fact about the world).** My search (Dec 17, "study PDF accessibility
+    school district websites United States PDF/UA tagged percentage K-12") found studies of K-12 web pages (WAVE scans of home pages) but
+    none that tested the PDFs districts post. Say only "I did not find one", never "first ever". The 2019 First Monday K-12 study is
+    NOT cited (planner rule).
+
+Could not open, so NOT used: UCL CLBiS project page (403), WCER "Cultural brokering stresses students, families" (404),
+leginfo EC 48985 (403, as before; see item 1), Federal Register 2026-07663 (bot check).
