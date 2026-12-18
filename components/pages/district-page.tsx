@@ -109,7 +109,7 @@ function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | u
   const reason = r.finding ? r.finding.reason : null;
   const checked = r.finding?.evidence.filter((e) => e.kind !== "notice" && e.text !== r.finding?.reason) ?? [];
   return (
-    <li id={`lang-${slug(r.language)}`} className={`space-y-4 rounded-r-lg border-l-[6px] bg-card p-6 ${barColor(r)}`}>
+    <li id={`lang-${slug(r.language)}`} className={`space-y-4 rounded-r-lg border-l-[6px] bg-card p-4 [overflow-wrap:anywhere] sm:p-6 ${barColor(r)}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-3xl">{m.words.language(r.language)}</h3>
         <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="text-lg" locale={locale} />

@@ -290,8 +290,13 @@ Kuv tus menyuam lub tsev kawm ntawv:`,
   },
 ];
 
+/** Unicode first-strong isolate marks: keep an English name in one piece inside right-to-left text (also when copied). */
+const ISOLATE_START = "\u2068";
+const ISOLATE_END = "\u2069";
+
 export function fillLetter(letter: RequestLetter, districtName: string): string {
-  return letter.body.replaceAll("{district}", () => districtName);
+  const name = letter.dir === "rtl" ? `${ISOLATE_START}${districtName}${ISOLATE_END}` : districtName;
+  return letter.body.replaceAll("{district}", () => name);
 }
 
 /** The request letter's code for one language ("Chinese (Simplified)" -> "zh-Hans"), or null when there is no letter for it. */

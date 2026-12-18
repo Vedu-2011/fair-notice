@@ -42,7 +42,7 @@ export function RightChart({ title, rows, testCol, rightCol, say }: RightChartPr
               </th>
               <td className="py-2 align-middle">
                 <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-                  <span className="whitespace-nowrap font-semibold tabular-nums sm:order-2 sm:w-[8.5rem] sm:shrink-0">{say(r.right, r.of, pct)}</span>
+                  <span className="whitespace-nowrap font-semibold tabular-nums sm:order-2 sm:min-w-[8.5rem] sm:shrink-0">{say(r.right, r.of, pct)}</span>
                   <span aria-hidden="true" className="relative block h-3 w-full rounded-full bg-muted sm:order-1 sm:min-w-0 sm:flex-1">
                     <span className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${pct}%` }} />
                   </span>

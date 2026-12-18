@@ -68,18 +68,19 @@ function RowShare({ s, districts, locale }: { s: CountyShare | undefined; distri
   const mm = getMessages(locale).home.map;
   const pct = s?.percent ?? null;
   return (
-    <span className="mt-1 flex flex-wrap items-center gap-x-3 text-base">
+    <span className="mt-1 flex flex-wrap items-center gap-x-2 text-base">
       {s && pct !== null ? (
         <>
-          <span aria-hidden="true" className="relative h-2 w-16 shrink-0 overflow-hidden rounded-full bg-muted">
+          <span aria-hidden="true" className="relative h-2 w-12 shrink-0 overflow-hidden rounded-full bg-muted">
             <span className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${pct}%` }} />
           </span>
-          <span className="tabular-nums">{mm.rowFound(formatNumber(s.found, locale), formatNumber(s.required, locale))}</span>
+          <span className="whitespace-nowrap tabular-nums">{mm.rowFound(formatNumber(s.found, locale), formatNumber(s.required, locale))}</span>
         </>
       ) : (
         <span>{mm.rowNone}</span>
       )}
-      <span className="text-muted-foreground">· {districts}</span>
+      {/* Spanish words are longer: in the 3-column desktop grid the count always takes its own line, so rows stay even. */}
+      <span className={`whitespace-nowrap text-sm text-muted-foreground ${locale === "es" ? "lg:basis-full" : ""}`}>· {districts}</span>
     </span>
   );
 }

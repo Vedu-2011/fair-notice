@@ -25,6 +25,14 @@ describe("request letters", () => {
     }
   });
 
+  it("keeps an English district name in one piece inside right-to-left letters", () => {
+    for (const l of REQUEST_LETTERS) {
+      const filled = fillLetter(l, "Sample Valley Unified");
+      if (l.dir === "rtl") expect(filled).toContain("\u2068Sample Valley Unified\u2069");
+      else expect(filled).not.toMatch(/[\u2068\u2069]/);
+    }
+  });
+
   it("never says illegal, noncompliant or violates", () => {
     for (const l of REQUEST_LETTERS) expect(`${l.subject} ${l.body}`).not.toMatch(/illegal|noncompliant|violat/i);
   });
