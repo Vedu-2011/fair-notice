@@ -16,6 +16,9 @@ def test_hero_numbers_match_notices():
                and (n["kind"] == "annual-parent-rights" or (n["kind"] == "handbook" and n.get("containsNotice") is not False))}
     assert m["heroPdfsChecked"] == len(pdfs)
     assert m["heroPdfsTagged"] == sum(1 for p in pdfs if p["tagged"])
+    assert m["heroPdfsTitled"] == sum(1 for p in pdfs if p["titleSet"])
+    assert m["heroPdfsLangSet"] == sum(1 for p in pdfs if p["langSet"])
+    assert m["heroPdfsThreeChecks"] == sum(1 for p in pdfs if p["tagged"] and p["titleSet"] and p["langSet"])
     assert m["heroPdfUaTested"] == len(tested)
     assert m["heroPdfUaPassed"] == sum(1 for p in tested if p["verapdf"]["passed"])
     assert m["heroSkippedRobots"] == sum(1 for n in rights if n.get("checkSkipped") == "robots")

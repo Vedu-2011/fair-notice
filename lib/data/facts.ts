@@ -1,5 +1,5 @@
 // The two home-page facts, counted from the published rows (never typed).
-import { countsAsAnnualNotice, type DataSet, type Notice } from "@/lib/schema";
+import { countsAsAnnualNotice, plainChecksPassed, PLAIN_CHECKS, type DataSet, type Notice } from "@/lib/schema";
 import { findingFor, requiredLanguages } from "./derive";
 import { cantTellCause, type CantTellCause } from "./cant-tell";
 
@@ -7,6 +7,10 @@ export type AccessFacts = {
   /** Annual parent rights notices that are PDFs and were opened and checked. */
   pdfsChecked: number;
   tagged: number;
+  /** The three plain checks: has a title, says its language, and all three (tags + title + language). */
+  titled: number;
+  langSet: number;
+  threeChecks: number;
   /** Of pdfsChecked, how many had the full PDF/UA-1 test run, and how many passed. */
   pdfUaTested: number;
   pdfUaPassed: number;
@@ -33,6 +37,9 @@ export function countAccessFacts(data: DataSet): AccessFacts {
   return {
     pdfsChecked: pdfs.length,
     tagged: pdfs.filter((p) => p.tagged).length,
+    titled: pdfs.filter((p) => p.titleSet).length,
+    langSet: pdfs.filter((p) => p.langSet).length,
+    threeChecks: pdfs.filter((p) => plainChecksPassed(p) === PLAIN_CHECKS.length).length,
     pdfUaTested: tested.length,
     pdfUaPassed: tested.filter((p) => p.verapdf?.passed).length,
     skippedRobots: rights.filter((n) => n.checkSkipped === "robots").length,
@@ -43,6 +50,9 @@ export function countAccessFacts(data: DataSet): AccessFacts {
 const MANIFEST_KEYS = {
   pdfsChecked: "heroPdfsChecked",
   tagged: "heroPdfsTagged",
+  titled: "heroPdfsTitled",
+  langSet: "heroPdfsLangSet",
+  threeChecks: "heroPdfsThreeChecks",
   pdfUaTested: "heroPdfUaTested",
   pdfUaPassed: "heroPdfUaPassed",
   skippedRobots: "heroSkippedRobots",
