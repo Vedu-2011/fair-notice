@@ -4,6 +4,7 @@ import csv, hashlib, json, re, datetime as dt, collections
 import os, pathlib
 from .paths import ROOT
 from .pick import district_docs, best_per_language, RELEVANT, CURRENT, robots_mode
+from .classify import select
 from .ailabel import load_labels
 from .names import LANG_NAMES
 from .readability import readability_for, to_contract
@@ -87,6 +88,23 @@ def district_rows(cds, labels, mode=None):
             notices.append(xn); extras.append(xe)
     return d, notices, extras
 
+def district_health(d, mode):
+    """How completely the crawler read one district, for the "Not found online" gate in publish. Crawl-time counts come from the
+    candidates file (new crawls only). `unopened` lists notice-looking files the crawler knows about but never read."""
+    h = dict(d.get("health") or {})
+    h["recorded"] = bool(d.get("health"))
+    unopened = []
+    for c in select(d["candidates"]):
+        if not (c.get("notice_score") or 0) > 0: continue
+        cp = ROOT / "docs_cache" / (hashlib.sha1(c["url"].encode()).hexdigest() + ".json")
+        row = json.loads(cp.read_text()) if cp.exists() else None
+        robots_skipped = bool(row) and robots_mode(mode) == "honor" and bool(row.get("robots_override") or row.get("robots_blocked"))
+        if robots_skipped or (row and row.get("fetched")): continue      # robots-skipped files are link-only rows in notices.jsonl; opened ones are read
+        unopened.append(dict(linkText=(c.get("link_text") or "")[:120], url=c["url"], languages=[iso_name(x) or x for x in c.get("lang_hints") or []],
+                             years=list(c.get("year_hints") or []), why=(row or {}).get("reason") or "never downloaded"))
+    h["unopened"] = unopened[:20]
+    return h
+
 def build(mode, cds_list=None, labels=None):
     """Walk every district once for one robots mode. Returns everything the writers need; writes nothing."""
     labels = load_labels() if labels is None else labels
@@ -94,7 +112,7 @@ def build(mode, cds_list=None, labels=None):
     if cds_list: drows = [x for x in drows if x["cds"] in set(cds_list)]
     n_out, e_out = [], []
     cov = collections.Counter(); by_year = collections.Counter(); by_lang = collections.Counter(); fails = collections.Counter()
-    per_district = {}
+    per_district, health = {}, {}
     for x in drows:
         cds = x["cds"]; d, notices, extras = district_rows(cds, labels, mode)
         if d is None:
@@ -125,8 +143,8 @@ def build(mode, cds_list=None, labels=None):
         per_district[cds] = dict(notice_verdict=verdict, why=why, notices=len(notices), current=len(cur), years=years,
                                  reason=(f"Annual notice or handbook for {' and '.join(years)} found." if cur else why),
                                  langs=sorted({l for e, n in zip(extras, notices) if n["schoolYear"] in CURRENT and n["kind"] in ("annual-parent-rights", "handbook") for l in e["languages"] if l}))
-        n_out += notices; e_out += extras
-    return dict(mode=mode, total=len(drows), notices=n_out, extras=e_out, per_district=per_district, cov=cov, by_year=by_year, by_lang=by_lang, fails=fails)
+        n_out += notices; e_out += extras; health[cds] = district_health(d, mode)
+    return dict(mode=mode, health=health, total=len(drows), notices=n_out, extras=e_out, per_district=per_district, cov=cov, by_year=by_year, by_lang=by_lang, fails=fails)
 
 def stats(b):
     """The numbers shown side by side in coverage.md."""
@@ -145,6 +163,7 @@ def main(cds_list=None, mode=None):
     (OUT_DIR / "notices.jsonl").write_text("".join(json.dumps(n, ensure_ascii=False) + "\n" for n in b["notices"]))
     (OUT_DIR / "notices.extra.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in b["extras"]))
     (OUT_DIR / "per_district.json").write_text(json.dumps(b["per_district"], indent=1))
+    (OUT_DIR / "health.json").write_text(json.dumps(b["health"], ensure_ascii=False, indent=1))
     write_districts_csv(b["per_district"], OUT_DIR)
     write_coverage(b["total"], b["cov"], b["by_year"], b["by_lang"], b["fails"], b["notices"], OUT_DIR, mode, stats(b), stats(other))
     return len(b["notices"])

@@ -10,6 +10,8 @@ from .paths import ROOT
 OUT = ROOT / "candidates"; OUT.mkdir(exist_ok=True)
 MAX_PAGES = 60
 MAX_DEPTH = 3
+NOTICEISH_PRIO = -10        # queue priority of a page whose link words name a notice / translation (notice score x10, translation +12)
+THIN_PAGE_CHARS = 400       # a notice page with less text than this (and no document links) was not really readable
 SKIP_PATH = re.compile(r"/(calendar|events?|news|staff|directory|athletics|sports|lunch|menu|jobs|careers|employment|bid|bids|rfp|purchasing|login|search|tag|category|author|feed|wp-json|photo|gallery)(/|$|\?)", re.I)
 
 def doc_kind(url):
@@ -38,6 +40,11 @@ async def sitemap_urls(f: Fetcher, site: str, max_fetches: int = 6) -> list[str]
         else: out += locs
     return out
 
+def main_text_chars(tree) -> int:
+    """Characters of page text outside the menu, header and footer. Run after the links were read (it removes those parts)."""
+    for n in tree.css("script,style,noscript,nav,header,footer"): n.decompose()
+    return len(re.sub(r"\s+", " ", tree.body.text(separator=" ")).strip()) if tree.body else 0
+
 SITEMAP_LINK = re.compile(r"site\s*-?map", re.I)
 
 async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
@@ -50,6 +57,7 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
         pq = [(0, 0, site + "/", 0, "", "")]  # (prio, tiebreak, url, depth, parent, text)
         seen_pages, cands, n, pages, visited = set(), {}, 0, 0, []
         fail = ""
+        thin_notice_pages, failed_notice_pages, dropped_at_depth = [], [], []
         # sitemap seeds: only URLs whose own words look like a notice / handbook
         try: sm = await sitemap_urls(f, site)
         except Exception: sm = []
@@ -73,11 +81,13 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
             pages += 1
             if not r.ok or ("html" not in r.content_type and r.content_type):
                 if depth == 0: fail = r.error or f"http {r.status}"
+                elif prio <= NOTICEISH_PRIO: failed_notice_pages.append(url)     # a page that looked like a notice page, but could not be read
                 continue
             tree, title, h1 = page_info(r.text())
             visited.append([r.final_url, depth, title[:80]])
             page_ctx = squash(f"{title} {h1} {ltext} {r.final_url}")
             page_notice = bool(NOTICE_RE.search(page_ctx))
+            ncand_before = len(cands)
             for lurl, ltext2, own_text, translation in contextualize(extract_links_ctx(tree, r.final_url), h1, ltext):
                 nlu = norm_url(lurl)
                 host = urlparse(lurl).netloc.lower()
@@ -96,7 +106,9 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
                 # html page: follow?
                 same = reg_domain(host) == base_dom
                 if not same or SKIP_PATH.search(urlparse(lurl).path) or nlu in seen_pages: continue
-                if depth + 1 > MAX_DEPTH: continue
+                if depth + 1 > MAX_DEPTH:
+                    if notice > 0 or translation: dropped_at_depth.append(lurl)      # a notice / translation page one click too deep
+                    continue
                 same_host = host.removeprefix("www.") == site_host
                 is_map = depth <= 1 and same_host and bool(SITEMAP_LINK.search(ltext2 + " " + urlparse(lurl).path))   # a visible site map lists every page
                 follow = is_map or translation or notice > 0 or (nav and depth < 2 and (same_host or NAV_RE.search(host.split(".")[0]))) or (page_notice and langs and depth < MAX_DEPTH)
@@ -104,7 +116,11 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
                     pr = -(notice * 10 + (3 if page_notice else 0) + nav + (6 if is_map else 0) + (12 if translation else 0)) + depth
                     n += 1
                     heapq.heappush(pq, (pr, n, lurl, depth + 1, r.final_url, ltext2))
-        res = dict(cds=cds, name=d["name"], site_url=site, pages_fetched=pages, error=fail, visited=visited, candidates=list(cands.values()))
+            if page_notice and len(cands) == ncand_before and main_text_chars(tree) < THIN_PAGE_CHARS: thin_notice_pages.append(r.final_url)   # heading only, or a viewer drawn by JavaScript
+        unread = [(p_, u_) for p_, _, u_, _, _, _ in pq if p_ <= NOTICEISH_PRIO and norm_url(u_) not in seen_pages]
+        health = dict(hit_cap=bool(pq) and pages >= MAX_PAGES, unread_notice_pages=len({norm_url(u_) for _, u_ in unread}),
+                      dropped_at_depth=len(set(dropped_at_depth)), thin_notice_pages=len(set(thin_notice_pages)), failed_notice_pages=len(set(failed_notice_pages)))
+        res = dict(cds=cds, name=d["name"], site_url=site, pages_fetched=pages, error=fail, visited=visited, candidates=list(cands.values()), health=health)
         outp.write_text(json.dumps(res))
         return res
 
