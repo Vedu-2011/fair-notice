@@ -9,7 +9,7 @@ import { AccessBadge } from "@/components/site/access-badge";
 import { getData, getThumbIds } from "@/lib/data/load";
 import { ParentView, pickOrder } from "@/components/district/parent-view";
 import { districtView, type RequiredLanguage } from "@/lib/data/derive";
-import { accessStatus, districtAnswer, groupNotices, linkText, NO_LANGUAGE, statusSentence } from "@/lib/data/notice-view";
+import { accessStatus, districtAnswer, fullTestLine, groupNotices, linkText, NO_LANGUAGE, plainSummary, statusSentence } from "@/lib/data/notice-view";
 import { formatNumber, formatPercent } from "@/lib/content/format";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
@@ -293,6 +293,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale, stat
   const t = getMessages(locale).district.answer;
   const { rows, notOpened } = districtAnswer(notices);
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
+  const plain = plainSummary(rows.map((r) => r.notice));
   const found = required.filter((r) => r.finding?.verdict === "Found").length;
   const linkOnly = required.filter(isLinkOnly).length;
   // Red only when a language is missing; "Can't tell" alone is not a miss.
@@ -320,6 +321,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale, stat
       ) : null}
       {rows.length > 0 ? (
         <>
+          {plain.pdfs > 0 ? <p id="plain-summary" className="text-lg font-semibold">{t.plainSummary(plain.all, plain.pdfs)}</p> : null}
           <p className="text-xl">
             {t.rowsIntro(namedLanguages)}
           </p>
@@ -331,6 +333,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale, stat
                   <AccessBadge status={r.status} locale={locale} />
                 </p>
                 <p>{statusSentence(r.notice, locale)}</p>
+                {fullTestLine(r.notice, locale) ? <p className="text-base text-muted-foreground">{fullTestLine(r.notice, locale)}</p> : null}
                 {readingLine(r.notice, locale) ? <p>{readingLine(r.notice, locale)}</p> : null}
               </li>
             ))}

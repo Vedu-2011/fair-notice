@@ -55,6 +55,8 @@ export const district = {
         require translated notices in this district.
       </>
     ),
+    plainSummary: (all: number, pdfs: number): string =>
+      `${all} of ${pdfs} ${pdfs === 1 ? "PDF" : "PDFs"} below ${all === 1 ? "passes" : "pass"} all 3 plain checks a screen reader needs: tags for reading order, a title, and its language.`,
     rowsIntro: (named: number): ReactNode => (
       <>
         Yearly parent rights notice for 2026-27 or 2025-26, found on this district&apos;s website{named > 0 ? ` in ${plural(named, "language", "languages")}` : ""}:
@@ -182,12 +184,14 @@ export const district = {
       return `${l.language ?? words.noLanguage} ${l.kind}, ${year} (${size})`;
     },
     status: {
-      readable: "A screen reader can read it in order, and it passes the full accessibility test (PDF/UA).",
-      partlyNotTested: "A screen reader can read it in order. I did not run the full accessibility test (PDF/UA) on this file.",
-      partly: (failed: number | null | undefined): string =>
-        `A screen reader can read it in order, but it does not pass the full accessibility test (PDF/UA)${failed ? `: ${failed} ${failed === 1 ? "rule" : "rules"} broken` : ""}.`,
+      plainAll: "Passes all 3 plain checks: it has tags for reading order, a title, and says its language.",
+      plainSome: (passed: number, missing: string[]): string => `Passes ${passed} of 3 plain checks. Missing: ${joinList(missing)}.`,
+      plainNone: "Passes none of the 3 plain checks: it has no tags for reading order, no title, and does not say its language.",
+      missing: { tagged: "tags for reading order", titleSet: "a title", langSet: "which language it is in" },
+      fullTest: (passed: boolean, failed: number): string =>
+        `Full PDF/UA test (very strict): ${passed ? "passed" : `not passed, ${failed} ${failed === 1 ? "rule" : "rules"} broken`}.`,
+      fullTestNotRun: "Full PDF/UA test (very strict): not run on this file.",
       pictures: "The pages are pictures, so a screen reader has no words to read.",
-      noTags: "It has no reading-order tags, so a screen reader has to guess the reading order.",
       robots: "Not opened: the website asked automated tools not to download this file, so I did not.",
       couldNotOpen: "This PDF could not be opened, so I could not check it.",
       webPage: "This is a web page, so the PDF checks do not apply.",
@@ -196,14 +200,16 @@ export const district = {
 
   pdfChecks: {
     hasText: "Has real text (not just pictures of pages)",
-    tagged: "Has tags that tell a screen reader the reading order",
-    langSet: "Says which language it is in",
+    tagged: "Has tags (reading order)",
+    langSet: "Says its language",
     titleSet: "Has a title",
+    plainHeading: "3 plain checks",
+    alsoHeading: "Also checked",
     yes: "Yes: ",
     no: "No: ",
     strict: (passed: boolean, failed: number): ReactNode => (
       <>
-        Strict test (PDF/UA): {passed ? "passed" : `not passed, ${failed} ${failed === 1 ? "rule" : "rules"} broken`}.
+        Full PDF/UA test (very strict): {passed ? "passed" : `not passed, ${failed} ${failed === 1 ? "rule" : "rules"} broken`}.
       </>
     ),
   },
