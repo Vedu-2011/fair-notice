@@ -392,7 +392,7 @@ def flatten(detail):
 
 
 def three_checks(pdf):
-    """The three plain checks: tags for reading order, a title, and a language set. Same rule as lib/schema plainChecks()."""
+    """The three plain checks: tags for reading order, a title, and a language set. Same rule as plainChecksPassed() in lib/schema."""
     return bool(pdf.get("tagged")) and bool(pdf.get("titleSet")) and bool(pdf.get("langSet"))
 
 

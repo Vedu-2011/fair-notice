@@ -166,3 +166,17 @@ test("/es/method: the expert quote stays in his English words, with my translati
   );
   await expect(page.locator("#plain-counts")).toContainText("tienen las tres cosas");
 });
+
+test("/es home: the screen reader fact leads with the three plain checks in Spanish", async ({ page }) => {
+  await page.goto("/es");
+  const fact = page.locator("#fact-reader");
+  await expect(fact).toContainText("pasan las tres pruebas sencillas");
+  for (const label of ["Tiene etiquetas (orden de lectura)", "Tiene título", "Dice en qué idioma está"]) {
+    await expect(fact).toContainText(label);
+  }
+});
+
+test("/es/method: says the plain checks do not judge whether a title or language is right", async ({ page }) => {
+  await page.goto("/es/method");
+  await expect(page.locator("#pdf-heading").locator("..")).toContainText("no si son correctos");
+});

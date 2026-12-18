@@ -418,8 +418,9 @@ export function MethodPage({ locale }: { locale: Locale }) {
             {m.pdf.plainCounts(n(a.pdfsChecked), n(a.tagged), n(a.titled), n(a.langSet), n(a.threeChecks))}
           </p>
         ) : null}
+        <p>{m.pdf.plainLimit}</p>
         <p>{m.pdf.check1}</p>
-        <p className="text-muted-foreground">{m.pdf.strict(n(a.pdfUaPassed), n(a.pdfUaTested))}</p>
+        {a.pdfUaTested > 0 ? <p className="text-muted-foreground">{m.pdf.strict(n(a.pdfUaPassed), n(a.pdfUaTested))}</p> : null}
         {rules ? <CommonRules rules={rules} locale={locale} m={m} /> : null}
       </section>
 

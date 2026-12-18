@@ -265,14 +265,16 @@ export const method: Messages["method"] = {
         en qué idioma están. <strong>{all} tienen las tres cosas.</strong>
       </>
     ),
+    plainLimit:
+      "Estas pruebas solo miran si el archivo tiene un título y un idioma, no si son correctos. Un título como el nombre de un archivo de Word también cuenta.",
     check1:
       "También reviso que tenga texto de verdad, no solo imágenes de las páginas. Un PDF pasa las revisiones básicas para lectores de pantalla solo si tiene texto de verdad y también etiquetas.",
     strict: (passed, tested) => (
       <>
         Después viene una prueba mucho más estricta, que aparece más pequeña en la página principal: veraPDF, un revisor gratuito y de código
         abierto, prueba cada PDF con PDF/UA-1, la norma internacional para PDF accesibles. Un archivo pasa solo si no rompe ninguna de las reglas
-        que veraPDF puede probar por máquina. Solo pasan {passed} de {tested}, así que esta prueba sola no puede mostrar qué archivos están cerca y
-        cuáles están lejos. Las tres pruebas sencillas sí pueden.
+        que veraPDF puede probar por máquina. Pasan {passed} de {tested}. Un solo «pasa» o «no pasa» no puede mostrar qué archivos están
+        cerca y cuáles están lejos. Las tres pruebas sencillas sí pueden.
       </>
     ),
     rulesHeading: "Las reglas que los archivos rompen más seguido",

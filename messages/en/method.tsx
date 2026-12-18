@@ -207,12 +207,13 @@ export const method = {
         <strong>{all} have all three.</strong>
       </>
     ),
+    plainLimit: "These checks only look at whether a title and a language are set, not whether they are right. A title like a Word file name still counts.",
     check1: "I also check that it has real text, not just pictures of pages. A PDF passes the basic screen reader checks only if it has both real text and tags.",
     strict: (passed: string, tested: string): ReactNode => (
       <>
         Then a much stricter test, shown smaller on the home page: veraPDF, a free, open-source checker, tests each PDF against PDF/UA-1, the
-        international standard for accessible PDFs. A file passes only if it breaks none of the rules veraPDF can test by machine. Only{" "}
-        {passed} of {tested} pass, so this test alone cannot show which files are close and which are far off. The three plain checks can.
+        international standard for accessible PDFs. A file passes only if it breaks none of the rules veraPDF can test by machine. {passed} of{" "}
+        {tested} pass. A single pass or fail cannot show which files are close and which are far off. The three plain checks can.
       </>
     ),
     rulesHeading: "The rules files break most often",
