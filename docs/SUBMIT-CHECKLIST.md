@@ -107,7 +107,7 @@ The language side, from CDE's 2025-26 files: 6511 school-and-language pairs are 
 - First test, Dec 14 (80 random pairs, before I fixed the crawler): Found was right 27 of 27 times the checkers could settle (range 87.5 to 100 percent; this test came before I added link-only finds). "Not found online" was wrong 9 of 37 times (24.3 percent, range 13.4 to 40.1 percent), mostly handbooks, Google Drive files and translation links my crawler did not follow. I fixed those gaps and re-crawled.
 - Fresh test, Dec 17 (79 new random pairs the fixes never saw): Found was right 35 of 36 settled (97.2 percent, range 85.8 to 99.5 percent). The one wrong Found was a Spanish insurance letter my crawler took for the notice. "Not found online" was wrong 10 of 31 settled (32.3 percent, range 18.6 to 49.9 percent), about one in three, and 8 more could not be settled. Every "Not found online" pair in this sample was Spanish (none in other languages were left to draw), so it says nothing about other languages.
 - So: Found holds up. "Not found online" only means my crawler did not find it, and it is wrong often enough that I would not use it alone. Many of the checkers' "yes" answers rest on a file title they could not open, because robots.txt blocked the file.
-- 13 of 803 answers would come out differently without an AI label, and each one is marked in the published data. "Use of AI" below shows how I checked those labels. Anything here that rests on AI is labeled as AI. The next step is a trained person checking a random set of them by hand.
+- 13 of 803 answers would come out differently without an AI label, and each one is marked on its district page. "Use of AI" below shows how I checked those labels. Anything here that rests on AI is labeled as AI. The next step is a trained person checking a random set of them by hand.
 
 How hard is the notice to read? For the 256 English notice PDFs where I could measure it, the middle one reads at about grade 15.3 on the Flesch-Kincaid scale, and 99.2 percent are above eighth grade. That scale is built for plain prose, so legal text scores high; I read it as "much harder than a letter to a parent", not as an exact grade.
 
@@ -135,7 +135,7 @@ Most of the work is deciding what you are allowed to say. "Not found online" is 
 I also learned that a test on the same examples you used to fix something will flatter you; only a fresh sample is fair, and mine was worse. And "agree" is not "right": two AI readers agreeing shows they are consistent, not that they are correct. So the honest next step is a trained person checking a random set by hand.
 
 ## What's next
-Add Spanish for the site itself, crawl more districts (the language files list districts I did not crawl: 21 districts with 24 school-language pairs), and let a district fix its own page and ask for a re-check.
+Have a professional translator review the Spanish site, crawl more districts (the language files list districts I did not crawl: 21 districts with 24 school-language pairs), and let a district fix its own page and ask for a re-check.
 
 ## Use of AI (for Ryze: what AI does, what code decides, and how I checked the AI)
 What code decides:
@@ -147,8 +147,9 @@ What code decides:
 
 What AI does:
 - **Labels documents.** Claude Haiku (run headless through my Claude subscription, no paid API) reads a document and suggests its language, kind and school year. Its language can never overrule the code: code checks it against the text, and if they disagree the answer is Can't tell. Where code could not tell, the AI's answer set the kind of 62 documents and the school year of 81. Every prompt and answer is logged, and the site marks AI-labeled files.
-- **13 answers depend on it.** I re-ran the rules with every AI label removed. 13 of 803 answers come out differently (4 Found, 8 Not found online, 1 Can't tell). Each one is marked in the published data. The other answers do not depend on AI.
+- **13 answers depend on it.** I re-ran the rules with every AI label removed. 13 of 803 answers come out differently (4 Found, 8 Not found online, 1 Can't tell). Each one is marked on its district page, in words: "This answer relies on an AI label". The other answers do not depend on AI.
 - **The request letter.** The letter a parent can send to ask for a copy is written in English and machine-translated into thirteen other languages. Each translated letter says on the page that it was machine-translated and that no person has checked the wording.
+- **The Spanish site.** An AI helped translate the site into Spanish. Code checks that every text has a Spanish version and that no English is left on those pages. No professional translator has reviewed it yet, and the Spanish pages say so.
 - **Building it.** I used Claude Code as my coding assistant. I understand each part and can explain it.
 
 How I checked the AI:
@@ -168,6 +169,7 @@ Who it helps: families who speak a language other than English at home, blind an
 - **Not just color.** Every status is written as a word. Its color and its small shape (a check, a square with an x, a dashed circle with a question mark) only repeat the word.
 - **Keyboard and screen reader.** Real headings on every page, a skip link, and a keyboard alone can search and open a district. Automated axe tests find no serious or critical problems on the main pages at phone and desktop width, and nothing scrolls sideways at 200 percent zoom or at 375 pixels wide.
 - **"What a screen reader does with these files."** For each notice, the district page says in plain words what a screen reader will probably do with it: read the file name instead of a title, guess the reading order, or use an English voice for a Spanish notice.
+- **In Spanish too.** The whole site is also in Spanish. The Spanish pages say an AI helped translate them and that no professional translator has reviewed them yet.
 - **Something a parent can do.** The request letter is ready to copy in English and thirteen other languages.
 What I have not done: a full test with a person using a real screen reader.
 ````

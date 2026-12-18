@@ -162,7 +162,8 @@ Full write-up: [docs/RIGOR.md](docs/RIGOR.md).
   AI language against the text (if they disagree, the answer is Can't tell). Where code could not tell, the AI's answer set the
   kind of 62 documents and the school year of 81.
 - **13 of 803 answers depend on an AI label** (4 Found, 8 Not found online, 1 Can't tell): with every AI label removed they come
-  out differently. Each is marked `aiDependent: true` in `public-data/live/findings.json`. The other 790 do not depend on AI.
+  out differently. Each is marked on its district page ("This answer relies on an AI label") and as
+  `aiDependent: true` in `public-data/live/findings.json`. The other 790 do not depend on AI.
 - **A second, blind AI reader** (Claude Sonnet, a different prompt, never shown the first answers) re-read 900 documents drawn at
   random from the 1,329 AI-labeled documents I had a saved copy of. When both named a language they matched 573 of 578 times;
   a school year, 178 of 180. The kind of document matched only 627 of 900 (69.7%), so that is the weakest label.
@@ -233,4 +234,6 @@ Fonts: Atkinson Hyperlegible Next (body, from the Braille Institute, made for lo
   used; 13 of 803 answers depend on that, and each is marked. See "What AI decides, and how I checked it" above.
 - **In checking the product:** Claude Sonnet agents were the blind accuracy checkers and the second label reader above. They are AI,
   not people; a trained human check is the next step.
+- **The Spanish site (`/es`):** an AI helped translate it; code checks that every text has a Spanish version and no English is
+  left on those pages. No professional translator has reviewed it yet, and the Spanish pages say so.
 - **In building it:** I used Claude Code as a coding assistant. I understand each part and can explain it.
