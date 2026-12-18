@@ -10,6 +10,7 @@
 import { mkdirSync, writeFileSync, readFileSync, renameSync, existsSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
 
 const BASE = process.env.CLIP_BASE ?? "http://localhost:3032";
@@ -166,7 +167,7 @@ for (const shot of todo) {
   const ctx = await browser.newContext({
     viewport: size,
     deviceScaleFactor: shot.scale ?? 1,
-    recordVideo: { dir: tmp, size: shot.scale ? { width: size.width * shot.scale, height: size.height * shot.scale } : size },
+    recordVideo: { dir: tmp, size }, // Playwright pads (grey) if the video is bigger than the viewport, so record at viewport size
   });
   await ctx.addInitScript(CURSOR_JS);
   const page = await ctx.newPage();
@@ -186,6 +187,12 @@ for (const shot of todo) {
   await ctx.close();
   const target = join(OUT, `${shot.file}.webm`);
   if (video) renameSync(await video.path(), target);
+  // Zoom shot: the page is 720x450 CSS px at 2x. Upscale the recording to 1440x900 so it matches the other clips.
+  if (shot.scale && existsSync(target)) {
+    const big = join(OUT, `.big-${shot.id}.webm`);
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", target, "-vf", `scale=${size.width * shot.scale}:${size.height * shot.scale}:flags=lanczos`, "-c:v", "libvpx-vp9", "-b:v", "2M", big]);
+    renameSync(big, target);
+  }
   rmSync(tmp, { recursive: true, force: true });
   const ok = !shotFailed && seconds >= MIN_S && seconds <= MAX_S;
   if (!ok) failed = true;
