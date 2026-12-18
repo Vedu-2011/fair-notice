@@ -129,10 +129,10 @@ What the tests prove, beyond "it runs":
 
 ## How sure am I?
 
-I tested the answers twice, blind, and I report both. Each time I drew district-and-language pairs at random (the seed and
-the sample were saved in `bench/` before any checking) and had **two separate AI checkers (Claude Sonnet agents) look for each
+I tested the answers twice, blind, and I report both. Each time I drew district-and-language pairs at random within each answer type (the
+seed and the sample were saved in `bench/` before any checking) and had **two separate AI checkers (Claude Sonnet agents) look for each
 notice without seeing my answer. No person checked.** A third AI checker was called in when they disagreed. "Settled" means
-the checkers agreed on yes or no. Ranges are 95% Wilson ranges; the samples are small, so the ranges are wide.
+the checkers agreed on yes or no. Ranges are 95% confidence ranges (Wilson); the samples are small, so the ranges are wide.
 Full write-up: [docs/ACCURACY.md](docs/ACCURACY.md).
 
 | Test | Fair Notice said | Right, of settled | 95% range | Not settled |
