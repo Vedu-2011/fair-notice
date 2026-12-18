@@ -1,0 +1,18 @@
+{
+  "_note": "Outside facts used in docs/DEVPOST.md as [s:key]. Each one is quoted with its URL in docs/SOURCES.md, section 'Story sources' (S1-S8). Numbers only; never computed.",
+  "tseSurveyed": { "value": 35, "source": "S1" },
+  "tseYear": { "value": 1995, "source": "S1" },
+  "shenTeens": { "value": 604, "source": "S3" },
+  "guidanceYear": { "value": 2015, "source": "S4" },
+  "guidanceWithdrawnYear": { "value": 2025, "source": "S4" },
+  "wcagVersion": { "value": "2.1", "source": "S5" },
+  "adaBigDate": { "value": "April 26, 2027", "source": "S5" },
+  "adaSmallDate": { "value": "April 26, 2028", "source": "S5" },
+  "adaPopulationCut": { "value": "50,000", "source": "S5" },
+  "luxYear": { "value": 2023, "source": "S6" },
+  "luxPdfs": { "value": "25,398", "source": "S6" },
+  "luxSites": { "value": 17, "source": "S6" },
+  "luxUntaggedPct": { "value": 59, "source": "S6" },
+  "germanyPassedPct": { "value": 9.5, "source": "S7" },
+  "germanyYear": { "value": 2026, "source": "S7" }
+}
