@@ -26,6 +26,7 @@ export function SiteFooter({ manifest, locale }: { manifest: Manifest; locale: L
           <dd>{formatDate(manifest.publishedAt, locale)}</dd>
         </dl>
         {manifest.madeUp ? <p className="font-semibold">{m.footer.madeUp}</p> : null}
+        {m.footer.translationNote ? <p className="max-w-[65ch]">{m.footer.translationNote}</p> : null}
       </div>
     </footer>
   );

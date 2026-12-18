@@ -22,6 +22,8 @@ export const common = {
     /** "December 12, 2026 to December 13, 2026" */
     dateRange: (from: string, to: string) => `${from} to ${to}`,
     madeUp: "This is made-up sample data.",
+    // Spanish only: says the translation had AI help. Empty in English, so nothing renders.
+    translationNote: "",
   },
   sampleBanner: "Made-up sample data. These districts are not real. The real check is still being built.",
   notFound: {

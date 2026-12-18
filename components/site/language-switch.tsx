@@ -33,7 +33,7 @@ export function LanguageSwitch({ label }: { label: string }) {
                   const extra = `${window.location.search}${window.location.hash}`;
                   if (extra) {
                     e.preventDefault();
-                    window.location.assign(`${switchPath(pathname, c.locale)}${extra}`);
+                    window.location.assign(new URL(`${switchPath(pathname, c.locale)}${extra}`, window.location.origin).href);
                   }
                 }}
                 className="rounded-sm px-2 py-0.5 font-semibold underline decoration-2 underline-offset-4 hover:text-primary"

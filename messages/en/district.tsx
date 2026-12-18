@@ -1,2 +1,280 @@
-// Words for the district page. Filled from the page itself, word for word.
-export const district = {};
+// Words for the district page (/district/[cds]) and everything it shows: the answer box, the language table and cards,
+// file rows, the screen reader section, the request box and the word list. Copied word for word from the page, with the
+// same text pieces in the same order, so the English page renders exactly as before.
+import type { ReactNode } from "react";
+import { CCR_11316, EC_48985 } from "@/lib/content/law";
+import { plural } from "@/lib/content/format";
+import { words } from "./words";
+
+export type TopSchool = { school: string; percent: string } | null;
+export type SchoolCount = { school: string; percent: string; speakers: string; enrollment: string; speaks: string | null };
+export type LinkParts = { language: string | null; kind: string; year: string | null; pages: number | null; format: "pdf" | "html" };
+export type ReadingParts = { pages: number; grade: number | null; score: number | null; longPct: number | null };
+
+/** Above US grade 12 is college-level text by definition of the grade scale. */
+const COLLEGE_AFTER_GRADE = 12;
+/** Past this the formula is measuring forms and tables with no sentence breaks, not prose: the number is not shown. */
+const NO_NUMBER_AFTER_GRADE = 20;
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const joinList = (items: string[]) => (items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+
+function gradeWords(grade: number): string {
+  const g = Math.round(grade);
+  if (g > NO_NUMBER_AFTER_GRADE) return "reads at college level";
+  if (g > COLLEGE_AFTER_GRADE) return `reads at college level (about grade ${g})`;
+  if (g < 1) return "reads at about grade 1";
+  return `reads at about grade ${g}`;
+}
+
+const AI_FIELD_LABEL: Record<string, string> = {
+  kind: "kind of document",
+  language: "language",
+  schoolYear: "school year",
+  containsNotice: "answer on whether it holds the parent rights notice",
+};
+
+export const district = {
+  metaTitle: (name: string, county: string): string => `${name}, ${county} County`,
+  metaNotFound: "District not found",
+  backToSearch: "Back to search",
+  /** "Fremont, Alameda County · 34,000 students (2025-26)" */
+  placeLine: (city: string | null | undefined, county: string, students: string, year: string): ReactNode => (
+    <>
+      {city ? `${city}, ` : ""}{county} County · {students} students ({year})
+    </>
+  ),
+
+  answer: {
+    heading: "What I found",
+    /** After the big number: "of 3 required languages: notice found online." */
+    foundOf: (count: number): ReactNode => (
+      <>
+        of {plural(count, "required language", "required languages")}: notice found online.
+      </>
+    ),
+    noneRequired: (threshold: number, year: string | null): ReactNode => (
+      <>
+        No school here reached {threshold}% for one language other than English{year ? ` in ${year}` : ""}, so the law does not
+        require translated notices in this district.
+      </>
+    ),
+    rowsIntro: (named: number): ReactNode => (
+      <>
+        Yearly parent rights notice for 2026-27 or 2025-26, found on this district&apos;s website{named > 0 ? ` in ${plural(named, "language", "languages")}` : ""}:
+      </>
+    ),
+    notOpened: (count: number): ReactNode => (
+      <>
+        {plural(count, "other file that may be a yearly notice was", "other files that may be yearly notices were")} not opened,
+        because the website asked automated tools not to download {count === 1 ? "it" : "them"}.
+      </>
+    ),
+    noneFound: (notOpened: number): ReactNode => (
+      <>
+        I did not find a 2026-27 or 2025-26 yearly parent rights notice on this district&apos;s website.
+        {notOpened > 0 ? ` ${plural(notOpened, "file that may be one was", "files that may be one were")} not opened, because the website asked automated tools not to download them.` : ""}{" "}
+        The district may still send it on paper or by app.
+      </>
+    ),
+    pending: (
+      <>
+        Which languages this district must use comes from the state&apos;s count of the languages students speak. Those counts are not
+        loaded yet, so I can&apos;t say which translations are missing.
+      </>
+    ) as ReactNode,
+    askLink: "Ask the district for the notice in your language",
+  },
+
+  table: {
+    heading: "Languages this district must use",
+    intro: (threshold: number, year: string | null): ReactNode => (
+      <>
+        Each language has at least one school where {threshold}% or more of students speak it{year ? ` (state counts for ${year})` : ""}.
+      </>
+    ),
+    language: "Language",
+    posted: "Notice posted online?",
+    schoolsAt: (threshold: number): ReactNode => <>Schools at {threshold}% or more</>,
+    file: "The file",
+    reader: "Can a screen reader read it?",
+    couldNotOpen: "I could not open the file.",
+    schoolsAtLine: (threshold: number, line: string): ReactNode => <>Schools at {threshold}% or more: {line}</>,
+    noFileFound: "No file found.",
+    noneFound: "None found",
+    noFile: "No file",
+    /** "Lincoln High 18.2%; Adams Elementary 16.0%; and 4 more schools" */
+    andMore: (count: number): string => `; and ${plural(count, "more school", "more schools")}`,
+  },
+
+  card: {
+    sectionHeading: "Each required language, in detail",
+    requiredBecause: (count: number, threshold: number, top: TopSchool, spoken: string[] | null, language: string): ReactNode => (
+      <>
+        Required because {count === 1 ? "1 school is" : `${count} schools are`} at {threshold}% or more
+        {top ? ` (highest: ${top.school}, ${top.percent})` : ""}.
+        {spoken ? ` The state counts it as ${spoken.join(" and ")}; the notice is written in ${language}.` : ""}
+      </>
+    ),
+    whyLabel: "Why I can't tell:",
+    whatToDoLabel: "What you can do:",
+    goToRequest: "Go to the request",
+    notChecked: "This language has not been checked yet.",
+    whatWasChecked: "What was checked",
+    schoolsSummary: (threshold: number, language: string): ReactNode => (
+      <>
+        Schools at {threshold}% or more for {language}
+      </>
+    ),
+    schoolLine: (s: SchoolCount): ReactNode => (
+      <>
+        {s.school}: {s.percent} ({s.speakers} of {s.enrollment} students
+        {s.speaks ? ` speak ${s.speaks}` : ""})
+      </>
+    ),
+  },
+
+  files: {
+    foundHeading: "Files I found on the district website",
+    otherHeading: "Other versions found",
+    moreLabel: "Handbooks, other documents and older files",
+    checked: (date: string, note: string | null): ReactNode => (
+      <>
+        Checked {date}.{note ? ` ${note}` : ""}
+      </>
+    ),
+    checksBehind: "The checks behind this",
+    /** "Spanish yearly parent rights notice, 2025-26 (PDF, 4 pages)" */
+    linkText: (l: LinkParts): string => {
+      const year = l.year ?? "year not shown";
+      const size = l.pages !== null ? `PDF, ${l.pages} ${l.pages === 1 ? "page" : "pages"}` : l.format === "pdf" ? "PDF" : "web page";
+      return `${l.language ?? words.noLanguage} ${l.kind}, ${year} (${size})`;
+    },
+    status: {
+      readable: "A screen reader can read it in order, and it passes the full accessibility test (PDF/UA).",
+      partlyNotTested: "A screen reader can read it in order. I did not run the full accessibility test (PDF/UA) on this file.",
+      partly: (failed: number | null | undefined): string =>
+        `A screen reader can read it in order, but it does not pass the full accessibility test (PDF/UA)${failed ? `: ${failed} ${failed === 1 ? "rule" : "rules"} broken` : ""}.`,
+      pictures: "The pages are pictures, so a screen reader has no words to read.",
+      noTags: "It has no tags, so a screen reader has to guess the reading order.",
+      robots: "Not opened: the website asked automated tools not to download this file, so I did not.",
+      couldNotOpen: "This PDF could not be opened, so I could not check it.",
+      webPage: "This is a web page, so the PDF checks do not apply.",
+    },
+  },
+
+  pdfChecks: {
+    hasText: "Has real text (not just pictures of pages)",
+    tagged: "Has tags that tell a screen reader the reading order",
+    langSet: "Says which language it is in",
+    titleSet: "Has a title",
+    yes: "Yes: ",
+    no: "No: ",
+    strict: (passed: boolean, failed: number): ReactNode => (
+      <>
+        Strict test (PDF/UA): {passed ? "passed" : `not passed, ${failed} ${failed === 1 ? "rule" : "rules"} broken`}.
+      </>
+    ),
+  },
+
+  /** One sentence on length and reading level, or null when nothing was measured. */
+  reading: (r: ReadingParts): string | null => {
+    const pages = r.pages > 0 ? plural(r.pages, "page", "pages") : null;
+    const parts: string[] = [];
+    if (r.grade !== null) parts.push(gradeWords(r.grade));
+    else if (r.score !== null) parts.push(`has a Spanish reading ease score of ${r.score} out of 100 (higher is easier)`);
+    if (parts.length === 0) return pages ? capitalize(`${pages}.`) : null;
+    const sentence = `${pages ? `${pages}, ` : "It "}${parts.join(", ")}.`;
+    const long = r.longPct !== null ? ` ${r.longPct}% of its sentences are longer than 25 words.` : "";
+    return capitalize(sentence) + long;
+  },
+
+  /** Short note for a file with AI-suggested labels. The model name is on the "How it works" page, not on every file. */
+  aiNote: (fields: string[]): string => {
+    if (fields.every((f) => f === "language")) return "Language suggested by an AI helper. Code checked it against the text.";
+    const others = joinList(fields.filter((f) => f !== "language").map((f) => AI_FIELD_LABEL[f] ?? f));
+    if (fields.includes("language")) {
+      return `Language suggested by an AI helper and checked by code. The ${others} come from the AI helper only.`;
+    }
+    return `The ${others} come from an AI helper. Code could not check them.`;
+  },
+
+  cantTell: {
+    blocked: "The district's website asked automated tools not to download its notice files, so I could not open them to check.",
+    noYear: "I found notice files on the website, but none shows a school year, so I can't tell if any is this year's.",
+    oldOnly: "I only found notices from older school years on the website.",
+    handbookWithoutNotice: "I found a handbook for this school year, but it does not include the yearly parent rights notice.",
+    oldCopy: (language: string): string => `I found a ${language} copy, but it is from an older school year or shows no year, so it does not count.`,
+    languageUnclear: "I found this year's notice, but could not tell which language it is in.",
+    nothingFound: "I could not find the yearly notice anywhere on the website. It may be on a page my search tool could not reach.",
+    next: (language: string): string => `Ask the school office for this year's notice in ${language}. The request below is ready to copy.`,
+  },
+
+  hearIt: {
+    heading: "What a screen reader does with these files",
+    intro: "This is not a recording. I checked each file, and the lines below say what a screen reader usually does because of what I found.",
+    harder: "Harder to hear",
+    easier: "Easier to hear",
+    elsewhere: "From another district: this one has no example of this kind.",
+    notYearly: "This is not the yearly parent rights notice. It is the closest file of this kind I could check.",
+    reading: "Length and reading level: ",
+    title: { lead: "It has a title.", heard: "The reader says the title when it opens." },
+    noTitle: { lead: "It has no title.", heard: "The reader says the file name instead, often a string of letters and numbers." },
+    pictures: { lead: "The pages are pictures.", heard: "The reader says nothing, or \"blank\", on every page. There are no words to read." },
+    tags: { lead: "It has tags.", heard: "The reader follows the order the author set." },
+    noTags: {
+      lead: "It has no tags.",
+      heard: "The reader guesses the order. Columns, page numbers and headers can come out mixed together.",
+    },
+    lang: { lead: "It says which language it is in.", heard: "The reader picks the right voice." },
+    noLang: {
+      lead: "It does not say which language it is in.",
+      heard: "The reader uses its default voice. A Spanish or Vietnamese notice read by an English voice is hard to follow.",
+    },
+  },
+
+  request: {
+    heading: "What you can do",
+    intro: (ec: ReactNode, ccr: ReactNode): ReactNode => (
+      <>
+        Ask the district for the notice in your language and in a form your screen reader can read. Here is a short request you can copy
+        and send to the school office or the district. It cites{" "}
+        {ec} and{" "}
+        {ccr}. You can answer any
+        notice in English or in your language.
+      </>
+    ),
+    ecCite: EC_48985.cite as string,
+    ccrCite: CCR_11316.cite as string,
+    pickerLabel: "Language of the request",
+    mustUse: "Languages this district must use",
+    other: "Other languages",
+    all: "Languages",
+    /** Said around the list of languages with no ready-made request: "No ready-made version yet in <list>. The English…" */
+    missingLead: "No ready-made version yet in ",
+    missingTail: ". The English one has a blank where you can write your language.",
+    machineWords: "Machine-translated. Code checked that it uses common words of this language. No person has checked the wording.",
+    machineText: "Machine-translated. Code checked that it is written in this language. No person has checked the wording.",
+    copy: "Copy the request",
+    copied: "Copied. Paste it into an email or a note to the school office.",
+    copyFailed: "Copying did not work here. Select the text below and copy it yourself.",
+    /** The picker label for one ready-made request, by its lang tag. English keeps the label from request-letters.ts. */
+    letterLabel: (_lang: string, label: string): string => label,
+  },
+
+  meaning: {
+    heading: "What the words mean",
+    readable: "A screen reader can read the file in order, and it passes the strict PDF/UA test.",
+    partly: "A screen reader can read it in order, but it does not pass the full PDF/UA test, or I did not run that test on it.",
+    notReadable: "The pages are pictures, or the file has no tags, so a screen reader has to guess.",
+    notChecked: "I did not open the file, or could not.",
+    found: "A 2026-27 or 2025-26 notice in that language is posted on the district's website. The year is shown next to it.",
+    foundLinkOnly:
+      "I could not open the file, but a link on the district's own page names the language and a 2026-27 or 2025-26 year. This is weaker proof than a file I opened.",
+    notFound: "I looked on the pages listed and did not find one. It may still be sent home on paper or by app.",
+    cantTell:
+      "I could not check for sure. The website blocked downloads, a file showed no school year, only an older notice was posted, or I could not find the notice at all. Each language says which.",
+  },
+
+  /** After "Posting online is not the only way…" (common.notTheWholeStory). Starts with a space. */
+  closing: " A district may hand out or mail notices, or send them by app. This page only shows what is posted on its website.",
+};

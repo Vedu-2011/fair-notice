@@ -1,6 +1,8 @@
 import { StatusMark, type MarkShape } from "@/components/site/status-mark";
 import { formatNumber } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
+import type { Locale } from "@/lib/i18n/locale";
+import { getMessages } from "@/messages";
 
 type Row = { label: string; count: number; mark: MarkShape; fill: string; text: string };
 
@@ -8,16 +10,20 @@ type Row = { label: string; count: number; mark: MarkShape; fill: string; text: 
  * Found / Not found online / Can't tell as three labelled bars, one per row, all on the same 0-to-total scale.
  * The words and numbers are real text (they carry the data for screen readers and zoom); the bars are drawn and hidden from them.
  */
-export function VerdictBars({ found, notFound, cantTell, total, captionId }: { found: number; notFound: number; cantTell: number; total: number; captionId: string }) {
+type BarsProps = { found: number; notFound: number; cantTell: number; total: number; captionId: string; locale?: Locale };
+
+export function VerdictBars({ found, notFound, cantTell, total, captionId, locale = "en" }: BarsProps) {
+  const { words, home } = getMessages(locale);
+  const v = words.verdict;
   const rows: Row[] = [
-    { label: "Found", count: found, mark: "check", fill: "var(--found)", text: "text-found" },
-    { label: "Not found online", count: notFound, mark: "cross", fill: "var(--ink)", text: "text-ink" },
-    { label: "Can't tell", count: cantTell, mark: "question", fill: "var(--unknown)", text: "text-unknown" },
+    { label: v.Found, count: found, mark: "check", fill: "var(--found)", text: "text-found" },
+    { label: v["Not found online"], count: notFound, mark: "cross", fill: "var(--ink)", text: "text-ink" },
+    { label: v["Can't tell"], count: cantTell, mark: "question", fill: "var(--unknown)", text: "text-unknown" },
   ];
   return (
     <figure aria-labelledby={captionId} className="space-y-4">
       <figcaption id={captionId} className="text-lg font-semibold">
-        What I found for the {formatNumber(total)} required {total === 1 ? "language" : "languages"}
+        {home.bars.caption(formatNumber(total, locale), total === 1)}
       </figcaption>
       <ul className="space-y-4">
         {rows.map((r) => {
@@ -30,7 +36,7 @@ export function VerdictBars({ found, notFound, cantTell, total, captionId }: { f
                   {r.label}
                 </span>
                 <span className="tabular-nums">
-                  <strong>{formatNumber(r.count)}</strong> ({sharePercent(r.count, total)}%)
+                  <strong>{formatNumber(r.count, locale)}</strong> ({sharePercent(r.count, total)}%)
                 </span>
               </p>
               <svg aria-hidden="true" focusable="false" viewBox="0 0 100 4" preserveAspectRatio="none" className="block h-4 w-full">

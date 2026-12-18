@@ -1,11 +1,11 @@
 import Link from "next/link";
-import type { Locale } from "@/lib/i18n/locale";
+import { localePath, type Locale } from "@/lib/i18n/locale";
+import { getMessages } from "@/messages";
 import { VerdictBadge } from "@/components/site/verdict-badge";
 import { MiniStack } from "@/components/site/verdict-bars";
 import { getData } from "@/lib/data/load";
 import { foundPercent, languageTables, type LanguageRow, type VerdictCounts } from "@/lib/data/languages";
 import { formatNumber, plural } from "@/lib/content/format";
-import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { THRESHOLD_PERCENT } from "@/lib/schema";
 
 
@@ -21,33 +21,34 @@ function TableBox({ labelId, children }: { labelId: string; children: React.Reac
   );
 }
 
-function CountCells({ counts }: { counts: VerdictCounts }) {
+function CountCells({ counts, locale }: { counts: VerdictCounts; locale: Locale }) {
   const pct = foundPercent(counts);
   return (
     <>
       <td className={num}>
-        {formatNumber(counts.Found)}
+        {formatNumber(counts.Found, locale)}
         {pct !== null ? <span className="block text-base text-muted-foreground">{pct}%</span> : null}
       </td>
-      <td className={num}>{formatNumber(counts["Not found online"])}</td>
-      <td className={num}>{formatNumber(counts["Can't tell"])}</td>
+      <td className={num}>{formatNumber(counts["Not found online"], locale)}</td>
+      <td className={num}>{formatNumber(counts["Can't tell"], locale)}</td>
     </>
   );
 }
 
-function DistrictList({ row }: { row: LanguageRow }) {
+function DistrictList({ row, locale }: { row: LanguageRow; locale: Locale }) {
+  const { languages: m, words: w } = getMessages(locale);
   return (
     <li>
       <details className="rounded-md bg-card">
         <summary className="cursor-pointer px-4 py-3 text-lg font-semibold">
-          {row.language} <span className="font-normal text-muted-foreground">({plural(row.districts, "district", "districts")})</span>
+          {w.language(row.language)} <span className="font-normal text-muted-foreground">({plural(row.districts, m.district[0], m.district[1], locale)})</span>
         </summary>
         <ul className="space-y-2 px-4 pb-4">
           {row.list.map(({ district, verdict, basis }) => (
             <li key={district.cds} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-muted px-4 py-2">
-              <Link href={`/district/${district.cds}`} className="text-lg underline">{district.name}</Link>
-              <span className="text-muted-foreground">{district.county} County</span>
-              <VerdictBadge verdict={verdict} basis={basis} />
+              <Link href={localePath(locale, `/district/${district.cds}`)} className="text-lg underline">{district.name}</Link>
+              <span className="text-muted-foreground">{m.county(district.county)}</span>
+              <VerdictBadge verdict={verdict} basis={basis} locale={locale} />
             </li>
           ))}
         </ul>
@@ -56,20 +57,18 @@ function DistrictList({ row }: { row: LanguageRow }) {
   );
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- filled in by the translation step
 export function LanguagesPage({ locale }: { locale: Locale }) {
+  const { languages: m, words: w, common } = getMessages(locale);
+  const v = w.verdict;
   const data = getData();
   const tables = languageTables(data);
 
   if (!tables) {
     return (
       <div className="space-y-6">
-        <h1 className="text-4xl sm:text-6xl">By language</h1>
-        <p className="max-w-[65ch] text-xl">
-          Which languages each district owes comes from the state&apos;s yearly count of the languages students speak. Those counts are
-          not loaded into this version yet, so this page has nothing to show.
-        </p>
-        <p><Link href="/" className="text-xl text-primary underline">Find a district</Link></p>
+        <h1 className="text-4xl sm:text-6xl">{m.title}</h1>
+        <p className="max-w-[65ch] text-xl">{m.noData}</p>
+        <p><Link href={localePath(locale, "/")} className="text-xl text-primary underline">{m.findDistrict}</Link></p>
       </div>
     );
   }
@@ -81,85 +80,80 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
   return (
     <div className="space-y-12">
       <section className="space-y-4">
-        <h1 className="text-4xl sm:text-6xl">By language</h1>
-        <p className="max-w-[65ch] text-xl">
-          A district owes a language when at least one of its schools has {THRESHOLD_PERCENT}% or more students who speak it
-          {data.manifest.languageDataYear ? ` (state counts for ${data.manifest.languageDataYear})` : ""}. For each language: how many
-          districts owe it, and in how many I found the yearly parent rights notice in that language on the district&apos;s website.
-        </p>
+        <h1 className="text-4xl sm:text-6xl">{m.title}</h1>
+        <p className="max-w-[65ch] text-xl">{m.intro(THRESHOLD_PERCENT, data.manifest.languageDataYear || null)}</p>
       </section>
 
       <section aria-labelledby="by-language-heading" className="space-y-4">
-        <h2 id="by-language-heading" className="text-3xl sm:text-4xl">Each language</h2>
+        <h2 id="by-language-heading" className="text-3xl sm:text-4xl">{m.eachHeading}</h2>
         <TableBox labelId="by-language-heading">
           <table className="w-full min-w-[40rem] text-lg">
-            <caption className="sr-only">Districts that owe each language, and what I found on their websites</caption>
+            <caption className="sr-only">{m.eachCaption}</caption>
             <thead className="bg-muted">
               <tr>
-                <th scope="col" className={cell}>Language</th>
-                <th scope="col" className={num}>Districts that owe it</th>
-                <th scope="col" className={num}>Found</th>
-                <th scope="col" className={num}>Not found online</th>
-                <th scope="col" className={num}>Can&apos;t tell</th>
-                <th scope="col" className={num}>Students who speak it, at those schools</th>
+                <th scope="col" className={cell}>{m.colLanguage}</th>
+                <th scope="col" className={num}>{m.colDistrictsOwe}</th>
+                <th scope="col" className={num}>{v.Found}</th>
+                <th scope="col" className={num}>{v["Not found online"]}</th>
+                <th scope="col" className={num}>{v["Can't tell"]}</th>
+                <th scope="col" className={num}>{m.colStudents}</th>
               </tr>
             </thead>
             <tbody>
               {languages.map((r) => (
                 <tr key={r.language} className="even:bg-muted/50">
                   <th scope="row" className={`${cell} font-semibold`}>
-                    {r.language}
+                    {w.language(r.language)}
                     <MiniStack found={r.counts.Found} notFound={r.counts["Not found online"]} cantTell={r.counts["Can't tell"]} />
                   </th>
-                  <td className={num}>{formatNumber(r.districts)}</td>
-                  <CountCells counts={r.counts} />
-                  <td className={num}>{formatNumber(r.students)}</td>
+                  <td className={num}>{formatNumber(r.districts, locale)}</td>
+                  <CountCells counts={r.counts} locale={locale} />
+                  <td className={num}>{formatNumber(r.students, locale)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </TableBox>
         <p className="max-w-[65ch] text-muted-foreground">
-          The thin bar under each language shows the same three counts:{" "}
-          <span className="font-semibold text-found">Found</span>, <span className="font-semibold text-ink">Not found online</span> and{" "}
-          <span className="font-semibold text-unknown">Can&apos;t tell</span>. &quot;Students who speak it&quot; adds up English learners and students who became fluent in English, at the schools that reach{" "}
-          {THRESHOLD_PERCENT}%. Mandarin and Cantonese count together as Chinese, because the notice is written in Chinese.
-          {notChecked > 0 ? ` ${plural(notChecked, "district and language pair was", "district and language pairs were")} not checked yet, so a row's three counts can add up to less than its districts.` : ""}
+          {m.barNote(
+            <span className="font-semibold text-found">{v.Found}</span>,
+            <span className="font-semibold text-ink">{v["Not found online"]}</span>,
+            <span className="font-semibold text-unknown">{v["Can't tell"]}</span>,
+            THRESHOLD_PERCENT,
+            notChecked > 0 ? plural(notChecked, m.pair[0], m.pair[1], locale) : null,
+          )}
         </p>
       </section>
 
       <section aria-labelledby="which-heading" className="space-y-4">
-        <h2 id="which-heading" className="text-3xl sm:text-4xl">Which districts</h2>
-        <p className="max-w-[65ch]">Open a language to see every district that owes it and what I found.</p>
-        <ul className="space-y-2">{languages.map((r) => <DistrictList key={r.language} row={r} />)}</ul>
+        <h2 id="which-heading" className="text-3xl sm:text-4xl">{m.whichHeading}</h2>
+        <p className="max-w-[65ch]">{m.whichIntro}</p>
+        <ul className="space-y-2">{languages.map((r) => <DistrictList key={r.language} row={r} locale={locale} />)}</ul>
       </section>
 
       <section aria-labelledby="by-county-heading" className="space-y-4">
-        <h2 id="by-county-heading" className="text-3xl sm:text-4xl">By county</h2>
-        <p className="max-w-[65ch]">
-          {plural(owingCounties.length, "county has", "counties have")} at least one district that owes a language besides English. Each
-          row counts district and language pairs: a district that owes Spanish and Vietnamese counts twice.
-        </p>
+        <h2 id="by-county-heading" className="text-3xl sm:text-4xl">{m.countyHeading}</h2>
+        <p className="max-w-[65ch]">{m.countyIntro(plural(owingCounties.length, m.countyHas[0], m.countyHas[1], locale))}</p>
         <TableBox labelId="by-county-heading">
           <table className="w-full min-w-[36rem] text-lg">
-            <caption className="sr-only">Language pairs owed in each county, and what I found</caption>
+            <caption className="sr-only">{m.countyCaption}</caption>
             <thead className="bg-muted">
               <tr>
-                <th scope="col" className={cell}>County</th>
-                <th scope="col" className={num}>Districts that owe a language</th>
-                <th scope="col" className={num}>District and language pairs</th>
-                <th scope="col" className={num}>Found</th>
-                <th scope="col" className={num}>Not found online</th>
-                <th scope="col" className={num}>Can&apos;t tell</th>
+                <th scope="col" className={cell}>{m.colCounty}</th>
+                <th scope="col" className={num}>{m.colDistrictsOweAny}</th>
+                <th scope="col" className={num}>{m.colPairs}</th>
+                <th scope="col" className={num}>{v.Found}</th>
+                <th scope="col" className={num}>{v["Not found online"]}</th>
+                <th scope="col" className={num}>{v["Can't tell"]}</th>
               </tr>
             </thead>
             <tbody>
               {owingCounties.map((c) => (
                 <tr key={c.county} className="even:bg-muted/50">
                   <th scope="row" className={`${cell} font-semibold`}>{c.county}</th>
-                  <td className={num}>{formatNumber(c.districtsOwing)} of {formatNumber(c.districts)}</td>
-                  <td className={num}>{formatNumber(c.pairs)}</td>
-                  <CountCells counts={c.counts} />
+                  <td className={num}>{m.ofTotal(formatNumber(c.districtsOwing, locale), formatNumber(c.districts, locale))}</td>
+                  <td className={num}>{formatNumber(c.pairs, locale)}</td>
+                  <CountCells counts={c.counts} locale={locale} />
                 </tr>
               ))}
             </tbody>
@@ -168,8 +162,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
       </section>
 
       <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">
-        {NOT_THE_WHOLE_STORY} &quot;Not found online&quot; means I did not find it on the website. The district may still send it on paper
-        or by app.
+        {m.closing(common.notTheWholeStory, v["Not found online"])}
       </p>
     </div>
   );

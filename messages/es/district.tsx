@@ -1,3 +1,288 @@
+// Spanish words for the district page. Same keys as messages/en/district.tsx. Written with AI help; checked by code
+// (tests/schema/messages.test.ts) for being Spanish, not for meaning. First person singular, like the English page.
+import type { ReactNode } from "react";
 import type { Messages } from "../types";
+import type { LinkParts, ReadingParts, SchoolCount, TopSchool } from "../en/district";
+import { plural } from "@/lib/content/format";
 
-export const district: Messages["district"] = {};
+const COLLEGE_AFTER_GRADE = 12;
+const NO_NUMBER_AFTER_GRADE = 20;
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const joinList = (items: string[]) => (items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} y ${items.at(-1)}`);
+
+function gradeWords(grade: number): string {
+  const g = Math.round(grade);
+  if (g > NO_NUMBER_AFTER_GRADE) return "se lee a nivel universitario";
+  if (g > COLLEGE_AFTER_GRADE) return `se lee a nivel universitario (más o menos grado ${g})`;
+  if (g < 1) return "se lee a nivel de más o menos primer grado";
+  return `se lee a nivel de más o menos grado ${g}`;
+}
+
+const AI_FIELD_LABEL: Record<string, string> = {
+  kind: "el tipo de documento",
+  language: "el idioma",
+  schoolYear: "el año escolar",
+  containsNotice: "la respuesta sobre si trae el aviso de los derechos de los padres",
+};
+
+/** Picker labels for the ready-made requests, by lang tag. The name in the language itself stays as is. */
+const LETTER_LABEL: Record<string, string> = {
+  en: "Inglés",
+  es: "Español",
+  vi: "Vietnamita · Tiếng Việt",
+  "zh-Hans": "Chino simplificado · 简体中文",
+  "zh-Hant": "Chino tradicional · 繁體中文",
+  tl: "Tagalo / filipino",
+  ko: "Coreano · 한국어",
+  ar: "Árabe · العربية",
+  pa: "Panyabí · ਪੰਜਾਬੀ",
+  ru: "Ruso · Русский",
+  hmn: "Hmong · Hmoob",
+  hy: "Armenio · Հայերեն",
+  fa: "Persa · فارسی",
+  uk: "Ucraniano · Українська",
+};
+
+export const district: Messages["district"] = {
+  metaTitle: (name, county) => `${name}, condado de ${county}`,
+  metaNotFound: "Distrito no encontrado",
+  backToSearch: "Volver a la búsqueda",
+  placeLine: (city, county, students, year) => (
+    <>
+      {city ? `${city}, ` : ""}condado de {county} · {students} estudiantes ({year})
+    </>
+  ),
+
+  answer: {
+    heading: "Lo que encontré",
+    foundOf: (count) => (
+      <>
+        de {plural(count, "idioma obligatorio", "idiomas obligatorios", "es")}: aviso encontrado en internet.
+      </>
+    ),
+    noneRequired: (threshold, year) => (
+      <>
+        Ninguna escuela de este distrito llegó al {threshold}% en un idioma que no sea el inglés{year ? ` en ${year}` : ""}. Por eso, la ley no
+        exige avisos traducidos en este distrito.
+      </>
+    ),
+    rowsIntro: (named) => (
+      <>
+        Aviso anual de los derechos de los padres para 2026-27 o 2025-26 que encontré en el sitio web de este distrito
+        {named > 0 ? ` en ${plural(named, "idioma", "idiomas", "es")}` : ""}:
+      </>
+    ),
+    notOpened: (count) => (
+      <>
+        No abrí{" "}
+        {count === 1
+          ? "otro archivo que podría ser un aviso anual, porque el sitio web pidió que las herramientas automáticas no lo descargaran."
+          : `otros ${plural(count, "archivo", "archivos", "es")} que podrían ser avisos anuales, porque el sitio web pidió que las herramientas automáticas no los descargaran.`}
+      </>
+    ),
+    noneFound: (notOpened) => (
+      <>
+        No encontré un aviso anual de los derechos de los padres de 2026-27 o 2025-26 en el sitio web de este distrito.
+        {notOpened > 0
+          ? notOpened === 1
+            ? " No abrí 1 archivo que podría ser ese aviso, porque el sitio web pidió que las herramientas automáticas no lo descargaran."
+            : ` No abrí ${plural(notOpened, "archivo", "archivos", "es")} que podrían ser ese aviso, porque el sitio web pidió que las herramientas automáticas no los descargaran.`
+          : ""}{" "}
+        Es posible que el distrito lo envíe en papel o por una aplicación.
+      </>
+    ),
+    pending: (
+      <>
+        Los idiomas que debe usar este distrito salen del conteo del estado de los idiomas que hablan los estudiantes. Esos conteos todavía
+        no están cargados, así que no puedo decir qué traducciones faltan.
+      </>
+    ) as ReactNode,
+    askLink: "Pida al distrito el aviso en su idioma",
+  },
+
+  table: {
+    heading: "Idiomas que este distrito debe usar",
+    intro: (threshold, year) => (
+      <>
+        Cada idioma tiene por lo menos una escuela donde el {threshold}% o más de los estudiantes lo hablan
+        {year ? ` (conteos del estado de ${year})` : ""}.
+      </>
+    ),
+    language: "Idioma",
+    posted: "¿Aviso publicado en internet?",
+    schoolsAt: (threshold) => <>Escuelas con el {threshold}% o más</>,
+    file: "El archivo",
+    reader: "¿Lo puede leer un lector de pantalla?",
+    couldNotOpen: "No pude abrir el archivo.",
+    schoolsAtLine: (threshold, line) => <>Escuelas con el {threshold}% o más: {line}</>,
+    noFileFound: "No encontré ningún archivo.",
+    noneFound: "No encontré ninguno",
+    noFile: "Sin archivo",
+    andMore: (count) => `; y ${plural(count, "escuela más", "escuelas más", "es")}`,
+  },
+
+  card: {
+    sectionHeading: "Cada idioma obligatorio, en detalle",
+    requiredBecause: (count: number, threshold: number, top: TopSchool, spoken: string[] | null, language: string) => (
+      <>
+        Es obligatorio porque {count === 1 ? "1 escuela está" : `${count} escuelas están`} en el {threshold}% o más
+        {top ? ` (la más alta: ${top.school}, ${top.percent})` : ""}.
+        {spoken ? ` El estado lo cuenta como ${spoken.join(" y ")}; el aviso se escribe en ${language}.` : ""}
+      </>
+    ),
+    whyLabel: "Por qué no se sabe:",
+    whatToDoLabel: "Lo que puede hacer:",
+    goToRequest: "Ir a la solicitud",
+    notChecked: "Todavía no revisé este idioma.",
+    whatWasChecked: "Lo que se revisó",
+    schoolsSummary: (threshold, language) => (
+      <>
+        Escuelas con el {threshold}% o más en {language}
+      </>
+    ),
+    schoolLine: (s: SchoolCount) => (
+      <>
+        {s.school}: {s.percent} ({s.speakers} de {s.enrollment} estudiantes
+        {s.speaks ? ` hablan ${s.speaks}` : ""})
+      </>
+    ),
+  },
+
+  files: {
+    foundHeading: "Archivos que encontré en el sitio web del distrito",
+    otherHeading: "Otras versiones encontradas",
+    moreLabel: "Manuales, otros documentos y archivos más viejos",
+    checked: (date, note) => (
+      <>
+        Revisado el {date}.{note ? ` ${note}` : ""}
+      </>
+    ),
+    checksBehind: "Las pruebas detrás de esto",
+    linkText: (l: LinkParts) => {
+      const year = l.year ?? "año no indicado";
+      const size = l.pages !== null ? `PDF, ${l.pages} ${l.pages === 1 ? "página" : "páginas"}` : l.format === "pdf" ? "PDF" : "página web";
+      return `${capitalize(l.kind)}${l.language ? ` en ${l.language}` : ", idioma no identificado"}, ${year} (${size})`;
+    },
+    status: {
+      readable: "Un lector de pantalla lo puede leer en orden, y pasa la prueba completa de accesibilidad (PDF/UA).",
+      partlyNotTested: "Un lector de pantalla lo puede leer en orden. No hice la prueba completa de accesibilidad (PDF/UA) con este archivo.",
+      partly: (failed) =>
+        `Un lector de pantalla lo puede leer en orden, pero no pasa la prueba completa de accesibilidad (PDF/UA)${failed ? `: no cumple ${failed} ${failed === 1 ? "regla" : "reglas"}` : ""}.`,
+      pictures: "Las páginas son imágenes, así que un lector de pantalla no tiene palabras que leer.",
+      noTags: "No tiene etiquetas, así que un lector de pantalla tiene que adivinar el orden de lectura.",
+      robots: "No lo abrí: el sitio web pidió que las herramientas automáticas no descargaran este archivo, así que no lo hice.",
+      couldNotOpen: "No se pudo abrir este PDF, así que no lo pude revisar.",
+      webPage: "Es una página web, así que las pruebas de PDF no aplican.",
+    },
+  },
+
+  pdfChecks: {
+    hasText: "Tiene texto de verdad (no solo imágenes de las páginas)",
+    tagged: "Tiene etiquetas que le dicen al lector de pantalla el orden de lectura",
+    langSet: "Dice en qué idioma está",
+    titleSet: "Tiene un título",
+    yes: "Sí: ",
+    no: "No: ",
+    strict: (passed, failed) => (
+      <>
+        Prueba estricta (PDF/UA): {passed ? "la pasó" : `no la pasó, no cumple ${failed} ${failed === 1 ? "regla" : "reglas"}`}.
+      </>
+    ),
+  },
+
+  reading: (r: ReadingParts) => {
+    const pages = r.pages > 0 ? plural(r.pages, "página", "páginas", "es") : null;
+    const parts: string[] = [];
+    if (r.grade !== null) parts.push(gradeWords(r.grade));
+    else if (r.score !== null) parts.push(`tiene un puntaje de facilidad de lectura en español de ${r.score} de 100 (más alto es más fácil)`);
+    if (parts.length === 0) return pages ? capitalize(`${pages}.`) : null;
+    const sentence = pages ? `${pages}; ${parts.join(", ")}.` : `${parts.join(", ")}.`;
+    const long = r.longPct !== null ? ` El ${r.longPct}% de sus oraciones tiene más de 25 palabras.` : "";
+    return capitalize(sentence) + long;
+  },
+
+  aiNote: (fields) => {
+    if (fields.every((f) => f === "language")) return "Un asistente de IA sugirió el idioma. El código lo comparó con el texto.";
+    const others = joinList(fields.filter((f) => f !== "language").map((f) => AI_FIELD_LABEL[f] ?? f));
+    if (fields.includes("language")) {
+      return `Un asistente de IA sugirió el idioma y el código lo revisó. ${capitalize(others)}: solo del asistente de IA.`;
+    }
+    return `${capitalize(others)}: de un asistente de IA. El código no lo pudo revisar.`;
+  },
+
+  cantTell: {
+    blocked: "El sitio web del distrito pidió que las herramientas automáticas no descargaran sus archivos de avisos, así que no los pude abrir para revisarlos.",
+    noYear: "Encontré archivos de avisos en el sitio web, pero ninguno dice el año escolar, así que no sé si alguno es de este año.",
+    oldOnly: "Solo encontré avisos de años escolares anteriores en el sitio web.",
+    handbookWithoutNotice: "Encontré un manual de este año escolar, pero no trae el aviso anual de los derechos de los padres.",
+    oldCopy: (language) => `Encontré una copia en ${language}, pero es de un año escolar anterior o no dice el año, así que no cuenta.`,
+    languageUnclear: "Encontré el aviso de este año, pero no pude saber en qué idioma está.",
+    nothingFound: "No encontré el aviso anual en ninguna parte del sitio web. Puede estar en una página que mi herramienta de búsqueda no pudo abrir.",
+    next: (language) => `Pida en la oficina de la escuela el aviso de este año en ${language}. La solicitud de abajo está lista para copiar.`,
+  },
+
+  hearIt: {
+    heading: "Lo que hace un lector de pantalla con estos archivos",
+    intro: "Esto no es una grabación. Revisé cada archivo, y las líneas de abajo dicen lo que suele hacer un lector de pantalla por lo que encontré.",
+    harder: "Más difícil de escuchar",
+    easier: "Más fácil de escuchar",
+    elsewhere: "De otro distrito: este no tiene un ejemplo de este tipo.",
+    notYearly: "Este no es el aviso anual de los derechos de los padres. Es el archivo más parecido de este tipo que pude revisar.",
+    reading: "Largo y nivel de lectura: ",
+    title: { lead: "Tiene un título.", heard: "El lector dice el título cuando se abre." },
+    noTitle: { lead: "No tiene título.", heard: "El lector dice el nombre del archivo, que muchas veces es una fila de letras y números." },
+    pictures: { lead: "Las páginas son imágenes.", heard: "El lector no dice nada, o dice \"en blanco\", en cada página. No hay palabras que leer." },
+    tags: { lead: "Tiene etiquetas.", heard: "El lector sigue el orden que puso el autor." },
+    noTags: {
+      lead: "No tiene etiquetas.",
+      heard: "El lector adivina el orden. Las columnas, los números de página y los encabezados pueden salir mezclados.",
+    },
+    lang: { lead: "Dice en qué idioma está.", heard: "El lector escoge la voz correcta." },
+    noLang: {
+      lead: "No dice en qué idioma está.",
+      heard: "El lector usa su voz de siempre. Un aviso en español o en vietnamita leído con una voz en inglés es difícil de entender.",
+    },
+  },
+
+  request: {
+    heading: "Lo que puede hacer",
+    intro: (ec, ccr) => (
+      <>
+        Pida al distrito el aviso en su idioma y en una forma que su lector de pantalla pueda leer. Aquí hay una solicitud corta que puede
+        copiar y enviar a la oficina de la escuela o al distrito. Cita el{" "}
+        {ec} y el{" "}
+        {ccr}. Puede contestar cualquier aviso en inglés o en su idioma.
+      </>
+    ),
+    ecCite: "Código de Educación de California, § 48985",
+    ccrCite: "Código de Reglamentos de California, título 5, § 11316",
+    pickerLabel: "Idioma de la solicitud",
+    mustUse: "Idiomas que este distrito debe usar",
+    other: "Otros idiomas",
+    all: "Idiomas",
+    missingLead: "Todavía no hay una versión lista en ",
+    missingTail: ". La versión en inglés tiene un espacio en blanco donde puede escribir su idioma.",
+    machineWords: "Traducción automática. El código revisó que usa palabras comunes de este idioma. Ninguna persona revisó la redacción.",
+    machineText: "Traducción automática. El código revisó que está escrita en este idioma. Ninguna persona revisó la redacción.",
+    copy: "Copiar la solicitud",
+    copied: "Copiada. Péguela en un correo electrónico o en una nota para la oficina de la escuela.",
+    copyFailed: "No se pudo copiar aquí. Seleccione el texto de abajo y cópielo usted.",
+    letterLabel: (lang, label) => LETTER_LABEL[lang] ?? label,
+  },
+
+  meaning: {
+    heading: "Lo que quieren decir las palabras",
+    readable: "Un lector de pantalla puede leer el archivo en orden, y pasa la prueba estricta PDF/UA.",
+    partly: "Un lector de pantalla lo puede leer en orden, pero no pasa la prueba completa PDF/UA, o no hice esa prueba con este archivo.",
+    notReadable: "Las páginas son imágenes, o el archivo no tiene etiquetas, así que un lector de pantalla tiene que adivinar.",
+    notChecked: "No abrí el archivo, o no pude abrirlo.",
+    found: "Hay un aviso de 2026-27 o 2025-26 en ese idioma publicado en el sitio web del distrito. El año aparece al lado.",
+    foundLinkOnly:
+      "No pude abrir el archivo, pero un enlace en la propia página del distrito dice el idioma y el año 2026-27 o 2025-26. Esta prueba es más débil que un archivo que abrí.",
+    notFound: "Busqué en las páginas de la lista y no encontré uno. Es posible que lo envíen a casa en papel o por una aplicación.",
+    cantTell:
+      "No pude revisarlo con seguridad. El sitio web bloqueó las descargas, un archivo no decía el año escolar, solo había un aviso viejo, o no encontré el aviso. Cada idioma dice cuál fue el caso.",
+  },
+
+  closing: " Un distrito puede entregar los avisos en mano, enviarlos por correo o por una aplicación. Esta página solo muestra lo que está publicado en su sitio web.",
+};

@@ -19,10 +19,11 @@ export const common: Messages["common"] = {
     published: "Datos publicados",
     dateRange: (from, to) => `del ${from} al ${to}`,
     madeUp: "Estos son datos de ejemplo inventados.",
+    translationNote: "Traducción hecha con ayuda de IA y revisada por código. Ningún traductor profesional la ha revisado.",
   },
   sampleBanner: "Datos de ejemplo inventados. Estos distritos no son reales. La revisión real todavía se está preparando.",
   notFound: {
-    title: "No encontramos esa página",
+    title: "No se encontró la página",
     body: "Esa página o ese distrito no está en Fair Notice.",
     back: "Volver a la búsqueda",
   },

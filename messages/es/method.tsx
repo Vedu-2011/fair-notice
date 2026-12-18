@@ -1,3 +1,262 @@
+// Spanish words for the "How it works" page (/es/method). Written with AI help; code checks that the keys match English.
 import type { Messages } from "../types";
 
-export const method: Messages["method"] = {};
+/** The model and note names in the data files are English. These are the ones the data uses today. */
+const MODEL_ES: Record<string, string> = {
+  "claude-haiku (headless, subscription)": "claude-haiku (sin interfaz, con suscripción)",
+  "claude-haiku (sample)": "claude-haiku (ejemplo)",
+};
+const NOTE_ES: Record<string, string> = {
+  "language labels only": "solo etiquetas de idioma",
+  "Made-up sample count.": "Conteo de ejemplo inventado.",
+};
+
+export const method: Messages["method"] = {
+  translationNote:
+    "Traducción hecha con ayuda de IA y revisada por código. El código revisa que cada texto tenga su versión en español y que no quede texto en inglés en estas páginas. Ningún traductor profesional la ha revisado.",
+  title: "Cómo funciona Fair Notice",
+  lead: "El código toma todas las decisiones en este sitio. La IA solo ayuda a ordenar archivos, y el código revisa sus respuestas. Aquí están la ley, las cuentas, cómo busco los avisos y lo que esta revisión no puede ver.",
+  aiField: {
+    kind: "qué tipo de documento es",
+    language: "su idioma",
+    schoolYear: "su año escolar",
+    containsNotice: "si un manual incluye el aviso de los derechos de los padres",
+  },
+
+  accuracy: {
+    heading: "¿Qué tan seguido acierta?",
+    intro: (scored) => (
+      <>
+        Escogí al azar {scored} pares de distrito e idioma antes de revisar cualquiera de ellos. Dos agentes de IA separados
+        (Claude Sonnet, ninguna persona) revisaron cada par en el sitio web del distrito, sin ver mi respuesta. Cuando no
+        estaban de acuerdo, un tercero decidió.
+      </>
+    ),
+    morePair: "par más",
+    morePairs: "pares más",
+    found: (yes, of) => <>Encontrado: acertó en {yes} de {of}</>,
+    notChecked: (pairs) => <>No se pudo revisar {pairs}.</>,
+    notFound: (no, of, pct) => <>No encontrado en internet: acertó en {no} de {of} ({pct})</>,
+    noPairs: "sin pares",
+    notFoundBody: (yes, tail) => (
+      <>
+        En {yes}, los revisores sí encontraron el aviso. La mayoría estaba dentro de manuales, en Google Drive o en enlaces de
+        traducción que mi herramienta de búsqueda no siguió.{tail}
+      </>
+    ),
+    notFoundTail: (pairs) => ` No se pudo revisar ${pairs}.`,
+    cantTell: (yes, of) => <>No se sabe: estaba publicado en {yes} de {of}</>,
+    cantTellBody: (no, cantCheck) => (
+      <>
+        No estaba publicado en {no}; no se pudo revisar {cantCheck}. Así que &quot;No se sabe&quot; de verdad quiere decir
+        que no lo sé.
+      </>
+    ),
+    closing:
+      "Es una muestra pequeña, así que tome estos números como aproximados. \"No encontrado en internet\" es la respuesta más débil: puede pasar por alto un aviso que sí está publicado. No cambié ninguna respuesta de este sitio por esta revisión.",
+  },
+
+  law: {
+    heading: "La ley",
+    copiedNote:
+      "El texto oficial en inglés se copió el 12 de diciembre de 2026 de california.public.law, que vuelve a publicar el texto oficial.",
+    history: (h) => `Historial: ${h}`,
+    officialLabel: "Traducción no oficial. El texto oficial está en inglés:",
+    body: (pct) => (
+      <>
+        El aviso que busco es la notificación anual de los derechos de los padres que cada distrito envía al comienzo del año
+        escolar (Código de Educación, § 48980). La § 48980 no dice nada sobre traducciones. La obligación de traducir viene de la
+        § 48985(a): el aviso anual se envía a todas las familias, así que donde una escuela llega al {pct}%, es uno de los avisos
+        que también deben estar en ese idioma. (El título 5 del Código de Reglamentos, § 11316, dice lo mismo para los avisos
+        de las reglas del estado sobre estudiantes que aprenden inglés).
+      </>
+    ),
+  },
+
+  math: {
+    heading: (pct) => <>Cómo se calcula el {pct}%</>,
+    step1:
+      "Para cada escuela, tomo los conteos del Departamento de Educación de California (CDE) de estudiantes según el idioma que hablan en casa.",
+    step2:
+      "Para un idioma, sumo los estudiantes que aprenden inglés y los que antes aprendían inglés o que ya lo dominan (\"fluent English proficient\", con dominio del inglés). El CDE cuenta los dos grupos según el idioma que se habla en casa.",
+    step3: (pct) => (
+      <>
+        La ley dice &quot;un mismo idioma principal&quot;, así que la sigo al pie de la letra: cada idioma se cuenta solo. En
+        una escuela, el mandarín y el cantonés se suman como chino solo cuando cada uno ya llega al {pct}% por sí mismo. Los
+        archivos del CDE separan el mandarín y el cantonés, y la lista del propio distrito de Fremont coincidió con la mía (20 de
+        20).
+      </>
+    ),
+    step4: (pct) => (
+      <>
+        Divido entre el total de estudiantes inscritos en la escuela. Si el resultado es {pct}% o más, esa escuela debe traducir
+        los avisos a ese idioma.
+      </>
+    ),
+    step5:
+      "Un distrito debe tener un idioma si por lo menos una de sus escuelas lo debe tener. El aviso anual se envía a todas las familias, así que el distrito necesita la versión en ese idioma.",
+    formula: (pct) => <>(estudiantes que aprenden inglés + con dominio del inglés) ÷ inscritos × 100 ≥ {pct}</>,
+    year: (year) => <>Los conteos son del año escolar {year}. La ley usa el año anterior al envío del aviso.</>,
+    notLoaded:
+      "Los conteos de idiomas del estado todavía no están cargados en esta versión. Hasta que lo estén, el sitio muestra solo las revisiones para lectores de pantalla y no dice qué traducciones debe tener un distrito.",
+  },
+
+  find: {
+    heading: "Cómo se buscan los avisos",
+    madeUp: "El rastreador todavía se está construyendo. Por ahora el sitio muestra datos de ejemplo inventados.",
+    step1:
+      "Un rastreador visita el sitio web de cada distrito y sus páginas para padres, y usa el buscador del propio sitio.",
+    step2:
+      "Guarda cada enlace que parece ser el aviso anual, junto con la dirección y la fecha en que lo revisó.",
+    step3:
+      "El código lee el archivo y encuentra su idioma y su año escolar. Cuando el código no puede saberlo, un modelo de IA pequeño sugiere una respuesta (vea abajo).",
+    step4: (
+      <>
+        Luego el código decide una de tres respuestas para cada idioma requerido: <strong>Encontrado</strong> (un aviso de
+        2026-27 o 2025-26 en ese idioma), <strong>No encontrado en internet</strong> o <strong>No se sabe</strong>.
+      </>
+    ),
+    step5: (
+      <>
+        Un <strong>Encontrado</strong> puede ser de dos tipos, y nunca los mezclo. <em>Abierto</em>: leí el archivo y encontré su
+        idioma.{" "}
+        <em>Solo el enlace</em>: no abrí el archivo (por la regla para robots del sitio, o porque es una página web), pero un
+        enlace en la propia página del distrito dice el idioma y un año 2026-27 o 2025-26, en el texto del enlace o en el nombre
+        del archivo. Solo el enlace es más débil, y la razón en cada página de distrito dice de qué tipo es.
+      </>
+    ),
+    countsHeading: "Cómo encajan los números",
+    countsIntro: "La página principal y esta página cuentan cosas distintas, así que los números no son iguales. Los dos están bien.",
+    everyFile: "Todos los archivos que encontré",
+    districts: (n) => <><strong>{n}</strong> distritos en este conjunto de datos</>,
+    withDocuments: (n) => <><strong>{n}</strong> de ellos tenían por lo menos un archivo para padres en su sitio web</>,
+    documents: (n) => (
+      <><strong>{n}</strong> archivos encontrados: avisos, manuales, procedimientos de quejas y otros, de cualquier año</>
+    ),
+    pdfs: (n) => <><strong>{n}</strong> PDF abiertos y revisados</>,
+    robots: (n) => <><strong>{n}</strong> archivos que no abrí por la regla para robots que se explica abajo</>,
+    other: (n) => <><strong>{n}</strong> más eran páginas web, o PDF que no se pudieron abrir</>,
+    yearlyOnly: "Solo el aviso anual de los derechos de los padres (la página principal)",
+    yearlyPdfs: (n) => <><strong>{n}</strong> PDF del aviso anual abiertos y revisados, de cualquier año</>,
+    yearlyTagged: (n) => <><strong>{n}</strong> de ellos tienen etiquetas</>,
+    yearlyUa: (tested, passed) => (
+      <><strong>{tested}</strong> pasaron por la prueba estricta de PDF/UA, y <strong>{passed}</strong> la aprobaron</>
+    ),
+    yearlyRobots: (n) => <><strong>{n}</strong> avisos anuales que no abrí por la regla para robots</>,
+    yearlyCurrent: (n) => (
+      <><strong>{n}</strong> distritos tienen un aviso de 2025-26 o 2026-27 (o un manual que lo incluye) que pude abrir</>
+    ),
+    robotsHeading: "La regla para robots",
+    robotsBody: (marked) => (
+      <>
+        Algunos sitios web tienen un archivo robots.txt que les pide a los programas automáticos que no descarguen ciertos
+        archivos. Yo lo respeto. Un archivo que esté cubierto por esa regla sigue en la lista, con el texto del enlace y la página
+        donde estaba, pero aparece marcado como &quot;No revisado: el sitio les pidió a los robots que no lo descargaran.&quot;{" "}
+        {marked}{" "}
+        El rastreador también espera un rato entre una visita y otra al mismo sitio.
+      </>
+    ),
+    fileIs: "archivo está marcado",
+    filesAre: "archivos están marcados",
+    markedThatWay: (files) => `${files} así.`,
+    noneMarked: "Ningún archivo de este conjunto de datos está marcado así.",
+  },
+
+  ai: {
+    heading: "Dónde ayuda la IA y dónde decide el código",
+    body: "Los resultados los calcula el código, pero las etiquetas de la IA pueden influir en ellos. Cuando el código no puede saber qué es un archivo por su nombre, el texto del enlace y la primera página, un modelo de IA pequeño sugiere una etiqueta. La sugerencia queda guardada junto al archivo. Para el idioma, el código compara la sugerencia con el texto mismo, y el código gana cuando no coinciden. Para las otras etiquetas (qué tipo de archivo es, su año escolar y si un manual incluye el aviso), el código no tiene con qué compararlas, así que usa la respuesta de la IA, y la página del distrito lo dice junto a ese archivo.",
+    documentHas: "documento tiene",
+    documentsHave: "documentos tienen",
+    labeled: (docs, models) => (
+      <>
+        En este conjunto de datos, {docs} por lo menos una etiqueta sugerida por la IA{models}. Cada uno de esos archivos lo dice
+        en la página de su distrito.
+      </>
+    ),
+    models: (list) => (list.length > 0 ? ` (modelo: ${list.map((m) => MODEL_ES[m] ?? m).join(", ")})` : ""),
+    field: (label, n) => <>{label}: {n}</>,
+    noneLabeled: "Ningún documento de este conjunto de datos tiene una etiqueta sugerida por la IA.",
+    item: "elemento",
+    items: "elementos",
+    run: (model, items, overridden, note) => (
+      <>
+        En la tanda de etiquetas se usó {model} con {items}
+        {overridden}.{note}
+      </>
+    ),
+    overridden: (n) => `; el código cambió ${n} de sus etiquetas`,
+    note: (note) => (NOTE_ES[note] ? ` (${NOTE_ES[note]})` : <> (<span lang="en">{note}</span>)</>),
+    model: (model) => MODEL_ES[model] ?? <span lang="en">{model}</span>,
+    letters: (n) => (
+      <>
+        La solicitud para padres en cada página de distrito se escribió en inglés y se tradujo a máquina a {n} idiomas. El
+        código revisa que cada versión esté en el idioma correcto. Ninguna persona ha revisado la redacción, y cada versión lo
+        dice.
+      </>
+    ),
+  },
+
+  pdf: {
+    heading: "La revisión para lectores de pantalla",
+    intro: "Para cada aviso que es un PDF, reviso cuatro cosas:",
+    check1: "Tiene texto de verdad, no solo imágenes de las páginas.",
+    check2:
+      "Tiene etiquetas: está marcado como etiquetado y tiene un árbol de estructura, que le dice al lector de pantalla qué leer y en qué orden. Solo cuento los archivos que tienen las dos cosas.",
+    check3: "Dice en qué idioma está, para que el lector de pantalla use la voz correcta.",
+    check4: "Tiene un título.",
+    basic: "Un PDF pasa las revisiones básicas para lectores de pantalla solo si tiene texto de verdad y también etiquetas.",
+    strict:
+      "Después viene una prueba más estricta: veraPDF, un revisor gratuito y de código abierto, prueba cada PDF con PDF/UA-1, la norma internacional para PDF accesibles. Un archivo pasa solo si no rompe ninguna de las reglas que veraPDF puede probar por máquina. Este es el número que aparece en la página principal.",
+    rulesHeading: "Las reglas que los archivos rompen más seguido",
+    rulesIntro: (tested) => (
+      <>
+        De los {tested} PDF del aviso anual de los derechos de los padres que pasaron por la prueba completa, estas son las reglas
+        que más archivos rompen. Un archivo casi siempre rompe varias.
+      </>
+    ),
+    ruleCount: (failing, tested) => <>{failing} de {tested} archivos:</>,
+    veraRule: (rule, description) => (
+      <>
+        Regla {rule} de veraPDF: &quot;<span lang="en">{description}</span>&quot;
+      </>
+    ),
+  },
+
+  reading: {
+    heading: "Qué tan difícil es leer el texto",
+    p1: "Para cada PDF que abrí, cuento sus páginas y palabras a partir del texto del propio archivo. Para los archivos en inglés también calculo un grado escolar de Estados Unidos con la fórmula Flesch-Kincaid, que mira el largo de las oraciones y las sílabas por palabra. El grado 13 o más es texto de nivel universitario. Para los archivos en español uso el índice Fernández-Huerta: un número del 0 al 100 donde más alto es más fácil. No es un grado, así que no lo muestro como uno. Los otros idiomas solo muestran las páginas.",
+    p2: "Estas fórmulas son aproximadas. Las palabras legales son largas, así que el texto legal sale alto, y el resultado cubre todo el archivo, formularios incluidos. Léalo como \"cómo se compara con una carta corta para la casa\", no como un grado exacto.",
+  },
+
+  design: {
+    heading: "Cómo está hecho este sitio para que se pueda leer",
+    font: "El texto principal usa Atkinson Hyperlegible Next, una fuente gratuita del Braille Institute hecha para personas con baja visión. Las letras que suelen parecerse, como la I mayúscula, la l minúscula y el número 1, se dibujan distintas a propósito. Los títulos usan Source Serif 4.",
+    status:
+      "Cada estado está escrito con palabras. Su color y su pequeña forma (una marca de visto, un cuadro con una x, un círculo de línea punteada con un signo de pregunta) solo repiten la palabra, así que nada depende de ver el color.",
+    tests:
+      "Cada página tiene títulos de verdad para lectores de pantalla. Unas pruebas automáticas revisan las páginas principales en tamaño de teléfono (375 píxeles de ancho) y de computadora: axe no encuentra problemas graves ni críticos, nada se desplaza hacia los lados con zoom al 200%, y se puede buscar y abrir un distrito usando solo el teclado.",
+  },
+
+  limits: {
+    heading: "Lo que esta revisión no puede ver",
+    notWholeStory: (lead) => (
+      <>
+        {lead} Los distritos también envían avisos por correo, los entregan en mano o los mandan por aplicaciones. Fair Notice
+        solo ve sitios web.
+      </>
+    ),
+    notFound:
+      "\"No encontrado en internet\" quiere decir que no lo encontré en las páginas que revisé. No quiere decir que el distrito no cumplió con la ley.",
+    blocked: "Algunos sitios bloquean las revisiones automáticas. Esos aparecen como \"No se sabe\".",
+    lastYear: (pct) => (
+      <>La lista del {pct}% usa los conteos del año pasado. Una escuela cerca del {pct}% puede quedar por encima o por debajo.</>
+    ),
+    fourChecks:
+      "Pasar las cuatro revisiones de PDF no prueba que un archivo sea totalmente accesible. No pasarlas quiere decir que un lector de pantalla probablemente tendrá problemas.",
+    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo.",
+    robots:
+      "Los archivos cubiertos por el robots.txt de un sitio no se descargan, así que les faltan las revisiones para lectores de pantalla.",
+    older:
+      "Un aviso anterior a 2025-26 no cuenta como Encontrado. Puede que un distrito tenga uno más nuevo que yo no encontré.",
+  },
+};
