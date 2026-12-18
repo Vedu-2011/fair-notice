@@ -1,5 +1,5 @@
 // Proves every number in docs/SCRIPT.md and docs/DEVPOST.md comes from public-data/live/manifest.json.
-// Tags: [s:key] outside story fact (docs/story-facts.json) · [m:key] manifest summary · [a:key] Dec 14 blind test · [f:key] fresh Dec 17 blind test · [r:key] AI-label rigor check.
+// Tags: [s:key] outside story fact (docs/story-facts.json) · [m:key] manifest summary · [a:key] Dec 14 blind test · [f:key] fresh Dec 17 blind test · [r:key] AI-label rigor check (900 docs) · [j:key] 1,000-document second-reader check (public-data/live/rigor.json).
 // Usage: node scripts/script-check.mjs [--render]   (--render prints the files with [m:key] tags replaced by values)
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -84,10 +84,36 @@ const rigorChecks = {
   swapFoundChanged: swap.pairsChanged.filter((c) => c.published === "Found" || c.withSecondReader === "Found").length,
   swapNotFoundToCantTell: swap.changedMoves["Not found online -> Can't tell"] ?? 0,
 };
+// The larger 1,000-document second-reader check the site reads: public-data/live/rigor.json, tagged [j:key].
+const rj = JSON.parse(readFileSync(join(root, "public-data/live/rigor.json"), "utf8"));
+const jf = rj.fields;
+const rigorJson = {
+  n: rj.n,
+  frame: rj.frame,
+  languageAgree: jf.language.agree,
+  languageAgreePct: jf.language.agreementPct,
+  languageBothAgree: jf.language.bothAgree,
+  languageBothAnswered: jf.language.bothAnswered,
+  languageBothPct: jf.language.bothAgreementPct,
+  languageBothLowPct: jf.language.bothWilson95[0],
+  languageBothHighPct: jf.language.bothWilson95[1],
+  englishVsCantTell: jf.language.confusion.rows.english["(can't tell)"],
+  yearAgree: jf.schoolYear.agree,
+  yearAgreePct: jf.schoolYear.agreementPct,
+  yearBothAgree: jf.schoolYear.bothAgree,
+  yearBothAnswered: jf.schoolYear.bothAnswered,
+  yearBothPct: jf.schoolYear.bothAgreementPct,
+  yearBothLowPct: jf.schoolYear.bothWilson95[0],
+  yearBothHighPct: jf.schoolYear.bothWilson95[1],
+  kindAgree: jf.kindOfDocument.agree,
+  kindPct: jf.kindOfDocument.agreementPct,
+  kindLowPct: jf.kindOfDocument.wilson95[0],
+  kindHighPct: jf.kindOfDocument.wilson95[1],
+};
 // Outside facts (law dates, studies) used in the story: docs/story-facts.json, tagged [s:key]; each one is quoted in docs/SOURCES.md "Story sources".
 const storyRaw = JSON.parse(readFileSync(join(root, "docs/story-facts.json"), "utf8"));
 const story = Object.fromEntries(Object.entries(storyRaw).filter(([k]) => !k.startsWith("_")).map(([k, v]) => [k, v.value]));
-const SOURCES = { a: accuracy, f: freshAccuracy, r: rigorChecks, s: story };
+const SOURCES = { a: accuracy, f: freshAccuracy, r: rigorChecks, j: rigorJson, s: story };
 const FULL_ONLY = new Set(["pairsRequired", "found", "notFoundOnline", "cantTell", "foundRateSpanishPercent", "foundRateNonSpanishPercent"]);
 // Facts that are not measurements: the law, screen sizes, event dates, school years, article numbers, the 95% range level.
 const FIXED = new Set(["15", "375", "200", "48985", "48980", "11316", "2026", "2026-27", "2025-26", "1", "2", "3", "5", "10", "12", "13", "17", "18", "22", "95", "100", "0"]);
@@ -100,14 +126,14 @@ for (const f of FILES) {
   // Only the spoken / published text is checked: drop the lookup table and the event-rule section of DEVPOST.
   text = text.split("## Numbers used")[0].split("## Required items")[0];
   const tagged = [...text.matchAll(/\[m:([A-Za-z0-9]+)\]/g)];
-  for (const [, src, key] of text.matchAll(/\[([afrs]):([A-Za-z0-9]+)\]/g)) {
+  for (const [, src, key] of text.matchAll(/\[([afrsj]):([A-Za-z0-9]+)\]/g)) {
     if (!(key in SOURCES[src])) problems.push(`${f}: [${src}:${key}] is not a key in that results file`);
   }
   for (const [, key] of tagged) {
     if (!(key in summary) && !FULL_ONLY.has(key)) problems.push(`${f}: [m:${key}] is not in the manifest summary`);
   }
   const bare = text
-    .replace(/\[[mafrs]:[A-Za-z0-9]+\]/g, "")
+    .replace(/\[[mafrsj]:[A-Za-z0-9]+\]/g, "")
     .replace(/\{\{[^}]*\}\}/g, "")
     .replace(/^.*\(\d+:\d\d.*$/gm, "") // timing headings
     .replace(/^.*(?:target|hard max|Ryze allows).*$/gim, "")
@@ -120,7 +146,7 @@ for (const f of FILES) {
     const values = new Set(Object.values(summary).map(String));
     if (!FIXED.has(token) && !values.has(token)) problems.push(`${f}: bare number "${token}" is not tagged or allowed`);
   }
-  if (render) console.log(`===== ${f}\n` + text.replace(/\[m:([A-Za-z0-9]+)\]/g, (_, k) => String(summary[k] ?? `{{${k}}}`)).replace(/\[([afrs]):([A-Za-z0-9]+)\]/g, (_, src, k) => String(SOURCES[src][k] ?? `{{${k}}}`)));
+  if (render) console.log(`===== ${f}\n` + text.replace(/\[m:([A-Za-z0-9]+)\]/g, (_, k) => String(summary[k] ?? `{{${k}}}`)).replace(/\[([afrsj]):([A-Za-z0-9]+)\]/g, (_, src, k) => String(SOURCES[src][k] ?? `{{${k}}}`)));
 }
 
 if (problems.length) {
