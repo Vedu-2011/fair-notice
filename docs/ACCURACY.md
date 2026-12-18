@@ -255,3 +255,50 @@ Could not settle (12 pairs; counted above as unsettled):
 - The checkers are AI. Link-only Found is a link the crawler saw, not a file it opened. Posting online is not the only way a district can send notices, and nothing here says
   any district broke a rule.
 - The published verdicts were not changed after this test.
+
+## After the "Not found online" fixes and the new gate (Dec 17, night)
+
+**This is not a new blind test.** I re-scored the same two samples (the 80 old pairs and the 79 fresh pairs) against the checkers'
+saved answers. I ran no new checkers. The fixes were written from these same misses, so the numbers below are an upper bound.
+Code: `bench/rescore.py` (old sample, output `bench/rescore-dec17.json`) and `bench/rescore_fresh.py` (fresh sample, output
+`bench/rescore-dec17-fresh.json`). The causes of each miss are in `bench/notfound-causes.md`.
+
+### Statewide (803 school-language pairs, same pairs before and after)
+
+| Verdict | Before | After |
+|---|---|---|
+| Found | 195 (82 link only) | 216 |
+| Not found online | 75 | 17 |
+| Can't tell | 533 | 570 |
+
+Of the 75 old "Not found online" pairs: 12 became Found (the crawler now finds the notice), 47 became Can't tell, 16 stayed.
+Of the 47: 36 because the crawler hit its page limit on that district's site, 3 because a notice or translation page could not be
+opened, 3 because a notice page had almost no text, 4 because a file that may be that language's copy is blocked by robots.txt,
+and 1 because an older copy exists. 9 old Can't tell pairs became Found and 1 became Not found online. No old Found was lost.
+
+### Old sample (80 pairs)
+| Crawler said | Before (Dec 17 re-score) | After | 
+|---|---|---|
+| Not found online | 28 right, 5 wrong, 3 unsettled (84.8% of settled) | 7 right, 0 wrong, 1 unsettled (7 of 7) |
+| Found | 32 right, 0 wrong, 3 unsettled | 34 right, 0 wrong, 3 unsettled |
+
+### Fresh sample (79 pairs, the one the fixes were written from)
+| Crawler said | Before | After | 95% range (Wilson) |
+|---|---|---|---|
+| Not found online | 21 right, 10 wrong, 8 unsettled (67.7% of settled) | 8 right, 0 wrong, 0 unsettled (8 of 8) | 67.6%–100% |
+| Found | 35 right, 1 wrong (97.2% of settled) | 41 right, 2 wrong, 7 unsettled (95.3% of settled) | 84.5%–98.7% |
+
+- Not found online went from 31 settled pairs to 8 on the fresh sample. Most of the old wrong ones became Found (F33, F50, F52,
+  F58, F70, F78: the checkers agree) or Can't tell. The price is coverage: Can't tell is now 570 pairs, 71% of 803.
+- 8 of 8 and 7 of 7 are small numbers. Do not say "100% precise". Say that in these two samples none of the settled Not found
+  online pairs was wrong after the fixes, and that the samples were used to write the fixes.
+- **Two wrong Found on the fresh sample.** F44 Potter Valley (an insurance letter read as the notice; not fixed here). F31 Apple Valley is
+  new: one 215-page "Annual Notification" PDF holds English and Spanish together (the reader finds 29% Spanish, with Spanish
+  pages for the notice scattered through it). The new two-language rule counts it as a Spanish copy. Both checkers said no
+  Spanish notice is posted. I did not change the rule on one case; a person should look at this file.
+- Unchanged: Found pairs where the checkers could not check (7 on the fresh sample) stay unsettled.
+
+### What to say
+"After the fixes, on the same samples, every settled Not found online pair I checked was right, and Not found online is now 17
+pairs instead of 75 because the rest are Can't tell with a reason." Do not call this a new test. The statewide 216 / 17 / 570 are the
+published counts.

@@ -3,29 +3,29 @@
  "sample": 79,
  "summary": {
   "Found": {
-   "right": 35,
-   "wrong": 1,
-   "unsettled": 4,
-   "settled": 36,
-   "precisionSettledPct": 97.2,
+   "right": 41,
+   "wrong": 2,
+   "unsettled": 7,
+   "settled": 43,
+   "precisionSettledPct": 95.3,
    "wilson95": [
-    85.8,
-    99.5
+    84.5,
+    98.7
    ]
   },
   "Not found online": {
-   "right": 21,
-   "wrong": 10,
-   "unsettled": 8,
-   "settled": 31,
-   "precisionSettledPct": 67.7,
+   "right": 8,
+   "wrong": 0,
+   "unsettled": 0,
+   "settled": 8,
+   "precisionSettledPct": 100.0,
    "wilson95": [
-    50.1,
-    81.4
+    67.6,
+    100.0
    ]
   }
  },
- "cantTellNow": 0,
+ "cantTellNow": 21,
  "rows": [
   {
    "id": "F01",
@@ -50,9 +50,9 @@
    "district": "Sylvan Union Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "CANT_CHECK",
-   "outcome": "unsettled"
+   "outcome": "cant-tell"
   },
   {
    "id": "F04",
@@ -131,18 +131,18 @@
    "district": "Union Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "CANT_CHECK",
-   "outcome": "unsettled"
+   "outcome": "cant-tell"
   },
   {
    "id": "F13",
    "district": "Anaheim Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "cant-tell"
   },
   {
    "id": "F14",
@@ -167,16 +167,16 @@
    "district": "Lennox",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "CANT_CHECK",
-   "outcome": "unsettled"
+   "outcome": "cant-tell"
   },
   {
    "id": "F17",
    "district": "Barstow Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "CANT_CHECK",
    "outcome": "unsettled"
   },
@@ -203,18 +203,18 @@
    "district": "Kit Carson Union Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F21",
    "district": "Newark Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F22",
@@ -239,18 +239,18 @@
    "district": "Santee",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F25",
    "district": "Piner-Olivet Union Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "cant-tell"
   },
   {
    "id": "F26",
@@ -302,27 +302,27 @@
    "district": "Apple Valley Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "wrong"
   },
   {
    "id": "F32",
    "district": "Palermo Union Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F33",
    "district": "Windsor Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "right"
   },
   {
    "id": "F34",
@@ -347,27 +347,27 @@
    "district": "Biggs Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F37",
    "district": "Lammersville Joint Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F38",
    "district": "Bishop Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F39",
@@ -383,9 +383,9 @@
    "district": "Sanger Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "CANT_CHECK",
-   "outcome": "unsettled"
+   "outcome": "cant-tell"
   },
   {
    "id": "F41",
@@ -401,9 +401,9 @@
    "district": "Denair Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "cant-tell"
   },
   {
    "id": "F43",
@@ -464,18 +464,18 @@
    "district": "Adelanto Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F50",
    "district": "Ravenswood City Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "right"
   },
   {
    "id": "F51",
@@ -491,18 +491,18 @@
    "district": "Auburn Union Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "right"
   },
   {
    "id": "F53",
    "district": "Las Virgenes Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F54",
@@ -545,9 +545,9 @@
    "district": "Meridian Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "right"
   },
   {
    "id": "F59",
@@ -572,18 +572,18 @@
    "district": "Pleasanton Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F62",
    "district": "Los Angeles County Office of Education",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "cant-tell"
   },
   {
    "id": "F63",
@@ -617,7 +617,7 @@
    "district": "Azusa Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "CANT_CHECK",
    "outcome": "unsettled"
   },
@@ -635,9 +635,9 @@
    "district": "Bayshore Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F69",
@@ -653,9 +653,9 @@
    "district": "Cinnabar Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "right"
   },
   {
    "id": "F71",
@@ -671,9 +671,9 @@
    "district": "Washington Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "NO",
-   "outcome": "right"
+   "outcome": "cant-tell"
   },
   {
    "id": "F73",
@@ -689,9 +689,9 @@
    "district": "Oakley Union Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Can't tell",
    "checkers": "UNRESOLVED",
-   "outcome": "unsettled"
+   "outcome": "cant-tell"
   },
   {
    "id": "F75",
@@ -707,7 +707,7 @@
    "district": "Salinas City Elementary",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "CANT_CHECK",
    "outcome": "unsettled"
   },
@@ -725,9 +725,9 @@
    "district": "Middletown Unified",
    "language": "Spanish",
    "was": "Not found online",
-   "now": "Not found online",
+   "now": "Found",
    "checkers": "YES",
-   "outcome": "wrong"
+   "outcome": "right"
   },
   {
    "id": "F79",
@@ -746,9 +746,9 @@
    "Found": 195
   },
   "after": {
-   "Not found online": 75,
-   "Can't tell": 533,
-   "Found": 195
+   "Can't tell": 570,
+   "Found": 216,
+   "Not found online": 17
   },
   "pairsBefore": 803,
   "pairsAfter": 803

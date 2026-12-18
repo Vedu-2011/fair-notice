@@ -127,3 +127,17 @@ The Dec 14-15 blind check found four crawler gaps; all four are fixed in `pipeli
 - Handbook rescan: a handbook counts as holding the notice only with 3 or more notice-heading hits. A single "48980" citation is not enough. Rows flipped by the old rule are flipped back.
 - `ailabel` skips documents robots.txt blocked or that an old run fetched against robots.txt.
 - Known limit: `regap merge` always starts from `candidates_before_gapfix/`, so rerun `classify` after every merge, and do not run `browser.py` between two merges (its additions to `candidates/` would be overwritten).
+
+## "Not found online" precision (Dec 17, night; job 500)
+Causes of the wrong verdicts are in `bench/notfound-causes.md` (A to I). What changed:
+- **Spanish titles** ("Derechos y Responsabilidades de los Padres", "Notificaciones Anuales") count as notice links and as notice headings in a handbook.
+- **Broken hrefs** such as `http://%20https//…` are repaired in `links.repair_href`.
+- **Text after the link**: `<a>Notice</a> (Spanish)` gives the link the language.
+- **Google Docs tabs**: `?tab=` is kept in the URL and the text export asks for that tab.
+- **"First Day Packet with Parent Notifications"** style titles are an annual notice when the file holds the notice (`classify.PACKET_TITLE`).
+- **Two-language files**: an annual notice or handbook with 25% or more of its text in a second language also gets a row for that language (`export.extra_language_rows`, `BILINGUAL_MIN_SHARE`).
+- `python -m fncrawl.classify rekind` re-reads saved PDFs with the new phrase lists. It only turns "no notice" into "notice".
+- **Crawl health** (`crawl.py`): each district's candidates file has `health` (hit the 60-page cap, notice pages never read, notice links dropped at depth 3, notice pages that failed, notice pages with under 400 characters of text). `export` writes `out-honor/health.json` with that plus up to 20 notice-looking files it never opened.
+- **The gate** (`pipeline/publish/publish.py`, `notfound_blocker`): "Not found online" needs a current English notice, a verified site, and a district whose site was read fully with nothing left unopened that could be a copy in that language. Otherwise the verdict is Can't tell with the reason. Without `health.json` the gate is off. `scripts/recount-full.py` has its own copy of the rule so the recount still checks it independently.
+- Re-run: `bench/run500.sh` (re-crawl; `FN_REGAP_OUT` and `FN_REGAP_BACKUP` name the output and backup folders) then `bench/run500_after.sh` (merge, classify, rekind, rescan, ailabel, export, publish). robots.txt is honored everywhere; nothing in this job guesses a file name.
+- Known limit: 36 of the 47 turned-to-Can't-tell pairs are from the 60-page cap. Raising it for those districts is the next job if more Not found online verdicts are wanted.
