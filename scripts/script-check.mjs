@@ -1,4 +1,5 @@
 // Proves every number in docs/SCRIPT.md and docs/DEVPOST.md comes from public-data/live/manifest.json.
+// Tags: [m:key] manifest summary · [a:key] Dec 14 blind test · [f:key] fresh Dec 17 blind test · [r:key] AI-label rigor check.
 // Usage: node scripts/script-check.mjs [--render]   (--render prints the files with [m:key] tags replaced by values)
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -20,6 +21,70 @@ const accuracy = {
   cantTellPosted: bench.table["Can't tell"]?.YES ?? 0,
   cantTellTotal: total("Can't tell"),
 };
+// 95% Wilson score range for k of n, in percent with one decimal.
+const wilson = (k, n) => {
+  if (!n) return [0, 0];
+  const z = 1.96, p = k / n, d = 1 + (z * z) / n;
+  const c = p + (z * z) / (2 * n), h = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
+  return [Math.round((1000 * (c - h)) / d) / 10, Math.round((1000 * (c + h)) / d) / 10];
+};
+const pct = (k, n) => Math.round((1000 * k) / n) / 10;
+accuracy.foundLowPct = wilson(accuracy.foundConfirmed, accuracy.foundSettled)[0];
+[accuracy.notFoundWrongLowPct, accuracy.notFoundWrongHighPct] = wilson(accuracy.notFoundWrong, accuracy.notFoundSettled);
+accuracy.notFoundWrongPct = pct(accuracy.notFoundWrong, accuracy.notFoundSettled);
+// Fresh blind test (Dec 17, new sample the crawler fixes never saw): bench/results-dec17.json, tagged [f:key].
+const fresh = JSON.parse(readFileSync(join(root, "bench/results-dec17.json"), "utf8"));
+const fg = fresh.groups;
+const freshNfSettled = fg["Not found online"].right + fg["Not found online"].wrong;
+const freshFoundSettled = fg["Found-all"].right + fg["Found-all"].wrong;
+const freshAccuracy = {
+  scored: fresh.scoredPairs,
+  nonSpanish: fresh.rows.filter((r) => !r.spanish).length,
+  foundTotal: fg["Found-all"].pairs,
+  foundRight: fg["Found-all"].right,
+  foundWrong: fg["Found-all"].wrong,
+  foundSettled: freshFoundSettled,
+  foundRightPct: pct(fg["Found-all"].right, freshFoundSettled),
+  foundLowPct: wilson(fg["Found-all"].right, freshFoundSettled)[0],
+  foundHighPct: wilson(fg["Found-all"].right, freshFoundSettled)[1],
+  openedRight: fg["Found-opened"].right,
+  openedSettled: fg["Found-opened"].right + fg["Found-opened"].wrong,
+  linkOnlyRight: fg["Found-link-only"].right,
+  linkOnlySettled: fg["Found-link-only"].right + fg["Found-link-only"].wrong,
+  notFoundTotal: fg["Not found online"].pairs,
+  notFoundRight: fg["Not found online"].right,
+  notFoundWrong: fg["Not found online"].wrong,
+  notFoundUnsettled: fg["Not found online"].unsettled,
+  notFoundSettled: freshNfSettled,
+  notFoundWrongPct: pct(fg["Not found online"].wrong, freshNfSettled),
+  notFoundWrongLowPct: wilson(fg["Not found online"].wrong, freshNfSettled)[0],
+  notFoundWrongHighPct: wilson(fg["Not found online"].wrong, freshNfSettled)[1],
+  checkersAgreed: fresh.agreement.aAndBAgreed,
+};
+// AI-label rigor check (second, blind AI reader + swap test): bench/rigor/*.json, tagged [r:key].
+const rigor = JSON.parse(readFileSync(join(root, "bench/rigor/results.json"), "utf8"));
+const swap = JSON.parse(readFileSync(join(root, "bench/rigor/swap.json"), "utf8"));
+const frame = JSON.parse(readFileSync(join(root, "bench/rigor/sample.json"), "utf8")).frame;
+const rf = rigor.fields;
+const rigorChecks = {
+  frame,
+  sampled: rigor.sampled,
+  languageAgree: rf.language.ai1_vs_ai2.bothAgree,
+  languageBoth: rf.language.ai1_vs_ai2.bothAnswered,
+  yearAgree: rf.schoolYear.ai1_vs_ai2.bothAgree,
+  yearBoth: rf.schoolYear.ai1_vs_ai2.bothAnswered,
+  kindAgree: rf.kind.ai1_vs_ai2.agree,
+  kindN: rf.kind.ai1_vs_ai2.n,
+  kindPct: rf.kind.ai1_vs_ai2.pct,
+  kindPromotedAgree: rigor.usedLabels.kindPromotedBySecondReader.agree,
+  kindPromotedN: rigor.usedLabels.kindPromotedBySecondReader.n,
+  swapPairs: swap.pairs,
+  swapSame: swap.pairs - swap.changed,
+  swapChanged: swap.changed,
+  swapFoundChanged: swap.pairsChanged.filter((c) => c.published === "Found" || c.withSecondReader === "Found").length,
+  swapNotFoundToCantTell: swap.changedMoves["Not found online -> Can't tell"] ?? 0,
+};
+const SOURCES = { a: accuracy, f: freshAccuracy, r: rigorChecks };
 const FULL_ONLY = new Set(["pairsRequired", "found", "notFoundOnline", "cantTell", "foundRateSpanishPercent", "foundRateNonSpanishPercent"]);
 // Facts that are not measurements: the law, screen sizes, event dates, school years, article numbers.
 const FIXED = new Set(["15", "375", "200", "48985", "48980", "11316", "2026", "2026-27", "2025-26", "1", "2", "3", "5", "10", "12", "13", "17", "18", "22", "100", "0"]);
@@ -32,14 +97,14 @@ for (const f of FILES) {
   // Only the spoken / published text is checked: drop the lookup table and the event-rule section of DEVPOST.
   text = text.split("## Numbers used")[0].split("## Required items")[0];
   const tagged = [...text.matchAll(/\[m:([A-Za-z0-9]+)\]/g)];
-  for (const [, key] of text.matchAll(/\[a:([A-Za-z0-9]+)\]/g)) {
-    if (!(key in accuracy)) problems.push(`${f}: [a:${key}] is not an accuracy key`);
+  for (const [, src, key] of text.matchAll(/\[([afr]):([A-Za-z0-9]+)\]/g)) {
+    if (!(key in SOURCES[src])) problems.push(`${f}: [${src}:${key}] is not a key in that results file`);
   }
   for (const [, key] of tagged) {
     if (!(key in summary) && !FULL_ONLY.has(key)) problems.push(`${f}: [m:${key}] is not in the manifest summary`);
   }
   const bare = text
-    .replace(/\[[ma]:[A-Za-z0-9]+\]/g, "")
+    .replace(/\[[mafr]:[A-Za-z0-9]+\]/g, "")
     .replace(/\{\{[^}]*\}\}/g, "")
     .replace(/^.*\(\d+:\d\d.*$/gm, "") // timing headings
     .replace(/^.*(?:target|hard max|Ryze allows).*$/gim, "")
@@ -52,7 +117,7 @@ for (const f of FILES) {
     const values = new Set(Object.values(summary).map(String));
     if (!FIXED.has(token) && !values.has(token)) problems.push(`${f}: bare number "${token}" is not tagged or allowed`);
   }
-  if (render) console.log(`===== ${f}\n` + text.replace(/\[m:([A-Za-z0-9]+)\]/g, (_, k) => String(summary[k] ?? `{{${k}}}`)).replace(/\[a:([A-Za-z0-9]+)\]/g, (_, k) => String(accuracy[k] ?? `{{${k}}}`)));
+  if (render) console.log(`===== ${f}\n` + text.replace(/\[m:([A-Za-z0-9]+)\]/g, (_, k) => String(summary[k] ?? `{{${k}}}`)).replace(/\[([afr]):([A-Za-z0-9]+)\]/g, (_, src, k) => String(SOURCES[src][k] ?? `{{${k}}}`)));
 }
 
 if (problems.length) {
