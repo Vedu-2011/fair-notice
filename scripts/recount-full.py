@@ -165,7 +165,7 @@ def recount():
         h = health.get(district[:7])
         if not h or not h.get("recorded"):
             return True
-        if h.get("hit_cap") or h.get("unread_notice_pages") or h.get("dropped_at_depth") or h.get("failed_notice_pages") or h.get("thin_notice_pages"):
+        if h.get("site_unreadable") or h.get("hit_cap") or h.get("unread_notice_pages") or h.get("dropped_at_depth") or h.get("failed_notice_pages") or h.get("thin_notice_pages"):
             return True
         if any(could_hold(lang, u.get("linkText"), u.get("languages"), u.get("years")) for u in h.get("unopened", [])):
             return True

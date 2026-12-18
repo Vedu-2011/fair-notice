@@ -92,6 +92,11 @@ def test_d_a_small_second_language_is_not_a_translation():
     assert [n["languageDetected"] for n in export.build("honor", [CDS], {})["notices"]] == ["English"]
 
 
+def test_d_a_second_language_just_under_a_third_is_not_a_translation():
+    setup_bilingual({"en": 0.57, "es": 0.29})
+    assert [n["languageDetected"] for n in export.build("honor", [CDS], {})["notices"]] == ["English"]
+
+
 # F. "(Spanish)" after the link, and Google Docs tabs
 def test_f_language_in_the_text_right_after_the_link_is_kept():
     html = '<p><a href="https://drive.google.com/file/d/1fci3Y/view">Annual Parent Notice 25-26</a>&nbsp;(Spanish)</p>'

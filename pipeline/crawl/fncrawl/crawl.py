@@ -10,7 +10,6 @@ from .paths import ROOT
 OUT = ROOT / "candidates"; OUT.mkdir(exist_ok=True)
 MAX_PAGES = 60
 MAX_DEPTH = 3
-NOTICEISH_PRIO = -10        # queue priority of a page whose link words name a notice / translation (notice score x10, translation +12)
 THIN_PAGE_CHARS = 400       # a notice page with less text than this (and no document links) was not really readable
 SKIP_PATH = re.compile(r"/(calendar|events?|news|staff|directory|athletics|sports|lunch|menu|jobs|careers|employment|bid|bids|rfp|purchasing|login|search|tag|category|author|feed|wp-json|photo|gallery)(/|$|\?)", re.I)
 
@@ -58,6 +57,7 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
         seen_pages, cands, n, pages, visited = set(), {}, 0, 0, []
         fail = ""
         thin_notice_pages, failed_notice_pages, dropped_at_depth = [], [], []
+        noticeish = set()      # pages whose own link words looked like a notice or a translation (priority alone cannot say: it also holds the depth)
         # sitemap seeds: only URLs whose own words look like a notice / handbook
         try: sm = await sitemap_urls(f, site)
         except Exception: sm = []
@@ -71,7 +71,7 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
                 cands.setdefault(nsu, dict(url=nsu, link_text="", page_url=site + "/sitemap.xml", page_title="", depth=1, notice_score=notice, lang_hints=languages_in(su),
                                            year_hints=years_in(su), kind=doc_kind(su), page_notice=True, found_via="sitemap"))
             elif not SKIP_PATH.search(urlparse(su).path):
-                n += 1; sm_pages.add(norm_url(su)); heapq.heappush(pq, (-(notice * 10) - 5, n, su, 1, site, ""))
+                n += 1; sm_pages.add(norm_url(su)); noticeish.add(norm_url(su)); heapq.heappush(pq, (-(notice * 10) - 5, n, su, 1, site, ""))
         while pq and pages < MAX_PAGES:
             prio, _, url, depth, parent, ltext = heapq.heappop(pq)
             nu = norm_url(url)
@@ -81,7 +81,7 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
             pages += 1
             if not r.ok or ("html" not in r.content_type and r.content_type):
                 if depth == 0: fail = r.error or f"http {r.status}"
-                elif prio <= NOTICEISH_PRIO: failed_notice_pages.append(url)     # a page that looked like a notice page, but could not be read
+                elif nu in noticeish: failed_notice_pages.append(url)     # a page that looked like a notice page, but could not be read
                 continue
             tree, title, h1 = page_info(r.text())
             visited.append([r.final_url, depth, title[:80]])
@@ -115,11 +115,12 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
                 if follow:
                     pr = -(notice * 10 + (3 if page_notice else 0) + nav + (6 if is_map else 0) + (12 if translation else 0)) + depth
                     n += 1
+                    if notice > 0 or translation: noticeish.add(nlu)
                     heapq.heappush(pq, (pr, n, lurl, depth + 1, r.final_url, ltext2))
             if page_notice and len(cands) == ncand_before and main_text_chars(tree) < THIN_PAGE_CHARS: thin_notice_pages.append(r.final_url)   # heading only, or a viewer drawn by JavaScript
-        unread = [(p_, u_) for p_, _, u_, _, _, _ in pq if p_ <= NOTICEISH_PRIO and norm_url(u_) not in seen_pages]
+        unread = [(p_, u_) for p_, _, u_, _, _, _ in pq if norm_url(u_) in noticeish and norm_url(u_) not in seen_pages]
         health = dict(hit_cap=bool(pq) and pages >= MAX_PAGES, unread_notice_pages=len({norm_url(u_) for _, u_ in unread}),
-                      dropped_at_depth=len(set(dropped_at_depth)), thin_notice_pages=len(set(thin_notice_pages)), failed_notice_pages=len(set(failed_notice_pages)))
+                      dropped_at_depth=len(set(dropped_at_depth)), thin_notice_pages=len(set(thin_notice_pages)), failed_notice_pages=len(set(failed_notice_pages)), site_unreadable=bool(fail))
         res = dict(cds=cds, name=d["name"], site_url=site, pages_fetched=pages, error=fail, visited=visited, candidates=list(cands.values()), health=health)
         outp.write_text(json.dumps(res))
         return res

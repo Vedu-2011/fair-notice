@@ -247,6 +247,8 @@ def notfound_blocker(language, notices, links, health):
         return None
     if not health.get("recorded"):
         return "I have no record of how completely the crawler read this district's site, so it cannot say about this one."
+    if health.get("site_unreadable"):
+        return "The district's home page could not be opened by my crawler, so it cannot say about this one."
     if health.get("hit_cap"):
         return "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
     if health.get("unread_notice_pages") or health.get("dropped_at_depth") or health.get("failed_notice_pages"):

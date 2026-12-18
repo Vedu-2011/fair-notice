@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv, hashlib, json, re, datetime as dt, collections
 import os, pathlib
 from .paths import ROOT
-from .pick import district_docs, best_per_language, RELEVANT, CURRENT, robots_mode
+from .pick import district_docs, best_per_language, RELEVANT, CURRENT, robots_mode, link_only_row
 from .classify import select
 from .ailabel import load_labels
 from .names import LANG_NAMES
@@ -40,7 +40,7 @@ def normalize_found_via(found_via, page_url):
     if found_via == "sitemap" and not re.search(r"sitemap[^/]*\.xml", page_url or "", re.I): return "district-page"
     return found_via or "district-page"
 
-BILINGUAL_MIN_SHARE = 0.25   # a second language must be about a quarter of the text; a short glossary is not a translation
+BILINGUAL_MIN_SHARE = 0.30   # a second language must be about a third of the text (the same 30% pick.RARE_MIN_SHARE uses); a glossary is not a translation
 
 def extra_language_rows(r, n, e):
     """One file written in two languages ("Annual Notice - English & Spanish") is a posted copy in BOTH. The app's contract
@@ -50,7 +50,7 @@ def extra_language_rows(r, n, e):
     out = []
     for code, share in sorted((r.get("lang_shares") or {}).items(), key=lambda kv: -kv[1]):
         name = iso_name(code)
-        if code == r.get("lang_primary") or not name or share < BILINGUAL_MIN_SHARE or name == n["languageDetected"]: continue
+        if code == r.get("lang_primary") or code not in (r.get("languages") or []) or not name or share < BILINGUAL_MIN_SHARE or name == n["languageDetected"]: continue
         nid = hashlib.sha1((n["id"] + "|" + code).encode()).hexdigest()[:16]
         row = {k: v for k, v in n.items() if k != "readability"}
         out.append((dict(row, id=nid, languageDetected=name, pdf=None), dict(e, id=nid, bestFor=[], extraLanguageOf=n["id"])))
@@ -94,15 +94,16 @@ def district_health(d, mode):
     h = dict(d.get("health") or {})
     h["recorded"] = bool(d.get("health"))
     unopened = []
-    for c in select(d["candidates"]):
-        if not (c.get("notice_score") or 0) > 0: continue
+    for c in select(d["candidates"], cap=10**6):      # every file the crawler would have downloaded, not only the first 40
+        if not ((c.get("notice_score") or 0) > 0 or c.get("lang_hints")): continue
         cp = ROOT / "docs_cache" / (hashlib.sha1(c["url"].encode()).hexdigest() + ".json")
         row = json.loads(cp.read_text()) if cp.exists() else None
         robots_skipped = bool(row) and robots_mode(mode) == "honor" and bool(row.get("robots_override") or row.get("robots_blocked"))
-        if robots_skipped or (row and row.get("fetched")): continue      # robots-skipped files are link-only rows in notices.jsonl; opened ones are read
+        if row and row.get("fetched"): continue                           # opened files are read
+        if robots_skipped and link_only_row(row, c).get("kind") in RELEVANT: continue   # robots-skipped files of a kept kind are link-only rows in notices.jsonl
         unopened.append(dict(linkText=(c.get("link_text") or "")[:120], url=c["url"], languages=[iso_name(x) or x for x in c.get("lang_hints") or []],
-                             years=list(c.get("year_hints") or []), why=(row or {}).get("reason") or "never downloaded"))
-    h["unopened"] = unopened[:20]
+                             years=list(c.get("year_hints") or []), why="robots.txt" if robots_skipped else (row or {}).get("reason") or "never downloaded"))
+    h["unopened"] = unopened[:40]
     return h
 
 def build(mode, cds_list=None, labels=None):

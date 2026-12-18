@@ -92,3 +92,8 @@ def test_arabic_script_mix_up_is_cant_tell():
 def test_found_is_never_changed_by_the_gate():
     f = verdict(notices=ENGLISH + [notice("es", "Spanish")], health=dict(CLEAN, hit_cap=True))
     assert f["verdict"] == "Found"
+
+
+def test_a_home_page_that_could_not_be_opened_is_cant_tell():
+    f = verdict(health=dict(CLEAN, site_unreadable=True))
+    assert f["verdict"] == "Can't tell" and "home page" in f["reason"]
