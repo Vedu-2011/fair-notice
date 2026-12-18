@@ -33,6 +33,12 @@ LIMITS = ("The second reader is also an AI (Claude Sonnet, a different model and
           "text itself names a language or a school year.")
 
 
+def merge_variants(labels):
+    """Same language, different spelling: "traditional chinese" and "simplified chinese" are Chinese."""
+    lang = labels["language"]
+    return {**labels, "language": "chinese" if lang and "chinese" in lang else lang}
+
+
 def label_pair(first, second, field):
     return first[field], second[field]
 
@@ -93,7 +99,7 @@ def load_rows(sample):
             unread.append(i)
             continue
         s = score.second_ai(second[i])
-        rows.append(dict(id=i, url=it["url"], first=score.first_ai(first[i]), second=s, confidence=s.get("confidence"),
+        rows.append(dict(id=i, url=it["url"], first=merge_variants(score.first_ai(first[i])), second=merge_variants(s), confidence=s.get("confidence"),
                          code=score.by_code(items[i]), language_given=first[i].get("language")))
     return rows, unread
 

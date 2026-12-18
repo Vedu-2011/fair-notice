@@ -150,3 +150,10 @@ def test_build_output_has_the_promised_fields_and_no_document_text():
     assert "AI" in out["limits"] and "human" in out["limits"]
     assert out["publishedDocuments"]["n"] == 1
     assert math.isclose(out["fields"]["kindOfDocument"]["agreementPct"], 100.0)
+
+
+def test_chinese_spellings_count_as_one_language():
+    assert build.merge_variants(dict(language="traditional chinese", kind="other"))["language"] == "chinese"
+    assert build.merge_variants(dict(language="chinese", kind="other"))["language"] == "chinese"
+    assert build.merge_variants(dict(language=None))["language"] is None
+    assert build.merge_variants(dict(language="spanish"))["language"] == "spanish"
