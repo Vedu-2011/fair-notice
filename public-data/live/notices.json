@@ -1744,6 +1744,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -1764,6 +1765,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -1784,6 +1786,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -1804,6 +1807,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -1824,6 +1828,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -5100,7 +5105,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -5263,6 +5269,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -5301,7 +5308,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -9338,7 +9346,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -9473,7 +9482,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -9590,7 +9600,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -11780,6 +11791,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -15796,6 +15808,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -16138,7 +16151,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -16158,7 +16172,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -16178,7 +16193,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -16633,6 +16649,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -18257,6 +18274,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -18803,6 +18821,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -19864,6 +19883,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -21881,7 +21901,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -23278,6 +23299,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -23381,6 +23403,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -23484,6 +23507,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -23587,6 +23611,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -23723,6 +23748,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -25845,6 +25871,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -26242,7 +26269,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -26281,7 +26309,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -28195,7 +28224,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -28862,7 +28892,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -29619,7 +29650,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -30333,7 +30365,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -30897,6 +30930,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -31815,7 +31849,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -32140,7 +32175,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -32615,7 +32651,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -32653,7 +32690,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -32691,7 +32729,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -32730,7 +32769,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -36360,7 +36400,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -39083,7 +39124,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -42463,7 +42505,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -42740,7 +42783,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -42849,7 +42893,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -44482,7 +44527,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -45363,7 +45409,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -45402,7 +45449,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -45872,6 +45920,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -45910,7 +45959,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -45980,7 +46030,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -46018,7 +46069,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -48397,6 +48449,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -48417,6 +48470,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -50341,6 +50395,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -51525,6 +51580,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -52470,6 +52526,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -52950,7 +53007,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -53086,6 +53144,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -53156,6 +53215,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -55266,7 +55326,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -57679,7 +57740,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -58677,7 +58739,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -59080,7 +59143,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -59436,6 +59500,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -59474,6 +59539,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -59512,7 +59578,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -62340,7 +62407,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -63020,6 +63088,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -63725,7 +63794,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -64173,6 +64243,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -65021,6 +65092,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -65313,6 +65385,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -66502,6 +66575,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -67250,7 +67324,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -68056,7 +68131,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -68094,7 +68170,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -69772,7 +69849,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -70727,7 +70805,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -71456,6 +71535,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -73472,6 +73552,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -77653,6 +77734,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -79016,6 +79098,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -80513,7 +80596,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -80641,6 +80725,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -81683,7 +81768,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -81920,7 +82006,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -82305,6 +82392,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -82371,6 +82459,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -83176,7 +83265,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -84722,6 +84812,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -85030,6 +85121,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -85217,6 +85309,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -86307,7 +86400,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -86327,6 +86421,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -86512,7 +86607,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -87119,7 +87215,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -87737,6 +87834,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -87775,6 +87873,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -87814,6 +87913,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -87852,6 +87952,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -88036,7 +88137,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -88056,7 +88158,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -89205,7 +89308,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -89448,7 +89552,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -91663,6 +91768,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -92462,7 +92568,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -92650,7 +92757,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -92688,6 +92796,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -93138,7 +93247,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -95671,7 +95781,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -96407,7 +96518,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -97752,6 +97864,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -97790,7 +97903,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -97829,7 +97943,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -98249,7 +98364,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -98319,7 +98435,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -98743,7 +98860,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -98828,7 +98946,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -98930,6 +99049,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -98969,6 +99089,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -99008,6 +99129,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -99046,7 +99168,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -99148,6 +99271,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -99187,6 +99311,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -99226,6 +99351,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -99264,7 +99390,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -99600,7 +99727,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -99638,7 +99766,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -99888,6 +100017,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -99926,6 +100056,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -99964,6 +100095,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -100150,7 +100282,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -100285,6 +100418,7 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
+    "kind",
     "language"
    ]
   }
@@ -100323,7 +100457,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -100362,7 +100497,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -100510,7 +100646,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -100756,7 +100893,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -101198,7 +101336,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -102889,7 +103028,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -103257,7 +103397,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -103560,7 +103701,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },
@@ -104263,7 +104405,8 @@
   "aiUsed": {
    "model": "claude-haiku (headless, subscription)",
    "fields": [
-    "language"
+    "language",
+    "schoolYear"
    ]
   }
  },

@@ -79,3 +79,17 @@ def test_main_writes_side_by_side_coverage_and_never_the_old_files(monkeypatch, 
 def test_default_output_folder_is_out_honor(monkeypatch):
     monkeypatch.delenv("FN_OUT_DIR", raising=False)
     assert export.out_dir("honor") == ROOT / "out-honor"
+
+
+def test_ai_change_names_the_fields_the_ai_changed(monkeypatch):
+    """ai_change re-reads the cached document with no AI label and lists what differs (job 480)."""
+    code_alone = dict(url="u", kind="annual-parent-rights", school_year=None, lang_primary="es")
+    monkeypatch.setattr(export, "doc_row", lambda url, labels, mode, c: dict(code_alone))
+    with_ai = dict(code_alone, ai={"school_year": "2026-27"}, school_year="2026-27", language_verdict="agree")
+    assert export.ai_change(with_ai, {}, "honor") == (["schoolYear"], dict(kind="annual-parent-rights", schoolYear=None, languageDetected="Spanish"))
+    vetoed = dict(code_alone, ai={"language": "English"}, language_verdict="Can't tell")
+    assert export.ai_change(vetoed, {}, "honor")[0] == ["language"]
+    assert export.ai_change(dict(code_alone), {}, "honor") == ([], None)   # no AI label at all
+    monkeypatch.setattr(export, "doc_row", lambda url, labels, mode, c: dict(code_alone, kind="other"))
+    promoted = dict(code_alone, ai={"kind": "handbook"}, kind="handbook")
+    assert export.ai_change(promoted, {}, "honor") == (["kind"], None)   # code alone would not list it
