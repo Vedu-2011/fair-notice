@@ -1,5 +1,5 @@
 {
- "tested": 456,
+ "tested": 455,
  "mismatchedWithCrawl": 0,
  "rules": [
   {
@@ -12,7 +12,7 @@
    "rank": 2,
    "rule": "5-1",
    "description": "The PDF/UA version and conformance level of a file shall be specified using the PDF/UA Identification extension schema",
-   "pdfsFailing": 308
+   "pdfsFailing": 307
   },
   {
    "rank": 3,

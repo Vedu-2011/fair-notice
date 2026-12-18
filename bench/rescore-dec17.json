@@ -2,17 +2,18 @@
  "sample": 80,
  "table": {
   "Not found online": {
-   "NO": 7,
+   "NO": 11,
    "CANT_CHECK": 1
   },
   "Can't tell": {
    "YES": 7,
-   "NO": 24,
+   "NO": 19,
    "CANT_CHECK": 4
   },
   "Found": {
    "YES": 34,
-   "CANT_CHECK": 3
+   "CANT_CHECK": 3,
+   "NO": 1
   }
  },
  "changed": [
@@ -105,33 +106,9 @@
    "checkers": "CANT_CHECK"
   },
   {
-   "id": "P31",
-   "district": "Los Angeles County Office of Education",
-   "language": "Hebrew",
-   "was": "Not found online",
-   "now": "Can't tell",
-   "checkers": "NO"
-  },
-  {
-   "id": "P32",
-   "district": "Irvine Unified",
-   "language": "Chinese",
-   "was": "Not found online",
-   "now": "Can't tell",
-   "checkers": "NO"
-  },
-  {
    "id": "P34",
    "district": "Lammersville Joint Unified",
    "language": "Telugu",
-   "was": "Not found online",
-   "now": "Can't tell",
-   "checkers": "NO"
-  },
-  {
-   "id": "P35",
-   "district": "Irvine Unified",
-   "language": "Spanish",
    "was": "Not found online",
    "now": "Can't tell",
    "checkers": "NO"
@@ -201,19 +178,11 @@
    "checkers": "NO"
   },
   {
-   "id": "P59",
-   "district": "Alameda County Office of Education",
-   "language": "Chinese",
-   "was": "Not found online",
-   "now": "Can't tell",
-   "checkers": "NO"
-  },
-  {
    "id": "P60",
    "district": "Central Unified",
    "language": "Punjabi",
    "was": "Not found online",
-   "now": "Can't tell",
+   "now": "Found",
    "checkers": "NO"
   },
   {
@@ -288,13 +257,15 @@
    "Found": 195
   },
   "after": {
-   "Can't tell": 573,
-   "Found": 215,
-   "Not found online": 15
+   "Not found online": 20,
+   "Can't tell": 556,
+   "Found": 227
   },
   "pairsBefore": 803,
   "pairsAfter": 803
  },
  "wrongNotFound": [],
- "wrongFound": []
+ "wrongFound": [
+  "P60"
+ ]
 }
