@@ -1,6 +1,6 @@
 # Translation check — Spanish site + request letters (fn5, job 520, Thu Dec 17, 2026, ~7–8 PM PT)
 
-Checked on `lane-e` = `next` bd27215, built with `FN_DATA=live` and served on port 3034. Read-only: no app file was changed.
+Checked on `lane-e` = `next` bd27215 (keys re-checked against `next` 00a5f77 before merging: every fix below still applies; S12 and S14 updated for owed1's new keys), built with `FN_DATA=live` and served on port 3034. Read-only: no app file was changed.
 The fixes below are posted for owed1 on BOARD under **FN LANGUAGE FIXES FOR OWED1**.
 
 How it was checked:
@@ -33,7 +33,7 @@ No se puede leer · No revisado. I found no variant spellings of these words in 
 | # | Key (messages/es) | Now | Replace with | Why |
 |---|---|---|---|---|
 | S1 | `home.storyOwes` | "…hablan **un solo idioma** que no es el inglés" | "…hablan **un mismo idioma** que no es el inglés" | "un solo idioma" reads as "speak only one language" (monolingual). English means "the same one language". The request letter already says "un mismo idioma". |
-| S2 | `home.intro` | "Cuando el {pct}% de los estudiantes de una escuela hablan **un solo idioma** que no es el inglés…" | "Cuando el {pct}% **o más** de los estudiantes de una escuela hablan **un mismo idioma** que no es el inglés…" | Same "un solo" problem. It is also missing "o más", which every other page has. (English `home.intro` also lacks "or more", so fix both: "When {pct}% or more of a school's students…") |
+| S2 | `home.intro` (the new `home.map.intro` already says "un mismo idioma", so the home page currently says both) | "Cuando el {pct}% de los estudiantes de una escuela hablan **un solo idioma** que no es el inglés…" | "Cuando el {pct}% **o más** de los estudiantes de una escuela hablan **un mismo idioma** que no es el inglés…" | Same "un solo" problem. It is also missing "o más", which every other page has. (English `home.intro` also lacks "or more", so fix both: "When {pct}% or more of a school's students…") |
 | S3 | `district.aiDependent.lead`, `method.lead`, `method.ai.rows` (last row), `method.ai.checked`, `method.ai.body`, `method.ai.labeled`, `method.ai.noneLabeled`, `NOTE_ES` in method.tsx | "etiqueta(s) de IA" / "etiqueta sugerida por la IA" | "**clasificación de la IA**" / "clasificación sugerida por la IA" (plural: "clasificaciones") | In Spanish, **etiquetas** already means PDF *tags* on the same pages ("No tiene etiquetas", "PDF etiquetado"). English has two words (label / tag); Spanish uses one, so "Esta respuesta depende de una etiqueta de IA" reads as if it were about PDF tags. Keep "etiquetas" for PDF tags only. |
 | S4 | `district.card.requiredBecause` | "Es requerido porque 1 escuela está / 20 escuelas están en el 15 % o más" | "Se exige porque 1 escuela llega / 20 escuelas llegan al 15 % o más" | "Es requerido" is an anglicism, and "estar en el 15 %" is not how anyone says it. Matches `noneRequired` ("llegó al"). |
 | S5 | `district.request.missingLead` + list join (rendered) | "Todavía no hay una versión lista en lenguas de Filipinas, turco ." | Join the list with "ni": "Todavía no hay una versión lista en lenguas de Filipinas ni en turco." | The comma list reads as unfinished. (A space before the period is a rendering artifact of my text dump, not the page.) |
@@ -48,7 +48,8 @@ No se puede leer · No revisado. I found no variant spellings of these words in 
 | S9 | `method.accuracy.noPairs` | "sin pares" | "sin combinaciones" |
 | S10 | `languages.countyCaption`, `languages.colPairs` | "Parejas de idioma en cada condado…", "Parejas de distrito e idioma" | "Combinaciones de distrito e idioma en cada condado, y lo que encontré", "Combinaciones de distrito e idioma". The same page already says "combinaciones" in `pair` and `countyIntro`. "Parejas" sounds like couples. |
 | S11 | `words.kind["uniform-complaint"]` | "aviso de procedimientos de quejas" | "aviso de procedimientos uniformes de quejas" (the name CDE uses in Spanish for UCP) |
-| S12 | `district.answer.getLetter` | "Obtener una carta para pedir este aviso" | "Ver la solicitud para pedir este aviso". Everywhere else it is a "solicitud" (copy button, heading, picker), not a "carta". |
+| S12 | `district.request.intro`, `.pickerLabel`, `.copy`, `cantTell.next` (rendered) | Mixed: "Ver la carta" / "Obtener una carta…" (new on next 00a5f77) next to "solicitud" ("Copiar la solicitud", "Idioma de la solicitud") | Pick one word. next 00a5f77 moved the buttons to **carta**, so change the rest to match: "Copiar la carta", "Idioma de la carta", "Aquí hay una carta corta…", "La carta de abajo está lista para copiar." |
+| S14 | `method.accuracy.chart.rescore`, `.chart.title` (new on next 00a5f77) | "Los mismos pares, tras los arreglos"; title `Cuando dije "${verdict}"…` | "Las mismas combinaciones, tras los arreglos"; «${verdict}» |
 | S13 | `district.pdfChecks.yes` / `.no` + check labels (rendered "✓ Sí: Tiene texto…") | Capital letter after the colon | Lower-case the four check labels when they follow "Sí: " / "No: " ("Sí: tiene texto de verdad…"), or use "Sí —". Spanish does not capitalize after a colon in the middle of a line. |
 
 ### Nice to have (style)
