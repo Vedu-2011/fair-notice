@@ -152,5 +152,6 @@ export const home = {
     "old-copy": "only an older copy in that language",
     "language-unclear": "the file's language was unclear",
     "nothing-found": "no notice found on the site",
+    "crawl-gap": "my search tool could not read the whole site",
   } as Record<CantTellCause, string>,
 };

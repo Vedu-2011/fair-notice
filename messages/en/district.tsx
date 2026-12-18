@@ -234,6 +234,7 @@ export const district = {
     handbookWithoutNotice: "I found a handbook for this school year, but it does not include the yearly parent rights notice.",
     oldCopy: (language: string): string => `I found a ${language} copy, but it is from an older school year or shows no year, so it does not count.`,
     languageUnclear: "I found this year's notice, but could not tell which language it is in.",
+    crawlGap: "My search tool could not finish reading this district's website, or could not open a page or file that may hold a copy. So I can't say it is missing.",
     nothingFound: "I could not find the yearly notice anywhere on the website. It may be on a page my search tool could not reach.",
     next: (language: string): string => `Ask the school office for this year's notice in ${language}. The request below is ready to copy.`,
   },

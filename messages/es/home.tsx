@@ -146,5 +146,6 @@ export const home: Messages["home"] = {
     "old-copy": "solo una copia vieja en ese idioma",
     "language-unclear": "no se sabe el idioma del archivo",
     "nothing-found": "no encontré el aviso en el sitio",
+    "crawl-gap": "mi herramienta de búsqueda no pudo leer todo el sitio",
   },
 };

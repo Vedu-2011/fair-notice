@@ -244,6 +244,7 @@ export const district: Messages["district"] = {
     handbookWithoutNotice: "Encontré un manual de este año escolar, pero no trae el aviso anual de los derechos de los padres.",
     oldCopy: (language) => `Encontré una copia en ${language}, pero es de un año escolar anterior o no dice el año, así que no cuenta.`,
     languageUnclear: "Encontré el aviso de este año, pero no pude saber en qué idioma está.",
+    crawlGap: "Mi herramienta de búsqueda no pudo terminar de leer el sitio web de este distrito, o no pudo abrir una página o un archivo que podría tener una copia. Por eso no puedo decir que falta.",
     nothingFound: "No encontré el aviso anual en ninguna parte del sitio web. Puede estar en una página que mi herramienta de búsqueda no pudo abrir.",
     next: (language) => `Pida en la oficina de la escuela el aviso de este año en ${language}. La solicitud de abajo está lista para copiar.`,
   },
