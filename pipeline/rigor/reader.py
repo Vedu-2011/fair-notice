@@ -37,6 +37,14 @@ def existing_answers():
     return out
 
 
+def next_answers_file():
+    """A file name no earlier run used, so a rerun never overwrites answers already paid for."""
+    n = len(list(RIGOR.glob("answers-new-*.jsonl")))
+    while (RIGOR / f"answers-new-{n:03d}.jsonl").exists():
+        n += 1
+    return RIGOR / f"answers-new-{n:03d}.jsonl"
+
+
 def parse_answers(stdout, wanted_ids):
     """Keep only well-formed JSON lines for ids we asked about. Returns {id: answer}."""
     got = {}
@@ -63,7 +71,7 @@ def build_prompt(batch):
 def ask(prompt):
     claude = shutil.which("claude") or "claude"
     with tempfile.TemporaryDirectory() as cwd:  # empty folder: no project instructions leak into the reader
-        r = subprocess.run([claude, "-p", "--settings", '{"disableAllHooks": true}', "--model", MODEL, prompt],
+        r = subprocess.run([claude, "-p", "--settings", '{"disableAllHooks": true}', "--model", MODEL, "--tools", "", "--", prompt],
                            capture_output=True, text=True, cwd=cwd, timeout=900)
     if r.returncode != 0:
         raise RuntimeError(f"claude exited {r.returncode}: {r.stderr[-300:]}")
@@ -89,9 +97,9 @@ def main():
                 got.update(parse_answers(ask(build_prompt(missing)), wanted))
             except (RuntimeError, subprocess.TimeoutExpired) as e:
                 print(f"  batch {start // BATCH_SIZE} try {attempt} failed: {e}")
-        name = RIGOR / f"answers-new-{start // BATCH_SIZE:03d}.jsonl"
+        name = next_answers_file()
         name.write_text("".join(json.dumps(got[b["id"]], ensure_ascii=False) + "\n" for b in batch if b["id"] in got))
-        print(f"  batch {start // BATCH_SIZE}: {len(got)}/{len(batch)} read")
+        print(f"  batch {start // BATCH_SIZE}: {len(got)}/{len(batch)} read -> {name.name}")
     left = [it["id"] for it in sample["items"] if it["id"] not in existing_answers()]
     print(f"not read: {len(left)}")
 

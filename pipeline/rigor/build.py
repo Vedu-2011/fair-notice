@@ -30,7 +30,10 @@ EXAMPLE_SHARE = {"language": 6, "kind": 7, "schoolYear": 5, "notice": 2}  # sums
 LIMITS = ("The second reader is also an AI (Claude Sonnet, a different model and prompt from the first reader, never shown its "
           "answers). No trained human coder has checked these labels yet. Agreement between two AIs shows the labels are "
           "stable, not that they are right. The text checks use simple code rules, and they only cover the documents where the "
-          "text itself names a language or a school year.")
+          "text itself names a language or a school year. The sample gives rare languages extra weight (up to 5 documents each), so the "
+          "pooled percentages describe this sample, not every labeled document; the percentage ranges also ignore that the sample is "
+          "about three quarters of all labeled documents, so they are a little wider than they need to be. The 299 newest readings "
+          "ran with the tools switched off; the 701 earlier ones were told in the prompt not to use tools.")
 
 
 def merge_variants(labels):

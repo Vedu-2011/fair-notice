@@ -157,3 +157,13 @@ def test_chinese_spellings_count_as_one_language():
     assert build.merge_variants(dict(language="chinese", kind="other"))["language"] == "chinese"
     assert build.merge_variants(dict(language=None))["language"] is None
     assert build.merge_variants(dict(language="spanish"))["language"] == "spanish"
+
+
+def test_rerun_never_reuses_an_answers_file_name(tmp_path, monkeypatch):
+    monkeypatch.setattr(reader, "RIGOR", tmp_path)
+    (tmp_path / "answers-new-000.jsonl").write_text("{}\n")
+    (tmp_path / "answers-new-003.jsonl").write_text("{}\n")
+    first = reader.next_answers_file()
+    assert first.name not in {"answers-new-000.jsonl", "answers-new-003.jsonl"}
+    first.write_text("{}\n")
+    assert reader.next_answers_file() != first
