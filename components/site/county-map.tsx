@@ -34,7 +34,9 @@ type CountyMapProps = {
 function openRow(id: string) {
   const row = document.getElementById(id);
   if (row instanceof HTMLDetailsElement) row.open = true;
-  row?.querySelector("summary")?.focus({ preventScroll: true });
+  // Focus after the browser has followed the #link (following it would otherwise leave focus on the page body).
+  const summary = row?.querySelector("summary");
+  if (summary) window.requestAnimationFrame(() => summary.focus({ preventScroll: true }));
 }
 
 /**

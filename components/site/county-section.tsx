@@ -91,25 +91,29 @@ export function CountySection({ data, locale }: { data: DataSet; locale: Locale 
   const groups = byCounty(data.districts);
   const counties = [...groups.keys()].sort((a, b) => a.localeCompare(b));
   const small = [...shares.values()].filter((s) => s.required > 0 && s.required < SMALL_COUNTY_PAIRS).length;
+  // Made-up sample data has no real counties; then the map would show all 58 as "nothing owed", so only the list is shown.
+  const hasMap = CA_COUNTY_PATHS.some((p) => shares.has(p.name));
 
   return (
     <section aria-labelledby="map-heading" className="space-y-8">
       <div className="max-w-[65ch] space-y-3">
         <h2 id="map-heading" className="text-3xl sm:text-4xl">{mm.heading}</h2>
-        <p className="text-lg">{mm.intro(THRESHOLD_PERCENT)}</p>
+        {hasMap ? <p className="text-lg">{mm.intro(THRESHOLD_PERCENT)}</p> : null}
       </div>
-      <CountyMap
-        counties={mapCounties(shares, locale)}
-        width={CA_MAP_SIZE.width}
-        height={CA_MAP_SIZE.height}
-        mapLabel={mm.label}
-        skipLabel={mm.skip}
-        skipTo="county-list"
-        hint={mm.hint}
-      >
-        <Legend locale={locale} />
-        {small > 0 ? <p className="text-base text-muted-foreground">{mm.smallNote(formatNumber(small, locale), SMALL_COUNTY_PAIRS)}</p> : null}
-      </CountyMap>
+      {hasMap ? (
+        <CountyMap
+          counties={mapCounties(shares, locale)}
+          width={CA_MAP_SIZE.width}
+          height={CA_MAP_SIZE.height}
+          mapLabel={mm.label}
+          skipLabel={mm.skip}
+          skipTo="county-list"
+          hint={mm.hint}
+        >
+          <Legend locale={locale} />
+          {small > 0 ? <p className="text-base text-muted-foreground">{mm.smallNote(formatNumber(small, locale), SMALL_COUNTY_PAIRS)}</p> : null}
+        </CountyMap>
+      ) : null}
 
       <div className="space-y-4">
         <h3 id="county-list" tabIndex={-1} className="text-2xl sm:text-3xl">{mm.listHeading}</h3>
