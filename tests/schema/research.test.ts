@@ -104,7 +104,7 @@ describe("research facts (live data)", () => {
     expect(r.languageText.firstReaderMatchesText.match).toBeLessThanOrEqual(r.languageText.documentsWhereTextDecides);
   });
 
-  it("agree with our own Wilson ranges within rounding", () => {
+  it("agree with my own Wilson ranges within rounding", () => {
     for (const { value } of f.rigor!.fields) {
       const mine = wilson95(value.agree, value.n)!;
       expect(Math.abs(mine.low - value.wilson95[0])).toBeLessThanOrEqual(0.15);
