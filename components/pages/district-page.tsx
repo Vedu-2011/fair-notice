@@ -85,6 +85,18 @@ function barColor(r: RequiredLanguage): string {
   return "border-muted-foreground";
 }
 
+/** Said in words under a verdict that leans on an AI label, with a link to how the labels were checked. */
+function AiNote({ r, locale, className = "" }: { r: RequiredLanguage; locale: Locale; className?: string }) {
+  if (!r.finding?.aiDependent) return null;
+  const t = getMessages(locale).district.aiDependent;
+  return (
+    <p className={`text-base ${className}`}>
+      {t.lead}{" "}
+      <Link href={localePath(locale, "/method#ai-heading")} className="text-primary underline">{t.link}</Link>
+    </p>
+  );
+}
+
 function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | undefined; locale: Locale }) {
   const m = getMessages(locale);
   const t = m.district.card;
@@ -98,6 +110,7 @@ function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | u
         <h3 className="text-3xl">{m.words.language(r.language)}</h3>
         <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="text-lg" locale={locale} />
       </div>
+      <AiNote r={r} locale={locale} />
       <p>
         {t.requiredBecause(
           r.schools.length,
@@ -181,6 +194,7 @@ function LanguageCardsSmall({ required, why, locale }: { required: RequiredLangu
               <a href={`#lang-${slug(r.language)}`} className="font-semibold text-primary underline">{m.words.language(r.language)}</a>
               <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} locale={locale} />
             </p>
+            <AiNote r={r} locale={locale} />
             <p>{t.schoolsAtLine(THRESHOLD_PERCENT, schoolsLine(r, m))}</p>
             {n ? (
               <p className="flex flex-wrap items-center gap-2">
@@ -231,6 +245,7 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
                   </th>
                   <td className={th}>
                     <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="whitespace-nowrap" locale={locale} />
+                    <AiNote r={r} locale={locale} className="mt-1" />
                   </td>
                   <td className={th}>{schoolsLine(r, m)}</td>
                   <td className={th}>

@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BenchResults, FreshFile, RescoreFile, summarizeAccuracy, summarizeFresh, summarizeRescore } from "@/lib/content/accuracy";
+import {
+  BenchResults,
+  FreshFile,
+  RescoreFile,
+  RigorResults,
+  RigorSwap,
+  summarizeAccuracy,
+  summarizeFresh,
+  summarizeRescore,
+  summarizeRigor,
+} from "@/lib/content/accuracy";
 
 describe("accuracy headline", () => {
   it("counts the bench results the same way docs/ACCURACY.md does", () => {
@@ -32,5 +42,35 @@ describe("Dec 17 follow-ups on /method", () => {
     expect(f).not.toBeNull();
     expect(doc).toContain(`(${f!.found.right} of ${f!.found.settled})`);
     expect(doc).toContain(`(${f!.notFound.right} of ${f!.notFound.settled})`);
+  });
+});
+
+describe("second-reader check of the AI labels (bench/rigor)", () => {
+  const agree = (bothAgree: number, bothAnswered: number) => ({ ai1_vs_ai2: { bothAgree, bothAnswered } });
+  const results = RigorResults.parse({ read: 900, fields: { kind: agree(627, 900), language: agree(573, 578), schoolYear: agree(178, 180) } });
+  const change = (published: string, withSecondReader: string, aiDependent: boolean) => ({ published, withSecondReader, aiDependent });
+
+  it("counts marked, unmarked and Found changes from swap.json", () => {
+    const swap = RigorSwap.parse({
+      aiDependent: 13,
+      pairsChanged: [change("Not found online", "Can't tell", true), change("Can't tell", "Not found online", true)],
+    });
+    expect(summarizeRigor(results, swap)).toEqual({
+      read: 900,
+      language: { agree: 573, of: 578 },
+      year: { agree: 178, of: 180 },
+      kind: { agree: 627, of: 900 },
+      aiDependent: 13,
+      changedMarked: 2,
+      changedUnmarked: 0,
+      foundChanged: 0,
+    });
+  });
+
+  it("an unmarked change or a Found change is counted, never hidden", () => {
+    const swap = RigorSwap.parse({ aiDependent: 13, pairsChanged: [change("Found", "Can't tell", false)] });
+    const c = summarizeRigor(results, swap);
+    expect(c.changedUnmarked).toBe(1);
+    expect(c.foundChanged).toBe(1);
   });
 });

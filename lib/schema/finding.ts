@@ -26,6 +26,9 @@ export const Finding = z
     verdict: Verdict,
     /** Only on "Found". Missing = the older data, same as "opened". (Named evidenceBasis: `evidence` is already the list of proofs.) */
     evidenceBasis: EvidenceBasis.optional(),
+    /** True when code alone, with no AI label, would give a different verdict (publish.py re-runs the rule without the AI's
+     * kind / school year / language answers). Missing = the older data, not checked. */
+    aiDependent: z.boolean().optional(),
     reason: z.string().min(1),
     evidence: z.array(Evidence),
   })

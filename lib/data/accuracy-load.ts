@@ -10,6 +10,10 @@ import {
   summarizeRescore,
   type Accuracy,
   type FollowUp,
+  RigorResults,
+  RigorSwap,
+  summarizeRigor,
+  type AiCheck,
 } from "@/lib/content/accuracy";
 
 let cache: Accuracy | null | undefined;
@@ -41,4 +45,16 @@ export function getFollowUp(): FollowUp {
     };
   }
   return followUp;
+}
+
+let aiCheck: AiCheck | null | undefined;
+
+/** The second-reader check of the AI labels (bench/rigor/); null until both files exist. */
+export function getAiCheck(): AiCheck | null {
+  if (aiCheck === undefined) {
+    const results = benchJson(join("rigor", "results.json"));
+    const swap = benchJson(join("rigor", "swap.json"));
+    aiCheck = results === null || swap === null ? null : summarizeRigor(RigorResults.parse(results), RigorSwap.parse(swap));
+  }
+  return aiCheck;
 }

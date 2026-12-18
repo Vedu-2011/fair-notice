@@ -9,6 +9,8 @@ const MODEL_ES: Record<string, string> = {
 const NOTE_ES: Record<string, string> = {
   "language labels only": "solo etiquetas de idioma",
   "Made-up sample count.": "Conteo de ejemplo inventado.",
+  "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 13 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet.":
+    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 13 de 803 respuestas saldrían distintas sin una etiqueta de IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las etiquetas; ninguna persona capacitada las ha revisado todavía.",
 };
 
 export const method: Messages["method"] = {
@@ -22,7 +24,7 @@ export const method: Messages["method"] = {
   ],
   stepsLabel: "Los tres pasos",
   showRuleText: "Mostrar el texto exacto de las reglas",
-  lead: "El código toma todas las decisiones en este sitio. La IA solo ayuda a ordenar archivos, y el código revisa sus respuestas. Aquí están la ley, las cuentas, cómo busco los avisos y lo que esta revisión no puede ver.",
+  lead: "El código aplica las mismas reglas a cada respuesta. Un modelo de IA ayuda a ordenar archivos, y esta página dice dónde sus etiquetas pueden cambiar una respuesta. Aquí están la ley, las cuentas, cómo busco los avisos y lo que esta revisión no puede ver.",
   aiField: {
     kind: "qué tipo de documento es",
     language: "su idioma",
@@ -183,7 +185,24 @@ export const method: Messages["method"] = {
   },
 
   ai: {
-    heading: "Dónde ayuda la IA y dónde decide el código",
+    heading: "Lo que mide el código y lo que decidió la IA",
+    table: {
+      caption: "Quién decide cada paso",
+      what: "Qué",
+      who: "Quién decide",
+      rows: (kindChanged, yearChanged, dependent, pairs) => [
+        ["Qué distritos deben usar qué idiomas (la cuenta del 15%)", "El código, con los archivos del CDE"],
+        ["Qué enlaces abrir y qué permite robots.txt", "El código"],
+        ["Las pruebas de lector de pantalla de cada PDF", "El código"],
+        ["Si el texto trae el aviso de los derechos de los padres", "El código"],
+        ["El idioma de un documento", "La IA lo sugiere; el código lo compara con el texto. Si no coinciden, la respuesta es «No se sabe»."],
+        ["El tipo de documento (aviso, manual, otro)", `Primero el código. La respuesta de la IA se usa solo cuando el código dijo «otro» (${kindChanged} documentos).`],
+        ["El año escolar de un documento", `Primero el código. La respuesta de la IA se usa solo cuando el código no encontró el año (${yearChanged} documentos).`],
+        ["La respuesta para cada distrito e idioma", `El código, con las mismas reglas para cada combinación. ${dependent} de ${pairs} respuestas saldrían distintas sin una etiqueta de IA; cada una está marcada.`],
+      ],
+    },
+    checked: (c) =>
+      `Cómo revisé la IA: un segundo lector de IA, separado, volvió a leer ${c.read} documentos escogidos al azar que la primera IA había etiquetado, sin ver sus respuestas. Cuando los dos dieron un idioma, coincidieron ${c.langAgree} de ${c.langOf} veces. Cuando los dos dieron un año escolar, ${c.yearAgree} de ${c.yearOf}. En el tipo de documento coincidieron solo ${c.kindAgree} de ${c.kindOf} veces (${c.kindPct}), así que esa es la etiqueta más débil. Con las etiquetas del segundo lector, cambian ${c.marked} de las ${c.dependent} respuestas marcadas${c.unmarked === 0 ? " y ninguna otra" : `, y también ${c.unmarked} sin marcar`}.${c.found === 0 ? " Ninguna respuesta «Encontrado» cambia." : ""} El segundo lector también es una IA, y ninguna persona capacitada ha revisado todavía estas etiquetas. Ese es mi próximo paso.`,
     body: "Los resultados los calcula el código, pero las etiquetas de la IA pueden influir en ellos. Cuando el código no puede saber qué es un archivo por su nombre, el texto del enlace y la primera página, un modelo de IA pequeño sugiere una etiqueta. La sugerencia queda guardada junto al archivo. Para el idioma, el código compara la sugerencia con el texto mismo, y el código gana cuando no coinciden. Para las otras etiquetas (qué tipo de archivo es, su año escolar y si un manual incluye el aviso), el código no tiene con qué compararlas, así que usa la respuesta de la IA, y la página del distrito lo dice junto a ese archivo.",
     documentHas: "documento tiene",
     documentsHave: "documentos tienen",

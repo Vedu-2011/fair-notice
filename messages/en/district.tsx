@@ -116,6 +116,8 @@ export const district = {
     andMore: (count: number): string => `; and ${plural(count, "more school", "more schools")}`,
   },
 
+  /** Under a verdict that would come out differently with no AI label (finding.aiDependent). */
+  aiDependent: { lead: "This answer relies on an AI label —", link: "see how I checked it" },
   card: {
     sectionHeading: "Each required language, in detail",
     requiredBecause: (count: number, threshold: number, top: TopSchool, spoken: string[] | null, language: string): ReactNode => (

@@ -40,7 +40,7 @@ export const Readability = z.object({
 });
 export type Readability = z.infer<typeof Readability>;
 
-/** Which labels on a notice came from an AI model (code still decides every verdict). */
+/** Which labels on a notice came from an AI model (code applies the rules; see aiDependent on findings). */
 export const AI_FIELDS = ["kind", "language", "schoolYear", "containsNotice"] as const;
 export const AiUsed = z.object({
   model: z.string().min(1),

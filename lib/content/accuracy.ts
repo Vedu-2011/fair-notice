@@ -68,3 +68,47 @@ export function summarizeFresh(file: FreshFile): FollowUp["fresh"] {
   const g = (x: z.infer<typeof FreshGroup>): Settled => ({ right: x.right, settled: x.right + x.wrong });
   return { pairs: file.scoredPairs, found: g(file.groups["Found-all"]), notFound: g(file.groups["Not found online"]) };
 }
+
+/** bench/rigor/results.json + swap.json: a second, separate AI reader re-read the first AI's labels (docs/RIGOR.md). */
+const Agreement = z.object({ bothAnswered: z.number().int(), bothAgree: z.number().int() });
+export const RigorResults = z.object({
+  read: z.number().int().positive(),
+  fields: z.object({
+    kind: z.object({ ai1_vs_ai2: Agreement }),
+    language: z.object({ ai1_vs_ai2: Agreement }),
+    schoolYear: z.object({ ai1_vs_ai2: Agreement }),
+  }),
+});
+export const RigorSwap = z.object({
+  aiDependent: z.number().int(),
+  pairsChanged: z.array(z.object({ published: z.string(), withSecondReader: z.string(), aiDependent: z.boolean() })),
+});
+export type AgreeCount = { agree: number; of: number };
+export type AiCheck = {
+  read: number;
+  language: AgreeCount;
+  year: AgreeCount;
+  kind: AgreeCount;
+  aiDependent: number;
+  /** Marked answers that change when the second reader's labels are swapped in. */
+  changedMarked: number;
+  /** Answers that change but were not marked AI-dependent (0 means the marks caught every one). */
+  changedUnmarked: number;
+  /** Found answers that change either way. */
+  foundChanged: number;
+};
+
+export function summarizeRigor(results: z.infer<typeof RigorResults>, swap: z.infer<typeof RigorSwap>): AiCheck {
+  const agree = (a: z.infer<typeof Agreement>): AgreeCount => ({ agree: a.bothAgree, of: a.bothAnswered });
+  const changed = swap.pairsChanged;
+  return {
+    read: results.read,
+    language: agree(results.fields.language.ai1_vs_ai2),
+    year: agree(results.fields.schoolYear.ai1_vs_ai2),
+    kind: agree(results.fields.kind.ai1_vs_ai2),
+    aiDependent: swap.aiDependent,
+    changedMarked: changed.filter((c) => c.aiDependent).length,
+    changedUnmarked: changed.filter((c) => !c.aiDependent).length,
+    foundChanged: changed.filter((c) => c.published === "Found" || c.withSecondReader === "Found").length,
+  };
+}

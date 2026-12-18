@@ -7,8 +7,8 @@ import { plainRuleFor, type PdfUaRules } from "@/lib/content/pdfua-rules";
 import { accessFacts, methodCounts } from "@/lib/data/facts";
 import { formatNumber, plural } from "@/lib/content/format";
 import { REQUEST_LETTERS } from "@/lib/content/request-letters";
-import { getAccuracy, getFollowUp } from "@/lib/data/accuracy-load";
-import type { Accuracy, FollowUp, Settled } from "@/lib/content/accuracy";
+import { getAccuracy, getAiCheck, getFollowUp } from "@/lib/data/accuracy-load";
+import type { Accuracy, AiCheck, FollowUp, Settled } from "@/lib/content/accuracy";
 import { getMessages, type Messages } from "@/messages";
 
 type MethodWords = Messages["method"];
@@ -166,6 +166,62 @@ function AccuracySection({ acc, follow, locale, m }: { acc: Accuracy; follow: Fo
   );
 }
 
+type RigorCounts = { kind: number; year: number; dependent: number; pairs: number };
+
+/** The AI-dependence counts from manifest.summary; null for data published before they existed. */
+function rigorCounts(summary: Record<string, number> | undefined): RigorCounts | null {
+  const s = summary ?? {};
+  const { aiChangedKind: kind, aiChangedSchoolYear: year, aiDependent: dependent, pairsRequired: pairs } = s;
+  return [kind, year, dependent, pairs].every((x) => typeof x === "number") ? { kind, year, dependent, pairs } : null;
+}
+
+/** "What code measures vs what AI decided": one row per step, then how the AI labels were checked. */
+function WhoDecides({ counts, check, m, n }: { counts: RigorCounts; check: AiCheck | null; m: MethodWords; n: (x: number) => string }) {
+  const t = m.ai.table;
+  const pct = (a: number, of: number) => `${Math.round((a / of) * 100)}%`;
+  return (
+    <>
+      <div className="overflow-x-auto">
+        <table className="w-full max-w-[75ch] border-collapse text-left text-lg">
+          <caption className="sr-only">{t.caption}</caption>
+          <thead>
+            <tr className="bg-muted">
+              <th scope="col" className="p-3">{t.what}</th>
+              <th scope="col" className="p-3">{t.who}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.rows(n(counts.kind), n(counts.year), n(counts.dependent), n(counts.pairs)).map(([what, who]) => (
+              <tr key={what} className="odd:bg-card">
+                <th scope="row" className="p-3 align-top font-semibold">{what}</th>
+                <td className="p-3 align-top">{who}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {check ? (
+        <p id="ai-check" className="max-w-[65ch]">
+          {m.ai.checked({
+            read: n(check.read),
+            langAgree: n(check.language.agree),
+            langOf: n(check.language.of),
+            yearAgree: n(check.year.agree),
+            yearOf: n(check.year.of),
+            kindAgree: n(check.kind.agree),
+            kindOf: n(check.kind.of),
+            kindPct: pct(check.kind.agree, check.kind.of),
+            marked: n(check.changedMarked),
+            dependent: n(check.aiDependent),
+            unmarked: check.changedUnmarked,
+            found: check.foundChanged,
+          })}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 export function MethodPage({ locale }: { locale: Locale }) {
   const { method: m, common } = getMessages(locale);
   const n = (x: number) => formatNumber(x, locale);
@@ -177,6 +233,8 @@ export function MethodPage({ locale }: { locale: Locale }) {
   const otherDocuments = c.documents - c.pdfsChecked - c.skippedRobots;
   const fields = Object.entries(c.aiByField).sort((a, b) => b[1] - a[1]);
   const accuracy = manifest.madeUp ? null : getAccuracy();
+  const rigor = rigorCounts(manifest.summary);
+  const aiCheck = manifest.madeUp ? null : getAiCheck();
   return (
     <div className="space-y-12">
       <section className="space-y-3">
@@ -264,7 +322,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
 
       <section aria-labelledby="ai-heading" className="space-y-4">
         <h2 id="ai-heading" className="text-3xl sm:text-4xl">{m.ai.heading}</h2>
-        <p>{m.ai.body}</p>
+        {rigor ? <WhoDecides counts={rigor} check={aiCheck} m={m} n={n} /> : <p>{m.ai.body}</p>}
         {c.aiLabeled > 0 ? (
           <>
             <p>{m.ai.labeled(plural(c.aiLabeled, m.ai.documentHas, m.ai.documentsHave, locale), m.ai.models(c.aiModels))}</p>

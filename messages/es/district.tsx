@@ -131,6 +131,7 @@ export const district: Messages["district"] = {
     andMore: (count) => `; y ${plural(count, "escuela más", "escuelas más", "es")}`,
   },
 
+  aiDependent: { lead: "Esta respuesta depende de una etiqueta de IA —", link: "vea cómo la revisé" },
   card: {
     sectionHeading: "Cada idioma requerido, en detalle",
     requiredBecause: (count: number, threshold: number, top: TopSchool, spoken: string[] | null, language: string) => (

@@ -9,7 +9,7 @@ export const method = {
   steps: ["Count languages from state files.", "Search each district's website.", "Test each PDF."],
   stepsLabel: "The three steps",
   showRuleText: "Show the exact rule text",
-  lead: "Code makes every decision on this site. AI only helps sort files, and code checks its answers. Here is the law, the math, how I look for notices, and what the check cannot see.",
+  lead: "Code applies the same rules to every answer. An AI model helps sort files, and this page says where its labels can change an answer. Here is the law, the math, how I look for notices, and what the check cannot see.",
   aiField: {
     kind: "what kind of document it is",
     language: "its language",
@@ -127,7 +127,24 @@ export const method = {
   },
 
   ai: {
-    heading: "Where AI helps, and where code decides",
+    heading: "What code measures vs what AI decided",
+    table: {
+      caption: "Who decides each step",
+      what: "What",
+      who: "Who decides",
+      rows: (kindChanged: string, yearChanged: string, dependent: string, pairs: string): [string, string][] => [
+        ["Which districts owe which languages (the 15% math)", "Code, from CDE's files"],
+        ["Which links to open, and what robots.txt allows", "Code"],
+        ["Screen reader checks on each PDF", "Code"],
+        ["Whether the text holds the parent-rights notice", "Code"],
+        ["Language of a document", "The AI suggests it; code checks it against the text. If they disagree, the answer is \"Can't tell\"."],
+        ["Kind of document (notice, handbook, other)", `Code first. The AI's answer is used only when code said "other" (${kindChanged} documents).`],
+        ["School year of a document", `Code first. The AI's answer is used only when code found no year (${yearChanged} documents).`],
+        ["The answer for each district and language", `Code, with the same rules for every pair. ${dependent} of ${pairs} answers would come out differently with no AI label; each one is marked.`],
+      ],
+    },
+    checked: (c: { read: string; langAgree: string; langOf: string; yearAgree: string; yearOf: string; kindAgree: string; kindOf: string; kindPct: string; marked: string; dependent: string; unmarked: number; found: number }): string =>
+      `How I checked the AI: a second, separate AI reader re-read ${c.read} random documents the first AI had labeled, without seeing its answers. When both named a language, they matched ${c.langAgree} of ${c.langOf} times. When both named a school year, ${c.yearAgree} of ${c.yearOf}. On the kind of document they matched only ${c.kindAgree} of ${c.kindOf} times (${c.kindPct}), so that is the weakest label. With the second reader's labels in place, ${c.marked} of the ${c.dependent} marked answers change${c.unmarked === 0 ? " and no other answer does" : `, and so do ${c.unmarked} unmarked ones`}.${c.found === 0 ? " No Found answer changes." : ""} The second reader is also an AI, and no trained person has checked these labels yet. That is my next step.`,
     body: "Verdicts are worked out by code, but AI labels can feed into them. When code cannot tell what a file is from its name, link text and first page, a small AI model suggests a label. The suggestion is logged with the file. For language, code checks the suggestion against the text itself and wins when they disagree. For the other labels (what kind of file it is, its school year, and whether a handbook holds the notice) code has nothing to measure them against, so it uses the AI's answer, and the district page says so next to that file.",
     documentHas: "document has",
     documentsHave: "documents have",
