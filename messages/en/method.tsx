@@ -163,8 +163,8 @@ export const method = {
     checked: (c: { read: string; langAgree: string; langOf: string; yearAgree: string; yearOf: string; kindAgree: string; kindOf: string; kindPct: string; marked: string; dependent: string; unmarked: number; found: number }): string =>
       `How I checked the AI: a second, separate AI reader re-read ${c.read} random documents the first AI had labeled, without seeing its answers. When both named a language, they matched ${c.langAgree} of ${c.langOf} times. When both named a school year, ${c.yearAgree} of ${c.yearOf}. On the kind of document they matched only ${c.kindAgree} of ${c.kindOf} times (${c.kindPct}), so that is the weakest label. With the second reader's labels in place, ${c.marked} of the ${c.dependent} marked answers change${c.unmarked === 0 ? " and no other answer does" : `, and so do ${c.unmarked} unmarked ones`}.${c.found === 0 ? " No Found answer changes." : ""} The second reader is also an AI, and no trained person has checked these labels yet. That is my next step.`,
     expertAttribution: (name: string, org: string) => `${name}, ${org} (email to me, Dec 17 2026, quoted with permission)`,
-    expertTranslationLabel: null as string | null,
-    expertTranslation: null as string | null,
+    expertTranslationLabel: "",
+    expertTranslation: "",
     expertDid:
       "So I kept the two kinds of work apart. Code measures what can be measured, like reading level and the PDF checks. An AI only suggests labels, every answer that would change without one is marked, and a second AI reader re-checked a random sample of those labels.",
     body: "Verdicts are worked out by code, but AI labels can feed into them. When code cannot tell what a file is from its name, link text and first page, a small AI model suggests a label. The suggestion is logged with the file. For language, code checks the suggestion against the text itself; if they disagree, the answer is \"Can't tell\". For the other labels (what kind of file it is, its school year, and whether a handbook holds the notice) code has nothing to measure them against, so it uses the AI's answer, and the district page says so next to that file.",
