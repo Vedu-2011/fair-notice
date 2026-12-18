@@ -184,3 +184,74 @@ On the same 80 sampled pairs (checkers' saved answers, rows are the new verdict)
 A reviewer found that the crawler lent a heading's notice words to unrelated links (for example a brochure under "Annual Notices 2026-27"). I narrowed this: a heading now lends only its school year, except to links that already look like a notice, rights guide or handbook. A language-only link must be only a language name. Bold text inside a link no longer counts as a heading. A lone "48980" in a long handbook no longer counts as a notice section. I then re-crawled the same districts and republished.
 - Statewide (803 pairs): Found 195, Not found online 75, Can't tell 533 (the table above said 199 / 74 / 530). 82 of the 195 Found rest on a link only, because the file was never opened. I read the evidence text of all 37 Found pairs that are new since Dec 15; each one names the notice (or handbook), the school year and the language.
 - Same 80-pair sample, checkers' saved answers, still not a fresh blind test: no change. Found 32 of 32 settled are right; wrong "Not found online" is still 5 of 33 settled.
+
+## Fresh blind test (Dec 17)
+The Dec 17 re-score above reused the 80 pairs that had found the gaps, so it was not a fair test. This is a new sample the fixes never saw.
+
+### What was tested
+- **Sample:** drawn Dec 17 at 4:00 PM PT with seed 20261217, from the 803 published pairs as published that afternoon (Found 195, Not found online 75, Can't tell 533),
+  and saved before any checking (`bench/sample-dec17.json`, commit d18b3a0). The 80 pairs from the first test were excluded.
+- **Size: 79 pairs, not 80.** 39 Not found online, 20 Found that the crawler opened, 20 Found on a link only (the job asked for 40 / 20 / 20).
+- **The "at least half not Spanish" goal could not be met.** Only 14 of the 79 pairs are not Spanish (all 14 are Found, link-only). After the old 80 were
+  removed, there was no non-Spanish "Not found online" pair and no non-Spanish "Found, opened" pair left to draw. So **every one of the 39 Not found
+  online pairs and all 20 Found-opened pairs are Spanish.** The result says nothing about other languages for those two labels.
+- **Method:** same as Dec 14. Two AI checkers (Claude Sonnet) per pair, a third on any disagreement. They see only the district name, start site and language,
+  never the crawler's verdict. They browse with `bench/blind_browse.py` (robots.txt honored, 1 second between loads, at most 15 page loads per pair) and
+  may not open any other file. There is no human checker. Consensus is the same rule as `bench/score.py`.
+- **Scored once.** `bench/score_dec17.py`, run one time after all checking finished. No verdict was changed afterwards. Raw output: `bench/results-dec17.json`.
+- **Disclosed incident:** the first batch of 20 checkers (F01–F10) ran before the helper accepted the new pair ids (`F01`…; the old code only accepted `P01`…), so
+  18 answers recorded "can't check" after zero page loads. I fixed one line in `bench/blind_browse.py` (the id pattern), archived those 18 answers
+  (moved, not deleted; never scored) and re-ran every pair from scratch. The fix is in commit 6c681ae. Nothing else about the helper changed.
+
+### Results (settled = checkers agreed on YES or NO; "can't check" is unsettled)
+Right means the checkers' consensus agrees with the crawler's label. 95% ranges are Wilson.
+
+| Crawler said | Pairs | Right | Wrong | Could not settle | Right of settled | 95% range | If unsettled count as not right |
+|---|---|---|---|---|---|---|---|
+| Found, opened | 20 | 16 | 1 | 3 | 94.1% (16 of 17) | 73.0%–99.0% | 80.0% (58.4%–91.9%) |
+| Found, link only | 20 | 19 | 0 | 1 | 100% (19 of 19) | 83.2%–100% | 95.0% (76.4%–99.1%) |
+| Found, both | 40 | 35 | 1 | 4 | 97.2% (35 of 36) | 85.8%–99.5% | 87.5% (73.9%–94.5%) |
+| Not found online | 39 | 21 | 10 | 8 | 67.7% (21 of 31) | 50.1%–81.4% | 53.8% (38.6%–68.4%) |
+
+- **Found is holding up.** 35 of 36 settled pairs are right. Found link-only is 13 of 13 settled right for the 14 non-Spanish pairs
+  (1 could not be checked) and 6 of 6 for the 6 Spanish ones.
+- **Not found online is not.** 10 of the 31 settled pairs (32%, 95% range 19%–50%) were in fact posted, by the checkers' reading. That is worse than the 5 of 33 (15%)
+  the Dec 17 re-score showed on the old sample, which is what you would expect when the old sample was also the one the fixes were written against.
+  Use the fresh number. 8 of the 39 could not be settled at all.
+- **Checker agreement:** the first two checkers agreed on 76 of 79 pairs; the third was needed on 3 (F19, F32, F74).
+
+### Every miss, with the reason (from the checkers' own notes)
+Wrong "Found" (1):
+- **F44 Potter Valley Unified / Spanish (Found, opened).** Both checkers opened the English and Spanish PDFs under "Annual Parent Notifications"; each is only the 2026-27
+  student insurance letter (Ed Code 49472), not the parent-rights notice, and both found no handbook or notice anywhere on the site. This one is a real wrong Found.
+
+Wrong "Not found online" (10), grouped by what the checkers actually saw:
+- *Only the title of a file they could not open (4):* **F13 Anaheim Elementary**, **F33 Windsor Unified**, **F42 Denair Unified**, **F78 Middletown Unified**.
+  Each lists a Spanish 2026-27 notice or handbook as a Google Drive, Google Doc or flipbook link. robots.txt (or the viewer) stopped the checkers reading it. F33's
+  Spanish text is a separate tab of the English Google Doc. F78's titles say "25-26 (Spanish)". These are YES on the listed title only; the title is the evidence.
+- *A Spanish handbook opened, but the notice inside not confirmed (3):* **F25 Piner-Olivet** (a Spanish 2025-26 handbook for one charter school, first pages only),
+  **F58 Meridian Elementary** (Spanish 2026-27 handbook, 43 pages, first pages only), **F70 Cinnabar Elementary** (Spanish 2026-27 handbook; contents list the usual
+  parent-rights items). The rule counts a handbook that contains the notice; the checkers could not see that part.
+- *A bilingual or prior-year notice opened (3):* **F50 Ravenswood** (one 132-page 2026-27 file, Spanish next to English), **F52 Auburn Union** (25-26 English and
+  Spanish in one PDF; Spanish starts on page 65; no 2026-27 seen), **F62 LA County Office of Education** (Spanish 2025-26 annual notice, 72 pages, cites EC 48980;
+  the 2026-27 one is English only). These are the clearest: the notice is posted in Spanish and the crawler did not count it.
+- I did not trace which crawler rule missed each one. The Drive and bilingual-file cases resemble the Fremont and Jurupa misses above, and the handbook cases resemble the title-recognition
+  limit; that is a guess, not a finding.
+- **Strictness:** by the checkers' own notes, only F50 and F62 are cases where they read Spanish notice text themselves. The other 8 rest on a file title, a handbook cover or contents, or
+  a Spanish half they did not reach. A stricter reading would count fewer than 10 as wrong. I am not re-scoring: the rule, applied the same way as Dec 14, gives 10 of 31.
+
+Could not settle (12 pairs; counted above as unsettled):
+- *Blocked by robots.txt (the whole site, or the one file that mattered):* F02 Goleta (Found, opened; the whole site is blocked), F03 Sylvan (whole site blocked), F05 Wasco,
+  F16 Lennox, F17 Barstow, F27 Garden Grove (Vietnamese, link only), F35 Standard, F40 Sanger, F66 Azusa. Several of these only show a Drive file with no year in the title.
+- *Page unreadable:* F12 Union Elementary (the "Parents' Rights" page shows only a heading), F76 Salinas City (handbook in an embedded viewer).
+- *The three checkers split three ways:* **F74 Oakley Union Elementary.** One checker opened a Spanish 2026-27 notice on the Departments page (YES), one found only the English one (NO),
+  the third saw a Spanish link behind a blocked short link (can't check). Two of three saw a Spanish notice, but the rule says three different answers means unresolved,
+  so it stays unsettled.
+
+### What to say, and not say
+- Found: "35 of 36 settled Found pairs were right in a fresh blind test (97%, 95% range 86%–99.5%); the Not-found check was mostly Spanish." Found-opened alone is 16 of 17.
+- Not found online: say it means "my crawler did not find it". In a fresh test about 1 in 3 settled Spanish "Not found online" pairs were in fact posted
+  (10 of 31). Do not call it a finding about the district, and do not repeat the "about 1 in 7" figure from Dec 17; it came from the sample used to fix the crawler.
+- The checkers are AI. Link-only Found is a link the crawler saw, not a file it opened. Posting online is not the only way a district can send notices, and nothing here says
+  any district broke a rule.
+- The published verdicts were not changed after this test.
