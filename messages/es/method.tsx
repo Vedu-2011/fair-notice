@@ -171,9 +171,9 @@ export const method: Messages["method"] = {
     other: (n) => <><strong>{n}</strong> más eran páginas web, o PDF que no se pudieron abrir</>,
     yearlyOnly: "Solo el aviso anual de los derechos de los padres (la página principal)",
     yearlyPdfs: (n) => <><strong>{n}</strong> PDF del aviso anual abiertos y revisados, de cualquier año</>,
-    yearlyTagged: (n) => <><strong>{n}</strong> de ellos tienen etiquetas</>,
+    yearlyPlain: (all) => <><strong>{all}</strong> de ellos pasan las tres pruebas sencillas (etiquetas, título, idioma)</>,
     yearlyUa: (tested, passed) => (
-      <><strong>{tested}</strong> se sometieron a la prueba estricta de PDF/UA, y <strong>{passed}</strong> la pasaron</>
+      <><strong>{tested}</strong> se sometieron a la prueba completa PDF/UA (muy estricta), y <strong>{passed}</strong> la pasaron</>
     ),
     yearlyRobots: (n) => <><strong>{n}</strong> avisos anuales que no abrí por la regla para robots</>,
     yearlyCurrent: (n) => (
@@ -214,6 +214,12 @@ export const method: Messages["method"] = {
     },
     checked: (c) =>
       `Cómo revisé la IA: un segundo lector de IA, separado, volvió a leer ${c.read} documentos escogidos al azar que la primera IA había clasificado, sin ver sus respuestas. Cuando los dos dieron un idioma, coincidieron ${c.langAgree} de ${c.langOf} veces. Cuando los dos dieron un año escolar, ${c.yearAgree} de ${c.yearOf}. En el tipo de documento coincidieron solo ${c.kindAgree} de ${c.kindOf} veces (${c.kindPct}), así que esa es la clasificación más débil. Con las clasificaciones del segundo lector, cambian ${c.marked} de las ${c.dependent} respuestas marcadas${c.unmarked === 0 ? " y ninguna otra" : `, y también ${c.unmarked} sin marcar`}.${c.found === 0 ? " Ninguna respuesta «Encontrado» cambia." : ""} El segundo lector también es una IA, y ninguna persona capacitada ha revisado todavía estas clasificaciones. Ese es mi próximo paso.`,
+    expertAttribution: (name, org) => `${name}, ${org} (correo electrónico que me envió el 17 de diciembre de 2026, citado con su permiso)`,
+    expertTranslationLabel: "En español (traducción mía, no del autor):",
+    expertTranslation:
+      "Algunas revisiones se pueden hacer con mucha confianza (como el nivel de lectura Flesch-Kincaid, o si una imagen tiene texto alternativo), mientras que otras son más subjetivas.",
+    expertDid:
+      "Por eso separé los dos tipos de trabajo. El código mide lo que se puede medir, como el nivel de lectura y las revisiones de PDF. Una IA solo sugiere etiquetas, cada respuesta que cambiaría sin una de ellas está marcada, y un segundo lector de IA volvió a revisar una muestra al azar de esas etiquetas.",
     body: "Los resultados los calcula el código, pero las clasificaciones de la IA pueden influir en ellos. Cuando el código no puede saber qué es un archivo por su nombre, el texto del enlace y la primera página, un modelo de IA pequeño sugiere una clasificación. La sugerencia queda guardada junto al archivo. Para el idioma, el código compara la sugerencia con el texto mismo; si no coinciden, la respuesta es «No se sabe». Para las otras clasificaciones (qué tipo de archivo es, su año escolar y si un manual incluye el aviso), el código no tiene con qué compararlas, así que usa la respuesta de la IA, y la página del distrito lo dice junto a ese archivo.",
     documentHas: "documento tiene",
     documentsHave: "documentos tienen",
@@ -248,15 +254,27 @@ export const method: Messages["method"] = {
 
   pdf: {
     heading: "La revisión para lectores de pantalla",
-    intro: "Para cada aviso que es un PDF, reviso cuatro cosas:",
-    check1: "Tiene texto de verdad, no solo imágenes de las páginas.",
+    intro: "Para cada aviso que es un PDF, empiezo con tres pruebas sencillas. Cada una cambia lo que oye quien usa un lector de pantalla:",
     check2:
       "Tiene etiquetas: está marcado como etiquetado y tiene un árbol de estructura, que le dice al lector de pantalla qué leer y en qué orden. Solo cuento los archivos que tienen las dos cosas.",
+    check4: "Tiene un título, así que el lector de pantalla dice el título en lugar del nombre del archivo.",
     check3: "Dice en qué idioma está, para que el lector de pantalla use la voz correcta.",
-    check4: "Tiene un título.",
-    basic: "Un PDF pasa las revisiones básicas para lectores de pantalla solo si tiene texto de verdad y también etiquetas.",
-    strict:
-      "Después viene una prueba más estricta: veraPDF, un revisor gratuito y de código abierto, prueba cada PDF con PDF/UA-1, la norma internacional para PDF accesibles. Un archivo pasa solo si no rompe ninguna de las reglas que veraPDF puede probar por máquina. Este es el número que aparece en la página principal.",
+    plainCounts: (pdfs, tagged, titled, lang, all) => (
+      <>
+        De los {pdfs} PDF del aviso anual de los derechos de los padres que abrí, {tagged} tienen etiquetas, {titled} tienen título y {lang} dicen
+        en qué idioma están. <strong>{all} tienen las tres cosas.</strong>
+      </>
+    ),
+    check1:
+      "También reviso que tenga texto de verdad, no solo imágenes de las páginas. Un PDF pasa las revisiones básicas para lectores de pantalla solo si tiene texto de verdad y también etiquetas.",
+    strict: (passed, tested) => (
+      <>
+        Después viene una prueba mucho más estricta, que aparece más pequeña en la página principal: veraPDF, un revisor gratuito y de código
+        abierto, prueba cada PDF con PDF/UA-1, la norma internacional para PDF accesibles. Un archivo pasa solo si no rompe ninguna de las reglas
+        que veraPDF puede probar por máquina. Solo pasan {passed} de {tested}, así que esta prueba sola no puede mostrar qué archivos están cerca y
+        cuáles están lejos. Las tres pruebas sencillas sí pueden.
+      </>
+    ),
     rulesHeading: "Las reglas que los archivos rompen más seguido",
     rulesIntro: (tested) => (
       <>
@@ -381,7 +399,7 @@ export const method: Messages["method"] = {
       <>La lista del {pct}% usa los conteos del año pasado. Una escuela cerca del {pct}% puede quedar por encima o por debajo.</>
     ),
     fourChecks:
-      "Pasar las cuatro revisiones de PDF no prueba que un archivo sea totalmente accesible. No pasarlas quiere decir que un lector de pantalla probablemente tendrá problemas.",
+      "Pasar las tres pruebas sencillas y la de texto de verdad no prueba que un archivo sea totalmente accesible. No pasarlas quiere decir que un lector de pantalla probablemente tendrá problemas.",
     vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo.",
     robots:
       "Los archivos cubiertos por el robots.txt de un sitio no se descargan, así que les faltan las revisiones para lectores de pantalla.",

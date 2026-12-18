@@ -120,9 +120,9 @@ export const method = {
     other: (n: string): ReactNode => <><strong>{n}</strong> more were web pages, or PDFs that could not be opened</>,
     yearlyOnly: "Only the yearly parent rights notice (the home page)",
     yearlyPdfs: (n: string): ReactNode => <><strong>{n}</strong> yearly notice PDFs opened and checked, from any year</>,
-    yearlyTagged: (n: string): ReactNode => <><strong>{n}</strong> of them have tags</>,
+    yearlyPlain: (all: string): ReactNode => <><strong>{all}</strong> of them pass all three plain checks (tags, title, language)</>,
     yearlyUa: (tested: string, passed: string): ReactNode => (
-      <><strong>{tested}</strong> got the strict PDF/UA test, and <strong>{passed}</strong> passed</>
+      <><strong>{tested}</strong> got the full PDF/UA test (very strict), and <strong>{passed}</strong> passed</>
     ),
     yearlyRobots: (n: string): ReactNode => <><strong>{n}</strong> yearly notices not opened because of the robots rule</>,
     yearlyCurrent: (n: string): ReactNode => (
@@ -162,6 +162,11 @@ export const method = {
     },
     checked: (c: { read: string; langAgree: string; langOf: string; yearAgree: string; yearOf: string; kindAgree: string; kindOf: string; kindPct: string; marked: string; dependent: string; unmarked: number; found: number }): string =>
       `How I checked the AI: a second, separate AI reader re-read ${c.read} random documents the first AI had labeled, without seeing its answers. When both named a language, they matched ${c.langAgree} of ${c.langOf} times. When both named a school year, ${c.yearAgree} of ${c.yearOf}. On the kind of document they matched only ${c.kindAgree} of ${c.kindOf} times (${c.kindPct}), so that is the weakest label. With the second reader's labels in place, ${c.marked} of the ${c.dependent} marked answers change${c.unmarked === 0 ? " and no other answer does" : `, and so do ${c.unmarked} unmarked ones`}.${c.found === 0 ? " No Found answer changes." : ""} The second reader is also an AI, and no trained person has checked these labels yet. That is my next step.`,
+    expertAttribution: (name: string, org: string) => `${name}, ${org} (email to me, Dec 17 2026, quoted with permission)`,
+    expertTranslationLabel: null as string | null,
+    expertTranslation: null as string | null,
+    expertDid:
+      "So I kept the two kinds of work apart. Code measures what can be measured, like reading level and the PDF checks. An AI only suggests labels, every answer that would change without one is marked, and a second AI reader re-checked a random sample of those labels.",
     body: "Verdicts are worked out by code, but AI labels can feed into them. When code cannot tell what a file is from its name, link text and first page, a small AI model suggests a label. The suggestion is logged with the file. For language, code checks the suggestion against the text itself; if they disagree, the answer is \"Can't tell\". For the other labels (what kind of file it is, its school year, and whether a handbook holds the notice) code has nothing to measure them against, so it uses the AI's answer, and the district page says so next to that file.",
     documentHas: "document has",
     documentsHave: "documents have",
@@ -192,13 +197,24 @@ export const method = {
 
   pdf: {
     heading: "The screen reader check",
-    intro: "For every notice that is a PDF, I check four things:",
-    check1: "It has real text, not just pictures of pages.",
-    check2: "It is tagged: it is marked as tagged and has a structure tree, which tells a screen reader what to read and in what order. I count only files that have both.",
+    intro: "For every notice that is a PDF, I start with three plain checks. Each one changes what a screen reader user hears:",
+    check2: "It has tags: it is marked as tagged and has a structure tree, which tells a screen reader what to read and in what order. I count only files that have both.",
+    check4: "It has a title, so a screen reader says the title instead of a file name.",
     check3: "It says which language it is in, so the screen reader uses the right voice.",
-    check4: "It has a title.",
-    basic: "A PDF passes the basic screen reader checks only if it has both real text and tags.",
-    strict: "Then a stricter test: veraPDF, a free, open-source checker, tests each PDF against PDF/UA-1, the international standard for accessible PDFs. A file passes only if it breaks none of the rules veraPDF can test by machine. This is the number on the home page.",
+    plainCounts: (pdfs: string, tagged: string, titled: string, lang: string, all: string): ReactNode => (
+      <>
+        Of the {pdfs} yearly parent rights PDFs I opened, {tagged} have tags, {titled} have a title and {lang} say their language.{" "}
+        <strong>{all} have all three.</strong>
+      </>
+    ),
+    check1: "I also check that it has real text, not just pictures of pages. A PDF passes the basic screen reader checks only if it has both real text and tags.",
+    strict: (passed: string, tested: string): ReactNode => (
+      <>
+        Then a much stricter test, shown smaller on the home page: veraPDF, a free, open-source checker, tests each PDF against PDF/UA-1, the
+        international standard for accessible PDFs. A file passes only if it breaks none of the rules veraPDF can test by machine. Only{" "}
+        {passed} of {tested} pass, so this test alone cannot show which files are close and which are far off. The three plain checks can.
+      </>
+    ),
     rulesHeading: "The rules files break most often",
     rulesIntro: (tested: string): ReactNode => (
       <>Out of {tested} yearly parent rights PDFs that went through the full test, these are the rules the most files break. One file usually breaks several.</>
@@ -309,7 +325,7 @@ export const method = {
     notFound: "\"Not found online\" means I did not find it on the pages I checked. It does not mean the district did something wrong.",
     blocked: "Some sites block automated checks. Those show as \"Can't tell\".",
     lastYear: (pct: number): ReactNode => <>The {pct}% list uses last year&apos;s counts. A school near {pct}% can move above or below it.</>,
-    fourChecks: "Passing the four PDF checks does not prove a file is fully accessible. Failing them means a screen reader will likely struggle.",
+    fourChecks: "Passing the three plain checks and the real-text check does not prove a file is fully accessible. Failing them means a screen reader will likely struggle.",
     vera: "Even veraPDF cannot check everything PDF/UA asks for, such as whether alt text is accurate. A person still has to read the file for that.",
     robots: "Files covered by a site's robots.txt are not downloaded, so their screen reader checks are missing.",
     older: "A notice older than 2025-26 does not count as Found. A district may have a newer one I did not find.",
