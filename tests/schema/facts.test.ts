@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 vi.mock("server-only", () => ({}));
 const { readDataSet } = await import("@/lib/data/load");
-const { accessFacts, accessDetail, countAccessFacts, languageFacts } = await import("@/lib/data/facts");
+const { accessFacts, accessDetail, cantTellCauses, countAccessFacts, languageFacts } = await import("@/lib/data/facts");
 
 const sample = readDataSet(join(process.cwd(), "public-data", "sample"));
 
@@ -64,4 +64,16 @@ describe("home facts read the manifest", () => {
     expect(d.untitled).toBe(live.notices.filter((n) => n.kind === "annual-parent-rights" && n.pdf && !n.pdf.titleSet).length);
     expect(d.typicalFailedRules).toBeGreaterThan(0);
   });
+});
+
+describe("Can't tell causes on the home page", () => {
+  for (const set of ["sample", "live"]) {
+    it(`${set}: the causes add up to the Can't tell count, most common first`, () => {
+      const data = readDataSet(join(process.cwd(), "public-data", set));
+      const causes = cantTellCauses(data);
+      const total = causes.reduce((sum, c) => sum + c.count, 0);
+      expect(total).toBe(languageFacts(data)!.cantTell);
+      for (let i = 1; i < causes.length; i++) expect(causes[i - 1].count).toBeGreaterThanOrEqual(causes[i].count);
+    });
+  }
 });

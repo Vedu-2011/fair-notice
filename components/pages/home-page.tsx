@@ -1,0 +1,222 @@
+import Link from "next/link";
+import { localePath, type Locale } from "@/lib/i18n/locale";
+import { getMessages, type Messages } from "@/messages";
+import { DistrictSearch } from "@/components/site/district-search";
+import { checkedDates } from "@/components/site/site-footer";
+import { VerdictBars } from "@/components/site/verdict-bars";
+import { getData } from "@/lib/data/load";
+import { searchIndex } from "@/lib/data/derive";
+import { accessDetail, accessFacts, cantTellCauses, languageFacts } from "@/lib/data/facts";
+import { leadStory, type LeadStory } from "@/lib/data/lead-story";
+import { formatNumber, plural } from "@/lib/content/format";
+import { sharePercent } from "@/lib/data/languages";
+import { THRESHOLD_PERCENT, type District } from "@/lib/schema";
+
+/** One finding written as a sentence, its first number set large. The sentence keeps the id the tests and video clips use. */
+function Fact({ id, num, rest, children }: { id: string; num: string; rest: string; children: React.ReactNode }) {
+  return (
+    <li aria-labelledby={id} className="space-y-4 border-t-4 border-foreground pt-5">
+      <p id={id} className="font-serif text-2xl font-semibold leading-snug sm:text-3xl">
+        <span className="mr-2 inline-block text-6xl font-bold leading-none tracking-tight text-primary sm:text-7xl">{num}</span>{" "}
+        {rest}
+      </p>
+      <div className="max-w-[65ch] space-y-3 text-lg">{children}</div>
+    </li>
+  );
+}
+
+function SplitStat({ label, found, required, locale }: { label: string; found: number; required: number; locale: Locale }) {
+  const m = getMessages(locale).home;
+  const pct = required > 0 ? sharePercent(found, required) : 0;
+  const sr = required > 0 ? m.splitSr(label, formatNumber(found, locale), formatNumber(required, locale), pct) : `${label}: ${m.noneOwed}`;
+  return (
+    <li>
+      <span className="sr-only">{sr}</span>
+      {/* Seen on screen as "25%  167 of 677 found"; a screen reader hears the one sentence above instead. */}
+      <span aria-hidden="true" className="grid grid-cols-[minmax(7rem,auto)_1fr] items-baseline gap-x-4">
+        <span className="font-semibold">{label}</span>
+        <span>
+          {required > 0 ? (
+            <>
+              <span className="text-2xl font-bold tabular-nums">{pct}%</span>
+              <span className="ml-2 text-base">{m.splitFound(formatNumber(found, locale), formatNumber(required, locale))}</span>
+            </>
+          ) : (
+            <span className="text-base">{m.noneOwed}</span>
+          )}
+        </span>
+      </span>
+    </li>
+  );
+}
+
+function byCounty(districts: District[]): [string, District[]][] {
+  const groups = new Map<string, District[]>();
+  for (const d of districts) groups.set(d.county, [...(groups.get(d.county) ?? []), d]);
+  return [...groups.entries()]
+    .map(([county, list]): [string, District[]] => [county, [...list].sort((a, b) => a.name.localeCompare(b.name))])
+    .sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+const listLanguages = (names: string[], and: string) =>
+  names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} ${and} ${names[names.length - 1]}`;
+
+/** Two sentences about one real district, then a link to its page. Every number comes from the data. */
+function Story({ s, m, locale }: { s: LeadStory; m: Messages; locale: Locale }) {
+  const h = m.home;
+  const say = (language: string) => m.words.languageInSentence(language);
+  const owedList = listLanguages(s.owed.map((o) => say(o.language)), h.joinAnd);
+  const where = listLanguages(s.owed.map((o) => h.owedAt(say(o.language), plural(o.schools, h.school[0], h.school[1], locale))), h.joinAnd);
+  return (
+    <div className="max-w-[65ch] space-y-4 text-xl leading-relaxed">
+      <p>{h.storyOwes(<strong>{s.name}</strong>, THRESHOLD_PERCENT, where, owedList)}</p>
+      <p>{h.storyEnglishOnly(s.englishYear, plural(s.pages, h.page[0], h.page[1], locale), s.tagged)}</p>
+      <p>{h.storyCaveat(owedList)}</p>
+      <p>
+        <Link href={localePath(locale, `/district/${s.cds}`)} className="font-semibold text-primary underline decoration-2">
+          {h.storyLink(s.name)}
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+/** How many Can't tell reasons the home page names under the bars. */
+const TOP_CAUSES = 3;
+
+/** The search box shows the place in the page's language: "Fremont, Alameda County" -> "Fremont, condado de Alameda". */
+const placeIn = (locale: Locale, place: string) =>
+  locale === "es" ? place.replace(/([^,]+) County$/, (_, county: string) => `condado de ${county.trim()}`) : place;
+
+export function HomePage({ locale }: { locale: Locale }) {
+  const m = getMessages(locale);
+  const h = m.home;
+  const data = getData();
+  const access = accessFacts(data);
+  const detail = accessDetail(data);
+  const lang = languageFacts(data);
+  const story = leadStory(data);
+  const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
+  const items = searchIndex(data).map((i) => ({ ...i, href: localePath(locale, i.href), place: placeIn(locale, i.place) }));
+  const counties = byCounty(data.districts);
+  const reader =
+    access.pdfUaTested > 0
+      ? { num: formatNumber(access.pdfUaPassed, locale), rest: h.readerPassRest(formatNumber(access.pdfUaTested, locale)) }
+      : { num: formatNumber(access.tagged, locale), rest: h.readerTaggedRest(formatNumber(access.pdfsChecked, locale)) };
+
+  return (
+    <div className="space-y-16">
+      <section aria-labelledby="page-title" className="space-y-6">
+        <p className="text-base text-muted-foreground">
+          {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
+        </p>
+        <h1 id="page-title" className="max-w-[22ch] text-4xl sm:text-6xl">
+          {h.title}
+        </h1>
+        <p id="site-summary" className="max-w-[60ch] text-xl leading-relaxed sm:text-2xl">{h.summary}</p>
+        <div className="rounded-lg bg-accent p-6 sm:p-8">
+          <DistrictSearch items={items} locale={locale} />
+        </div>
+        {story ? <Story s={story} m={m} locale={locale} /> : null}
+        <p className="max-w-[65ch] text-lg">{h.intro(THRESHOLD_PERCENT)}</p>
+      </section>
+
+      <section aria-labelledby="facts-heading" className="space-y-8">
+        <h2 id="facts-heading" className="text-3xl sm:text-4xl">{h.factsHeading}</h2>
+        <ul className="grid gap-12 lg:grid-cols-2">
+          {lang ? (
+            <Fact id="fact-language" num={formatNumber(lang.found, locale)} rest={h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}>
+              <p>{h.countedPerDistrict(m.words.verdict.Found)}</p>
+              {lang.required > 0 ? (
+                <VerdictBars found={lang.found} notFound={lang.notFound} cantTell={lang.cantTell} total={lang.required} captionId="bars-caption" locale={locale} />
+              ) : null}
+              {topCauses.length > 0 ? (
+                <p id="cant-tell-causes">
+                  {h.cantTellLine(
+                    m.words.verdict["Can't tell"],
+                    topCauses.map((c) => `${h.cantTellCause[c.cause]} (${formatNumber(c.count, locale)})`).join(", "),
+                    topCauses.length > 1,
+                  )}
+                </p>
+              ) : null}
+              {lang.notChecked > 0 ? <p>{h.notCheckedYet(formatNumber(lang.notChecked, locale))}</p> : null}
+              <ul className="space-y-2 rounded-md bg-muted p-4">
+                <SplitStat label={m.words.language("Spanish")} found={lang.spanish.found} required={lang.spanish.required} locale={locale} />
+                <SplitStat label={h.everyOtherLanguage} found={lang.otherThanSpanish.found} required={lang.otherThanSpanish.required} locale={locale} />
+              </ul>
+              <p>
+                <Link href={localePath(locale, "/languages")} className="font-semibold text-primary underline">{h.seeEachLanguage}</Link>
+              </p>
+            </Fact>
+          ) : (
+            <Fact
+              id="fact-language"
+              num={formatNumber(access.districtsWithCurrentNotice, locale)}
+              rest={h.noLanguageDataRest(formatNumber(data.districts.length, locale))}
+            >
+              <p>{h.noLanguageData}</p>
+            </Fact>
+          )}
+          <Fact id="fact-reader" num={reader.num} rest={reader.rest}>
+            {access.pdfUaTested > 0 ? (
+              <>
+                <p>
+                  {h.readerTags(
+                    access.pdfUaTested < access.pdfsChecked
+                      ? h.readerOpened(formatNumber(access.pdfsChecked, locale), formatNumber(access.pdfUaTested, locale))
+                      : "",
+                    formatNumber(access.tagged, locale),
+                    formatNumber(access.pdfsChecked, locale),
+                  )}
+                </p>
+                <p>
+                  {access.pdfUaPassed === 0 ? h.whyNonePass : h.whyMostFail}
+                  {h.fullTestRules}
+                  {detail.typicalFailedRules !== null ? h.typicalFile(formatNumber(detail.typicalFailedRules, locale)) : ""}
+                  {h.untitled(formatNumber(detail.untitled, locale), formatNumber(access.pdfsChecked, locale))}
+                </p>
+              </>
+            ) : (
+              <p>{h.notRunYet}</p>
+            )}
+            {access.skippedRobots > 0 ? <p>{h.notOpened(access.skippedRobots, formatNumber(access.skippedRobots, locale))}</p> : null}
+          </Fact>
+        </ul>
+        <div className="max-w-[65ch] space-y-4">
+          <p className="text-xl">{h.whyItMatters}</p>
+          <p className="text-muted-foreground">
+            {h.onlyYearly(<Link href={localePath(locale, "/method#counts-heading")} className="text-primary underline">{h.howItWorks}</Link>)}
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="all-heading" className="space-y-5">
+        <h2 id="all-heading" className="text-3xl sm:text-4xl">{h.allHeading}</h2>
+        <ul className="grid items-start gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          {counties.map(([county, list]) => (
+            <li key={county} className="mb-1">
+              <details className="group rounded-md open:bg-card open:pb-3">
+                <summary className="cursor-pointer rounded-md px-3 py-2 text-lg font-semibold hover:bg-muted">
+                  {h.countySummary(county)}<span className="font-normal text-muted-foreground">({plural(list.length, h.district[0], h.district[1], locale)})</span>
+                </summary>
+                <ul className="space-y-1 px-3 pt-1">
+                  {list.map((d) => (
+                    <li key={d.cds}>
+                      <Link href={localePath(locale, `/district/${d.cds}`)} className="text-lg text-primary underline">
+                        {d.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p>
+        <Link href={localePath(locale, "/method")} className="text-xl font-semibold text-primary underline">{h.methodLink}</Link>
+      </p>
+    </div>
+  );
+}

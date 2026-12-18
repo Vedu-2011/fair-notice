@@ -1,5 +1,7 @@
 // Why a language is "Can't tell", in one plain line, worked out from the published notices (no new data).
 import { countsAsAnnualNotice, FOUND_SCHOOL_YEARS, type Finding, type Notice } from "@/lib/schema";
+import type { Locale } from "@/lib/i18n/locale";
+import { getMessages } from "@/messages";
 
 export type CantTellCause = "blocked" | "no-year" | "old-only" | "handbook-without-notice" | "old-copy" | "language-unclear" | "nothing-found";
 
@@ -25,34 +27,35 @@ export function cantTellCause(finding: Pick<Finding, "reason">, districtNotices:
 }
 
 /** One plain sentence: why I can't say, for this language. */
-export function cantTellWhy(cause: CantTellCause, language: string): string {
+export function cantTellWhy(cause: CantTellCause, language: string, locale: Locale = "en"): string {
+  const t = getMessages(locale).district.cantTell;
   switch (cause) {
     case "blocked":
-      return "The district's website asked automated tools not to download its notice files, so I could not open them to check.";
+      return t.blocked;
     case "no-year":
-      return "I found notice files on the website, but none shows a school year, so I can't tell if any is this year's.";
+      return t.noYear;
     case "old-only":
-      return "I only found notices from older school years on the website.";
+      return t.oldOnly;
     case "handbook-without-notice":
-      return "I found a handbook for this school year, but it does not include the yearly parent rights notice.";
+      return t.handbookWithoutNotice;
     case "old-copy":
-      return `I found a ${language} copy, but it is from an older school year or shows no year, so it does not count.`;
+      return t.oldCopy(language);
     case "language-unclear":
-      return "I found this year's notice, but could not tell which language it is in.";
+      return t.languageUnclear;
     case "nothing-found":
-      return "I could not find the yearly notice anywhere on the website. It may be on a page my search tool could not reach.";
+      return t.nothingFound;
   }
 }
 
 /** What a parent can do, for any "Can't tell". */
-export function cantTellNext(language: string): string {
-  return `Ask the school office for this year's notice in ${language}. The request below is ready to copy.`;
+export function cantTellNext(language: string, locale: Locale = "en"): string {
+  return getMessages(locale).district.cantTell.next(language);
 }
 
 /** "A Arabic copy" -> "An Arabic copy"; "crawler" -> "search tool". For pipeline text shown as is. */
 export function tidyReason(text: string): string {
   return text
-    .replace(/\bA (?!Urdu\b|Ukrain)([AEIOU])/g, "An $1")
+    .replace(/\b([Aa]) (?!Urdu\b|Ukrain)([AEIOU])/g, "$1n $2")
     .replace(/\bMy crawler\b/g, "My search tool")
     .replace(/\bthe crawler\b/g, "my search tool");
 }

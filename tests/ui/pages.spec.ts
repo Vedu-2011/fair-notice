@@ -103,7 +103,7 @@ test("what you can do: request in required languages, lang attribute, copy", asy
 
 test("method shows counts, AI section, robots rule and the 48980 point", async ({ page }) => {
   await page.goto("/method");
-  await expect(page.getByRole("heading", { name: "Where AI helps, and where code decides" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What code measures vs what AI decided" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Robots rule" })).toBeVisible();
   await expect(page.getByText("1 file is marked that way.", { exact: false })).toBeVisible();
   await expect(page.getByText("§ 48980 itself says nothing about translation", { exact: false })).toBeVisible();
@@ -154,7 +154,12 @@ test("Can't tell says why and what a parent can do", async ({ page }) => {
   const card = page.locator("#lang-hmong");
   await expect(card).toContainText("Why I can't tell:");
   await expect(card).toContainText("Ask the school office for this year's notice in Hmong.");
-  await expect(card.getByRole("link", { name: "Go to the request" })).toHaveAttribute("href", "#do-heading");
+  const go = card.getByRole("link", { name: "Go to the request" });
+  await expect(go).toHaveAttribute("href", "?lang=hmn#do-heading");
+  // Following it opens the request box on the Hmong letter, not the first one in the list.
+  await go.click();
+  await expect(page).toHaveURL(/\?lang=hmn#do-heading$/);
+  await expect(page.locator("#do-heading ~ * select, section:has(#do-heading) select").first()).toHaveValue("hmn");
 });
 
 test("Mandarin shows as Chinese, with the state's name for it", async ({ page }) => {
@@ -184,8 +189,36 @@ test("reading level shows in plain words; Spanish gets a score, not a grade", as
 
 test("/method lists the most common failed PDF/UA rules in plain words", async ({ page }) => {
   await page.goto("/method");
-  const list = page.locator("ol").filter({ has: page.getByText("veraPDF rule 7.1-3") });
+  const list = page.locator("ol").filter({ hasText: "4 of 6 files:" });
   await expect(list.getByRole("listitem")).toHaveCount(3);
   await expect(list.getByRole("listitem").first()).toContainText("4 of 6 files: Some text or pictures are neither tagged nor marked");
   await expect(list.getByRole("listitem").last()).toContainText("1 of 6 files: A made-up rule with no plain wording yet");
+  // veraPDF's own rule text sits in a closed "Show the exact rule text" box under the plain list.
+  const exact = page.locator("#pdf-heading ~ div details").filter({ hasText: "veraPDF rule 7.1-3" });
+  await expect(exact.locator("summary")).toHaveText("Show the exact rule text");
+  await expect(exact.getByText("veraPDF rule 7.1-3")).toBeHidden();
+  await exact.locator("summary").click();
+  await expect(exact.getByText("veraPDF rule 7.1-3")).toBeVisible();
+});
+
+test("home: one-line summary under the title, then the search, then the story; screen readers hear whole sentences", async ({ page }) => {
+  await page.goto("/");
+  const summary = page.locator("#site-summary");
+  await expect(summary).toHaveText(/^Fair Notice checks whether each California school district posts its yearly parent rights notice/);
+  // Order on the page: title, summary, search box, then the district story.
+  const order = await page.evaluate(() => {
+    const at = (el: Element | null) => (el ? [...document.querySelectorAll("*")].indexOf(el) : -1);
+    return {
+      h1: at(document.querySelector("h1")),
+      summary: at(document.querySelector("#site-summary")),
+      search: at(document.querySelector("main input")),
+      intro: at([...document.querySelectorAll("main p")].find((p) => p.textContent?.includes("Read what I found")) ?? null),
+    };
+  });
+  expect(order.h1).toBeLessThan(order.summary);
+  expect(order.summary).toBeLessThan(order.search);
+  if (order.intro >= 0) expect(order.search).toBeLessThan(order.intro);
+  await expect(page.locator("#cant-tell-causes")).toContainText("Can't tell means my tool could not settle it, not that the district failed.");
+  await expect(page.locator(".sr-only", { hasText: "Spanish: 3 of 3 found (100%)" })).toHaveCount(1);
+  await expect(page.locator(".sr-only", { hasText: "Found: 4 languages (57%)" })).toHaveCount(1);
 });
