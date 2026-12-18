@@ -21,6 +21,8 @@ sys.path.insert(0, str(REPO / "pipeline/publish"))
 from fncrawl import export  # noqa: E402
 from fncrawl.ailabel import load_labels  # noqa: E402
 import publish  # noqa: E402
+sys.path.insert(0, str(HERE))
+from score import norm_lang  # noqa: E402  (same clean-up as the agreement table: "null"/"unknown" -> no answer)
 
 DATA = Path(os.environ.get("FN_DATA_DIR", Path.home() / "Hackathons/_data/fairnotice")).expanduser()
 RIGOR = DATA / "rigor"
@@ -38,7 +40,7 @@ def second_labels():
             if not line.strip():
                 continue
             a = json.loads(line)
-            lang = (a.get("language") or "").split("(")[0].strip() or None
+            lang = norm_lang(a.get("language"))
             out[url[a["id"]]] = dict(kind=KIND.get(a.get("doc_type"), "other"), is_annual_notice=bool(a.get("parent_rights_notice")),
                                      language=lang, school_year=a.get("school_year"))
     return out

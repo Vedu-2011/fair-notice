@@ -154,6 +154,14 @@ def main():
     res["usedLabels"] = {f: agreement([r for r in used_rows if f in r["used"]], "ai1", "ai2", f, False)
                          for f in ("kind", "schoolYear", "language") if any(f in r["used"] for r in used_rows)}
     res["usedLabels"]["documents"] = len(used_rows)
+    # The pipeline's own rule for a kind change (ailabel.apply): kind is notice/handbook AND it holds the notice.
+    kind_rows = [r for r in used_rows if "kind" in r["used"]]
+    promoted = sum(1 for r in kind_rows if r["ai2"]["kind"] in ("annual-parent-rights", "handbook") and r["ai2"]["notice"])
+    res["usedLabels"]["kindPromotedBySecondReader"] = dict(n=len(kind_rows), agree=promoted, range=wilson(promoted, len(kind_rows)))
+    year_rows = [r for r in used_rows if "schoolYear" in r["used"]]
+    res["usedLabels"]["schoolYearSecondReader"] = dict(Counter(
+        "same" if r["ai2"]["schoolYear"] == r["ai1"]["schoolYear"] else ("no year" if r["ai2"]["schoolYear"] is None else "other year")
+        for r in year_rows))
     res["disagreements"] = [dict(id=r["id"], url=r["url"], field=f, firstAI=r["ai1"][f], secondAI=r["ai2"][f], code=r["code"][f],
                                  confidence=r["ai2"]["confidence"], usedInPublishedData=f in r["used"])
                             for r in rows + census_rows for f in FIELDS if r["ai1"][f] != r["ai2"][f]]
@@ -185,7 +193,10 @@ def print_md(res):
         print(f"| {names[f]} | {fmt(v['ai1_vs_ai2'])} | {fmt_both(v['ai1_vs_ai2'])} | {fmt(v.get('ai1_vs_code'))} | {fmt(v.get('ai2_vs_code'))} |")
     print(f"\nWith text ({res['withText']['n']} docs): " + "; ".join(f"{names[f]} {fmt(res['withText'][f])}" for f in FIELDS))
     print(f"\nLabels that changed published data ({res['usedLabels']['documents']} docs): "
-          + "; ".join(f"{names[f]} {fmt(v)}" for f, v in res["usedLabels"].items() if f != "documents"))
+          + "; ".join(f"{names[f]} {fmt(v)}" for f, v in res["usedLabels"].items() if f in names))
+    k = res["usedLabels"]["kindPromotedBySecondReader"]
+    print(f"  second reader would also promote {k['agree']} of {k['n']} kind changes ({k['range'][0]}–{k['range'][1]}%); "
+          f"school year: {res['usedLabels']['schoolYearSecondReader']}")
     print(f"\n{len(res['disagreements'])} field disagreements; confidence {res['confidence']}")
 
 

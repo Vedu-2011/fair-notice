@@ -25,7 +25,7 @@ Every published answer is one pair: a district and a language that 15% or more o
 | Which district website to crawl, which links to follow | Code | NCES district list; link text and file-name rules. |
 | Whether robots.txt lets me open the file | Code | Blocked files keep only their link; their PDF is never opened. |
 | PDF checks: tagged, language set, title, veraPDF rules, pages | Code | Never AI. |
-| Whether the text holds the parent-rights notice (`containsNotice`) | Code | Phrase rules only. The AI is never asked to set it. |
+| Whether the text holds the parent-rights notice (`containsNotice`) | Code | Phrase rules only. The AI never sets this field. (The AI does answer "is this the annual notice?", but that answer is used only to allow its kind change in the row below.) |
 | Language of a document | Code first | The AI suggests a language. Code checks it against the text. If they disagree, the answer is "Can't tell" (the AI can only make an answer *less* sure here). Code also uses the language named in the link or file name. |
 | Kind of document (annual notice / handbook / complaint form / other) | Code first, AI second | Code reads the link text, file name and title. If code says "other" and the AI says it is the annual notice or a handbook holding it, the AI's answer is used. **This happened for 62 published documents.** Code alone would not have listed them. |
 | School year of a document | Code first, AI second | Code reads the year from the link, file name or title. If code finds none, the AI's year is used (only a real school year like 2026-27). **This happened for 81 published documents.** |
@@ -45,7 +45,9 @@ where they do not change the answer.
 
 ## 2. How I checked the AI labels
 
-**Sample (drawn and committed before any second reading).**
+**Sample.** Each sample was drawn and committed before any of its documents got a second reading. Sample 2 and the
+census were drawn after the first 300 had been read and scored (drawn from the documents not yet read, so no document
+was picked because of its result).
 - Frame: every document the AI labeled that still has a saved copy and that robots.txt did not block: **1,329**.
 - Random sample 1: 300 documents, seed 20261217 (`bench/rigor/sample.json`, commit 4764ae9).
 - Random sample 2: 600 more from the other 1,029, seed 20261218 (`bench/rigor/sample-random-2.json`, commit 2bd7d89).
@@ -98,7 +100,7 @@ What this says:
 
 | What the AI changed | Second reader agrees | Notes |
 |---|---|---|
-| Kind (other → notice or handbook) | 37 of 60 (61.7%; 49.0–72.9%) gave the same kind | Under the pipeline's own rule (kind is notice/handbook **and** it holds the notice), the second reader would have promoted **25 of 60 (41.7%; 30.1–54.3%)**. |
+| Kind (other → notice or handbook) | 37 of 60 (61.7%; 49.0–72.9%) gave the same kind | Under the pipeline's own rule (kind is notice/handbook **and** it holds the notice), the second reader would have promoted **25 of 60 (41.7%; 30.1–54.3%)** (`kindPromotedBySecondReader` in results.json). |
 | School year (code found none) | 36 of 73 (49.3%; 38.2–60.5%) | 35 of the other 37: the second reader said it could not tell the year. Only 2 named a different year. When both named a year: 36 of 38. |
 | Language | 1 of 1 | |
 

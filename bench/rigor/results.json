@@ -290,7 +290,20 @@
     100
    ]
   },
-  "documents": 134
+  "documents": 134,
+  "kindPromotedBySecondReader": {
+   "n": 60,
+   "agree": 25,
+   "range": [
+    30.1,
+    54.3
+   ]
+  },
+  "schoolYearSecondReader": {
+   "same": 36,
+   "no year": 35,
+   "other year": 2
+  }
  },
  "disagreements": [
   {
