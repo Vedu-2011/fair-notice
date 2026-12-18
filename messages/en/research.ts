@@ -11,6 +11,7 @@ export const research = {
     question: "The question",
     measured: "How it was measured",
     sure: "How sure I am",
+    experts: "What experts told me",
     limits: "Limits",
     open: "Open questions a study could test",
     use: "Use the data",
@@ -97,6 +98,38 @@ export const research = {
       "No trained person has coded any of these answers yet. That is the most useful next step, and it is one of the open questions below.",
     notRunYet: "No test results are loaded in this copy of the site.",
     docs: "Every miss and its reason is written out in docs/ACCURACY.md and docs/RIGOR.md.",
+  },
+
+  experts: {
+    heading: "What experts told me, and what I changed",
+    intro:
+      "I wrote to researchers who study schools, language access and accessible PDFs, and sent them this site. Their advice changed how I measure and how I report. I name and quote only the one person who said I could. The others are described by their field. None of them checked my data, and none of them endorses Fair Notice. Any mistakes are mine.",
+    kimmonsAdvice:
+      "Dr. Kimmons also told me to re-check a random sample of anything an AI decides, and to be humble when I report AI results.",
+    kimmonsChanged: (read: string | null): string =>
+      `What I changed: code measures what can be measured (which languages a school owes, reading level, the PDF checks). An AI only suggests labels, and every answer that would change without an AI label is marked. A second AI reader then re-checked ${read ? `${read} documents picked at random` : "a random sample"}, and this page reports how often the two agreed.`,
+    saidLabel: "What they told me:",
+    changedLabel: "What I changed:",
+    others: [
+      {
+        who: "A professor of education policy",
+        said: "Students who are still learning English and students who are now fluent in English both count toward the 15% line. School boundaries and students moving between schools make exact counts hard.",
+        changed: "That is how I already counted, so the count stayed the same. I added school boundaries and transfers to the limits on the Method page.",
+      },
+      {
+        who: "An expert on PDF accessibility standards",
+        said: "The worst problems for screen reader users are files with no real text, a wrong reading order, missing structure, and tables, images, forms and links that are not marked up. veraPDF cannot check most of these. A count of broken rules is not an accessibility score.",
+        changed: "The Method page now says what veraPDF cannot check, like reading order, tables and whether alt text is right, and that the number of broken rules is not a score.",
+      },
+      {
+        who: "A language-access policy researcher",
+        said: "The notice should be online, but a district may put it inside a handbook or a calendar, or only on its school websites.",
+        changed: "This is one more reason Not found online is not proof. My next step is to check school websites too, not only district websites.",
+      },
+    ],
+    plainChecks:
+      "Why the site leads with three plain PDF checks (tagged, has a title, language set) and shows the full PDF/UA test second: almost no notice passes PDF/UA, so pass or fail alone says little about which files a screen reader can use. A few key checks show more. Background reading:",
+    thanks: "Thank you to every expert who took the time to answer a high school student.",
   },
 
   limits: {
