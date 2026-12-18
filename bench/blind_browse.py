@@ -100,7 +100,7 @@ def main():
         sys.exit("usage: blind_browse.py <pair-id> <checker-id> <url> [link-filter-regex]")
     pair, checker, url = sys.argv[1:4]
     flt = re.compile(sys.argv[4], re.I) if len(sys.argv) == 5 else None
-    if not re.fullmatch(r"P\d{2}", pair) or not re.fullmatch(r"[A-Za-z0-9]{1,3}", checker):
+    if not re.fullmatch(r"[PF]\d{2}", pair) or not re.fullmatch(r"[A-Za-z0-9]{1,3}", checker):
         sys.exit("bad pair or checker id")
     if urlparse(url).scheme not in ("http", "https"):
         sys.exit("only http/https addresses")
