@@ -76,6 +76,17 @@ export const method: Messages["method"] = {
     ),
     closing:
       "Son muestras pequeñas, así que tome estos números como aproximados. \"No encontrado en internet\" es la respuesta más débil: puede pasar por alto un aviso que sí está publicado.",
+    chart: {
+      heading: "Las tres revisiones, una al lado de la otra",
+      title: (verdict) => `Cuando dije "${verdict}", ¿cuántas veces acerté?`,
+      testCol: "Revisión",
+      rightCol: "Aciertos",
+      first: "Primera prueba a ciegas",
+      rescore: "Los mismos pares, tras los arreglos",
+      fresh: "Nueva prueba a ciegas",
+      right: (right, of, pct) => `${right} de ${of} (${pct}%)`,
+      note: "Solo cuento los pares que los revisores pudieron decidir. La segunda revisión no fue a ciegas, así que la nueva prueba a ciegas es el número más justo.",
+    },
   },
 
   law: {

@@ -43,6 +43,17 @@ export const method = {
       <>Then I ran a fresh blind test on {pairs} new pairs the fixes never saw: Found right {fRight} of {fOf}, Not found online right {nRight} of {nOf} ({pct}).{nfAllSpanish ? " Every Not found online pair in it was Spanish." : ""} Trust these numbers over the re-score.</>
     ),
     closing: "These are small samples, so treat the numbers as rough. \"Not found online\" is the weakest answer: it can miss a notice that is posted.",
+    chart: {
+      heading: "The three checks side by side",
+      title: (verdict: string) => `When I said "${verdict}", how often was I right?`,
+      testCol: "Check",
+      rightCol: "Right",
+      first: "First blind test",
+      rescore: "Same pairs, re-scored after fixes",
+      fresh: "New blind test",
+      right: (right: string, of: string, pct: number) => `${right} of ${of} (${pct}%)`,
+      note: "Only pairs the checkers could settle are counted. The re-score is not blind, so the new blind test is the fairer number.",
+    },
   },
 
   law: {
