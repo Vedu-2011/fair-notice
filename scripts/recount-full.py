@@ -177,8 +177,8 @@ def recount():
         arabic = ("Arabic", "Farsi", "Urdu", "Pashto")
         return lang in arabic and any(w(lang_of(n) or "") in arabic for n in notes if n["kind"] in ("annual-parent-rights", "handbook"))
 
-    def verdict(district, lang):
-        notes = by_district[district]
+    def verdict(district, lang, pool=None):
+        notes = (pool or by_district)[district]
         current = [n for n in notes if not n.get("checkSkipped") and n["schoolYear"] in YEARS
                    and (n["kind"] == "annual-parent-rights" or (n["kind"] == "handbook" and n.get("containsNotice") is not False))]
         if any(n["languageDetected"] and w(n["languageDetected"]) == lang for n in current):
@@ -195,6 +195,17 @@ def recount():
         return "Not found online"
 
     detailed = {key: verdict(*key) for key in owed}
+    # Same rule with no AI labels: the crawl's extras say which fields the AI changed (aiFields) and what code alone said
+    # (codeOnly; null = code alone would not list it as a notice). A pair "relies on AI" when the verdict differs.
+    code_only = defaultdict(list)
+    for n in notices:
+        x = extras.get(n["id"], {})
+        if not x.get("aiFields"):
+            code_only[n["districtCds"]].append(n)
+        elif x.get("codeOnly"):
+            code_only[n["districtCds"]].append({**n, **x["codeOnly"]})
+    plain = lambda v: "Found" if v.startswith("Found") else v  # noqa: E731
+    ai_dep = {key: plain(verdict(*key, code_only)) != plain(v) for key, v in detailed.items()}
     verdicts = {key: ("Found" if v.startswith("Found") else v) for key, v in detailed.items()}
     totals = Counter(verdicts.values())
     expected = {"pairsRequired": len(verdicts), "found": totals["Found"],
@@ -206,6 +217,11 @@ def recount():
                 "schoolPairsInUncrawledDistricts": uncrawled_pairs, "districtsNotCrawled": len(uncrawled_districts)}
     for label, key in (("Found", "studentsInFoundPairs"), ("Not found online", "studentsInNotFoundPairs"), ("Can't tell", "studentsInCantTellPairs")):
         expected[key] = sum(el + fep for k, (el, fep) in owed.items() if verdicts[k] == label)
+    expected["aiDependent"] = sum(ai_dep.values())
+    for label, key in (("Found", "aiDependentFound"), ("Not found online", "aiDependentNotFoundOnline"), ("Can't tell", "aiDependentCantTell")):
+        expected[key] = sum(1 for k, dep in ai_dep.items() if dep and verdicts[k] == label)
+    expected["aiChangedKind"] = sum(1 for n in notices if "kind" in ((n.get("aiUsed") or {}).get("fields") or []))
+    expected["aiChangedSchoolYear"] = sum(1 for n in notices if "schoolYear" in ((n.get("aiUsed") or {}).get("fields") or []))
     expected["studentsInRequiredPairs"] = sum(el + fep for el, fep in owed.values())
     for (district, lang), v in verdicts.items():
         expected[f"byLanguage.{lang}.{v}"] = expected.get(f"byLanguage.{lang}.{v}", 0) + 1

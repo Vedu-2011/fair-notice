@@ -2,10 +2,10 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-17T18:51:13-08:00",
+ "publishedAt": "2026-12-17T19:10:11-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:46-08:00",
- "checkedTo": "2026-12-17T18:51:00-08:00",
+ "checkedTo": "2026-12-17T19:08:12-08:00",
  "sources": [
   {
    "name": "NCES district list + crawl districts table",
@@ -38,7 +38,7 @@
  "ai": {
   "model": "claude-haiku (headless, subscription)",
   "labeled": 742,
-  "note": "language labels only"
+  "note": "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 6 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet."
  },
  "summary": {
   "districtsCrawled": 966,
@@ -53,6 +53,8 @@
   "heroPdfsTagged": 289,
   "heroPdfUaTested": 456,
   "heroPdfUaPassed": 1,
+  "aiChangedKind": 62,
+  "aiChangedSchoolYear": 85,
   "heroSkippedRobots": 425,
   "documentsNotOpenedForRobots": 2073,
   "readabilityEnglishMeasured": 257,
@@ -77,6 +79,10 @@
   "foundLinkOnly": 83,
   "notFoundOnline": 15,
   "cantTell": 573,
+  "aiDependent": 6,
+  "aiDependentFound": 3,
+  "aiDependentNotFoundOnline": 3,
+  "aiDependentCantTell": 0,
   "byLanguage.Arabic.Can't tell": 2,
   "byLanguage.Arabic.Found": 2,
   "byLanguage.Armenian.Found": 2,
@@ -178,6 +184,14 @@
    "value": 1,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
+  "aiChangedKind": {
+   "value": 62,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiChangedSchoolYear": {
+   "value": 85,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
   "heroSkippedRobots": {
    "value": 425,
    "source": "out-honor/notices.jsonl (2026-12-17)"
@@ -272,6 +286,22 @@
   },
   "cantTell": {
    "value": 573,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiDependent": {
+   "value": 6,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiDependentFound": {
+   "value": 3,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiDependentNotFoundOnline": {
+   "value": 3,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiDependentCantTell": {
+   "value": 0,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "byLanguage": {

@@ -294,10 +294,21 @@ export function fillLetter(letter: RequestLetter, districtName: string): string 
   return letter.body.replaceAll("{district}", () => districtName);
 }
 
-/** Letters for one district: required languages first (when known), then English and Spanish, then the rest. */
+/** The request letter's code for one language ("Chinese (Simplified)" -> "zh-Hans"), or null when there is no letter for it. */
+export function letterLangFor(language: string): string | null {
+  const name = language.toLowerCase();
+  // Both Chinese letters match "chinese"; Traditional characters are the usual choice for Cantonese readers.
+  if (/traditional|cantonese/.test(name) && REQUEST_LETTERS.some((l) => l.lang === "zh-Hant")) return "zh-Hant";
+  return REQUEST_LETTERS.find((l) => l.matches.some((m) => name.includes(m)))?.lang ?? null;
+}
+
+/**
+ * Letters for one district: required languages first, in the order given (the page lists the missing ones first, so
+ * the letter box opens on a language the parent could not find), then English and Spanish, then the rest.
+ */
 export function lettersFor(requiredLanguages: string[]): { required: RequestLetter[]; other: RequestLetter[]; missing: string[] } {
   const fits = (l: RequestLetter, language: string) => l.matches.some((m) => language.toLowerCase().includes(m));
-  const required = REQUEST_LETTERS.filter((l) => requiredLanguages.some((lang) => fits(l, lang)));
+  const required = [...new Set(requiredLanguages.flatMap((lang) => REQUEST_LETTERS.filter((l) => fits(l, lang))))];
   const missing = requiredLanguages.filter((lang) => !REQUEST_LETTERS.some((l) => fits(l, lang)));
   const other = REQUEST_LETTERS.filter((l) => !required.includes(l));
   return { required, other, missing };

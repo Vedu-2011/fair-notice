@@ -70,6 +70,7 @@ test("live keyboard only: skip link, search by city, open a district", async ({ 
   await expect(page.locator("main")).toBeFocused();
   await page.getByLabel("Find your school district").focus();
   await page.keyboard.type("kelseyville");
+  await expect(page.getByRole("link", { name: /Kelseyville Unified/ }).first()).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: /Kelseyville Unified/ }).first()).toBeFocused();
   await page.keyboard.press("Enter");
@@ -116,11 +117,20 @@ test("live district: Hear it and the request letter work", async ({ page }) => {
 test("live link-only Found says so in words", async ({ page }) => {
   await page.goto(LINK_ONLY);
   await expect(page.locator("main")).toContainText("Found (link only)");
-  await expect(page.locator("main")).toContainText("I could not open the file.");
+  // The meaning is said once above the table, not on every row (judges round 3).
+  await expect(page.locator("main")).toContainText("Found (link only) means a link on the district's page names the file; I did not open it.");
+  await expect(page.locator("main")).not.toContainText("I did not find a 2026-27 or 2025-26 yearly parent rights notice");
 });
 
 test("live /method shows the blind accuracy check", async ({ page }) => {
   await page.goto("/method");
   await expect(page.getByRole("heading", { name: "How often is it right?" })).toBeVisible();
   await expect(page.locator("main")).toContainText(/Found: right \d+ of \d+/);
+  await expect(page.locator("main")).toContainText(/I re-scored the same pairs \(not a fresh blind test\): Found right \d+ of \d+, Not found online right \d+ of \d+ \(\d+%\)/);
+  await expect(page.locator("#fresh-test")).toContainText(/fresh blind test on \d+ new pairs/);
+});
+
+test("live home names the most common Can't tell reasons, with counts", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#cant-tell-causes")).toHaveText(/^Can't tell means my tool could not settle it, not that the district failed\. Most common reasons: [^()]+ \(\d[\d,]*\), [^()]+ \(\d[\d,]*\), [^()]+ \(\d[\d,]*\)\.$/);
 });

@@ -29,7 +29,7 @@ is required somewhere, with its counts.
 
 ## What it found (CDE 2025-26 language files)
 
-<!-- NUMBERS:START (rebuilt from public-data/live/manifest.json, published 2026-12-17T13:45:41-08:00) -->
+<!-- NUMBERS:START (rebuilt from public-data/live/manifest.json, published 2026-12-17T16:30:45-08:00) -->
 - 966 district websites crawled; a current (2025-26 or 2026-27) yearly notice found for 244 of them.
 - 803 district-and-language pairs are required by the 15 percent rule, in 692 districts. Found: 195
   (113 where I opened the file, 82 where I only saw a link that names the language and the year).
@@ -51,7 +51,7 @@ flowchart LR
   W["District websites<br/>(NCES district list)"] --> C["Crawler<br/>pipeline/crawl<br/>robots.txt honored, 1 request/sec/site"]
   C --> D["Code classifies<br/>kind, school year, language<br/>+ AI labels (Claude Haiku)<br/>only where code can't settle it"]
   D --> E["PDF checks<br/>tags, text, title, language<br/>+ veraPDF PDF/UA-1"]
-  B --> F["Publish<br/>pipeline/publish<br/>code decides each verdict"]
+  B --> F["Publish<br/>pipeline/publish<br/>same rules for every verdict"]
   E --> F
   F --> G["Validator<br/>zod contracts in lib/schema"]
   G --> H["public-data/live/*.json"]
@@ -127,34 +127,50 @@ What the tests prove, beyond "it runs":
 - A bug sweep (`tests/bughunt/`, written up in [docs/BUGHUNT.md](docs/BUGHUNT.md)) requested 994 routes, including all 966 district
   pages and odd inputs, with 0 server errors, and checked every district page against its published rows.
 
-## How accurate is it?
+## How sure am I?
 
-Full write-up: [docs/ACCURACY.md](docs/ACCURACY.md). I drew 80 district-and-language pairs at random (seed fixed and saved in
-`bench/sample-seed.json` before checking anything) and had **two separate AI checkers (Claude Sonnet agents) look for each notice
-without seeing my answer. No person checked.** A third AI checker broke the 2 ties.
+I tested the answers twice, blind, and I report both. Each time I drew district-and-language pairs at random within each answer type (the
+seed and the sample were saved in `bench/` before any checking) and had **two separate AI checkers (Claude Sonnet agents) look for each
+notice without seeing my answer. No person checked.** A third AI checker was called in when they disagreed. "Settled" means
+the checkers agreed on yes or no. Ranges are 95% confidence ranges (Wilson); the samples are small, so the ranges are wide.
+Full write-up: [docs/ACCURACY.md](docs/ACCURACY.md).
 
-| Fair Notice said | Pairs | Checkers agreed | Result |
-|---|---|---|---|
-| Found | 30 | 27 of 27 they could settle | right every time they could tell |
-| Not found online | 40 | 28 of 37 they could settle | wrong about 1 time in 4 (9 of 37), mostly handbooks, Google Drive files or translation links the crawler did not follow |
-| Can't tell | 10 | — | a posted notice was there in 5 of 10 |
+| Test | Fair Notice said | Right, of settled | 95% range | Not settled |
+|---|---|---|---|---|
+| Dec 14, 80 pairs, before the crawler fixes | Found | 27 of 27 | 87.5–100% | 3 of 30 |
+| | Not found online | 28 of 37 (wrong 9, about 1 in 4) | wrong 13.4–40.1% | 3 of 40 |
+| Dec 17, 79 fresh pairs the fixes never saw | Found | 35 of 36 (wrong 1) | 85.8–99.5% | 4 of 40 |
+| | Not found online | 21 of 31 (wrong 10, about 1 in 3) | wrong 18.6–49.9% | 8 of 39 |
 
-Read these with care: two AI checkers using one browsing tool can share blind spots; the samples are small; and the check ran
-before I added the "link only" rule, so it does not cover the link-only Found pairs.
+- **Found holds up.** The one wrong Found in the fresh test (Potter Valley, Spanish) was a student insurance letter the crawler
+  took for the notice. Found-opened was right 16 of 17 settled; Found from a link only, 19 of 19.
+- **"Not found online" only means my crawler did not find it.** After the first test I fixed four crawler gaps (translation
+  links, handbooks, Google Drive titles, the school year in a heading). Re-scoring the same 80 pairs looked much better, but those
+  were the pairs I used to find the gaps, so I drew a fresh sample. On the fresh sample it was wrong about 1 time in 3. That is the
+  number I use.
+- Every fresh "Not found online" pair was Spanish (none in other languages were left to draw), so the fresh test says nothing
+  about other languages for that label. In the Dec 14 test, "Can't tell" hid a posted notice in 5 of 10 pairs.
+- Many checker "yes" answers rest on a file title the checker could not open because robots.txt blocked it. Two AI checkers
+  using one browsing tool can share blind spots: their agreement shows they are consistent, not that they are right.
 
-**After fixing the gaps (Dec 17).** The misses above pointed at four crawler gaps (translation links, handbooks, Google Drive
-titles, the school year in a heading). I fixed them, re-crawled the districts with an open pair, and re-scored the **same 80 pairs**
-against the checkers' saved answers (`python bench/rescore.py`, output in `bench/rescore-dec17.json`). This is **not a fresh blind
-test**, since these are the pairs I used to find the gaps:
+### What AI decides, and how I checked it
 
-| Fair Notice now says | Checkers: posted | Checkers: not posted | Could not check |
-|---|---|---|---|
-| Found (35) | 32 | 0 | 3 |
-| Not found online (36) | 5 | 28 | 3 |
-| Can't tell (9) | 4 | 3 | 2 |
+Full write-up: [docs/RIGOR.md](docs/RIGOR.md).
 
-Still no wrong Found (32 of 32 settled). Wrong "Not found online" fell from 9 of 37 to 5 of 33 settled (about 1 in 7); the 5 left
-are language-detection and title limits, listed in docs/ACCURACY.md.
+- Code does the 15 percent math, picks the links, opens and tests every PDF, decides whether a text holds the notice, and applies
+  the same verdict rules to every pair. Claude Haiku suggests each document's language, kind and school year. Code checks every
+  AI language against the text (if they disagree, the answer is Can't tell). Where code could not tell, the AI's answer set the
+  kind of 62 documents and the school year of 81.
+- **13 of 803 answers depend on an AI label** (4 Found, 8 Not found online, 1 Can't tell): with every AI label removed they come
+  out differently. Each is marked on its district page ("This answer relies on an AI label") and as
+  `aiDependent: true` in `public-data/live/findings.json`. The other 790 do not depend on AI.
+- **A second, blind AI reader** (Claude Sonnet, a different prompt, never shown the first answers) re-read 900 documents drawn at
+  random from the 1,329 AI-labeled documents I had a saved copy of. When both named a language they matched 573 of 578 times;
+  a school year, 178 of 180. The kind of document matched only 627 of 900 (69.7%), so that is the weakest label.
+- **Swap test:** with the second reader's labels in place of the first AI's, 796 of 803 answers stay the same. The 7 that change
+  are all among the 13 marked answers, and none is a Found.
+- **What is missing:** every check here is AI checking AI. No trained person has checked these labels or answers yet. The next step
+  is two trained people labeling a random set of the same documents by hand and comparing their answers with each AI's.
 
 ## Limits
 
@@ -162,8 +178,9 @@ are language-detection and title limits, listed in docs/ACCURACY.md.
   means "not sent".
 - **Can't tell is the biggest group on purpose.** Many districts post notices as Google Drive files or on hosts whose robots.txt
   blocks robots, and I don't guess.
-- The crawler misses notices that sit inside handbooks, behind translation links under the English notice, or on file hosts no
-  page links to within 3 clicks (Los Angeles Unified is one). The accuracy check found these gaps.
+- The crawler still misses notices: in the fresh blind test, about 1 in 3 settled "Not found online" answers were in fact posted,
+  mostly as Google Drive files, bilingual files or handbooks. Some files sit on hosts no page links to within 3 clicks (Los Angeles
+  Unified is one).
 - 43 districts in the list have no website I could verify and were not crawled.
 - Chinese is counted the way the law is written ("a single primary language"): Mandarin and Cantonese each have to reach 15 percent
   on their own. Adding them first would add about 54 school pairs. `/method` says so.
@@ -212,7 +229,11 @@ Fonts: Atkinson Hyperlegible Next (body, from the Braille Institute, made for lo
 
 ## How AI was used
 
-- **In the product:** Claude Haiku proposes a language, year or document kind only where code can't settle it. Code makes every
-  verdict, and an AI label can never overrule a language the code detected.
-- **In checking the product:** Claude Sonnet agents were the blind accuracy checkers above. They are AI, not people.
+- **In the product:** Claude Haiku suggests a document's language, kind and school year. Code applies the same rules to every
+  verdict, and an AI label can never overrule a language the code detected. Where code could not tell, the AI's kind or year is
+  used; 13 of 803 answers depend on that, and each is marked. See "What AI decides, and how I checked it" above.
+- **In checking the product:** Claude Sonnet agents were the blind accuracy checkers and the second label reader above. They are AI,
+  not people; a trained human check is the next step.
+- **The Spanish site (`/es`):** an AI helped translate it; code checks that every text has a Spanish version and no English is
+  left on those pages. No professional translator has reviewed it yet, and the Spanish pages say so.
 - **In building it:** I used Claude Code as a coding assistant. I understand each part and can explain it.

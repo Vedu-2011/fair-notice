@@ -5,6 +5,9 @@ Short version: **when Fair Notice says "Found", it was right every time the chec
 in half the cases (5 of 10). The "Not found online" misses are mostly a crawler gap, written up below. I did not change any
 published verdict because of this test; the numbers below are the honest before-picture.
 
+This file checks the **answers** against the districts' websites. A separate check of the **AI labels** behind them
+(which answers depend on an AI label, and a blind second reading of 900 AI-labeled documents) is in docs/RIGOR.md.
+
 ## What I tested
 
 The unit is a **pair**: one district and one language it is required to write notices in (from CDE's own language files).
