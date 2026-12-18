@@ -73,7 +73,7 @@ export function RequestBox({ districtName, required, other, missing, locale = "e
           </optgroup>
         </select>
         {missing.length > 0 ? (
-          <p>{t.missingLead}{missing.join(", ")}{t.missingTail}</p>
+          <p>{t.missingLead}{t.joinMissing(missing)}{t.missingTail}</p>
         ) : null}
       </div>
       {note ? <p className="font-semibold">{note}</p> : null}

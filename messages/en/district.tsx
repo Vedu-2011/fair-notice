@@ -289,6 +289,8 @@ export const district = {
     copyFailed: "Copying did not work here. Select the text below and copy it yourself.",
     /** The picker label for one ready-made request, by its lang tag. English keeps the label from request-letters.ts. */
     letterLabel: (_lang: string, label: string): string => label,
+    /** "Turkish, Mixteco" — the languages with no ready letter. */
+    joinMissing: (items: string[]): string => items.join(", "),
   },
 
   meaning: {

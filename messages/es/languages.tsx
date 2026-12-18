@@ -38,10 +38,10 @@ export const languages: Messages["languages"] = {
     </>
   ),
   countyHas: ["condado tiene", "condados tienen"],
-  countyCaption: "Parejas de idioma en cada condado, y lo que encontré",
+  countyCaption: "Combinaciones de distrito e idioma en cada condado, y lo que encontré",
   colCounty: "Condado",
   colDistrictsOweAny: "Distritos que deben usar un idioma",
-  colPairs: "Parejas de distrito e idioma",
+  colPairs: "Combinaciones de distrito e idioma",
   ofTotal: (a, b) => (
     <>
       {a} de {b}

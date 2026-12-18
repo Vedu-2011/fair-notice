@@ -146,12 +146,12 @@ export const district: Messages["district"] = {
     andMore: (count) => `; y ${plural(count, "escuela más", "escuelas más", "es")}`,
   },
 
-  aiDependent: { lead: "Esta respuesta depende de una etiqueta de IA —", link: "vea cómo la revisé" },
+  aiDependent: { lead: "Esta respuesta depende de una clasificación de la IA —", link: "vea cómo la revisé" },
   card: {
     sectionHeading: "Cada idioma requerido, en detalle",
     requiredBecause: (count: number, threshold: number, top: TopSchool, spoken: string[] | null, language: string) => (
       <>
-        Es requerido porque {count === 1 ? "1 escuela está" : `${count} escuelas están`} en el {threshold}% o más
+        Se exige porque {count === 1 ? "1 escuela llega" : `${count} escuelas llegan`} al {threshold}% o más
         {top ? ` (la más alta: ${top.school}, ${top.percent})` : ""}.
         {spoken ? ` El estado lo cuenta como ${spoken.join(" y ")}; el aviso se escribe en ${language}.` : ""}
       </>
@@ -196,18 +196,18 @@ export const district: Messages["district"] = {
       partly: (failed) =>
         `Un lector de pantalla lo puede leer en orden, pero no pasa la prueba completa de accesibilidad (PDF/UA)${failed ? `: falla en ${failed} ${failed === 1 ? "regla" : "reglas"}` : ""}.`,
       pictures: "Las páginas son imágenes, así que un lector de pantalla no tiene palabras que leer.",
-      noTags: "No tiene etiquetas de orden de lectura, así que un lector de pantalla tiene que adivinar el orden de lectura.",
-      robots: "No lo abrí: el sitio web pidió que las herramientas automáticas no descargaran este archivo, así que no lo hice.",
+      noTags: "No tiene etiquetas de orden de lectura, así que un lector de pantalla tiene que adivinar en qué orden leerlo.",
+      robots: "No lo abrí: el sitio web pidió que las herramientas automáticas no descargaran este archivo.",
       couldNotOpen: "No se pudo abrir este PDF, así que no lo pude revisar.",
       webPage: "Es una página web, así que las pruebas de PDF no aplican.",
     },
   },
 
   pdfChecks: {
-    hasText: "Tiene texto de verdad (no solo imágenes de las páginas)",
-    tagged: "Tiene etiquetas que le dicen al lector de pantalla el orden de lectura",
-    langSet: "Dice en qué idioma está",
-    titleSet: "Tiene un título",
+    hasText: "tiene texto de verdad (no solo imágenes de las páginas)",
+    tagged: "tiene etiquetas que le dicen al lector de pantalla el orden de lectura",
+    langSet: "dice en qué idioma está",
+    titleSet: "tiene un título",
     yes: "Sí: ",
     no: "No: ",
     strict: (passed, failed) => (
@@ -245,7 +245,7 @@ export const district: Messages["district"] = {
     oldCopy: (language) => `Encontré una copia en ${language}, pero es de un año escolar anterior o no dice el año, así que no cuenta.`,
     languageUnclear: "Encontré el aviso de este año, pero no pude saber en qué idioma está.",
     nothingFound: "No encontré el aviso anual en ninguna parte del sitio web. Puede estar en una página que mi herramienta de búsqueda no pudo abrir.",
-    next: (language) => `Pida en la oficina de la escuela el aviso de este año en ${language}. La solicitud de abajo está lista para copiar.`,
+    next: (language) => `Pida en la oficina de la escuela el aviso de este año en ${language}. La carta de abajo está lista para copiar.`,
   },
 
   hearIt: {
@@ -275,15 +275,15 @@ export const district: Messages["district"] = {
     heading: "Lo que puede hacer",
     intro: (ec, ccr) => (
       <>
-        Pida al distrito el aviso en su idioma y en una forma que su lector de pantalla pueda leer. Aquí hay una solicitud corta que puede
-        copiar y enviar a la oficina de la escuela o al distrito. La solicitud cita el{" "}
+        Pida al distrito el aviso en su idioma y en una forma que su lector de pantalla pueda leer. Aquí hay una carta corta que puede
+        copiar y enviar a la oficina de la escuela o al distrito. La carta cita el{" "}
         {ec} y el{" "}
         {ccr}. Usted puede responder a cualquier aviso en inglés o en su idioma.
       </>
     ),
     ecCite: "Código de Educación de California, § 48985",
     ccrCite: "Código de Reglamentos de California, título 5, § 11316",
-    pickerLabel: "Idioma de la solicitud",
+    pickerLabel: "Idioma de la carta",
     mustUse: "Idiomas que este distrito debe usar",
     other: "Otros idiomas",
     all: "Idiomas",
@@ -291,11 +291,16 @@ export const district: Messages["district"] = {
     missingTail: ". La versión en inglés tiene un espacio en blanco donde puede escribir su idioma.",
     machineWords: "Traducción automática. El código revisó que usa palabras comunes de este idioma. Ninguna persona revisó la redacción.",
     machineText: "Traducción automática. El código revisó que está escrita en este idioma. Ninguna persona revisó la redacción.",
-    copy: "Copiar la solicitud",
+    copy: "Copiar la carta",
     print: "Imprimir la carta",
     copied: "Copiada. Péguela en un correo electrónico o en una nota para la oficina de la escuela.",
     copyFailed: "No se pudo copiar aquí. Seleccione el texto de abajo y cópielo usted.",
     letterLabel: (lang, label) => LETTER_LABEL[lang] ?? label,
+    // "en lenguas de Filipinas ni en turco": the lead-in ends with "en", so each later item repeats it.
+    joinMissing: (items) => {
+      const parts = items.map((x, i) => (i === 0 ? x : `en ${x}`));
+      return parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} ni ${parts[parts.length - 1]}`;
+    },
   },
 
   meaning: {

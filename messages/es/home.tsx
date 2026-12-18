@@ -9,7 +9,7 @@ export const home: Messages["home"] = {
   owedAt: (language, schools) => `${language} en ${schools}`,
   storyOwes: (name, pct, where, owedList) => (
     <>
-      {name} tiene escuelas donde el {pct}% o más de los estudiantes hablan un solo idioma que no es el inglés:{" "}
+      {name} tiene escuelas donde el {pct}% o más de los estudiantes hablan un mismo idioma que no es el inglés:{" "}
       {where}. La ley dice que su aviso anual de los derechos de los padres también debe enviarse en {owedList}.
     </>
   ),
@@ -38,8 +38,8 @@ export const home: Messages["home"] = {
   title: "¿Pueden todos los padres de California leer el aviso de sus derechos?",
   intro: (pct) => (
     <>
-      Cada distrito escolar debe enviar a las familias un aviso anual de sus derechos. Cuando el {pct}% de los estudiantes de una
-      escuela hablan un solo idioma que no es el inglés, el aviso también debe estar en ese idioma.
+      Cada distrito escolar debe enviar a las familias un aviso anual de sus derechos. Cuando el {pct}% o más de los estudiantes de una
+      escuela hablan un mismo idioma que no es el inglés, el aviso también debe estar en ese idioma.
     </>
   ),
   factsHeading: "Lo que encontré en todo California",

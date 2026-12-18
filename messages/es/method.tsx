@@ -7,10 +7,10 @@ const MODEL_ES: Record<string, string> = {
   "claude-haiku (sample)": "claude-haiku (ejemplo)",
 };
 const NOTE_ES: Record<string, string> = {
-  "language labels only": "solo etiquetas de idioma",
+  "language labels only": "solo clasificaciones de idioma",
   "Made-up sample count.": "Conteo de ejemplo inventado.",
   "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 13 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet.":
-    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 13 de 803 respuestas saldrían distintas sin una etiqueta de IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las etiquetas; ninguna persona capacitada las ha revisado todavía.",
+    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 13 de 803 respuestas saldrían distintas sin una clasificación de la IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las clasificaciones; ninguna persona capacitada las ha revisado todavía.",
 };
 
 export const method: Messages["method"] = {
@@ -24,7 +24,7 @@ export const method: Messages["method"] = {
   ],
   stepsLabel: "Los tres pasos",
   showRuleText: "Mostrar el texto exacto de las reglas",
-  lead: "El código aplica las mismas reglas a cada respuesta. Un modelo de IA ayuda a ordenar archivos, y esta página dice dónde sus etiquetas pueden cambiar una respuesta. Aquí están la ley, las cuentas, cómo busco los avisos y lo que esta revisión no puede ver.",
+  lead: "El código aplica las mismas reglas a cada respuesta. Un modelo de IA ayuda a ordenar archivos, y esta página dice dónde sus clasificaciones pueden cambiar una respuesta. Aquí están la ley, las cuentas, cómo busco los avisos y lo que esta revisión no puede ver.",
   aiField: {
     kind: "qué tipo de documento es",
     language: "su idioma",
@@ -36,7 +36,7 @@ export const method: Messages["method"] = {
     heading: "¿Qué tan seguido acierta?",
     intro: (scored) => (
       <>
-        Escogí al azar {scored} combinaciones de distrito e idioma antes de revisar cualquiera de ellos. Dos agentes de IA separados
+        Escogí al azar {scored} combinaciones de distrito e idioma antes de revisar cualquiera de ellas. Dos agentes de IA separados
         (Claude Sonnet, no personas) revisaron cada combinación en el sitio web del distrito, sin ver mi respuesta. Cuando no
         estaban de acuerdo, un tercero decidió.
       </>
@@ -46,7 +46,7 @@ export const method: Messages["method"] = {
     found: (yes, of) => <>Encontrado: acertó en {yes} de {of}</>,
     notChecked: (pairs) => <>No se pudo revisar {pairs}.</>,
     notFound: (no, of, pct) => <>No encontrado en internet: acertó en {no} de {of} ({pct})</>,
-    noPairs: "sin pares",
+    noPairs: "sin combinaciones",
     notFoundBody: (yes, tail) => (
       <>
         En {yes}, los revisores sí encontraron el aviso. La mayoría estaba dentro de manuales, en Google Drive o en enlaces de
@@ -82,10 +82,10 @@ export const method: Messages["method"] = {
       testCol: "Revisión",
       rightCol: "Aciertos",
       first: "Primera prueba a ciegas",
-      rescore: "Los mismos pares, tras los arreglos",
+      rescore: "Las mismas combinaciones, tras los arreglos",
       fresh: "Nueva prueba a ciegas",
       right: (right, of, pct) => `${right} de ${of} (${pct}%)`,
-      note: "Solo cuento los pares que los revisores pudieron decidir. La segunda revisión no fue a ciegas, así que la nueva prueba a ciegas es el número más justo.",
+      note: "Solo cuento las combinaciones que los revisores pudieron decidir. La segunda revisión no fue a ciegas, así que la nueva prueba a ciegas es el número más justo.",
     },
   },
 
@@ -209,37 +209,37 @@ export const method: Messages["method"] = {
         ["El idioma de un documento", "La IA lo sugiere; el código lo compara con el texto. Si no coinciden, la respuesta es «No se sabe»."],
         ["El tipo de documento (aviso, manual, otro)", `Primero el código. La respuesta de la IA se usa solo cuando el código dijo «otro» (${kindChanged} documentos).`],
         ["El año escolar de un documento", `Primero el código. La respuesta de la IA se usa solo cuando el código no encontró el año (${yearChanged} documentos).`],
-        ["La respuesta para cada distrito e idioma", `El código, con las mismas reglas para cada combinación. ${dependent} de ${pairs} respuestas saldrían distintas sin una etiqueta de IA; cada una está marcada.`],
+        ["La respuesta para cada distrito e idioma", `El código, con las mismas reglas para cada combinación. ${dependent} de ${pairs} respuestas saldrían distintas sin una clasificación de la IA; cada una está marcada.`],
       ],
     },
     checked: (c) =>
-      `Cómo revisé la IA: un segundo lector de IA, separado, volvió a leer ${c.read} documentos escogidos al azar que la primera IA había etiquetado, sin ver sus respuestas. Cuando los dos dieron un idioma, coincidieron ${c.langAgree} de ${c.langOf} veces. Cuando los dos dieron un año escolar, ${c.yearAgree} de ${c.yearOf}. En el tipo de documento coincidieron solo ${c.kindAgree} de ${c.kindOf} veces (${c.kindPct}), así que esa es la etiqueta más débil. Con las etiquetas del segundo lector, cambian ${c.marked} de las ${c.dependent} respuestas marcadas${c.unmarked === 0 ? " y ninguna otra" : `, y también ${c.unmarked} sin marcar`}.${c.found === 0 ? " Ninguna respuesta «Encontrado» cambia." : ""} El segundo lector también es una IA, y ninguna persona capacitada ha revisado todavía estas etiquetas. Ese es mi próximo paso.`,
-    body: "Los resultados los calcula el código, pero las etiquetas de la IA pueden influir en ellos. Cuando el código no puede saber qué es un archivo por su nombre, el texto del enlace y la primera página, un modelo de IA pequeño sugiere una etiqueta. La sugerencia queda guardada junto al archivo. Para el idioma, el código compara la sugerencia con el texto mismo; si no coinciden, la respuesta es «No se sabe». Para las otras etiquetas (qué tipo de archivo es, su año escolar y si un manual incluye el aviso), el código no tiene con qué compararlas, así que usa la respuesta de la IA, y la página del distrito lo dice junto a ese archivo.",
+      `Cómo revisé la IA: un segundo lector de IA, separado, volvió a leer ${c.read} documentos escogidos al azar que la primera IA había clasificado, sin ver sus respuestas. Cuando los dos dieron un idioma, coincidieron ${c.langAgree} de ${c.langOf} veces. Cuando los dos dieron un año escolar, ${c.yearAgree} de ${c.yearOf}. En el tipo de documento coincidieron solo ${c.kindAgree} de ${c.kindOf} veces (${c.kindPct}), así que esa es la clasificación más débil. Con las clasificaciones del segundo lector, cambian ${c.marked} de las ${c.dependent} respuestas marcadas${c.unmarked === 0 ? " y ninguna otra" : `, y también ${c.unmarked} sin marcar`}.${c.found === 0 ? " Ninguna respuesta «Encontrado» cambia." : ""} El segundo lector también es una IA, y ninguna persona capacitada ha revisado todavía estas clasificaciones. Ese es mi próximo paso.`,
+    body: "Los resultados los calcula el código, pero las clasificaciones de la IA pueden influir en ellos. Cuando el código no puede saber qué es un archivo por su nombre, el texto del enlace y la primera página, un modelo de IA pequeño sugiere una clasificación. La sugerencia queda guardada junto al archivo. Para el idioma, el código compara la sugerencia con el texto mismo; si no coinciden, la respuesta es «No se sabe». Para las otras clasificaciones (qué tipo de archivo es, su año escolar y si un manual incluye el aviso), el código no tiene con qué compararlas, así que usa la respuesta de la IA, y la página del distrito lo dice junto a ese archivo.",
     documentHas: "documento tiene",
     documentsHave: "documentos tienen",
     labeled: (docs, models) => (
       <>
-        En este conjunto de datos, {docs} por lo menos una etiqueta sugerida por la IA{models}. Cada uno de esos archivos lo dice
+        En este conjunto de datos, {docs} por lo menos una clasificación sugerida por la IA{models}. Cada uno de esos archivos lo dice
         en la página de su distrito.
       </>
     ),
     models: (list) => (list.length > 0 ? ` (modelo: ${list.map((m) => MODEL_ES[m] ?? m).join(", ")})` : ""),
     field: (label, n) => <>{label}: {n}</>,
-    noneLabeled: "Ningún documento de este conjunto de datos tiene una etiqueta sugerida por la IA.",
+    noneLabeled: "Ningún documento de este conjunto de datos tiene una clasificación sugerida por la IA.",
     item: "elemento",
     items: "elementos",
     run: (model, items, overridden, note) => (
       <>
-        En la tanda de etiquetas se usó {model} con {items}
+        En la tanda de clasificaciones se usó {model} con {items}
         {overridden}.{note}
       </>
     ),
-    overridden: (n) => `; el código cambió ${n} de sus etiquetas`,
+    overridden: (n) => `; el código cambió ${n} de sus clasificaciones`,
     note: (note) => (NOTE_ES[note] ? ` (${NOTE_ES[note]})` : <> (<span lang="en">{note}</span>)</>),
     model: (model) => MODEL_ES[model] ?? <span lang="en">{model}</span>,
     letters: (n) => (
       <>
-        La solicitud para padres en cada página de distrito se escribió en inglés y se tradujo a máquina a {n} idiomas. El
+        La carta para padres en cada página de distrito se escribió en inglés y se tradujo a máquina a {n} idiomas. El
         código revisa que cada versión esté en el idioma correcto. Ninguna persona ha revisado la redacción, y cada versión lo
         dice.
       </>
