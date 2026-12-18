@@ -68,7 +68,15 @@ let rigor: RigorSummary | null | undefined;
 export function getRigor(): RigorSummary | null {
   if (rigor === undefined) {
     const file = join(process.cwd(), "public-data", "live", "rigor.json");
-    rigor = existsSync(file) ? summarizeRigorFile(RigorFile.parse(JSON.parse(readFileSync(file, "utf8")))) : null;
+    rigor = null;
+    if (existsSync(file)) {
+      try {
+        rigor = summarizeRigorFile(RigorFile.parse(JSON.parse(readFileSync(file, "utf8"))));
+      } catch (error) {
+        // A bad file must not take the page down: the page leaves this block out and says nothing else changed.
+        console.error("public-data/live/rigor.json could not be read:", error instanceof Error ? error.message : error);
+      }
+    }
   }
   return rigor;
 }

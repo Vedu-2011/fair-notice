@@ -28,7 +28,7 @@ export const research = {
 
   measured: {
     heading: "How it was measured",
-    intro: "Five steps. Code decides every answer. An AI model only proposes labels for the few documents code cannot settle.",
+    intro: "Code decides every answer. An AI model only proposes labels for the few documents code cannot settle.",
     steps: {
       owe: (year: string, schools: string | null, pairs: string | null): string =>
         `Who owes which language. I use three California Department of Education (CDE) files for the ${year} school year: English learners by school, fluent English proficient students by school, and Census Day enrollment. A language counts for a school when the students who speak it are 15% or more of enrollment, English learners and fluent English proficient students together. ${
@@ -81,7 +81,7 @@ export const research = {
       `The AI labels. A second AI reader that never saw the first one's answers re-read ${read} labeled documents. It agreed on the language in ${langAgree} of ${langOf} documents where both gave an answer, on the school year in ${yearAgree} of ${yearOf}, and on the kind of document in only ${kindAgree} of ${kindOf}. The kind of document is the weak label.`,
     rigorHeading: "The larger random re-check",
     rigorIntro: (read: string, frame: string): string =>
-      `A second AI reader (Claude Sonnet) re-read ${read} documents drawn at random from the ${frame} that the first AI (Claude Haiku) labeled. It never saw the first reader's answers and had different instructions. Rare languages got extra weight, so these percentages describe this sample, not every document.`,
+      `A second AI reader (Claude Sonnet) re-read ${read} documents drawn at random from ${frame} documents that the first AI (Claude Haiku) labeled and that I have a saved copy of. It never saw the first reader's answers and had different instructions. Rare languages got extra weight, so these percentages describe this sample, not every document.`,
     rigorCols: { label: "What was labeled", all: "Same answer, all documents", range: "95% range", kappa: "Kappa", both: "Same answer when both gave one" },
     rigorFields: { language: "Language", schoolYear: "School year", kindOfDocument: "Kind of document", holdsParentRightsNotice: "Holds the parent rights notice" },
     rigorCaption: (read: string): string => `Agreement between the two AI readers on ${read} documents`,
@@ -91,10 +91,10 @@ export const research = {
       `Language agreement looks low overall mostly because of one thing: on ${n} documents the first reader said English and the second reader would not say. When both gave a language, they matched almost every time.`,
     rigorText: (langN: string, langFirst: string, langSecond: string, yearN: string, yearFirst: string, yearSecond: string): string =>
       `A plain code check. On ${langN} documents where the text itself names the language, the first reader matched the text ${langFirst}% of the time and the second ${langSecond}%. On ${yearN} documents where the text names a school year, they matched ${yearFirst}% and ${yearSecond}%.`,
-    swap: (changed: string, pairs: string, dependent: string, foundChanged: string): string =>
-      `Swap test. When I put the second reader's labels in place of the first one's and ran everything again, ${changed} of ${pairs} answers changed. All ${changed} were among the ${dependent} that I had already marked as depending on an AI label, and ${foundChanged} of the changes involved a Found answer.`,
+    swap: (changed: string, pairs: string, marked: string, dependent: string, foundChanged: string): string =>
+      `Swap test. When I put the second reader's labels in place of the first one's and ran everything again, ${changed} of ${pairs} answers changed. ${marked} of those ${changed} were among the ${dependent} that I had already marked as depending on an AI label. ${foundChanged} of the changes involved a Found answer.`,
     noHuman:
-      "No trained person has coded any of these answers yet. That is the most useful next step, and it is the first open question below.",
+      "No trained person has coded any of these answers yet. That is the most useful next step, and it is one of the open questions below.",
     notRunYet: "No test results are loaded in this copy of the site.",
     docs: "Every miss and its reason is written out in docs/ACCURACY.md and docs/RIGOR.md.",
   },

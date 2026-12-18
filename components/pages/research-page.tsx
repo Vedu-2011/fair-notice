@@ -155,7 +155,7 @@ function HowSure({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num; loca
             <p className="max-w-[65ch]">{s.ai(n(ai.read), n(ai.language.agree), n(ai.language.of), n(ai.year.agree), n(ai.year.of), n(ai.kind.agree), n(ai.kind.of))}</p>
           )}
           {f.pairs !== null && f.aiDependent !== null ? (
-            <p className="max-w-[65ch]">{s.swap(n(changed), n(f.pairs), n(f.aiDependent), n(ai.foundChanged))}</p>
+            <p className="max-w-[65ch]">{s.swap(n(changed), n(f.pairs), n(ai.changedMarked), n(f.aiDependent), n(ai.foundChanged))}</p>
           ) : null}
         </>
       ) : null}

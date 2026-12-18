@@ -28,7 +28,7 @@ export const research: Messages["research"] = {
 
   measured: {
     heading: "Cómo se midió",
-    intro: "Cinco pasos. El código decide cada respuesta. Un modelo de IA solo propone clasificaciones para los pocos documentos que el código no puede resolver.",
+    intro: "El código decide cada respuesta. Un modelo de IA solo propone clasificaciones para los pocos documentos que el código no puede resolver.",
     steps: {
       owe: (year: string, schools: string | null, pairs: string | null): string =>
         `Quién debe qué idioma. Uso tres archivos del Departamento de Educación de California (CDE) del año escolar ${year}: estudiantes que aprenden inglés por escuela, estudiantes con dominio fluido del inglés por escuela y la matrícula del Día del Censo. Un idioma cuenta para una escuela cuando los estudiantes que lo hablan son el 15% o más de la matrícula, sumando los que aprenden inglés y los de dominio fluido. ${
@@ -91,10 +91,10 @@ export const research: Messages["research"] = {
       `La coincidencia en el idioma parece baja en general sobre todo por una cosa: en ${n} documentos el primer lector dijo inglés y el segundo lector no quiso decirlo. Cuando ambos dieron un idioma, coincidieron casi siempre.`,
     rigorText: (langN: string, langFirst: string, langSecond: string, yearN: string, yearFirst: string, yearSecond: string): string =>
       `Una revisión simple con código. En ${langN} documentos donde el propio texto dice el idioma, el primer lector coincidió con el texto el ${langFirst}% de las veces y el segundo el ${langSecond}%. En ${yearN} documentos donde el texto dice un año escolar, coincidieron el ${yearFirst}% y el ${yearSecond}%.`,
-    swap: (changed: string, pairs: string, dependent: string, foundChanged: string): string =>
-      `Prueba de intercambio. Cuando puse las clasificaciones del segundo lector en lugar de las del primero y volví a correr todo, ${changed} de ${pairs} respuestas cambiaron. Las ${changed} estaban entre las ${dependent} que ya había marcado como dependientes de una clasificación de IA, y ${foundChanged} de los cambios tenían que ver con una respuesta Encontrado.`,
+    swap: (changed: string, pairs: string, marked: string, dependent: string, foundChanged: string): string =>
+      `Prueba de intercambio. Cuando puse las clasificaciones del segundo lector en lugar de las del primero y volví a correr todo, ${changed} de ${pairs} respuestas cambiaron. ${marked} de esas ${changed} estaban entre las ${dependent} que ya había marcado como dependientes de una clasificación de IA. ${foundChanged} de los cambios tenían que ver con una respuesta Encontrado.`,
     noHuman:
-      "Ninguna persona capacitada ha codificado todavía ninguna de estas respuestas. Ese es el siguiente paso más útil, y es la primera pregunta abierta de abajo.",
+      "Ninguna persona capacitada ha codificado todavía ninguna de estas respuestas. Ese es el siguiente paso más útil, y es una de las preguntas abiertas de abajo.",
     notRunYet: "En esta copia del sitio no hay resultados de pruebas cargados.",
     docs: "Cada error y su razón están escritos en docs/ACCURACY.md y docs/RIGOR.md.",
   },

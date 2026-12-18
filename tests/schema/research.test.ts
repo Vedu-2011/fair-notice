@@ -104,6 +104,15 @@ describe("research facts (live data)", () => {
     expect(r.languageText.firstReaderMatchesText.match).toBeLessThanOrEqual(r.languageText.documentsWhereTextDecides);
   });
 
+  it("reads the swap sentence for 0, 1 and many changes without a wrong 'All' or 'Las 1'", () => {
+    for (const lang of ["en", "es"] as const) {
+      const sw = getMessages(lang).research.sure.swap;
+      for (const text of [sw("0", "803", "0", "13", "0"), sw("1", "803", "1", "13", "0"), sw("7", "803", "5", "13", "0")]) {
+        expect(text).not.toMatch(/\bAll\b|\bLas \d/);
+      }
+    }
+  });
+
   it("agree with my own Wilson ranges within rounding", () => {
     for (const { value } of f.rigor!.fields) {
       const mine = wilson95(value.agree, value.n)!;
@@ -142,7 +151,7 @@ describe("research words", () => {
       r.sure.freshNotFound(n, n, n, n, n, n),
       r.sure.first(n, n, n, n, n),
       r.sure.ai(n, n, n, n, n, n, n),
-      r.sure.swap(n, n, n, n),
+      r.sure.swap(n, n, n, n, n),
       r.sure.rigorIntro(n, n),
       r.sure.rigorCaption(n),
       r.sure.rigorCell(n, n, n),

@@ -132,7 +132,7 @@ const FieldAgreement = z.object({
   bothAnswered: z.number().int(),
   bothAgree: z.number().int(),
   bothAgreementPct: z.number(),
-  bothWilson95: Range,
+  bothWilson95: Range.optional(),
 });
 const TextMatch = z.object({ n: z.number().int(), match: z.number().int(), matchPct: z.number(), wilson95: Range });
 const TextCheck = z.object({
@@ -145,7 +145,7 @@ export const RigorFile = z.object({
   notRead: z.number().int().min(0),
   frame: z.number().int().positive(),
   fields: z.object({
-    language: FieldAgreement.extend({ confusion: z.object({ rows: z.record(z.string(), z.record(z.string(), z.number())) }) }),
+    language: FieldAgreement.extend({ confusion: z.object({ rows: z.record(z.string(), z.record(z.string(), z.number())) }).optional() }),
     schoolYear: FieldAgreement,
     kindOfDocument: FieldAgreement,
     holdsParentRightsNotice: FieldAgreement,
@@ -178,7 +178,7 @@ export function summarizeRigorFile(file: RigorFile): RigorSummary {
       { key: "kindOfDocument", value: f.kindOfDocument },
       { key: "holdsParentRightsNotice", value: f.holdsParentRightsNotice },
     ],
-    englishToCantTell: f.language.confusion.rows.english?.["(can't tell)"] ?? 0,
+    englishToCantTell: f.language.confusion?.rows.english?.["(can't tell)"] ?? 0,
     languageText: file.textChecks.language,
     yearText: file.textChecks.schoolYear,
   };
