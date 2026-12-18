@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { SearchItem } from "@/lib/data/derive";
 import { normalizeForSearch as normalize } from "@/lib/search/normalize";
 import type { Locale } from "@/lib/i18n/locale";
@@ -19,6 +19,12 @@ const SEARCH_WORDS: Record<Locale, typeof homeEn.search> = { en: homeEn.search, 
 export function DistrictSearch({ items, locale = "en" }: { items: SearchItem[]; locale?: Locale }) {
   const m = SEARCH_WORDS[locale];
   const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Someone can start typing before the page's script loads; keep what they typed.
+  useEffect(() => {
+    const typed = inputRef.current?.value;
+    if (typed) setQuery(typed);
+  }, []);
   const router = useRouter();
   const inputId = useId();
   const hintId = useId();
@@ -36,6 +42,7 @@ export function DistrictSearch({ items, locale = "en" }: { items: SearchItem[]; 
       </label>
       <p id={hintId} className="text-lg text-muted-foreground">{m.hint}</p>
       <input
+        ref={inputRef}
         id={inputId}
         type="search"
         autoComplete="off"

@@ -79,8 +79,11 @@ function RowShare({ s, districts, locale }: { s: CountyShare | undefined; distri
       ) : (
         <span>{mm.rowNone}</span>
       )}
-      {/* Spanish words are longer: in the 3-column desktop grid the count always takes its own line, so rows stay even. */}
-      <span className={`whitespace-nowrap text-sm text-muted-foreground ${locale === "es" ? "lg:basis-full" : ""}`}>· {districts}</span>
+      {/* Spanish words are longer: in the 3-column desktop grid the count always takes its own line (no leading dot there), so rows stay even. */}
+      <span className={`whitespace-nowrap text-sm text-muted-foreground ${locale === "es" ? "lg:basis-full" : ""}`}>
+        <span className={locale === "es" ? "lg:hidden" : undefined}>· </span>
+        {districts}
+      </span>
     </span>
   );
 }
