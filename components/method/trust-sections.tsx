@@ -113,6 +113,9 @@ export function CorrectionsSection({ manifest, acc, follow, aiCheck, locale }: C
   );
 }
 
+/** File names are not translated, so they live here, not in the messages. Notes are in the same order. */
+const DATA_FILES = ["findings.csv", "findings.json", "districts.csv", "notices.csv", "DATA-DICTIONARY.md"] as const;
+
 export function DataSection({ locale }: { locale: Locale }) {
   const t = getMessages(locale).method.data;
   return (
@@ -120,9 +123,9 @@ export function DataSection({ locale }: { locale: Locale }) {
       <h2 id="data-heading" className="text-3xl sm:text-4xl">{t.heading}</h2>
       <p className="max-w-[65ch]">{t.intro}</p>
       <ul className="space-y-2">
-        {t.files.map(([file, what]) => (
+        {DATA_FILES.map((file, i) => (
           <li key={file}>
-            <a href={`/data/${file}`} download className="font-semibold text-primary underline">{file}</a>: {what}
+            <a href={`/data/${file}`} download className="font-semibold text-primary underline">{file}</a>: {t.notes[i]}
           </li>
         ))}
       </ul>

@@ -356,12 +356,12 @@ export const method: Messages["method"] = {
   data: {
     heading: "Descargar los datos",
     intro: "Todo lo que encontré se puede reutilizar gratis. Viene de los archivos de CDE y de los sitios web de los distritos. El diccionario de datos explica cada columna.",
-    files: [
-      ["findings.csv", "una fila por distrito e idioma"],
-      ["findings.json", "las mismas filas, con la lista de pruebas"],
-      ["districts.csv", "una fila por distrito"],
-      ["notices.csv", "una fila por cada documento que encontré"],
-      ["DATA-DICTIONARY.md", "qué significa cada columna (en inglés)"],
+    notes: [
+      "una fila por distrito e idioma",
+      "las mismas filas, con la lista de pruebas",
+      "una fila por distrito",
+      "una fila por cada documento que encontré",
+      "qué significa cada columna (en inglés)",
     ],
     note: "Estos archivos no tienen texto de PDF, nombres de empleados, correos electrónicos ni teléfonos.",
   },

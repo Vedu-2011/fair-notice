@@ -292,13 +292,14 @@ export const method = {
   data: {
     heading: "Download the data",
     intro: "Everything I found is free to reuse. It comes from CDE's files and from district websites. The data dictionary explains every column.",
-    files: [
-      ["findings.csv", "one row per district and language"],
-      ["findings.json", "the same rows, with the list of evidence"],
-      ["districts.csv", "one row per district"],
-      ["notices.csv", "one row per document I found"],
-      ["DATA-DICTIONARY.md", "what every column means"],
-    ] as [string, string][],
+    /** One note per file, in the order of DATA_FILES in components/method/trust-sections.tsx. */
+    notes: [
+      "one row per district and language",
+      "the same rows, with the list of evidence",
+      "one row per district",
+      "one row per document I found",
+      "what every column means",
+    ] as string[],
     note: "No PDF text, staff names, emails or phone numbers are in these files.",
   },
 
