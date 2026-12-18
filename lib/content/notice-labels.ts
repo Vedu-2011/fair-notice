@@ -1,11 +1,8 @@
 import type { Notice } from "@/lib/schema";
+import { getMessages } from "@/messages";
 
-export const KIND_LABEL: Record<Notice["kind"], string> = {
-  "annual-parent-rights": "yearly parent rights notice",
-  handbook: "family handbook",
-  "uniform-complaint": "complaint procedures notice",
-  other: "document",
-};
+/** English kind words. Both languages live in messages/<lang>/words.ts. */
+export const KIND_LABEL: Record<Notice["kind"], string> = getMessages("en").words.kind;
 
 const AI_FIELD_LABEL: Record<string, string> = {
   kind: "kind of document",

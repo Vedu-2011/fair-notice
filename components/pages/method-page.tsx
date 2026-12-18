@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Locale } from "@/lib/i18n/locale";
 import { CCR_11316, EC_48985, NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { THRESHOLD_PERCENT } from "@/lib/schema";
 import { getData, getPdfUaRules } from "@/lib/data/load";
@@ -16,7 +16,6 @@ const AI_FIELD_TEXT: Record<string, string> = {
   containsNotice: "whether a handbook holds the parent rights notice",
 };
 
-export const metadata: Metadata = { title: "How it works" };
 
 function Quote({ text, cite, url, note }: { text: string; cite: string; url: string; note?: string }) {
   return (
@@ -94,7 +93,8 @@ function AccuracySection({ acc }: { acc: Accuracy }) {
   );
 }
 
-export default function MethodPage() {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- filled in by the translation step
+export function MethodPage({ locale }: { locale: Locale }) {
   const data = getData();
   const rules = getPdfUaRules();
   const { manifest } = data;

@@ -2,6 +2,7 @@
 import { countsAsAnnualNotice, FOUND_SCHOOL_YEARS, screenReaderReady, type Notice } from "@/lib/schema";
 import { KIND_LABEL } from "@/lib/content/notice-labels";
 import { noticeLanguage } from "./derive";
+import { getMessages } from "@/messages";
 
 export type AccessStatus = "readable" | "partly" | "not-readable" | "not-checked" | "web-page";
 
@@ -15,13 +16,8 @@ export function accessStatus(n: Notice): AccessStatus {
   return screenReaderReady(n.pdf) ? "partly" : "not-readable";
 }
 
-export const STATUS_WORD: Record<AccessStatus, string> = {
-  readable: "Readable",
-  partly: "Partly readable",
-  "not-readable": "Not readable",
-  "not-checked": "Not checked",
-  "web-page": "Web page",
-};
+/** English status words. Both languages live in messages/<lang>/words.ts. */
+export const STATUS_WORD: Record<AccessStatus, string> = getMessages("en").words.access;
 
 /** One plain sentence behind the status word. */
 export function statusSentence(n: Notice): string {

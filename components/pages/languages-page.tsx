@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import type { Locale } from "@/lib/i18n/locale";
 import { VerdictBadge } from "@/components/site/verdict-badge";
 import { MiniStack } from "@/components/site/verdict-bars";
 import { getData } from "@/lib/data/load";
@@ -8,7 +8,6 @@ import { formatNumber, plural } from "@/lib/content/format";
 import { NOT_THE_WHOLE_STORY } from "@/lib/content/law";
 import { THRESHOLD_PERCENT } from "@/lib/schema";
 
-export const metadata: Metadata = { title: "By language" };
 
 const cell = "px-4 py-3 text-left align-top";
 const num = "px-4 py-3 text-right align-top tabular-nums";
@@ -57,7 +56,8 @@ function DistrictList({ row }: { row: LanguageRow }) {
   );
 }
 
-export default function LanguagesPage() {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- filled in by the translation step
+export function LanguagesPage({ locale }: { locale: Locale }) {
   const data = getData();
   const tables = languageTables(data);
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Locale } from "@/lib/i18n/locale";
 import { DistrictSearch } from "@/components/site/district-search";
 import { checkedDates } from "@/components/site/site-footer";
 import { VerdictBars } from "@/components/site/verdict-bars";
@@ -80,7 +81,8 @@ function Story({ s }: { s: LeadStory }) {
   );
 }
 
-export default function HomePage() {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- filled in by the translation step
+export function HomePage({ locale }: { locale: Locale }) {
   const data = getData();
   const access = accessFacts(data);
   const detail = accessDetail(data);

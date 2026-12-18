@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { alternatesFor, type Locale } from "@/lib/i18n/locale";
 import { notFound } from "next/navigation";
 import { LINK_ONLY_NOTE, VerdictBadge } from "@/components/site/verdict-badge";
 import { NoticeItem } from "@/components/district/notice-item";
@@ -21,14 +22,16 @@ import { cantTellCause, cantTellNext, cantTellWhy, tidyReason } from "@/lib/data
 /** Safe id for a language name ("Chinese (Simplified)" -> "chinese-simplified"). */
 const slug = (language: string) => language.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export function generateStaticParams() {
+export function districtStaticParams(): { cds: string }[] {
   return getData().districts.map((d) => ({ cds: d.cds }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/district/[cds]">): Promise<Metadata> {
-  const { cds } = await params;
+export function districtMetadata(locale: Locale, cds: string): Metadata {
   const d = getData().districts.find((x) => x.cds === cds);
-  return { title: d ? `${d.name}, ${d.county} County` : "District not found" };
+  return {
+    title: d ? `${d.name}, ${d.county} County` : "District not found",
+    alternates: alternatesFor(locale, `/district/${cds}`),
+  };
 }
 
 
@@ -303,8 +306,7 @@ function Term({ badge, children }: { badge: React.ReactNode; children: React.Rea
   );
 }
 
-export default async function DistrictPage({ params }: PageProps<"/district/[cds]">) {
-  const { cds } = await params;
+export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   const data = getData();
   const view = districtView(data, cds);
   if (!view) notFound();
