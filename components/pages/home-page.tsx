@@ -4,13 +4,14 @@ import { getMessages, type Messages } from "@/messages";
 import { DistrictSearch } from "@/components/site/district-search";
 import { checkedDates } from "@/components/site/site-footer";
 import { VerdictBars } from "@/components/site/verdict-bars";
+import { CountySection } from "@/components/site/county-section";
 import { getData } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
 import { accessDetail, accessFacts, cantTellCauses, languageFacts } from "@/lib/data/facts";
 import { leadStory, type LeadStory } from "@/lib/data/lead-story";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
-import { THRESHOLD_PERCENT, type District } from "@/lib/schema";
+import { THRESHOLD_PERCENT } from "@/lib/schema";
 
 /** One finding written as a sentence, its first number set large. The sentence keeps the id the tests and video clips use. */
 function Fact({ id, num, rest, children }: { id: string; num: string; rest: string; children: React.ReactNode }) {
@@ -48,14 +49,6 @@ function SplitStat({ label, found, required, locale }: { label: string; found: n
       </span>
     </li>
   );
-}
-
-function byCounty(districts: District[]): [string, District[]][] {
-  const groups = new Map<string, District[]>();
-  for (const d of districts) groups.set(d.county, [...(groups.get(d.county) ?? []), d]);
-  return [...groups.entries()]
-    .map(([county, list]): [string, District[]] => [county, [...list].sort((a, b) => a.name.localeCompare(b.name))])
-    .sort((a, b) => a[0].localeCompare(b[0]));
 }
 
 const listLanguages = (names: string[], and: string) =>
@@ -98,7 +91,6 @@ export function HomePage({ locale }: { locale: Locale }) {
   const story = leadStory(data);
   const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
   const items = searchIndex(data).map((i) => ({ ...i, href: localePath(locale, i.href), place: placeIn(locale, i.place) }));
-  const counties = byCounty(data.districts);
   const reader =
     access.pdfUaTested > 0
       ? { num: formatNumber(access.pdfUaPassed, locale), rest: h.readerPassRest(formatNumber(access.pdfUaTested, locale)) }
@@ -190,29 +182,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section aria-labelledby="all-heading" className="space-y-5">
-        <h2 id="all-heading" className="text-3xl sm:text-4xl">{h.allHeading}</h2>
-        <ul className="grid items-start gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-          {counties.map(([county, list]) => (
-            <li key={county} className="mb-1">
-              <details className="group rounded-md open:bg-card open:pb-3">
-                <summary className="cursor-pointer rounded-md px-3 py-2 text-lg font-semibold hover:bg-muted">
-                  {h.countySummary(county)}<span className="font-normal text-muted-foreground">({plural(list.length, h.district[0], h.district[1], locale)})</span>
-                </summary>
-                <ul className="space-y-1 px-3 pt-1">
-                  {list.map((d) => (
-                    <li key={d.cds}>
-                      <Link href={localePath(locale, `/district/${d.cds}`)} className="text-lg text-primary underline">
-                        {d.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <CountySection data={data} locale={locale} />
 
       <p>
         <Link href={localePath(locale, "/method")} className="text-xl font-semibold text-primary underline">{h.methodLink}</Link>

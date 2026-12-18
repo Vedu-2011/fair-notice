@@ -25,6 +25,9 @@ export function DistrictSearch({ items, locale = "en" }: { items: SearchItem[]; 
   const q = normalize(query);
   const matches = q ? items.filter((i) => [i.name, i.districtName, i.place].some((t) => normalize(t).includes(q))) : [];
   const shown = matches.slice(0, MAX_RESULTS);
+  // A short "… Unified" district name keeps the example from being cut off on a phone.
+  const unified = items.filter((i) => i.kind === "district" && i.name.endsWith(" Unified")).map((i) => i.name);
+  const example = unified.length > 0 ? unified.reduce((a, b) => (b.length < a.length ? b : a)) : items[0]?.name;
 
   return (
     <div role="search" aria-label={m.ariaLabel} className="space-y-3">
@@ -46,7 +49,7 @@ export function DistrictSearch({ items, locale = "en" }: { items: SearchItem[]; 
           }
         }}
         className="w-full rounded-md border-2 border-input bg-card px-4 py-3 text-xl"
-        placeholder={items[0] ? m.placeholder(items[0].name) : undefined}
+        placeholder={example ? m.placeholder(example) : undefined}
       />
       <p aria-live="polite" className="text-lg">
         {q ? (matches.length === 0 ? m.noMatches : m.matches(matches.length, MAX_RESULTS)) : ""}

@@ -4,8 +4,10 @@ import { alternatesFor, localePath, type Locale } from "@/lib/i18n/locale";
 import { notFound } from "next/navigation";
 import { VerdictBadge } from "@/components/site/verdict-badge";
 import { NoticeItem } from "@/components/district/notice-item";
+import { StatusMark } from "@/components/site/status-mark";
 import { AccessBadge } from "@/components/site/access-badge";
-import { getData } from "@/lib/data/load";
+import { getData, getThumbIds } from "@/lib/data/load";
+import { ParentView, pickOrder } from "@/components/district/parent-view";
 import { districtView, type RequiredLanguage } from "@/lib/data/derive";
 import { accessStatus, districtAnswer, groupNotices, linkText, NO_LANGUAGE, statusSentence } from "@/lib/data/notice-view";
 import { formatNumber, formatPercent } from "@/lib/content/format";
@@ -252,10 +254,10 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
                     {n ? (
                       <a href={n.url} className="text-primary underline" rel="noopener noreferrer">{linkText(n, locale)}</a>
                     ) : (
-                      <span className="text-muted-foreground">{why.get(r.language) ?? t.noneFound}</span>
+                      <span className="inline-flex items-baseline gap-2 text-muted-foreground"><StatusMark shape="dash" />{why.get(r.language) ?? t.noneFound}</span>
                     )}
                   </td>
-                  <td className={th}>{n ? <AccessBadge status={accessStatus(n)} className="whitespace-nowrap" locale={locale} /> : <span className="text-muted-foreground">{t.noFile}</span>}</td>
+                  <td className={th}>{n ? <AccessBadge status={accessStatus(n)} className="whitespace-nowrap" locale={locale} /> : <span className="inline-flex items-center gap-2 text-muted-foreground"><StatusMark shape="dash" />{t.noFile}</span>}</td>
                 </tr>
               );
             })}
@@ -266,23 +268,28 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
   );
 }
 
-function AnswerBox({ notices, required, pending, year, why, locale }: { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null; why: WhyMap; locale: Locale }) {
+type AnswerBoxProps = { notices: Notice[]; required: RequiredLanguage[]; pending: boolean; year: string | null; why: WhyMap; thumbs: Set<string>; locale: Locale };
+
+function AnswerBox({ notices, required, pending, year, why, thumbs, locale }: AnswerBoxProps) {
   const t = getMessages(locale).district.answer;
   const { rows, notOpened } = districtAnswer(notices);
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
   const found = required.filter((r) => r.finding?.verdict === "Found").length;
   const linkOnly = required.filter(isLinkOnly).length;
+  // Red only when a language is missing; "Can't tell" alone is not a miss.
+  const anyNotFound = required.some((r) => r.finding?.verdict === "Not found online");
   return (
     <section aria-labelledby="answer-heading" className="space-y-6 border-t-4 border-foreground pt-6">
       <h2 id="answer-heading" className="text-3xl sm:text-4xl">{t.heading}</h2>
       {!pending && required.length > 0 ? (
         <>
           <p className="max-w-[38ch] font-serif text-2xl font-semibold leading-snug sm:text-3xl">
-            <span className={`mr-2 inline-block text-6xl font-bold leading-none ${found === 0 ? "text-ink" : "text-primary"}`}>{formatNumber(found, locale)}</span>{" "}
+            <span className={`mr-2 inline-block text-6xl font-bold leading-none ${found > 0 ? "text-primary" : anyNotFound ? "text-ink" : "text-unknown"}`}>{formatNumber(found, locale)}</span>{" "}
             {t.foundOf(required.length)}
           </p>
           {linkOnly > 0 ? <p className="text-xl">{t.linkOnlyShare(linkOnly, found)}</p> : null}
-          <p><a href="#do-heading" className={BUTTON_LINK}>{t.getLetter}</a></p>
+          <ParentView required={required} english={rows.find((r) => r.language === "English")?.notice ?? null} thumbs={thumbs} locale={locale} />
+          {found === required.length ? <p><a href="#do-heading" className={BUTTON_LINK}>{t.getLetter}</a></p> : null}
           <LanguageTable required={required} year={year} why={why} locale={locale} />
         </>
       ) : null}
@@ -377,7 +384,8 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   const pair = hearItPair(data, cds);
   const districtNotices = data.notices.filter((n) => n.districtCds === cds);
   const rest = [...englishNotices, ...otherNotices];
-  const letters = lettersFor(required.map((r) => r.language));
+  // Missing languages first, so the letter box opens on one the parent could not find.
+  const letters = lettersFor(pickOrder(required).map((r) => r.language));
   const why = whyMap(required, districtNotices, locale);
   const m = getMessages(locale);
   const t = m.district;
@@ -392,7 +400,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         </p>
       </section>
 
-      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} locale={locale} />
+      <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} thumbs={getThumbIds()} locale={locale} />
 
       {pending ? (
         <FileList

@@ -91,7 +91,10 @@ test("what you can do: request in required languages, lang attribute, copy", asy
   await page.goto("/district/99000010000000");
   await expect(page.getByRole("heading", { name: "What you can do" })).toBeVisible();
   const select = page.getByLabel("Language of the request");
-  await expect(select).toHaveValue("es");
+  // The letter opens on a required language that was not found online (Vietnamese here), not on the found Spanish one.
+  await expect(select).toHaveValue("vi");
+  await select.selectOption("es");
+  await expect(page.locator('.print-letter[lang="es"]')).toContainText("Sample Valley Unified");
   await select.selectOption("vi");
   await expect(page.locator('[lang="vi"]')).toContainText("Sample Valley Unified");
   await expect(page.getByText("Machine-translated. Code checked")).toBeVisible();
@@ -99,6 +102,7 @@ test("what you can do: request in required languages, lang attribute, copy", asy
   await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain("48985");
+  await expect(page.getByRole("button", { name: "Print the letter" })).toBeVisible();
 });
 
 test("method shows counts, AI section, robots rule and the 48980 point", async ({ page }) => {
@@ -154,7 +158,7 @@ test("Can't tell says why and what a parent can do", async ({ page }) => {
   const card = page.locator("#lang-hmong");
   await expect(card).toContainText("Why I can't tell:");
   await expect(card).toContainText("Ask the school office for this year's notice in Hmong.");
-  const go = card.getByRole("link", { name: "Go to the request" });
+  const go = card.getByRole("link", { name: "Get the letter" });
   await expect(go).toHaveAttribute("href", "?lang=hmn#do-heading");
   // Following it opens the request box on the Hmong letter, not the first one in the list.
   await go.click();

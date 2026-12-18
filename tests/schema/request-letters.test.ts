@@ -41,7 +41,11 @@ describe("request letters", () => {
     expect(lettersFor(["Mandarin (Putonghua)"]).required.map((l) => l.lang)).toEqual(["zh-Hans", "zh-Hant"]);
   });
 
-  it("'Go to the request' picks the right letter for each language name", () => {
+  it("keeps the order of the required languages, so the box opens on the first one", () => {
+    expect(lettersFor(["Chinese", "Spanish"]).required.map((l) => l.lang)).toEqual(["zh-Hans", "zh-Hant", "es"]);
+  });
+
+  it("'Get the letter' picks the right letter for each language name", () => {
     expect(letterLangFor("Spanish")).toBe("es");
     expect(letterLangFor("Chinese")).toBe("zh-Hans");
     expect(letterLangFor("Mandarin (Putonghua)")).toBe("zh-Hans");
