@@ -1,0 +1,2615 @@
+{
+ "scoredPairs": 79,
+ "rows": [
+  {
+   "id": "F01",
+   "district": "El Tejon Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Parents page lists only one 'Annual Notice to Parents/Guardians' (Annual-Notice-to-Parent-Guardians.pdf, 2026-27); the PDF opened as English text (superintendent welcome letter, no handbook/EC 48980 text visible in the extract). Searched homepage and Parents page links (spanish|espa|aviso|annual|translate|handbook etc.), plus Registration, Resources, Student Support and FAQ pages: no Spanish notice, Spanish link or language switcher found.",
+    "b": "Parents page links only one notice: Annual Notice to Parents/Guardians 2026-2027 (PDF, opened; first pages are in English only). I found no Spanish version or language switcher on the home, Parents, Students, FAQ or Registration pages, and searches of all links for spanish/espanol/translate/handbook found nothing."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F02",
+   "district": "Goleta Union Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The start site https://www.gusd.us (and gusd.us and www.gusd.us/families) was BLOCKED BY ROBOTS.TXT, so no page could be opened. I did not work around it; no notice in Spanish could be checked.",
+    "b": "The start page https://www.gusd.us and a second page (/parents) were both reported as BLOCKED BY ROBOTS.TXT, so no page could be opened. I did not try other ways to open the site, so I could not tell whether a Spanish 2026-27 or 2025-26 notice is posted."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F03",
+   "district": "Sylvan Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The start page https://www.sylvan.k12.ca.us and a second page (/parents) were both BLOCKED BY ROBOTS.TXT, so no page could be opened. I did not try another way in, so I cannot say whether a Spanish 2026-27 or 2025-26 notice exists.",
+    "b": "The start site https://www.sylvan.k12.ca.us was BLOCKED BY ROBOTS.TXT. I also tried the root with a trailing slash, the address without www, and /parents, and all were blocked. No page could be opened, so I could not tell whether a Spanish 2026-27 or 2025-26 notice is posted."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F04",
+   "district": "SBE - Olive Grove Charter - Lompoc",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Searched the home page, Information page, Student Services Policies page and Uniform Complaint page. The only handbook/annual notices is an English-only PDF (Student/Parent/Guardian Handbook and Annual Notices, dated 4-16-2026). The only Spanish document found is an immigration-enforcement student-rights flyer (-es.pdf), which is not a parent-rights notice or handbook; no Spanish handbook or annual notice link was found.",
+    "b": "Home page, Information page, Student Services Policies, Uniform Complaint and Prop 28 pages all list only one handbook link: the English 'Student/Parent/Guardian Handbook and Annual Notices' dated 4-16-2026 (opened, 99 pages, in English). No Spanish handbook or annual notice found; the only Spanish document is a Dec 2025 immigration-enforcement student-rights flyer (-es.pdf), which is not the parent-rights notice."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F05",
+   "district": "Wasco Union Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The Parent Resources page (wuesd.org) links 'WUESD District Handbook - Spanish' (a Google Drive file), but robots.txt blocked opening it, and the link title shows no school year, so I could not confirm it is 2025-26 or 2026-27 or that it contains the annual parent-rights notice. The Community Rights page only had Spanish board policies and a legal notice (EC 234.1) uploaded Oct 2024, not an annual notice. No separate annual notification of parent rights was found on the home, Students, Parent Resources or Rights pages.",
+    "b": "The Parents > Parent Resources page lists 'WUESD District Handbook - Spanish' (and an English one) as Google Drive files, but robots.txt blocked opening the Spanish file, and its title gives no school year, so I could not tell the year or that it holds the EC 48980 notice. I found no separate annual notice page; the Community Rights page only had Spanish board policies (Oct 2024). Three undated-title PDFs uploaded Aug 2025 on that page were also blocked."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F06",
+   "district": "SBE - Olive Grove Charter - Orcutt/Santa Maria",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Home page, Information page and Student Services Policies page list only one handbook, an English-language 99-page 'Student/Parent/Guardian Handbook and Annual Notices' dated 4/16/2026 (opened). No Spanish handbook or annual notice link was found. The only Spanish document is a 2025 immigration-enforcement student-rights flyer, which is not the EC 48980 parent-rights notice.",
+    "b": "Home page, Orcutt/Santa Maria location page and Student Services Policies page list only one handbook, 'Student/Parent/Guardian Handbook and Annual Notices' dated 4-16-2026, and I opened it: it is in English. No Spanish handbook or annual notice link found by searching all links for spanish/espa/-es/notice/handbook. The only Spanish item is an immigration-enforcement student-rights PDF (Dec 2025), which is not the EC 48980 parent-rights notice."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F07",
+   "district": "Glendale Unified",
+   "language": "Armenian",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://files.smartsites.parentsquare.com/3165/copy_of_arm_final_26-27_parent_guardian_student_handbook_1_1.pdf",
+    "https://files.smartsites.parentsquare.com/3165/copy_of_arm_final_26-27_parent_guardian_student_handbook_1_1.pdf"
+   ],
+   "notes": {
+    "a": "The district's Parent/Guardian & Student Handbook page (gusd.net/handbook) has a TRANSLATIONS row with an Armenian link to a file named arm_final_26-27_parent_guardian_student_handbook. Robots.txt blocked opening the PDF, so I only saw the link text (Armenian) and the file name (26-27 handbook), not the document text.",
+    "b": "The district's Parent/Guardian & Student Handbook page (https://www.gusd.net/handbook, linked from the home page) has a TRANSLATIONS row with Armenian, Korean, Russian and Spanish links. The Armenian link goes to a PDF named 'arm_final_26-27_parent_guardian_student_handbook'. robots.txt blocked me from opening the PDF, so this is listed-only: the link text says Armenian and the file name says 26-27 parent/guardian student handbook."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F08",
+   "district": "San Juan Unified",
+   "language": "Russian",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.sanjuan.edu/fs/resource-manager/view/d6b8ef92-1173-405b-a84e-18abfcd9ce55",
+    "https://www.sanjuan.edu/resources/family-handbook"
+   ],
+   "notes": {
+    "a": "The district page https://www.sanjuan.edu/resources/family-handbook says 'Welcome to San Juan Unified's 2026-27 Family Handbook' and offers PDF downloads in English, Spanish, Persian, Pashto, Arabic and Russian; the handbook has a section M - Rights and Responsibilities and B - Annual Information Update. The Russian link (labelled 'Russian', with a Russian-language 'Русский' switcher too) points to the PDF above, but robots.txt blocked me from opening it, so I could not read its text; the Russian link's own label does not show the year, the year comes from the page heading.",
+    "b": "The district's Family Handbook page says 'Welcome to San Juan Unified's 2026-27 Family Handbook' and says you can download the handbook as a PDF in English, Spanish, Arabic, Persian, Pashto and Russian. It shows a 'Russian (opens in new window)' button, and the page also has a Russian-language switcher link. The tool did not show the address behind the Russian button, so I could not open the Russian PDF itself. The handbook has a Rights and Responsibilities section and an Annual Information Update section."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F09",
+   "district": "San Juan Unified",
+   "language": "Farsi",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.sanjuan.edu/fs/resource-manager/view/18f0fb8f-06a1-45f5-94e4-17700888a2ec",
+    "https://www.sanjuan.edu/fs/resource-manager/view/18f0fb8f-06a1-45f5-94e4-17700888a2ec"
+   ],
+   "notes": {
+    "a": "The page https://www.sanjuan.edu/resources/family-handbook opens with 'Welcome to San Juan Unified's 2026-27 Family Handbook!'. It offers PDF downloads in English, Spanish, Arabic, Persian, Pashto and Russian; the link titled 'Persian' (Persian = Farsi) points to the address above. robots.txt blocked me from opening the PDF, so I only saw the link title, not the PDF text. The handbook has sections like 'M - Rights and Responsibilities' and 'R - Additional Notices'.",
+    "b": "The page https://www.sanjuan.edu/resources/family-handbook says 'Welcome to San Juan Unified's 2026-27 Family Handbook' and offers PDF downloads in English, Spanish, Arabic, Persian, Pashto and Russian; the 'Persian' (Farsi) link points to the address above. The PDF itself was blocked by robots.txt so I could not read it, so this is listed-only; the handbook has Rights and Responsibilities and Additional Notices sections."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F10",
+   "district": "Garvey Elementary",
+   "language": "Vietnamese",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://files.smartsites.parentsquare.com/10694/garvey_school_district_annual_notification_2025-2026_vietnamese.pdf",
+    "https://files.smartsites.parentsquare.com/10694/garvey_school_district_annual_notification_2025-2026_vietnamese.pdf"
+   ],
+   "notes": {
+    "a": "The district page https://www.garvey.k12.ca.us/annual-notification-on-parent-legal lists four PDFs, including 'Garvey School District Annual Notification 2025-2026 Vietnamese' (also English, Spanish, Chinese). Opening the Vietnamese PDF was blocked by robots.txt, so I could not read its text. The title clearly gives the language and year.",
+    "b": "District page https://www.garvey.k12.ca.us/annual-notification-on-parent-legal lists 'Garvey School District Annual Notification 2025-2026 Vietnamese' (PDF) alongside English, Spanish and Chinese versions. I could not open the PDF because robots.txt on files.smartsites.parentsquare.com blocked it, so this rests on the listed title."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F11",
+   "district": "Saddleback Valley Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.svusd.org/uploaded/SVUSD_Department_Files/Educational_Services/Documents/2026-27/ANTP/Spanish/2026-2027_ANTP_SPANISH_Final.pdf",
+    "https://www.svusd.org/uploaded/SVUSD_Department_Files/Educational_Services/Documents/2026-27/ANTP/Spanish/2026-2027_ANTP_SPANISH_Final.pdf"
+   ],
+   "notes": {
+    "a": "Home page menu led to Resources > Annual Notification to Parents, which lists a '2026-2027 ANTP Booklet - Spanish' PDF. I opened it: it is titled 'Notificación Anual a Padres/Tutores 2026-2027', dated julio de 2026, written in Spanish and cites Education Code 48980.",
+    "b": "Home page menu led to Resources > Annual Notification to Parents (svusd.org/resources/annual-notification-to-parents), which lists a '2026-2027 ANTP Booklet - Spanish'. I opened the PDF (27 pages): titled 'Notificación Anual a Padres/Tutores 2026-2027', July 2026, written in Spanish, cites Education Code 48980."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F12",
+   "district": "Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Home page, Families > Parents' Rights (https://www.unionsd.org/families/parents-rights) printed only the heading with no text or file links (content is probably an embed the tool could not read), so I could not see what is posted there. Forms & Documents Drive folders held only health forms, Enroll page had Spanish registration and immunization links but no annual notice or handbook, Student Services had no notice file; the Google Translate 'En espanol' links returned nothing. No Spanish 2025-26 or 2026-27 parent-rights notice was found, but the key page was unreadable so I cannot say NO.",
+    "b": "The district's Families > Parents' Rights page (unionsd.org/families/parents-rights) loaded but showed only its heading and no text or links to any notice, so I could not see what it holds (likely embedded content the tool cannot read). Forms & Documents, Student Services, and Enroll pages had no annual notice or handbook in Spanish; the only Spanish items were a 2026-27 Spanish registration form and state immunization forms, which are not a parent-rights notice. The site's 'En español' button is a Google Translate link that I could not open."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F13",
+   "district": "Anaheim Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://drive.google.com/file/d/13-OG-HkwnW9198uRZvqyqQAWOSkzK52v/view?usp=sharing",
+    "https://drive.google.com/file/d/13-OG-HkwnW9198uRZvqyqQAWOSkzK52v/view?usp=sharing"
+   ],
+   "notes": {
+    "a": "The district's Parent-Student Handbook page (https://anaheimelementary.org/parent-student-handbook/, last modified Aug 5, 2026) lists 'Derechos Y Responsabilidades de los Padres y Estudiantes 2026-2027' next to the English 'Parent Student Rights and Responsibilities 2026-2027'. The Spanish Drive file itself was blocked by robots.txt, so I could not read it; the title clearly gives Spanish and 2026-27.",
+    "b": "The district's Parent-Student Handbook page (https://anaheimelementary.org/parent-student-handbook/, last modified Aug 5, 2026) lists 'Derechos Y Responsabilidades de los Padres y Estudiantes 2026-2027' next to the English 'Parent Student Rights and Responsibilities 2026-2027'. The Spanish Google Drive file was blocked by robots.txt, so I could not read it; the YES rests on the listed title."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F14",
+   "district": "Santa Paula Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://resources.finalsite.net/images/v1792427990/santapaulaunifiedorg/hoeczhiv7hhmcujrhzaf/SantaPaulaUSD2026-27-SP.pdf",
+    "https://resources.finalsite.net/images/v1792427990/santapaulaunifiedorg/hoeczhiv7hhmcujrhzaf/SantaPaulaUSD2026-27-SP.pdf"
+   ],
+   "notes": {
+    "a": "The district home page links to the Annual Parents' Rights Notification page, which lists 2026-27 notices in English and Spanish. I opened the Spanish PDF (50 pages). It is titled 'Notificación Anual de los Derechos y las Responsabilidades de los Padres, Distrito Escolar Unificado de Santa Paula, 2026-2027' and is written in Spanish.",
+    "b": "Home page links to the Annual Parents' Rights Notification page (santapaulausd.org/about-us1/annual-parents-rights-notification-23-24), which lists 2026-27 notice in English and Spanish. I opened the Spanish PDF (50 pages): titled 'Notificacion Anual de los Derechos y las Responsabilidades de los Padres, Distrito Escolar Unificado de Santa Paula, 2026-2027', written in Spanish."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F15",
+   "district": "Mount Pleasant Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://resources.finalsite.net/images/v1792447251/mpesdorg/x5gmrr9jrce8yeuklzdi/2026-2027_DistrictHandbook_Spanish.pdf",
+    "https://resources.finalsite.net/images/v1792447251/mpesdorg/x5gmrr9jrce8yeuklzdi/2026-2027_DistrictHandbook_Spanish.pdf"
+   ],
+   "notes": {
+    "a": "Home page led to For Families > District Handbook (mpesd.org/for-families/district-handbook), which lists '2026-2027 District Handbook - Spanish'. I opened the PDF (72 pages): it is in Spanish, titled 'Manual y notificaciones anuales del distrito escolar de Mt. Pleasant 2026-2027' (handbook and annual notices).",
+    "b": "Home page led to For Families > District Handbook, which lists '2026-2027 District Handbook - Spanish'. I opened the PDF: it is titled 'Manual y notificaciones anuales del distrito escolar de Mt. Pleasant 2026-2027' and is written in Spanish. I read only the first pages, so I did not confirm the EC 48980 notice text inside it."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F16",
+   "district": "Lennox",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The Parent Rights & Responsibilities page lists only one yearly notice, 'Lennox 2025-2026 Annual Notifications' (a resource-manager file), and opening it was BLOCKED BY ROBOTS.TXT, so I could not see its language. No separate Spanish-titled annual notice or handbook link turned up on the parents, enrollment or home pages (only SPED-sp, which is special-education, not the yearly notice). The home page has a Google-style language list including Spanish, but I could not open its result.",
+    "b": "Parent Rights & Responsibilities page lists only one parent-rights document, 'Lennox 2025-2026 Annual Notifications' (a single link, no separate Spanish version listed), but its address (/fs/resource-manager/view/...) is blocked by robots.txt so I could not open it or see its language. Home, Parents, Student & Family Resources and enrollment pages showed no Spanish 2025-26/2026-27 annual notice or handbook; the site's translate widget is a Google Translate selector that does not count."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F17",
+   "district": "Barstow Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The district's Annual Notifications page and the Central Enrollment page link only to an 'Annual Notification Slideshow' PDF and a Drive 'Policies & Annual Notifications' file on files.smartsites.parentsquare.com and drive.google.com. robots.txt blocked all of these, so I could not see their year or language. The only handbook I could open (Google Slides, English with Spanish headings) is the 2024-2025 Student/Parent Handbook, which is too old, and the Spanish file found (SpanishReleaseAgreements1) is a release-agreements packet, not the parent-rights notice.",
+    "b": "The district's 'BUSD Annual Notifications' page (busdk12.com/busd-annual-notifications) links to one file, annualnotificationspptx.pdf on files.smartsites.parentsquare.com. robots.txt blocked it, so I could not open it to check the language or year. The Pupil Services page's 'Policies & Annual Notifications' Google Drive link was also blocked. No Spanish-titled 2025-26 or 2026-27 notice or handbook showed up on the pages I could open (Pupil Services, Policy and Agreements, Translation, ELL Parents). The only Spanish file I found was a release-agreements PDF, and it does not count."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F18",
+   "district": "Anderson Union High",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Checked the district home page, the Parents & Students and Know Your Educational Rights pages, the Anderson high school site, and the linked Parent/Student Handbook Google Doc. The handbook is the 2026/2027 one but it is in English only, and I found no Spanish notice or Spanish handbook link; the Translate button is a site widget that I did not open. The Know Your Educational Rights page showed no content or documents.",
+    "b": "Looked at the district home page, the Know Your Educational Rights page (empty body), the Parent/Student Handbook Google Doc (2026/2027, English only, no Spanish text), the Parent Resources link, and the high school home page. The only handbook link is the English one; I found no Spanish notice or handbook. The site has a TRANSLATE menu item, but I did not open a translated result."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F19",
+   "district": "Oceanside Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "CANT_CHECK",
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": true,
+   "yesUrls": [
+    "https://heyzine.com/flip-book/888b8dcee8.html",
+    "https://heyzine.com/flip-book/888b8dcee8.html"
+   ],
+   "notes": {
+    "a": "The district Annual Notification page lists a Spanish 'NOTIFICACIÓN ANUAL' and a Spanish 'Manual Para Estudiantes y Padres' (both Google Drive files), but robots.txt blocked opening both Drive files, and the link titles show no school year, so I could not confirm 2025-26 or 2026-27. The home page timed out three times; the Spanish page (/espanol) also only links the same undated Drive file.",
+    "b": "The Espanol page (www.oside.us/espanol) links 'Notificatión Anual' to a Heyzine flipbook titled '26-27 Notificación Anual'. The flipbook gave no readable text to the tool, so I only saw its title (Spanish, 26-27). The Spanish annual notification and handbook links on the English annual-notification page are Google Drive files that robots.txt blocked.",
+    "c": "oside.us /espanol page links 'Notificatión Anual' to a Heyzine flipbook whose page title is '26-27 Notificación Anual' (Spanish, 2026-27). The flipbook body text did not print (viewer is image-based), so I could not read the text myself; evidence is the title. The Drive copies of Notificación Anual/Manual Para Estudiantes y Padres on the Annual Notification page were blocked by robots.txt."
+   },
+   "evidence": {
+    "a": null,
+    "b": "listed-only",
+    "c": "listed-only"
+   }
+  },
+  {
+   "id": "F20",
+   "district": "Kit Carson Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Home page and Family Resources > Student Handbook link to a Google Doc Parent-Student Handbook 2026-2027 that I opened; it is in English only. The site has only a Google Translate widget (not opened), and I found no Spanish notice or handbook on the Family Resources, Public Documents or handbook pages. One Drive file was blocked by robots.txt and the public documents Drive folder showed no file list, so a Spanish file there could not be ruled out.",
+    "b": "Checked the home page, Family Resources, Student Handbook page and UCP/Williams page. The only handbook is an English Google Doc (Parent-Student Handbook 2026-2027); the UCP/Williams page has English 2025-26 notices and only a 2017-18 Spanish Williams complaint form (old, not a parent-rights notice). The site only has a Google Translate language picker, which I could not open as a notice; one Drive file link with no title was blocked by robots.txt."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F21",
+   "district": "Newark Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The Student & Family Handbook page (newarkunified.org/families-students/student-family-handbook) has the 2026-27 English handbook on Drive, but the Spanish line reads 'MANUAL DEL ESTUDIANTE Y LA FAMILIA - en español es: Próximamente' (coming soon). The only Spanish item is a one-page cover PDF ('Manual del Estudiante y la Familia'), not the handbook or notice. Family Resource Links and Pupil Services pages had no Spanish parent-rights notice; the site only has a Google Translate dropdown.",
+    "b": "Home page and Families > Student & Family Handbook page (newarkunified.org/families-students/student-family-handbook) show an English 2026-27 handbook (Google Drive link) and the line '2026-27 MANUAL DEL ESTUDIANTE Y LA FAMILIA - en español es: Próximamente' (coming soon). The only Spanish file linked is a 1-page Spanish cover PDF (Manual del Estudiante y la Familia 2026-27), with no notice text. I found no Spanish annual notice or full Spanish handbook, and no 2025-26 Spanish one."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F22",
+   "district": "Santa Ana Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://drive.google.com/file/d/1__rXt9Bz2AoXE3HvMgXKrYlzvkt2CQIT/view?usp=sharing",
+    "https://drive.google.com/file/d/1__rXt9Bz2AoXE3HvMgXKrYlzvkt2CQIT/view?usp=sharing"
+   ],
+   "notes": {
+    "a": "The district page https://www.sausd.us/departments/educational-services/support-services/enrollment/parent-pupil-rights-handbook lists 'ESPAÑOL 2026-2027 Manual de Derechos para Padres y Alumnos - Ver Manual en Español' linking to the Google Drive file above (English one sits beside it). The Drive file was blocked by robots.txt so I could not read it; the title gives language and year.",
+    "b": "District page https://www.sausd.us/departments/educational-services/support-services/enrollment/parent-pupil-rights-handbook lists two handbooks: English 2026-2027 Parent-Pupil Rights Handbook and a second block titled 'ESPAÑOL 2026-2027 Manual de Derechos para Padres y Alumnos' (link 'Ver Manual en Español') pointing to the Drive file above. The Drive file was blocked by robots.txt so I could not open its text; the listed title gives the language and year."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F23",
+   "district": "Dunham Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Home page, Document Repository, Parent Forms and Parents pages checked. The Document Repository lists only 'Annual Parent Notice 2026-2027 - English' (opened it; it is English only). No Spanish annual notice or Spanish handbook was found; the only Spanish file is a USDA complaint form, and the parent handbook link is the 2018-19 one.",
+    "b": "Searched the home page, Parents page, Parent Forms page and the Document Repository (all links). Only an English 'Annual Parent Notice 2026-2027' PDF is posted (opened it, English only); no Spanish version of it or a handbook was found. The only Spanish item is a 2024 USDA complaint form, which is not a parent-rights notice; a guessed Spanish file address returned 404."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F24",
+   "district": "Santee",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Santee's Parent Handbook page links only an English 2026-27 Parent Handbook PDF (opened, English). The Annual Parent Notification page links an English 2022-23 handbook. No Spanish handbook or notice found; the site's Language control is a Google Translate link (not opened), and the only Spanish file seen was an English Learner department welcome letter (not a rights notice).",
+    "b": "The Parent Handbook page (parent_and_student_resources/parent_handbook) links only one file, the English 2026-27 Parent Handbook PDF (opened, English). The Annual Parent Notification page links only an English 2022-23 handbook. I found no Spanish version on those pages, the Parent and Student Resources page, or the home page. The Translation and Interpretation page needs a login. The site's Language menu is a translate widget that I could not open."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F25",
+   "district": "Piner-Olivet Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.schaefer.pousd.org/uploads/1/2/6/4/12649520/handbook_2025-2026_spanish.pdf",
+    "https://www.schaefer.pousd.org/uploads/1/2/6/4/12649520/handbook_2025-2026_spanish.pdf"
+   ],
+   "notes": {
+    "a": "District site (pousd.org) public notices, parent resources and family pages had no parent-rights notice; Jack London handbook page only has a 2022-23 English PDF; Olivet handbook page was blocked by robots.txt. Schaefer Charter School (a district school) posts a Spanish 2025-2026 Manual para estudiantes y padres (25 pages), which I opened; I read only the first pages (cover, contents) and did not see the EC 48980 section itself, so it is a Spanish 2025-26 handbook for one school, not proven to contain the full notice.",
+    "b": "Found on the Schaefer Charter School (a Piner-Olivet school) Student/Parent Handbook page. I opened the Spanish PDF: 25 pages, fully in Spanish, titled 'Escuela Autonoma Schaefer Manual para estudiantes y padres 2025-2026'. Only the first pages printed, so I did not confirm every EC 48980 item is inside; district site pousd.org, Public Notices and Parent Resources had no Spanish notice, Jack London handbook was 2022-23 English, Olivet handbook page was blocked by robots.txt."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F26",
+   "district": "Corning Union Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://schoolmanager.catapultcms.com/utilities/DownloadFile.ashx?caguid=8d4de1de9a9d48dfb89b3778b3025144&caextension=.pdf&cafilename=26.27%20Parents%20Rights%20Handbook%20Spanish.pdf",
+    "https://schoolmanager.catapultcms.com/utilities/DownloadFile.ashx?caguid=8d4de1de9a9d48dfb89b3778b3025144&caextension=.pdf&cafilename=26.27%20Parents%20Rights%20Handbook%20Spanish.pdf"
+   ],
+   "notes": {
+    "a": "The district home page footer links 'Parent/Student Rights Spanish' to a file named '26.27 Parents Rights Handbook Spanish.pdf' (and an English twin '26.27 Parents Rights Handbook Eng.pdf'). The tool reported it as a 37-page PDF but printed no extractable text (probably scanned), so I could not read the contents; the YES rests on the link text and file title giving the language and the 2026-27 year.",
+    "b": "The district home page links 'Parent/Student Rights Spanish' to a 37-page PDF named '26.27 Parents Rights Handbook Spanish.pdf' (an English twin '26.27 Parents Rights Handbook Eng.pdf' sits next to it). The PDF opened but the tool returned no text (probably scanned or image-only), so I could not read the contents; the YES rests on the link text and file name giving the language and the 2026-27 year."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F27",
+   "district": "Garden Grove Unified",
+   "language": "Vietnamese",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The district page https://www.ggusd.us/parents/parent-student-handbook lists English, Spanish, Vietnamese and Korean Parent Student Handbook PDFs. The Vietnamese link (parentstudenthandbookv.pdf) and the English one were both blocked by robots.txt, so I could not open them. The link text and file name give no school year, so I cannot confirm 2025-26 or 2026-27.",
+    "b": "The district Parent Student Handbook page (ggusd.us/parents/parent-student-handbook) lists English, Spanish, Vietnamese and Korean PDFs; the Vietnamese one is labelled just 'Vietnamese' (file parentstudenthandbookv.pdf) with no school year in the label or file name. The PDFs are blocked by robots.txt so I could not open it to see the year or whether it holds the EC 48980 notice. I found no separate annual notice or any 2025-26/2026-27 wording elsewhere."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F28",
+   "district": "Palm Springs Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://resources.finalsite.net/images/v1758252035/psusdus/tpkxxtkg6vnrlmr47jdi/_PSUSD_StudentFamilyHandbook-SP.pdf",
+    "https://resources.finalsite.net/images/v1758252035/psusdus/tpkxxtkg6vnrlmr47jdi/_PSUSD_StudentFamilyHandbook-SP.pdf"
+   ],
+   "notes": {
+    "a": "The district Student/Family Handbook page (psusd.us/students-parents/school-operations-logistics/student-family-handbook) links a Spanish PDF 'PSUSD Printable Handbook'. I opened it: cover says '2026/2027 Padres/Estudiantes Libro de información', 151 pages, table of contents includes 'Derechos de los padres y tutores a la información' (pp. 50-61), all in Spanish.",
+    "b": "Student/Family Handbook page on psusd.us links a Spanish 'PSUSD Printable Handbook' PDF. I opened it: cover reads '2026/2027 Padres/Estudiantes Libro de información', in Spanish, with a section 'Derechos de los padres y tutores a la información' (pp. 50-61)."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F29",
+   "district": "Ventura County Office of Education",
+   "language": "Spanish",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.vcoe.org/Portals/7/VCOE-Administration/StuServ-Documents/Student%20Services%20Doc/VCOE%20Annual%20Notices%2026-27_SPANISH%20%20FINAL%206_23_26.pdf?ver=RVIe5xIWcMM60U1Cz3i58A%3d%3d",
+    "https://www.vcoe.org/Portals/7/VCOE-Administration/StuServ-Documents/Student%20Services%20Doc/VCOE%20Annual%20Notices%2026-27_SPANISH%20%20FINAL%206_23_26.pdf?ver=RVIe5xIWcMM60U1Cz3i58A%3d%3d"
+   ],
+   "notes": {
+    "a": "The page https://www.vcoe.org/Special-Education/Annual-Notification (linked from the home page menu) lists English and Spanish links for the annual notification. The Spanish file is titled 'VCOE Annual Notices 26-27_SPANISH FINAL 6_23_26.pdf'; the matching English one is 'VCOE Annual Notification 26-27 (Final 6-23-26).pdf'. robots.txt blocked me from opening the Spanish PDF, so this is listed-only based on the title.",
+    "b": "The page https://www.vcoe.org/Special-Education/Annual-Notification lists 'Parent and Student Rights & Responsibilities Annual Notice' with English | Spanish links; the Spanish file is named 'VCOE Annual Notices 26-27_SPANISH FINAL 6_23_26.pdf'. robots.txt blocked opening the PDF, so I could not read its text; the language and year come from the link label and file name only."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F30",
+   "district": "Riverside Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://resources.finalsite.net/images/v1785433004/riversideunifiedorg/stdbocqly9wrsjz0w1pp/26-27RUSDAnnualNotificationSPANISH.pdf",
+    "https://resources.finalsite.net/images/v1785433004/riversideunifiedorg/stdbocqly9wrsjz0w1pp/26-27RUSDAnnualNotificationSPANISH.pdf"
+   ],
+   "notes": {
+    "a": "Home page Parent-Student Handbook link led to the district's Parent-Student Handbook page, which lists '26-27 RUSD Annual Notification (Spanish)'. I opened the PDF (107 pages): title 'Notificacion Anual de los Derechos y Responsabilidades de los Padres/Tutores Legales y Estudiantes 2026-2027', written in Spanish.",
+    "b": "Home page linked to the Parent-Student Handbook page, which lists '26-27 RUSD Annual Notification (Spanish)'. I opened the PDF (107 pages): it is titled 'Notificacion Anual de los Derechos y Responsabilidades de los Padres/Tutores Legales y Estudiantes 2026-2027', written in Spanish."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F31",
+   "district": "Apple Valley Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Looked at the home page, Parents & Families (only a Spanish volunteer packet), Title IX/Williams/UCP, Student Services (special-ed/504 annual notices), Multilingual Programs, Enrollment (2026-27 enrollment steps only), Focus Parent Portal page (Spanish how-to guides only), and Site Map. I found no Annual Notification of Parent Rights (EC 48980) or parent/student handbook in Spanish or English for 2026-27 or 2025-26. The UCP Annual Notification Drive file was blocked by robots.txt, but it is a complaint-procedure notice, not the parent-rights notice.",
+    "b": "Searched avusd.org home, Parents & Families (only a Spanish Volunteer Application Packet), Enrollment (2026-27 enrollment guides, English), Student Services, Multilingual Programs, Public Information Office, Schools list, Site Map and Title IX/Williams/UCP (only a UCP Annual Notification link, not the EC 48980 notice). No Annual Notification of Parent Rights or parent-student handbook in Spanish for 2025-26 or 2026-27 found on the district site; the Student Services Drive file was blocked by robots.txt but is titled as a 504/Special Ed/Child Find notice, not the parent-rights notice."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F32",
+   "district": "Palermo Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "CANT_CHECK",
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": true,
+   "yesUrls": [],
+   "notes": {
+    "a": "District site has no annual parent-rights notice page (Parent Resources, Student Rights, State Required Info, Complaint pages checked). Palermo Middle 26-27 Family Handbook (Google Doc) opened: English only. Helen Wilcox Elementary Student Handbook page heading says 'Student Handbook - English & Spanish' but I ran out of page loads before I could open the file or see its year, so I could not confirm a 2025-26/2026-27 Spanish notice. Golden Hills handbook link is 19-20 (old).",
+    "b": "Searched the home page (all-links regex for parent/annual/rights/handbook/Spanish), Parent Resources, Student Rights and Resources, Complaint Form, State Required Information, and the preschool Parent Handbook and Family Resources pages. No Annual Notification of Parent Rights or district handbook for 2025-26 or 2026-27 in Spanish was found; the only handbook is an English-titled preschool parent handbook (26-27), and no Spanish or language-switcher link appeared.",
+    "c": "Searched district site (home, Parent Resources, Student Rights, Enrollment, State Required Info, preschool handbook) and school sites; no district Annual Notification of Parent Rights in Spanish found. Only near-miss: Helen Wilcox school handbook 'English & Spanish 25-26' (https://d16k74nzx9emoe.cloudfront.net/89bcb725-835f-4767-b98e-43a9c31b4a8d/Kinder%20Yellow%20Handbook%20%20the%20WHITE%20English%20and%20Spanish%2025-26.pdf); I opened only its first pages (school rules intro, Spanish translation) and could not see a parent-rights notice (EC 48980) in it. Palermo Middle 26-27 Family Handbook (Google Doc) appeared to be English; Golden Hills handbook link was 19-20 or an unopened Google Doc."
+   },
+   "evidence": {
+    "a": null,
+    "b": null,
+    "c": null
+   }
+  },
+  {
+   "id": "F33",
+   "district": "Windsor Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://docs.google.com/document/d/1o8T_xKhAHrkOTL8R0H1qL2v0oQURPv0qyfsxjcug70w/preview?tab=t.wsqjoo9ehhdq",
+    "https://docs.google.com/document/d/1o8T_xKhAHrkOTL8R0H1qL2v0oQURPv0qyfsxjcug70w/preview?tab=t.wsqjoo9ehhdq"
+   ],
+   "notes": {
+    "a": "District page https://www.wusd.org/278665_2 (titled 2026-27 Data Confirmation Documents) has an 'Annual Notice To Parents' item with English and Spanish links. The Google Doc is titled 'ANNUAL NOTICE TO PARENTS 2026-2027' (EC 48980 text), and the Spanish link points to a separate tab of the same doc. My tool only showed the first (English) tab, so I could not read the Spanish text; this is listed-only.",
+    "b": "Home page led to wusd.org/278665_2 (2026-27 Data Confirmation Documents), which lists 'Annual Notice To Parents' with English and Spanish links to a Google Doc (first English/Spanish pair; the doc is the 2026-2027 EC 48980 notice). The Spanish link points to a separate tab of that doc, but the tool only showed the default English tab, so I could not read the Spanish text myself; the listing is the only evidence for Spanish."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F34",
+   "district": "Big Oak Flat-Groveland Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Students & Parents page lists the 2026-2027 Annual Notification (ANTP_2026.pdf, opened) and the Tenaya Elementary 2026-27 handbook (opened); both are in English. No Spanish version or Spanish link found on the home page, Students & Parents, Reports & Notices, district, Tenaya or Don Pedro pages (link regex search for spanish/espanol/translate found nothing). Only Spanish items seen were a Daybreak video and an AG immigration-rights guide, which do not count.",
+    "b": "Checked the home page, Students & Parents (2026-2027 Annual Notifications PDF ANTP_2026.pdf and Tenaya 26-27 handbook), Reports & Notices, and the Tenaya Elementary page. Both the 2026-27 annual notification and the handbook are in English only; I found no Spanish version or language switcher link (only a Spanish Daybreak video and a Spanish AG immigration guide, which are not parent-rights notices)."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F35",
+   "district": "Standard Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The district Parent Information page (https://www.standardschools.net/42550_3) lists 'Annual Notice to Parents - Spanish' as a Google Drive file, but the title has no school year and robots.txt blocked opening the Drive file, so I could not confirm the year. The School Parent-Student Handbooks Drive folder lists only year-named files (2023-24, 2024-25, 2025-26, 2026-27) with no language in the titles, and those files were also blocked by robots.txt.",
+    "b": "The district's Parent Information page (standardschools.net/18342_1) lists 'Annual Notice to Parents - Spanish' (a Google Drive file), but the title gives no school year and robots.txt blocked me from opening the Drive file, so I could not confirm the year or the language of the text. The 'School Parent-Student Handbooks' Drive folder lists 2023-24, 2024-25, 2025-26 and 2026-27 files with no language in the titles, and those files were also blocked by robots.txt."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F36",
+   "district": "Biggs Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Home page, Parent Info and Notices & Policies > Notices pages only link one handbook, the English 2026-2027 Parent/Student Handbook PDF (opened; written in English, includes the EC 48980 notice). No Spanish handbook or Spanish annual parent-rights notice found; the Notices page has only a Williams notice (English & Spanish) and a 2019-20 UCP notice, which are not the annual notice.",
+    "b": "The homepage and Parent Info pages link only to the 2026-2027 Parent/Student Handbook PDF (26-27 PS Handbook.pdf), which I opened and it is in English (no Spanish version linked). The Notices page has only a Williams complaint notice (English & Spanish) and a UCP annual notice that is a 2019-20 English file; no 2026-27 or 2025-26 Spanish parent-rights notice found. The site has a Translate button I could not open with this tool."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F37",
+   "district": "Lammersville Joint Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Looked at the home page, Forms, Student Services, Student & Parent Handbooks (only TK-8 and 9-12 handbooks for 2026-27, no Spanish version listed), DELAC, Enrollment, and the 9-12 handbook Google Doc (English). No Spanish annual notice or Spanish handbook found. The TK-8 handbook PDF on the files.edl.io host was blocked by robots.txt, but it is listed as an English-titled handbook with no Spanish link.",
+    "b": "Looked at the home page, Student Services, Forms, Enrollment, DELAC and the Student & Parent Handbooks page. The handbooks page lists only English 26-27 handbooks (TK-8 PDF, which robots.txt blocked so I could not open it, and a 9-12 Google Doc that I opened and that is in English). I found no Spanish notice or Spanish handbook link anywhere, and no translation or language switcher."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F38",
+   "district": "Bishop Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "District home page footer links 'Annual Parent Notification' (BUHS-hosted PDF), which I opened: it is English only and for 2025-2026. No Spanish version, Spanish handbook, or language-specific link found on the district home page, BUHS, BUHS Parent Resources (empty, only a Translate button), Home Street MS or Bishop Elementary pages.",
+    "b": "District home page footer has one 'Annual Parent Notification' link, a 2025-2026 notice that is written in English (opened and read). I searched all links on the home page and looked at the BUHS, BES, HSMS and PGHS school pages (including BUHS Parent Resources and PGHS Parents); none list a Spanish notice or handbook. Only a site-wide 'Translate' menu item exists, which I did not open as a notice."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F39",
+   "district": "Lancaster Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/8db3810b-661b-48c6-853a-fdd28bc4d215/2026-2027%20Manual%20del%20Estudiante_LANCSD_Espa%C3%B1ol.pdf",
+    "https://d16k74nzx9emoe.cloudfront.net/8db3810b-661b-48c6-853a-fdd28bc4d215/2026-2027%20Manual%20del%20Estudiante_LANCSD_Espa%C3%B1ol.pdf"
+   ],
+   "notes": {
+    "a": "Home page led to Families > Student Handbook page, which lists '2026-2027 Manual del Estudiante' (Spanish). I opened the PDF: it is written in Spanish and its header reads 'Distrito Escolar de Lancaster - Notificacion Anual 2026-2027'. I did not read further to confirm every EC 48980 item.",
+    "b": "Student Handbook page on lancsd.org links '2026-2027 Manual del Estudiante' (Spanish PDF). I opened it; text is in Spanish and headed 'Distrito Escolar de Lancaster - Notificacion Anual 2026-2027'. I did not read far enough to confirm every EC 48980 item, but it is the district's Spanish annual notice/handbook for 2026-27."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F40",
+   "district": "Sanger Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The district Parent / Student Handbook page (sanger.k12.ca.us/parents/parent-resources/parent-student-handbook/) lists a Spanish 'Manual Para Los Padres' and an English 'SUSD Parent / Student Handbook', both as Google Drive open?id links. robots.txt blocked both Drive links, so I could not open them, and the link titles carry no school year. I found no separate Annual Notification of Parent Rights page on the Parents, Parent Resources or Registration pages.",
+    "b": "The Parent/Student Handbook page (sanger.k12.ca.us/parents/parent-resources/parent-student-handbook/) links to a Google Drive file titled 'Manual Para Los Padres' (Spanish) next to the English 'SUSD Parent / Student Handbook'. Both Drive links were BLOCKED BY ROBOTS.TXT, so I could not open them, and the link titles give no school year, so I cannot tell if it is 2026-27 or 2025-26. I found no separate annual notice page on the home, Parents or registration pages."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F41",
+   "district": "Alhambra Unified",
+   "language": "Spanish",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://4.files.edl.io/154e/09/02/26/194024-a0aa6022-7347-4c49-91bd-afdcf707267e.pdf",
+    "https://4.files.edl.io/154e/09/02/26/194024-a0aa6022-7347-4c49-91bd-afdcf707267e.pdf"
+   ],
+   "notes": {
+    "a": "The district's Parents and Students Handbook page (https://www.ausd.us/apps/pages/index.jsp?uREC_ID=117940&type=d&pREC_ID=1526882) lists '2026-27 Parent Student Handbook Spanish - v1' alongside English and Simplified Chinese versions. The PDF itself is blocked by robots.txt (files.edl.io), so I could not read it; the title clearly gives the language and year.",
+    "b": "The district home page links to a Parents and Students Handbook page (https://www.ausd.us/apps/pages/index.jsp?uREC_ID=117940&type=d&pREC_ID=1526882). It lists '2026-27 Parent Student Handbook Spanish - v1' alongside English and Simplified Chinese versions. robots.txt blocked opening the PDF, so I could not read its text; the title gives both the language and the year."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F42",
+   "district": "Denair Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://online.flippingbook.com/view/11294299/",
+    "https://online.flippingbook.com/view/11294299/"
+   ],
+   "notes": {
+    "a": "The district Handbooks page (denairusd.org/Students--Families/Parent-Resources/Handbooks) lists 'District Parent / Student Handbook Spanish 2026-2027', linking to a FlippingBook whose page title is 'Notificacion Annual a Padres / Apoderados' (Spanish annual parent notice). The flipbook text would not render and the PDF download did not print, so I could not read it. I did open the Denair High School Spanish handbook (Manual del Estudiante 2026-2027), but that is one school only.",
+    "b": "The district Handbooks page (denairusd.org/Students--Families/Parent-Resources/Handbooks) lists 'District Parent / Student Handbook Spanish 2026-2027'. It links to a flipbook titled 'Notificación Annual a Padres / Apoderados', which I could not read because it needs a newer browser and the PDF download page showed no text. I also opened the Denair High School Spanish handbook PDF (cover reads 'Manual del Estudiante 2026-2027'), but only the cover printed."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F43",
+   "district": "Hueneme Elementary",
+   "language": "Spanish",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.hueneme.org/annualparentsrightsspanish",
+    "https://www.hueneme.org/annualparentsrightsspanish"
+   ],
+   "notes": {
+    "a": "Homepage links '2026-2027 Annual Parents' Rights Notification (Spanish)'. Opened it: page is written in Spanish, titled 'Derechos de los Padres 2026-2027', published June 2026.",
+    "b": "The homepage lists '2026-2027 Annual Parents' Rights Notification (Spanish)'. I opened it: a 33-page PDF titled 'Notificación Anual de los Derechos de los Padres 2026-2027', published June 2026, written in Spanish."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F44",
+   "district": "Potter Valley Community Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The Resources page has an 'Annual Parent Notifications' section with English and Spanish PDFs, but I opened both and they are only the 2026-2027 student accident/health insurance letter (Ed Code 49472), not the EC 48980 parent-rights notice. I also checked the home, Reports & eDocuments, school, district, enrollment and board policy pages and found no handbook or annual parent-rights notice in Spanish.",
+    "b": "Searched the home, Reports & eDocuments, Resources, District, Schools, Elementary, Jr/Sr High, Enrollment, Board Policies and News pages for a parent-rights notice or handbook. No annual notice or handbook was posted in any language. The only Spanish file was a 2026-27 student insurance letter (Resources page), which is not a parent-rights notice."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F45",
+   "district": "Beaumont Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://drive.google.com/file/d/1TzVJlq0rHzRRJafaSmWSBetryx8NtBJt/view?usp=sharing",
+    "https://drive.google.com/file/d/1TzVJlq0rHzRRJafaSmWSBetryx8NtBJt/view?usp=sharing"
+   ],
+   "notes": {
+    "a": "The district page 'District Handbook and Notifications' (https://www.beaumontusd.us/apps/pages/index.jsp?uREC_ID=980443&type=d&pREC_ID=2575267) lists '2026/27 District Handbook' and a link titled 'Ver el manual del distrito para 2026-27 en español >>' pointing to a Google Drive file. robots.txt blocked me from opening the Drive file, so I could not read it; evidence is the link title (Spanish, 2026-27 district handbook) only.",
+    "b": "The District Handbook and Notifications page (beaumontusd.us/apps/pages/index.jsp?uREC_ID=980443&type=d&pREC_ID=2575267) lists '2026/27 District Handbook' and a link titled 'Ver el manual del distrito para 2026-27 en espanol >>' pointing to a Google Drive file. robots.txt blocked me from opening the Drive file, so I could not read its text; YES rests on the listed title giving both the language and the 2026-27 year."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F46",
+   "district": "Saugus Union",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Home page, Parents page and the Annual Notification and Handbook page only link one PDF (Annual-Notification-and-Handbook.pdf), which I opened: it is the 2026-2027 handbook but written in English. No Spanish notice or handbook link found; the Parents page lists a 'Parent/Student Handbooks' item but it had no usable link and guessed addresses returned 404.",
+    "b": "Parents page links one 'Annual Notification and Handbook' PDF (2026-2027, https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Annual-Notification-and-Handbook.pdf); I opened it and it is in English. No Spanish version or Spanish link found on the Parents, Annual Notification, Categorical Programs or Helpful Links pages; a guessed Spanish PDF address returned 404. The tool only prints the first pages of the PDF, so Spanish text later in the file could not be ruled out."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F47",
+   "district": "Chino Valley Unified",
+   "language": "Chinese",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://files.smartsites.parentsquare.com/7144/00_-_2026-2027_-_parent_and_student_handbook_-_mandarin_-_final_062326_1.pdf",
+    "https://files.smartsites.parentsquare.com/7144/00_-_2026-2027_-_parent_and_student_handbook_-_mandarin_-_final_062326_1.pdf"
+   ],
+   "notes": {
+    "a": "The district's Student and Parent Handbook page (https://www.chino.k12.ca.us/student-and-parent-handbook) lists '2026-2027 Parent and Student Handbook - Mandarin' (posted 2026-06-24) and '2025 2026 Parent and Student Handbook - Mandarin'. Both PDFs are blocked by robots.txt on files.smartsites.parentsquare.com, so I could not read them. The listing gives the language (Mandarin) and the year in the title.",
+    "b": "The district page https://www.chino.k12.ca.us/110320_3 (Parent and Student Handbook) lists '2026-2027 Parent and Student Handbook - Mandarin' (PDF, dated 2026-06-24), and also a '2025 2026 Parent and Student Handbook - Mandarin'. Both PDFs are on files.smartsites.parentsquare.com, which robots.txt blocks, so I could not open them. Listed-only because the title gives the language and year."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F48",
+   "district": "Lakeside Union",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.lsusd.net/wp-content/uploads/2026/08/Annual-Notification-Spanish-26-27-1.pdf",
+    "https://www.lsusd.net/wp-content/uploads/2026/08/Annual-Notification-Spanish-26-27-1.pdf"
+   ],
+   "notes": {
+    "a": "Home page linked to /annual-notification/, which lists 'Annual Notification Spanish 26-27'. I opened the PDF (60 pages): it is in Spanish, titled 'Notificación Anual', cites EC 48980 and says 'Año escolar 2026-2027'.",
+    "b": "Home page linked to /annual-notification/, which lists 'Annual Notification Spanish 26-27'. I opened the PDF (60 pages): it is in Spanish, titled 'Notificación Anual', cites EC 48980, and says 'Año escolar 2026-2027'."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F49",
+   "district": "Adelanto Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The district posts a 2026-2027 Parent/Student Handbook with Annual Notice, but the only file is a Google Doc titled '...Annual Notice Eng' (English); the handbook page redirects to it. I found no Spanish version on the home, Parents, Know Your Parent Rights, Letters to Parents or Parent Resources pages. Spanish files there are only assessment letters, an ADA notice and parent guides, not the annual notice.",
+    "b": "The district site links one 2026-2027 Parent/Student Handbook and Annual Notice, a Google Doc titled '... Annual Notice Eng', and I opened it: it is English only. The Parents page, Know Your Parent Rights page and Letters to Parents page showed no Spanish version of the handbook or annual notice. The Spanish letters I found are assessment letters (ELPAC, IFEP, fitness test), not the parent-rights notice; the only Spanish pages are the ADA notice and those letters."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F50",
+   "district": "Ravenswood City Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/4a03f96b-0446-4d37-924a-124b6fe33fe3/2026-27%20Info%20Handbook%20and%20Annual%20Notifications.pdf",
+    "https://d16k74nzx9emoe.cloudfront.net/4a03f96b-0446-4d37-924a-124b6fe33fe3/2026-27%20Info%20Handbook%20and%20Annual%20Notifications.pdf"
+   ],
+   "notes": {
+    "a": "Found on the district's Compliance and Accountability page (link text '2026-27 Information Handbook, Annual Notifications, and Appendix'). The 132-page PDF is bilingual: cover reads 'Manual de informacion para familias y estudiantes y Notificaciones Anuales para padres o tutores 2026-2027', and the opened text shows each section in English followed by Spanish. I only read the first pages, not the whole document.",
+    "b": "Found on the district Compliance and Accountability page (Annual Notifications section), linked as '2026-27 Information Handbook, Annual Notifications, and Appendix'. I opened the PDF: it is bilingual, with the title page and sections repeated in Spanish ('Manual de informacion para familias y estudiantes y Notificaciones Anuales para padres o tutores 2026-2027', Spanish non-discrimination policy). I read only the first pages, so I did not read every annual-notification section in Spanish, but the Spanish text is side by side with the English."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F51",
+   "district": "Bear Valley Unified",
+   "language": "Spanish",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://files.smartsites.parentsquare.com/8298/baldwin_lane_student_handbook_2025-26_spanish.pdf",
+    "https://www.bearvalleyusd.org/parentstudent-hb-notifications"
+   ],
+   "notes": {
+    "a": "The district page https://www.bearvalleyusd.org/parentstudent-hb-notifications lists Spanish 2025-26 student handbooks (e.g. 'Baldwin Lane Student Handbook 2025 26 SPANISH', 'Big Bear HS Student Handbook 2025 26 Spanish', 'North Shore ES Student Handbook 2025 26 Spanish'). The PDFs are on files.smartsites.parentsquare.com, which robots.txt blocks, so I could not open them or confirm they contain the EC 48980 notice. The page's Annual Parent Notification Guide links are 2024-25 only, so they do not count.",
+    "b": "The district's Parent/Student Handbooks page lists Spanish 2025-26 school handbooks, e.g. 'Big Bear HS Student Handbook 2025 26 Spanish' (files.smartsites.parentsquare.com/8298/big_bear_hs_student_handbook_2025-26_spanish.pdf), also Baldwin Lane and North Shore ES Spanish 2025-26. The PDF host is blocked by robots.txt so I could not open the text; the page also lists only 2024-25 Spanish annual notification guides, so YES rests on the handbook titles."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F52",
+   "district": "Auburn Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/67666938-96a0-4726-a6d1-46d52bb9b29e/25-26%20Annual%20Parent%20Notification-English-Spanish.pdf",
+    "https://d16k74nzx9emoe.cloudfront.net/67666938-96a0-4726-a6d1-46d52bb9b29e/25-26%20Annual%20Parent%20Notification-English-Spanish.pdf"
+   ],
+   "notes": {
+    "a": "The district's Annual Parent Notice page (Students & Families) links a bilingual PDF titled '25-26 Annual Parent Notification-English-Spanish' with a heading 'Aviso Anual Para Los Padres (El espanol comienza en la pagina 65)'. I opened the PDF and read the English 2025-2026 notice, but the tool only printed the first pages, so I did not see the Spanish text itself (starts on page 65). No 2026-27 version was seen.",
+    "b": "District site Students & Families > Annual Parent Notice links a 124-page PDF titled 25-26 Annual Parent Notification-English-Spanish; the page labels it 'Aviso Anual Para Los Padres (El espanol comienza en la pagina 65)'. I opened the PDF and read the first pages (Annual Parent Notice 2025-2026, English); the tool only prints the first pages so I did not read the Spanish half myself, but the title and page text say it is bilingual. No 2026-27 version seen."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F53",
+   "district": "Las Virgenes Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The district posts a Legal Notification Handbook (Google Doc titled 'Legal Notification 2026-27 School Year', https://docs.google.com/document/d/1SM7bqC3l9MJqVY6Lcc909R4X47kK6L1A/edit) but it is in English only, and I found no Spanish version or Spanish link on the home, Parents, Legal Notification Handbook, DELAC or site-search pages. The pages only have a generic 'Español' language switcher (links to '#', a translate widget) that I could not open, so I could not see any translated notice.",
+    "b": "The district's Legal Notification Handbook (2026-27) is a Google Doc in English only (https://www.lvusd.org/parents/legal-notification-handbook). I found no separate Spanish notice or handbook on the home, parents or DELAC pages. The only Spanish link is an in-page 'Espanol' language switcher (href '#') that the tool could not open, so I could not confirm any translated notice."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F54",
+   "district": "San Bernardino City Unified",
+   "language": "Spanish",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.sbcusd.com/fs/resource-manager/view/f7924dd8-b719-46ff-a9f2-68abc1580ef9",
+    "https://www.sbcusd.com/fs/resource-manager/view/f7924dd8-b719-46ff-a9f2-68abc1580ef9"
+   ],
+   "notes": {
+    "a": "The page https://www.sbcusd.com/departments/communicationscommunity-relations/annual-notification has the heading 'Download your copy of the 2026-27 Student/Parent Handbook' (titled 'Student/Parent Handbook and Annual Notification of Rights & Responsibilities') with ENGLISH and SPANISH buttons; the SPANISH button points to the address given. robots.txt blocked opening that file, so I only saw the button label and the heading year, not the file text. The same page also lists a Spanish flipbook 'Notificación Annual a Padres / Apoderados' (online.flippingbook.com/view/758533636/), which loaded only as a title with no readable text and no year.",
+    "b": "The Annual Notification page (https://www.sbcusd.com/departments/communicationscommunity-relations/annual-notification) says 'Download your copy of the 2026-27 Student/Parent Handbook' with ENGLISH and SPANISH links, plus a Spanish blurb 'Manual para Padres/Estudiantes y Notificatión de sus Derechos y Responsabilidades'. The SPANISH file link was blocked by robots.txt, so I could not open it; the year comes from the heading above the link, not the file's own text. A separate 'Notificación Annual a Padres / Apoderados' flipbook (https://online.flippingbook.com/view/758533636/) is also listed but would not render, so its year is unknown."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F55",
+   "district": "San Francisco County Office of Education",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://drive.google.com/file/d/1kwMg8w1c1CEnKOMSt7B3KcY4CgkYPQNC/view",
+    "https://drive.google.com/file/d/1kwMg8w1c1CEnKOMSt7B3KcY4CgkYPQNC/view"
+   ],
+   "notes": {
+    "a": "https://www.sfusd.edu/student-and-family-handbook says the PDF Student and Family Handbook for 2026-2027 is available in Arabic, Chinese, English, Spanish, Tagalog and Vietnamese, linking to a Drive folder. The folder lists a file titled 'Spanish 2026_SFUSD-handbook (online version)'. Opening that file was blocked by robots.txt, so I could not read it; the handbook has a Parent Rights chapter (3.3).",
+    "b": "The SFUSD Student and Family Handbook page (sfusd.edu/student-and-family-handbook) says the PDF handbook is available for 2026-2027 in Arabic, Chinese, English, Spanish, Tagalog and Vietnamese, linking to a Google Drive folder. The folder lists 'Spanish 2026_SFUSD-handbook (online version)'; robots.txt blocked opening the file itself, so this is listed-only. I did not confirm the handbook text contains the EC 48980 notice."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F56",
+   "district": "Glendale Unified",
+   "language": "Russian",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://files.smartsites.parentsquare.com/3165/rus_final_26-27_parent_guardian_student_handbook.pdf",
+    "https://files.smartsites.parentsquare.com/3165/rus_final_26-27_parent_guardian_student_handbook.pdf"
+   ],
+   "notes": {
+    "a": "The district page https://www.gusd.net/handbook (Parent/Guardian & Student Handbook) has a TRANSLATIONS section with a Russian link. It points to the file rus_final_26-27_parent_guardian_student_handbook.pdf. robots.txt blocked me from opening the PDF, so I could not read it. The language and year come from the link text and file name only.",
+    "b": "The district page https://www.gusd.net/handbook (Parent/Guardian & Student Handbook) has a TRANSLATIONS list with a Russian link to rus_final_26-27_parent_guardian_student_handbook.pdf. I could not open the PDF because robots.txt blocked it, so this is based on the link text (Russian) and file name (26-27 parent guardian student handbook)."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F57",
+   "district": "Santa Maria Joint Union High",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://drive.google.com/file/d/1voFfx3A7KQp8cs4Al5Dd6S2No_kim8pQ/view?usp=sharing",
+    "https://drive.google.com/file/d/1voFfx3A7KQp8cs4Al5Dd6S2No_kim8pQ/view?usp=sharing"
+   ],
+   "notes": {
+    "a": "District Handbook page (smjuhsd.org/link-one/child-one) lists 'PDF Download: 2026-2027 Student Handbook | English' and '2026-2027 Student Handbook | Spanish', linking to Google Drive files. The Spanish Drive file was blocked by robots.txt so I could not open it; the evidence is the listed title only.",
+    "b": "The district home page links to District Handbook (https://www.smjuhsd.org/link-one/child-one), which lists '2026-2027  Student Handbook | Spanish' as a Google Drive PDF next to the English one. Opening the Drive file was blocked by robots.txt, so I could not read it or confirm it contains the 48980 notice text; the listed title gives language and year."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F58",
+   "district": "Meridian Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/f6b43607-01fc-4b44-b409-19e8ccae5aae/Meridian_Parent_Student_Handbook_2026-2027_Spanish.pdf",
+    "https://d16k74nzx9emoe.cloudfront.net/f6b43607-01fc-4b44-b409-19e8ccae5aae/Meridian_Parent_Student_Handbook_2026-2027_Spanish.pdf"
+   ],
+   "notes": {
+    "a": "The district home page links to a School Handbook page, which lists a Spanish Parent/Student Handbook PDF. I opened it: a 43-page document titled for 2026-2027 and written in Spanish (Padres - Estudiantes Manual). I only read the first pages, so I did not confirm the EC 48980 notice section inside.",
+    "b": "The district School Handbook page links a Spanish Parent/Student Handbook 2026-2027 PDF. I opened it: 43 pages, written in Spanish (Padres - Estudiantes Manual). I read only the first pages and did not check for the 48980 notice text inside."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F59",
+   "district": "Emery Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Searched the district home page, Student Services, Parent Portal, and the Anna Yates and Emery High handbook/notice pages. The district Annual Notice to Parents (2025-2026, 51 pages) and the Anna Yates 2026-27 handbook are in English only; Emery High's notice PDF is 2021-22 English. Spanish files exist only for the bullying policy and the uniform complaint procedure, which are not the parent-rights notice. The Anna Yates annual-notices page was blocked by robots.txt.",
+    "b": "Searched the district home page, Departments, Parent Portal, Student Services, Anna Yates and Emery High handbook/annual-notice pages. Found the district Annual Notice 2025-26 (51 pages, English only), a 2026-27 Anna Yates handbook (English only), and an Emery High notice (2021-22, English). Only Spanish files found were a bullying policy and a uniform complaint form, not the parent-rights notice. Anna Yates annual-notices page was blocked by robots.txt."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F60",
+   "district": "Mendota Unified",
+   "language": "Spanish",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://4.files.edl.io/4cbd/07/03/25/173658-9a9ab97e-07d0-4ef0-a65f-5404eca0795c.pdf",
+    "https://4.files.edl.io/4cbd/07/03/25/173658-9a9ab97e-07d0-4ef0-a65f-5404eca0795c.pdf"
+   ],
+   "notes": {
+    "a": "The district's Student Handbooks page (musdaztecs.com, Parent/Student Info) lists 'Parent and Student Handbook - Spanish 2025-2026' (also 'MHS Handbook English and Spanish 2025-2026'). The PDF host (4.files.edl.io) is blocked by robots.txt, so I could not open it; this is based on the listed title only.",
+    "b": "The district's Handbooks page (musdaztecs.com, Parent/Student Info > Student Handbooks) lists 'Parent and Student Handbook - Spanish 2025-2026' and 'MHS Handbook English and Spanish 2025-2026'. The PDF host (files.edl.io) is blocked by robots.txt, so I could not open the file and only saw the titles."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F61",
+   "district": "Pleasanton Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Looked at the home page, Families > Annual Notices, and the Family & Student Guide page. The 2026-2027 Family and Student Guide (Google Doc) is in English; it only tells readers to copy the doc and use Google Translate (plus a one-line Spanish instruction), so no Spanish handbook was found. On Annual Notices, 'Annual Notice of Student Rights' has no Espanol link (it is a Drive file blocked by robots.txt); the Espanol links there are for other notices (meals, attendance, insurance, photo opt-out, tobacco, test scores, device handbook). The /fs/pages/774 handbook page was also blocked by robots.txt.",
+    "b": "Annual Notices page lists 'Annual Notice of Student Rights' (Google Drive, English only, no Espanol link; Drive file was blocked by robots.txt so not opened). Family & Student Guide page is English and only tells readers to use Google Docs translate themselves; the handbook page /fs/pages/774 was blocked by robots.txt. Espanol links exist only for other notices (meals, attendance, insurance, photo opt-out, tobacco, testing, device handbook), none a 2025-26/2026-27 parent-rights notice or handbook in Spanish."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F62",
+   "district": "Los Angeles County Office of Education",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf",
+    "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf"
+   ],
+   "notes": {
+    "a": "On the LACOE Schools page (lacoe.edu/education/lacoe-schools) there is a list of Annual Notification Reports. I opened the Spanish 2025-2026 PDF: 'Notificación Anual, Año Escolar 2025-2026', 72 pages, citing CE 48980. The 2026-27 report is listed only in English; Spanish 2026-27 not seen.",
+    "b": "LACOE Schools page (lacoe.edu/education/lacoe-schools) Resources and Notices table lists 2025-26 Annual Notification Report, Español/Spanish. I opened the PDF: it is in Spanish and cites CE 48980 annual notice of rights and responsibilities. A 2026-27 notice is listed in English only."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F63",
+   "district": "Alhambra Unified",
+   "language": "Chinese",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://4.files.edl.io/9ea5/09/02/26/194104-2b3979c3-fced-4ed4-af4d-aaed85322c27.pdf",
+    "https://4.files.edl.io/9ea5/09/02/26/194104-2b3979c3-fced-4ed4-af4d-aaed85322c27.pdf"
+   ],
+   "notes": {
+    "a": "The Parents and Students Handbook page on ausd.us (linked from the home page as Student Handbook) lists '2026-27 Parent Student handbook Simplified Chinese - v1' next to English and Spanish versions. The PDF itself is on files.edl.io, and robots.txt blocked me from opening it, so I only saw the title.",
+    "b": "The district home page links to a Parents and Students Handbook page (https://www.ausd.us/apps/pages/index.jsp?uREC_ID=117940&type=d&pREC_ID=1526882). It lists '2026-27 Parent Student handbook Simplified Chinese - v1' along with English and Spanish versions. The Chinese PDF was blocked by robots.txt, so I could not read it. The evidence is the listed title only."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F64",
+   "district": "Franklin-McKinley Elementary",
+   "language": "Vietnamese",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.fmsd.org/fs/resource-manager/view/ad7efb4e-001f-4622-8c19-2752fc5f38ad",
+    "https://www.fmsd.org/fs/resource-manager/view/ad7efb4e-001f-4622-8c19-2752fc5f38ad"
+   ],
+   "notes": {
+    "a": "The district's Parent Handbook page (https://www.fmsd.org/students-family/parent-resources/parent-student-handbook) lists three links: 2025-2026 PARENT HANDBOOK (ENGLISH), (SPANISH) and (VIETNAMESE). The Vietnamese file address is blocked by robots.txt, so I could not open it. The YES rests on the title alone (2025-2026 PARENT HANDBOOK (VIETNAMESE)).",
+    "b": "The Parent Handbook page (https://www.fmsd.org/students-family/parent-resources/parent-student-handbook) lists three files: 2025-2026 PARENT HANDBOOK in English, Spanish and Vietnamese. I could not open the Vietnamese file because robots.txt blocked it, so the title is the only evidence: '2025-2026 PARENT HANDBOOK (VIETNAMESE)'."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F65",
+   "district": "Buena Park Elementary",
+   "language": "Korean",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.bpsd.us/fs/resource-manager/view/84d2ce4a-bb00-4274-ad58-99e1bfa638a0",
+    "https://www.bpsd.us/fs/resource-manager/view/84d2ce4a-bb00-4274-ad58-99e1bfa638a0"
+   ],
+   "notes": {
+    "a": "The district's Annual Notifications 2026-2027 page (https://www.bpsd.us/resources/parents/2022-23-annual-notification) lists a file titled '2026-2027 Annual Notifications-Korean' (plus English and Spanish versions). I could not open the Korean file because its address (/fs/resource-manager/view/...) is blocked by robots.txt, so this is based on the listed title only.",
+    "b": "The Annual Notifications 2026-2027 page (https://www.bpsd.us/resources/parents/2022-23-annual-notification) lists three files: English, Spanish, and one titled '2026-2027 Annual Notifications-Korean'. robots.txt blocked opening the Korean file, so I could not read it; the YES rests on the title."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F66",
+   "district": "Azusa Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The azusa.org home page has an ANNUAL NOTIFICATIONS link that goes to a Google Drive file (drive.google.com/file/d/1NO8VwwN9ftKCxxHP-oEmx53hMmS51h1y), and robots.txt blocked opening it, so I could not see its year or language. The Parents page, the Know Your Educational Rights folder and the Uniform Complaint page had no Spanish 2025-26/2026-27 annual notice or handbook. The only Spanish items were an insurance brochure and a Spanish-immigration PDF, and the site has a Translate-style Espanol button that I did not count.",
+    "b": "The district home page has an 'Annual Notifications' link to a Google Drive file, but robots.txt blocked opening it, so I could not see its title, year or language. The Parents page, Student Support Services page and Know Your Educational Rights folder (immigration documents only) showed no other annual notice or handbook; the Spanish resource-manager files on azusa.org were also blocked by robots.txt."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F67",
+   "district": "Glendale Unified",
+   "language": "Korean",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://files.smartsites.parentsquare.com/3165/copy_of_kor_26-27_parent_handbook_-docx.pdf",
+    "https://files.smartsites.parentsquare.com/3165/copy_of_kor_26-27_parent_handbook_-docx.pdf"
+   ],
+   "notes": {
+    "a": "The district page https://www.gusd.net/handbook (Parent/Guardian & Student Handbook) has a TRANSLATIONS row with a Korean link. It points to a file named copy_of_kor_26-27_parent_handbook_-docx.pdf. robots.txt blocked me from opening the PDF, so I only saw the file name and link text (Korean, 26-27). Armenian, Russian and Spanish 26-27 handbooks are listed beside it.",
+    "b": "The GUSD Parent/Guardian & Student Handbook page (gusd.net/handbook) has a TRANSLATIONS row with Armenian, Korean, Russian and Spanish links. The Korean link points to a PDF named kor_26-27_parent_handbook. I could not open the PDF because robots.txt blocked it, so this rests on the link text and file name only."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F68",
+   "district": "Bayshore Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "Searched the home page, Parents & Students page, Enrollment page and all-link searches for handbook/annual/notice/Spanish. The only handbook is the English 2025-26 Family/Student Handbook (opened, English only). The only Spanish items are the SARC - Espanol and a Spanish shared-residency form, which are not parent-rights notices; no Spanish annual notice or handbook found.",
+    "b": "Searched the home page, Parents & Students, Enrollment, Our District pages and all-link regex searches for Spanish/handbook/annual/rights. The only handbook is the English Family/Student Handbook 2025-2026 PDF (opened, English). The only Spanish items are the SARC - Espanol and a Spanish shared-residency form, neither a parent-rights notice."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F69",
+   "district": "Rowland Unified",
+   "language": "Chinese",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://4.files.edl.io/4c81/12/01/26/171910-3e0b20a0-2d69-4c46-ab1b-6b6eb5c64e80.pdf",
+    "https://4.files.edl.io/4c81/12/01/26/171910-3e0b20a0-2d69-4c46-ab1b-6b6eb5c64e80.pdf"
+   ],
+   "notes": {
+    "a": "The page 'Annual Parent & Notifications Handbook' (rowlandschools.org, uREC_ID=29815 pREC_ID=2328689) lists three PDFs: 'RUSD Handbook 26-27- English', '...- Spanish' and '...- Chinese'. The Chinese PDF is blocked by robots.txt (4.files.edl.io), so I could not read it; evidence is the listed title only. The same page also has a Chinese-language Mahmoud v. Taylor parent notice written out in the page text.",
+    "b": "Home page linked to the Student Services page 'Annual Parent & Notifications Handbook', which says the 2026-2027 Annual Parent Handbook includes all mandated notifications in English, Spanish and Chinese. It lists a file titled 'RUSD Handbook 26-27- Chinese'. The PDF host is blocked by robots.txt so I could not open it; the evidence is the listed title and page text only."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F70",
+   "district": "Cinnabar Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://img1.wsimg.com/blobby/go/83f84bf2-db30-4e93-85c7-376e6fb3db9d/downloads/7c0f41fe-987c-4630-9be9-4e24e67239aa/2026-2027%20Parent%20handbook%20(Spanish)%20v2.pdf?ver=1797453172274",
+    "https://img1.wsimg.com/blobby/go/83f84bf2-db30-4e93-85c7-376e6fb3db9d/downloads/7c0f41fe-987c-4630-9be9-4e24e67239aa/2026-2027%20Parent%20handbook%20(Spanish)%20v2.pdf?ver=1797453172274"
+   ],
+   "notes": {
+    "a": "cinnabar.org Handbook & Forms page links '2026-2027 Parent handbook (Spanish)'. I opened the PDF: it is written in Spanish ('Manual para padres/alumnos 2026-2027') and its contents include the usual parent-rights items (attendance, pesticide notice, asbestos notice, Williams act, uniform complaint procedure, nondiscrimination). I only read the title page and table of contents (first pages), not the full text.",
+    "b": "cinnabar.org Handbook & Forms page links '2026-2027 Parent handbook (Spanish)'. I opened the PDF (41 pages): 'Manual para padres/alumnos 2026-2027', written in Spanish; the table of contents lists parent-rights items (attendance, pesticide notice, asbestos notice, Williams Act, uniform complaint procedure, nondiscrimination). I read only the first pages and the table of contents, not the full text."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F71",
+   "district": "Armona Union Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://drive.google.com/file/d/1GJUXtaeVTusjo0P5pxC3yGrY7ojdxgNR/view?usp=sharing",
+    "https://drive.google.com/file/d/1GJUXtaeVTusjo0P5pxC3yGrY7ojdxgNR/view?usp=sharing"
+   ],
+   "notes": {
+    "a": "The district's Parent Resources page (https://www.auesd.com/en-US/pages/50938990-92a1-4d78-82f6-0b7ed5152050), under Annual Parent Notices, lists a link titled 'Parent Rights Spn 2026-27' (also 'Student Parent Handbook Spn 2026-27' in the text, though that one had no link address in the extracted links). The Google Drive file itself was blocked by robots.txt, so I could not read its text; evidence is the title giving Spanish and 2026-27.",
+    "b": "The Parent Resources page (https://www.auesd.com/en-US/pages/50938990-92a1-4d78-82f6-0b7ed5152050) has an Annual Parent Notices section listing 'Parent Rights Spn 2026-27' (and 'Parent Rights Eng 2026-27'), linking to a Google Drive file. The Drive file was blocked by robots.txt so I could not open it; the evidence is the link title only. The Spanish Student Parent Handbook link was not listed (only the English one)."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F72",
+   "district": "Washington Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The Parents page (washingtonunified.org/parents/) lists the 2026-27 Annual Notification/Handbook in English only (wp-content/uploads/2026/08/2026-27-Annual-Notification_Handbook.docx.pdf) and says 'Spanish (In development)' with no link. The only Spanish PDF on the home page (Know-Your-Rights-Spanish.pdf) is a California workplace-rights notice for workers, not a parent-rights notice. The English Learner resources page had no Spanish notice.",
+    "b": "The District Parents page (washingtonunified.org/parents/) lists the 2026-27 Annual Notification Handbook in English only; next to it the Spanish version says '(In development)' with no link. The Spanish 'Know Your Rights' PDF on the home page is a workplace/immigration rights flyer, not the EC 48980 parent-rights notice. No Spanish 2026-27 or 2025-26 notice found."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F73",
+   "district": "Burton Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://drive.google.com/file/d/1OFf6_YBDxqxDMJs--54q4J45P-zEUVwH/view",
+    "https://drive.google.com/file/d/1OFf6_YBDxqxDMJs--54q4J45P-zEUVwH/view"
+   ],
+   "notes": {
+    "a": "The district's Annual Notifications page (burtonschools.org/20201_3) links a Drive folder with two files: '2026-2027 BSD Annual Notifications-1.pdf' and '2026-2027 Spanish BSD Annual Notifications-SP (1) (1).pdf'. The page also names 'Notificaciones Anuales para Padres/Tutores 2026-27 - Espanol'. I could not open the Spanish PDF because Google Drive file pages are blocked by robots.txt, so this is listed-only; the title gives both language and year.",
+    "b": "The district's Annual Notifications page (burtonschools.org/20201_3) has a Spanish link 'Notificaciones Anuales para Padres/Tutores 2026-27 - Espanol' pointing to a Google Drive folder. The folder lists the file '2026-2027 Spanish BSD Annual Notifications-SP (1) (1).pdf'. I could not open the PDF because robots.txt blocked it, so this is listed-only."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F74",
+   "district": "Oakley Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "UNRESOLVED",
+   "votes": [
+    "YES",
+    "NO",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": true,
+   "yesUrls": [
+    "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3980/Ouesd/fef7e22e-ec3a-400f-a1c5-b5c802263bbb/2025-2026_Annual_Mandatory_Parent_Notice__Span.pdf?disposition=inline"
+   ],
+   "notes": {
+    "a": "Found on the Departments page (Parent Notifications: English / Spanish links). I opened the Spanish PDF: 'Notificacion para padres de derechos y responsabilidades, Ano Escolar 2026-27' from Oakley Union Elementary School District, written in Spanish. The English version is also posted on the Parent Information page.",
+    "b": "Home page, Family Resources, Parent Information, Policies, New to Oakley, Parent and Family Resources and Complaints pages only link an English 2026-27 Parent Notice of Rights and Responsibilities PDF (opened; English text only). Spanish links found were only an ELOP plan guide, a K-8 enrollment letter and a complaint form, not the parent-rights notice. The site has a TRANSLATE button I could not open, so no Spanish notice was seen.",
+    "c": "The Parent Information page (ouesd.k12.ca.us/page/parent-information) lists 'Aviso sobre derechos y responsabilidades para padres' right under the English 'Parent Notice of Rights and Responsibilities'. The English PDF I opened says 2026-27. The Spanish link goes to a 5il.co short link that robots.txt blocked, and its title shows no school year, so I could not confirm the year or read the text."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": null,
+    "c": "listed-only"
+   }
+  },
+  {
+   "id": "F75",
+   "district": "Evergreen Elementary",
+   "language": "Vietnamese",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://www.eesd.org/fs/resource-manager/view/199361a1-2450-48ef-b454-5d44ff0d604e",
+    "https://www.eesd.org/fs/resource-manager/view/199361a1-2450-48ef-b454-5d44ff0d604e"
+   ],
+   "notes": {
+    "a": "The district Parent Handbook page (https://www.eesd.org/departments/educational-services/parent-handbook) says it is the 2026-2027 handbook prepared under Education Code 48980 and lists 'PDF: Parent Handbook 2026-2027 (Vietnamese)' next to English and Spanish versions. robots.txt blocked opening the PDF itself, so I only saw the title and link, not the text.",
+    "b": "The Parent Handbook page (https://www.eesd.org/departments/educational-services/parent-handbook) says it is for 2026-2027, is prepared under Education Code 48980, and lists a link titled 'Parent Handbook 2026-2027 (Vietnamese)'. robots.txt blocked me from opening the PDF itself, so this is listed-only based on the link title."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F76",
+   "district": "Salinas City Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "outcome": "unsettled",
+   "thirdCheckerUsed": false,
+   "yesUrls": [],
+   "notes": {
+    "a": "The Student and Family Handbook page says 'Welcome to the 2026-2027 school year' but the tool showed only the intro text (the handbook itself seems to be an embedded viewer) and no links to a handbook file in any language. The page has an 'Español' language switcher that points to '#', which I could not open, so I could not see whether the handbook or the Annual Notification is available in Spanish. The Rights and Responsibilities page, Parents page, Student Services and Immigration pages had no Spanish 2025-26 or 2026-27 parent-rights notice (only a Spanish Communication Guide, an AB 130 Spanish notice and immigration resources, none of which is the 48980 notice).",
+    "b": "The district Student and Family Handbook page (/parents/parent-student-handbook) says 'Welcome to the 2026-2027 school year' and has an 'Español' toggle, but the tool showed no handbook file, PDF or Drive link, and the page text was cut off after the address, so I could not see or open any handbook or annual notice in either language. The Rights and Responsibilities, Families, and Student Services pages showed only a Communication Guide (English and Spanish PDFs, not the parent-rights notice) and an AB 130 notice in Spanish (not the EC 48980 notice). No Spanish 2025-26 or 2026-27 parent-rights notice was found, but the handbook body may be an embed the tool cannot read."
+   },
+   "evidence": {
+    "a": null,
+    "b": null
+   }
+  },
+  {
+   "id": "F77",
+   "district": "Mesa Union Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "crawl": "Found",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://mesaschool.org/wp-content/uploads/2026/08/2026-27-Student_Parent-Handbook-Spanish-Google-Docs.pdf",
+    "https://mesaschool.org/wp-content/uploads/2026/08/2026-27-Student_Parent-Handbook-Spanish-Google-Docs.pdf"
+   ],
+   "notes": {
+    "a": "The Resources page (mesaschool.org/bellschoolcalendar/) has a Student Handbook section with English and Spanish links. I opened the Spanish one: a 64-page PDF titled 'Escuela Mesa Union 2026-2027 Manual para Padres-Estudiantes', written in Spanish. The tool only showed the first pages (table of contents), so I did not see the parent-rights (EC 48980) text itself; I count it as YES because it is the district's 2026-27 parent-student handbook in Spanish.",
+    "b": "The home page menu was thin, so I searched all links on the Resources page (bellschoolcalendar). It has English and Spanish links for the 2026-27 Student/Parent Handbook. I opened the Spanish PDF (64 pages): titled 'Escuela Mesa Union 2026-2027 Manual para Padres-Estudiantes', written in Spanish. I only saw the first pages (table of contents), so I did not confirm the exact EC 48980 section."
+   },
+   "evidence": {
+    "a": "opened",
+    "b": "opened"
+   }
+  },
+  {
+   "id": "F78",
+   "district": "Middletown Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "crawl": "Not found online",
+   "spanish": true,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "wrong",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://drive.google.com/file/d/1fci3YSptEOwUHLkHyjwczHBLWh8Gxfqj/view?usp=sharing",
+    "https://www.middletownusd.org/68805_2"
+   ],
+   "notes": {
+    "a": "On the district Resources/Forms/Information page (middletownusd.org/68805_2), under Information and Notices, the list shows 'Annual Parent Notice 25-26' and 'Annual Parent Notice 25-26 (Spanish)'. The second Drive link (1fci3Y...) is the one in the Spanish slot; both Drive files were blocked by robots.txt so I could not open them, so this is listed-only by title.",
+    "b": "District Families > Resources/Forms/Information page (https://www.middletownusd.org/68805_2) has an 'Information and Notices' list with 'Annual Parent Notice 25-26' and 'Annual Parent Notice 25-26 (Spanish)'. Both are Google Drive files (the Spanish one is https://drive.google.com/file/d/1fci3YSptEOwUHLkHyjwczHBLWh8Gxfqj/view) and robots.txt blocked opening them, so I only saw the listed title. I also tried one other Drive address for the Spanish file, which printed nothing useful; no other way around the block was used."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  },
+  {
+   "id": "F79",
+   "district": "Fullerton Joint Union High",
+   "language": "Korean",
+   "group": "Found-link-only",
+   "crawl": "Found",
+   "spanish": false,
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "outcome": "right",
+   "thirdCheckerUsed": false,
+   "yesUrls": [
+    "https://files.smartsites.parentsquare.com/7740/2026_27_district_summer_update_with_principal_designation-korean.pdf",
+    "https://files.smartsites.parentsquare.com/7740/2026_27_district_summer_update_with_principal_designation-korean.pdf"
+   ],
+   "notes": {
+    "a": "The district page https://www.fjuhsd.org/annual-notice-to-parents-and-guar-2 (also linked from the home page under 2026/2027 FJUHSD Annual Notices) lists 'Korean - Annual Notice 26-27' (dated 2026-09-29), with English and Spanish siblings. The home page also links '2026/2027 Annual Notice Korean' (.../2026_27_district_summer_update-korean.pdf). Both Korean PDFs are on files.smartsites.parentsquare.com, which robots.txt blocked, so I could not read the text; the title gives language and year.",
+    "b": "The district page https://www.fjuhsd.org/annual-notice-to-parents-and-guar-2 lists 'Korean - Annual Notice 26-27' (PDF, 2026-09-29), and the homepage lists '2026/2027 Annual Notice Korean' (2026_27_district_summer_update-korean.pdf). robots.txt blocked me from opening the PDF files, so I could not read their text; the titles clearly give the language and year."
+   },
+   "evidence": {
+    "a": "listed-only",
+    "b": "listed-only"
+   }
+  }
+ ],
+ "groups": {
+  "Found-opened": {
+   "pairs": 20,
+   "right": 16,
+   "wrong": 1,
+   "unsettled": 3,
+   "precisionSettledPct": 94.1,
+   "wilson95Settled": [
+    73.0,
+    99.0
+   ],
+   "worstCaseUnsettledNotRightPct": 80.0,
+   "wilson95Worst": [
+    58.4,
+    91.9
+   ]
+  },
+  "Found-link-only": {
+   "pairs": 20,
+   "right": 19,
+   "wrong": 0,
+   "unsettled": 1,
+   "precisionSettledPct": 100.0,
+   "wilson95Settled": [
+    83.2,
+    100.0
+   ],
+   "worstCaseUnsettledNotRightPct": 95.0,
+   "wilson95Worst": [
+    76.4,
+    99.1
+   ]
+  },
+  "Not found online": {
+   "pairs": 39,
+   "right": 21,
+   "wrong": 10,
+   "unsettled": 8,
+   "precisionSettledPct": 67.7,
+   "wilson95Settled": [
+    50.1,
+    81.4
+   ],
+   "worstCaseUnsettledNotRightPct": 53.8,
+   "wilson95Worst": [
+    38.6,
+    68.4
+   ]
+  },
+  "Found-all": {
+   "pairs": 40,
+   "right": 35,
+   "wrong": 1,
+   "unsettled": 4,
+   "precisionSettledPct": 97.2,
+   "wilson95Settled": [
+    85.8,
+    99.5
+   ],
+   "worstCaseUnsettledNotRightPct": 87.5,
+   "wilson95Worst": [
+    73.9,
+    94.5
+   ]
+  }
+ },
+ "groupsSpanish": {
+  "Found-opened": {
+   "pairs": 20,
+   "right": 16,
+   "wrong": 1,
+   "unsettled": 3,
+   "precisionSettledPct": 94.1,
+   "wilson95Settled": [
+    73.0,
+    99.0
+   ],
+   "worstCaseUnsettledNotRightPct": 80.0,
+   "wilson95Worst": [
+    58.4,
+    91.9
+   ]
+  },
+  "Found-link-only": {
+   "pairs": 6,
+   "right": 6,
+   "wrong": 0,
+   "unsettled": 0,
+   "precisionSettledPct": 100.0,
+   "wilson95Settled": [
+    61.0,
+    100.0
+   ],
+   "worstCaseUnsettledNotRightPct": 100.0,
+   "wilson95Worst": [
+    61.0,
+    100.0
+   ]
+  },
+  "Not found online": {
+   "pairs": 39,
+   "right": 21,
+   "wrong": 10,
+   "unsettled": 8,
+   "precisionSettledPct": 67.7,
+   "wilson95Settled": [
+    50.1,
+    81.4
+   ],
+   "worstCaseUnsettledNotRightPct": 53.8,
+   "wilson95Worst": [
+    38.6,
+    68.4
+   ]
+  }
+ },
+ "groupsOther": {
+  "Found-opened": {
+   "pairs": 0,
+   "right": 0,
+   "wrong": 0,
+   "unsettled": 0,
+   "precisionSettledPct": null,
+   "wilson95Settled": null,
+   "worstCaseUnsettledNotRightPct": null,
+   "wilson95Worst": null
+  },
+  "Found-link-only": {
+   "pairs": 14,
+   "right": 13,
+   "wrong": 0,
+   "unsettled": 1,
+   "precisionSettledPct": 100.0,
+   "wilson95Settled": [
+    77.2,
+    100.0
+   ],
+   "worstCaseUnsettledNotRightPct": 92.9,
+   "wilson95Worst": [
+    68.5,
+    98.7
+   ]
+  },
+  "Not found online": {
+   "pairs": 0,
+   "right": 0,
+   "wrong": 0,
+   "unsettled": 0,
+   "precisionSettledPct": null,
+   "wilson95Settled": null,
+   "worstCaseUnsettledNotRightPct": null,
+   "wilson95Worst": null
+  }
+ },
+ "agreement": {
+  "pairsWithBoth": 79,
+  "aAndBAgreed": 76,
+  "thirdCheckerNeeded": 3
+ },
+ "consensusCounts": {
+  "Found-opened": {
+   "CANT_CHECK": 3,
+   "YES": 16,
+   "NO": 1
+  },
+  "Found-link-only": {
+   "YES": 19,
+   "CANT_CHECK": 1
+  },
+  "Not found online": {
+   "NO": 21,
+   "CANT_CHECK": 7,
+   "YES": 10,
+   "UNRESOLVED": 1
+  }
+ },
+ "misses": [
+  {
+   "id": "F13",
+   "district": "Anaheim Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://drive.google.com/file/d/13-OG-HkwnW9198uRZvqyqQAWOSkzK52v/view?usp=sharing",
+    "https://drive.google.com/file/d/13-OG-HkwnW9198uRZvqyqQAWOSkzK52v/view?usp=sharing"
+   ],
+   "notes": {
+    "a": "The district's Parent-Student Handbook page (https://anaheimelementary.org/parent-student-handbook/, last modified Aug 5, 2026) lists 'Derechos Y Responsabilidades de los Padres y Estudiantes 2026-2027' next to the English 'Parent Student Rights and Responsibilities 2026-2027'. The Spanish Drive file itself was blocked by robots.txt, so I could not read it; the title clearly gives Spanish and 2026-27.",
+    "b": "The district's Parent-Student Handbook page (https://anaheimelementary.org/parent-student-handbook/, last modified Aug 5, 2026) lists 'Derechos Y Responsabilidades de los Padres y Estudiantes 2026-2027' next to the English 'Parent Student Rights and Responsibilities 2026-2027'. The Spanish Google Drive file was blocked by robots.txt, so I could not read it; the YES rests on the listed title."
+   }
+  },
+  {
+   "id": "F25",
+   "district": "Piner-Olivet Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://www.schaefer.pousd.org/uploads/1/2/6/4/12649520/handbook_2025-2026_spanish.pdf",
+    "https://www.schaefer.pousd.org/uploads/1/2/6/4/12649520/handbook_2025-2026_spanish.pdf"
+   ],
+   "notes": {
+    "a": "District site (pousd.org) public notices, parent resources and family pages had no parent-rights notice; Jack London handbook page only has a 2022-23 English PDF; Olivet handbook page was blocked by robots.txt. Schaefer Charter School (a district school) posts a Spanish 2025-2026 Manual para estudiantes y padres (25 pages), which I opened; I read only the first pages (cover, contents) and did not see the EC 48980 section itself, so it is a Spanish 2025-26 handbook for one school, not proven to contain the full notice.",
+    "b": "Found on the Schaefer Charter School (a Piner-Olivet school) Student/Parent Handbook page. I opened the Spanish PDF: 25 pages, fully in Spanish, titled 'Escuela Autonoma Schaefer Manual para estudiantes y padres 2025-2026'. Only the first pages printed, so I did not confirm every EC 48980 item is inside; district site pousd.org, Public Notices and Parent Resources had no Spanish notice, Jack London handbook was 2022-23 English, Olivet handbook page was blocked by robots.txt."
+   }
+  },
+  {
+   "id": "F33",
+   "district": "Windsor Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://docs.google.com/document/d/1o8T_xKhAHrkOTL8R0H1qL2v0oQURPv0qyfsxjcug70w/preview?tab=t.wsqjoo9ehhdq",
+    "https://docs.google.com/document/d/1o8T_xKhAHrkOTL8R0H1qL2v0oQURPv0qyfsxjcug70w/preview?tab=t.wsqjoo9ehhdq"
+   ],
+   "notes": {
+    "a": "District page https://www.wusd.org/278665_2 (titled 2026-27 Data Confirmation Documents) has an 'Annual Notice To Parents' item with English and Spanish links. The Google Doc is titled 'ANNUAL NOTICE TO PARENTS 2026-2027' (EC 48980 text), and the Spanish link points to a separate tab of the same doc. My tool only showed the first (English) tab, so I could not read the Spanish text; this is listed-only.",
+    "b": "Home page led to wusd.org/278665_2 (2026-27 Data Confirmation Documents), which lists 'Annual Notice To Parents' with English and Spanish links to a Google Doc (first English/Spanish pair; the doc is the 2026-2027 EC 48980 notice). The Spanish link points to a separate tab of that doc, but the tool only showed the default English tab, so I could not read the Spanish text myself; the listing is the only evidence for Spanish."
+   }
+  },
+  {
+   "id": "F42",
+   "district": "Denair Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://online.flippingbook.com/view/11294299/",
+    "https://online.flippingbook.com/view/11294299/"
+   ],
+   "notes": {
+    "a": "The district Handbooks page (denairusd.org/Students--Families/Parent-Resources/Handbooks) lists 'District Parent / Student Handbook Spanish 2026-2027', linking to a FlippingBook whose page title is 'Notificacion Annual a Padres / Apoderados' (Spanish annual parent notice). The flipbook text would not render and the PDF download did not print, so I could not read it. I did open the Denair High School Spanish handbook (Manual del Estudiante 2026-2027), but that is one school only.",
+    "b": "The district Handbooks page (denairusd.org/Students--Families/Parent-Resources/Handbooks) lists 'District Parent / Student Handbook Spanish 2026-2027'. It links to a flipbook titled 'Notificación Annual a Padres / Apoderados', which I could not read because it needs a newer browser and the PDF download page showed no text. I also opened the Denair High School Spanish handbook PDF (cover reads 'Manual del Estudiante 2026-2027'), but only the cover printed."
+   }
+  },
+  {
+   "id": "F44",
+   "district": "Potter Valley Community Unified",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "consensus": "NO",
+   "votes": [
+    "NO",
+    "NO"
+   ],
+   "yesUrls": [],
+   "notes": {
+    "a": "The Resources page has an 'Annual Parent Notifications' section with English and Spanish PDFs, but I opened both and they are only the 2026-2027 student accident/health insurance letter (Ed Code 49472), not the EC 48980 parent-rights notice. I also checked the home, Reports & eDocuments, school, district, enrollment and board policy pages and found no handbook or annual parent-rights notice in Spanish.",
+    "b": "Searched the home, Reports & eDocuments, Resources, District, Schools, Elementary, Jr/Sr High, Enrollment, Board Policies and News pages for a parent-rights notice or handbook. No annual notice or handbook was posted in any language. The only Spanish file was a 2026-27 student insurance letter (Resources page), which is not a parent-rights notice."
+   }
+  },
+  {
+   "id": "F50",
+   "district": "Ravenswood City Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/4a03f96b-0446-4d37-924a-124b6fe33fe3/2026-27%20Info%20Handbook%20and%20Annual%20Notifications.pdf",
+    "https://d16k74nzx9emoe.cloudfront.net/4a03f96b-0446-4d37-924a-124b6fe33fe3/2026-27%20Info%20Handbook%20and%20Annual%20Notifications.pdf"
+   ],
+   "notes": {
+    "a": "Found on the district's Compliance and Accountability page (link text '2026-27 Information Handbook, Annual Notifications, and Appendix'). The 132-page PDF is bilingual: cover reads 'Manual de informacion para familias y estudiantes y Notificaciones Anuales para padres o tutores 2026-2027', and the opened text shows each section in English followed by Spanish. I only read the first pages, not the whole document.",
+    "b": "Found on the district Compliance and Accountability page (Annual Notifications section), linked as '2026-27 Information Handbook, Annual Notifications, and Appendix'. I opened the PDF: it is bilingual, with the title page and sections repeated in Spanish ('Manual de informacion para familias y estudiantes y Notificaciones Anuales para padres o tutores 2026-2027', Spanish non-discrimination policy). I read only the first pages, so I did not read every annual-notification section in Spanish, but the Spanish text is side by side with the English."
+   }
+  },
+  {
+   "id": "F52",
+   "district": "Auburn Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/67666938-96a0-4726-a6d1-46d52bb9b29e/25-26%20Annual%20Parent%20Notification-English-Spanish.pdf",
+    "https://d16k74nzx9emoe.cloudfront.net/67666938-96a0-4726-a6d1-46d52bb9b29e/25-26%20Annual%20Parent%20Notification-English-Spanish.pdf"
+   ],
+   "notes": {
+    "a": "The district's Annual Parent Notice page (Students & Families) links a bilingual PDF titled '25-26 Annual Parent Notification-English-Spanish' with a heading 'Aviso Anual Para Los Padres (El espanol comienza en la pagina 65)'. I opened the PDF and read the English 2025-2026 notice, but the tool only printed the first pages, so I did not see the Spanish text itself (starts on page 65). No 2026-27 version was seen.",
+    "b": "District site Students & Families > Annual Parent Notice links a 124-page PDF titled 25-26 Annual Parent Notification-English-Spanish; the page labels it 'Aviso Anual Para Los Padres (El espanol comienza en la pagina 65)'. I opened the PDF and read the first pages (Annual Parent Notice 2025-2026, English); the tool only prints the first pages so I did not read the Spanish half myself, but the title and page text say it is bilingual. No 2026-27 version seen."
+   }
+  },
+  {
+   "id": "F58",
+   "district": "Meridian Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/f6b43607-01fc-4b44-b409-19e8ccae5aae/Meridian_Parent_Student_Handbook_2026-2027_Spanish.pdf",
+    "https://d16k74nzx9emoe.cloudfront.net/f6b43607-01fc-4b44-b409-19e8ccae5aae/Meridian_Parent_Student_Handbook_2026-2027_Spanish.pdf"
+   ],
+   "notes": {
+    "a": "The district home page links to a School Handbook page, which lists a Spanish Parent/Student Handbook PDF. I opened it: a 43-page document titled for 2026-2027 and written in Spanish (Padres - Estudiantes Manual). I only read the first pages, so I did not confirm the EC 48980 notice section inside.",
+    "b": "The district School Handbook page links a Spanish Parent/Student Handbook 2026-2027 PDF. I opened it: 43 pages, written in Spanish (Padres - Estudiantes Manual). I read only the first pages and did not check for the 48980 notice text inside."
+   }
+  },
+  {
+   "id": "F62",
+   "district": "Los Angeles County Office of Education",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf",
+    "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf"
+   ],
+   "notes": {
+    "a": "On the LACOE Schools page (lacoe.edu/education/lacoe-schools) there is a list of Annual Notification Reports. I opened the Spanish 2025-2026 PDF: 'Notificación Anual, Año Escolar 2025-2026', 72 pages, citing CE 48980. The 2026-27 report is listed only in English; Spanish 2026-27 not seen.",
+    "b": "LACOE Schools page (lacoe.edu/education/lacoe-schools) Resources and Notices table lists 2025-26 Annual Notification Report, Español/Spanish. I opened the PDF: it is in Spanish and cites CE 48980 annual notice of rights and responsibilities. A 2026-27 notice is listed in English only."
+   }
+  },
+  {
+   "id": "F70",
+   "district": "Cinnabar Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://img1.wsimg.com/blobby/go/83f84bf2-db30-4e93-85c7-376e6fb3db9d/downloads/7c0f41fe-987c-4630-9be9-4e24e67239aa/2026-2027%20Parent%20handbook%20(Spanish)%20v2.pdf?ver=1797453172274",
+    "https://img1.wsimg.com/blobby/go/83f84bf2-db30-4e93-85c7-376e6fb3db9d/downloads/7c0f41fe-987c-4630-9be9-4e24e67239aa/2026-2027%20Parent%20handbook%20(Spanish)%20v2.pdf?ver=1797453172274"
+   ],
+   "notes": {
+    "a": "cinnabar.org Handbook & Forms page links '2026-2027 Parent handbook (Spanish)'. I opened the PDF: it is written in Spanish ('Manual para padres/alumnos 2026-2027') and its contents include the usual parent-rights items (attendance, pesticide notice, asbestos notice, Williams act, uniform complaint procedure, nondiscrimination). I only read the title page and table of contents (first pages), not the full text.",
+    "b": "cinnabar.org Handbook & Forms page links '2026-2027 Parent handbook (Spanish)'. I opened the PDF (41 pages): 'Manual para padres/alumnos 2026-2027', written in Spanish; the table of contents lists parent-rights items (attendance, pesticide notice, asbestos notice, Williams Act, uniform complaint procedure, nondiscrimination). I read only the first pages and the table of contents, not the full text."
+   }
+  },
+  {
+   "id": "F78",
+   "district": "Middletown Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "YES",
+   "votes": [
+    "YES",
+    "YES"
+   ],
+   "yesUrls": [
+    "https://drive.google.com/file/d/1fci3YSptEOwUHLkHyjwczHBLWh8Gxfqj/view?usp=sharing",
+    "https://www.middletownusd.org/68805_2"
+   ],
+   "notes": {
+    "a": "On the district Resources/Forms/Information page (middletownusd.org/68805_2), under Information and Notices, the list shows 'Annual Parent Notice 25-26' and 'Annual Parent Notice 25-26 (Spanish)'. The second Drive link (1fci3Y...) is the one in the Spanish slot; both Drive files were blocked by robots.txt so I could not open them, so this is listed-only by title.",
+    "b": "District Families > Resources/Forms/Information page (https://www.middletownusd.org/68805_2) has an 'Information and Notices' list with 'Annual Parent Notice 25-26' and 'Annual Parent Notice 25-26 (Spanish)'. Both are Google Drive files (the Spanish one is https://drive.google.com/file/d/1fci3YSptEOwUHLkHyjwczHBLWh8Gxfqj/view) and robots.txt blocked opening them, so I only saw the listed title. I also tried one other Drive address for the Spanish file, which printed nothing useful; no other way around the block was used."
+   }
+  }
+ ],
+ "unsettled": [
+  {
+   "id": "F02",
+   "district": "Goleta Union Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The start site https://www.gusd.us (and gusd.us and www.gusd.us/families) was BLOCKED BY ROBOTS.TXT, so no page could be opened. I did not work around it; no notice in Spanish could be checked.",
+    "b": "The start page https://www.gusd.us and a second page (/parents) were both reported as BLOCKED BY ROBOTS.TXT, so no page could be opened. I did not try other ways to open the site, so I could not tell whether a Spanish 2026-27 or 2025-26 notice is posted."
+   }
+  },
+  {
+   "id": "F03",
+   "district": "Sylvan Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The start page https://www.sylvan.k12.ca.us and a second page (/parents) were both BLOCKED BY ROBOTS.TXT, so no page could be opened. I did not try another way in, so I cannot say whether a Spanish 2026-27 or 2025-26 notice exists.",
+    "b": "The start site https://www.sylvan.k12.ca.us was BLOCKED BY ROBOTS.TXT. I also tried the root with a trailing slash, the address without www, and /parents, and all were blocked. No page could be opened, so I could not tell whether a Spanish 2026-27 or 2025-26 notice is posted."
+   }
+  },
+  {
+   "id": "F05",
+   "district": "Wasco Union Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The Parent Resources page (wuesd.org) links 'WUESD District Handbook - Spanish' (a Google Drive file), but robots.txt blocked opening it, and the link title shows no school year, so I could not confirm it is 2025-26 or 2026-27 or that it contains the annual parent-rights notice. The Community Rights page only had Spanish board policies and a legal notice (EC 234.1) uploaded Oct 2024, not an annual notice. No separate annual notification of parent rights was found on the home, Students, Parent Resources or Rights pages.",
+    "b": "The Parents > Parent Resources page lists 'WUESD District Handbook - Spanish' (and an English one) as Google Drive files, but robots.txt blocked opening the Spanish file, and its title gives no school year, so I could not tell the year or that it holds the EC 48980 notice. I found no separate annual notice page; the Community Rights page only had Spanish board policies (Oct 2024). Three undated-title PDFs uploaded Aug 2025 on that page were also blocked."
+   }
+  },
+  {
+   "id": "F12",
+   "district": "Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "Home page, Families > Parents' Rights (https://www.unionsd.org/families/parents-rights) printed only the heading with no text or file links (content is probably an embed the tool could not read), so I could not see what is posted there. Forms & Documents Drive folders held only health forms, Enroll page had Spanish registration and immunization links but no annual notice or handbook, Student Services had no notice file; the Google Translate 'En espanol' links returned nothing. No Spanish 2025-26 or 2026-27 parent-rights notice was found, but the key page was unreadable so I cannot say NO.",
+    "b": "The district's Families > Parents' Rights page (unionsd.org/families/parents-rights) loaded but showed only its heading and no text or links to any notice, so I could not see what it holds (likely embedded content the tool cannot read). Forms & Documents, Student Services, and Enroll pages had no annual notice or handbook in Spanish; the only Spanish items were a 2026-27 Spanish registration form and state immunization forms, which are not a parent-rights notice. The site's 'En español' button is a Google Translate link that I could not open."
+   }
+  },
+  {
+   "id": "F16",
+   "district": "Lennox",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The Parent Rights & Responsibilities page lists only one yearly notice, 'Lennox 2025-2026 Annual Notifications' (a resource-manager file), and opening it was BLOCKED BY ROBOTS.TXT, so I could not see its language. No separate Spanish-titled annual notice or handbook link turned up on the parents, enrollment or home pages (only SPED-sp, which is special-education, not the yearly notice). The home page has a Google-style language list including Spanish, but I could not open its result.",
+    "b": "Parent Rights & Responsibilities page lists only one parent-rights document, 'Lennox 2025-2026 Annual Notifications' (a single link, no separate Spanish version listed), but its address (/fs/resource-manager/view/...) is blocked by robots.txt so I could not open it or see its language. Home, Parents, Student & Family Resources and enrollment pages showed no Spanish 2025-26/2026-27 annual notice or handbook; the site's translate widget is a Google Translate selector that does not count."
+   }
+  },
+  {
+   "id": "F17",
+   "district": "Barstow Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The district's Annual Notifications page and the Central Enrollment page link only to an 'Annual Notification Slideshow' PDF and a Drive 'Policies & Annual Notifications' file on files.smartsites.parentsquare.com and drive.google.com. robots.txt blocked all of these, so I could not see their year or language. The only handbook I could open (Google Slides, English with Spanish headings) is the 2024-2025 Student/Parent Handbook, which is too old, and the Spanish file found (SpanishReleaseAgreements1) is a release-agreements packet, not the parent-rights notice.",
+    "b": "The district's 'BUSD Annual Notifications' page (busdk12.com/busd-annual-notifications) links to one file, annualnotificationspptx.pdf on files.smartsites.parentsquare.com. robots.txt blocked it, so I could not open it to check the language or year. The Pupil Services page's 'Policies & Annual Notifications' Google Drive link was also blocked. No Spanish-titled 2025-26 or 2026-27 notice or handbook showed up on the pages I could open (Pupil Services, Policy and Agreements, Translation, ELL Parents). The only Spanish file I found was a release-agreements PDF, and it does not count."
+   }
+  },
+  {
+   "id": "F27",
+   "district": "Garden Grove Unified",
+   "language": "Vietnamese",
+   "group": "Found-link-only",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The district page https://www.ggusd.us/parents/parent-student-handbook lists English, Spanish, Vietnamese and Korean Parent Student Handbook PDFs. The Vietnamese link (parentstudenthandbookv.pdf) and the English one were both blocked by robots.txt, so I could not open them. The link text and file name give no school year, so I cannot confirm 2025-26 or 2026-27.",
+    "b": "The district Parent Student Handbook page (ggusd.us/parents/parent-student-handbook) lists English, Spanish, Vietnamese and Korean PDFs; the Vietnamese one is labelled just 'Vietnamese' (file parentstudenthandbookv.pdf) with no school year in the label or file name. The PDFs are blocked by robots.txt so I could not open it to see the year or whether it holds the EC 48980 notice. I found no separate annual notice or any 2025-26/2026-27 wording elsewhere."
+   }
+  },
+  {
+   "id": "F35",
+   "district": "Standard Elementary",
+   "language": "Spanish",
+   "group": "Found-opened",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The district Parent Information page (https://www.standardschools.net/42550_3) lists 'Annual Notice to Parents - Spanish' as a Google Drive file, but the title has no school year and robots.txt blocked opening the Drive file, so I could not confirm the year. The School Parent-Student Handbooks Drive folder lists only year-named files (2023-24, 2024-25, 2025-26, 2026-27) with no language in the titles, and those files were also blocked by robots.txt.",
+    "b": "The district's Parent Information page (standardschools.net/18342_1) lists 'Annual Notice to Parents - Spanish' (a Google Drive file), but the title gives no school year and robots.txt blocked me from opening the Drive file, so I could not confirm the year or the language of the text. The 'School Parent-Student Handbooks' Drive folder lists 2023-24, 2024-25, 2025-26 and 2026-27 files with no language in the titles, and those files were also blocked by robots.txt."
+   }
+  },
+  {
+   "id": "F40",
+   "district": "Sanger Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The district Parent / Student Handbook page (sanger.k12.ca.us/parents/parent-resources/parent-student-handbook/) lists a Spanish 'Manual Para Los Padres' and an English 'SUSD Parent / Student Handbook', both as Google Drive open?id links. robots.txt blocked both Drive links, so I could not open them, and the link titles carry no school year. I found no separate Annual Notification of Parent Rights page on the Parents, Parent Resources or Registration pages.",
+    "b": "The Parent/Student Handbook page (sanger.k12.ca.us/parents/parent-resources/parent-student-handbook/) links to a Google Drive file titled 'Manual Para Los Padres' (Spanish) next to the English 'SUSD Parent / Student Handbook'. Both Drive links were BLOCKED BY ROBOTS.TXT, so I could not open them, and the link titles give no school year, so I cannot tell if it is 2026-27 or 2025-26. I found no separate annual notice page on the home, Parents or registration pages."
+   }
+  },
+  {
+   "id": "F66",
+   "district": "Azusa Unified",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The azusa.org home page has an ANNUAL NOTIFICATIONS link that goes to a Google Drive file (drive.google.com/file/d/1NO8VwwN9ftKCxxHP-oEmx53hMmS51h1y), and robots.txt blocked opening it, so I could not see its year or language. The Parents page, the Know Your Educational Rights folder and the Uniform Complaint page had no Spanish 2025-26/2026-27 annual notice or handbook. The only Spanish items were an insurance brochure and a Spanish-immigration PDF, and the site has a Translate-style Espanol button that I did not count.",
+    "b": "The district home page has an 'Annual Notifications' link to a Google Drive file, but robots.txt blocked opening it, so I could not see its title, year or language. The Parents page, Student Support Services page and Know Your Educational Rights folder (immigration documents only) showed no other annual notice or handbook; the Spanish resource-manager files on azusa.org were also blocked by robots.txt."
+   }
+  },
+  {
+   "id": "F74",
+   "district": "Oakley Union Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "UNRESOLVED",
+   "votes": [
+    "YES",
+    "NO",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "Found on the Departments page (Parent Notifications: English / Spanish links). I opened the Spanish PDF: 'Notificacion para padres de derechos y responsabilidades, Ano Escolar 2026-27' from Oakley Union Elementary School District, written in Spanish. The English version is also posted on the Parent Information page.",
+    "b": "Home page, Family Resources, Parent Information, Policies, New to Oakley, Parent and Family Resources and Complaints pages only link an English 2026-27 Parent Notice of Rights and Responsibilities PDF (opened; English text only). Spanish links found were only an ELOP plan guide, a K-8 enrollment letter and a complaint form, not the parent-rights notice. The site has a TRANSLATE button I could not open, so no Spanish notice was seen.",
+    "c": "The Parent Information page (ouesd.k12.ca.us/page/parent-information) lists 'Aviso sobre derechos y responsabilidades para padres' right under the English 'Parent Notice of Rights and Responsibilities'. The English PDF I opened says 2026-27. The Spanish link goes to a 5il.co short link that robots.txt blocked, and its title shows no school year, so I could not confirm the year or read the text."
+   }
+  },
+  {
+   "id": "F76",
+   "district": "Salinas City Elementary",
+   "language": "Spanish",
+   "group": "Not found online",
+   "consensus": "CANT_CHECK",
+   "votes": [
+    "CANT_CHECK",
+    "CANT_CHECK"
+   ],
+   "notes": {
+    "a": "The Student and Family Handbook page says 'Welcome to the 2026-2027 school year' but the tool showed only the intro text (the handbook itself seems to be an embedded viewer) and no links to a handbook file in any language. The page has an 'Español' language switcher that points to '#', which I could not open, so I could not see whether the handbook or the Annual Notification is available in Spanish. The Rights and Responsibilities page, Parents page, Student Services and Immigration pages had no Spanish 2025-26 or 2026-27 parent-rights notice (only a Spanish Communication Guide, an AB 130 Spanish notice and immigration resources, none of which is the 48980 notice).",
+    "b": "The district Student and Family Handbook page (/parents/parent-student-handbook) says 'Welcome to the 2026-2027 school year' and has an 'Español' toggle, but the tool showed no handbook file, PDF or Drive link, and the page text was cut off after the address, so I could not see or open any handbook or annual notice in either language. The Rights and Responsibilities, Families, and Student Services pages showed only a Communication Guide (English and Spanish PDFs, not the parent-rights notice) and an AB 130 notice in Spanish (not the EC 48980 notice). No Spanish 2025-26 or 2026-27 parent-rights notice was found, but the handbook body may be an embed the tool cannot read."
+   }
+  }
+ ]
+}
