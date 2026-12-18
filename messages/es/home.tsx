@@ -108,6 +108,21 @@ export const home: Messages["home"] = {
   },
   bars: {
     caption: (total, one) =>
-      one ? <>Lo que encontré para el {total} idioma requerido</> : <>Lo que encontré para los {total} idiomas requeridos</>,
+      one ? <>Lo que encontré para el único idioma requerido</> : <>Lo que encontré para los {total} idiomas requeridos</>,
+    srRow: (label, count, one, pct) => `${label}: ${count} ${one ? "idioma" : "idiomas"} (${pct}%)`,
+  },
+  summary:
+    "Fair Notice revisa si cada distrito escolar de California publica su aviso anual de los derechos de los padres en los idiomas que exige la ley, y si un lector de pantalla lo puede leer.",
+  splitSr: (label, found, required, pct) => `${label}: ${found} de ${required} encontrados (${pct}%)`,
+  cantTellLine: (word, reasons) =>
+    `«${word}» quiere decir que mi herramienta no lo pudo resolver, no que el distrito hiciera algo mal. Las razones más comunes: ${reasons}.`,
+  cantTellCause: {
+    blocked: "el sitio web no dejó descargar los archivos",
+    "no-year": "el archivo no dice el año escolar",
+    "old-only": "solo había avisos de años anteriores",
+    "handbook-without-notice": "un manual que no trae el aviso",
+    "old-copy": "solo una copia vieja en ese idioma",
+    "language-unclear": "no se sabe el idioma del archivo",
+    "nothing-found": "no encontré el aviso en el sitio",
   },
 };

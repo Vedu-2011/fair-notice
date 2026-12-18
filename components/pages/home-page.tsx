@@ -6,7 +6,7 @@ import { checkedDates } from "@/components/site/site-footer";
 import { VerdictBars } from "@/components/site/verdict-bars";
 import { getData } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
-import { accessDetail, accessFacts, languageFacts } from "@/lib/data/facts";
+import { accessDetail, accessFacts, cantTellCauses, languageFacts } from "@/lib/data/facts";
 import { leadStory, type LeadStory } from "@/lib/data/lead-story";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
@@ -28,20 +28,25 @@ function Fact({ id, num, rest, children }: { id: string; num: string; rest: stri
 function SplitStat({ label, found, required, locale }: { label: string; found: number; required: number; locale: Locale }) {
   const m = getMessages(locale).home;
   const pct = required > 0 ? sharePercent(found, required) : 0;
+  const sr = required > 0 ? m.splitSr(label, formatNumber(found, locale), formatNumber(required, locale), pct) : `${label}: ${m.noneOwed}`;
   return (
-    <div className="grid grid-cols-[minmax(7rem,auto)_1fr] items-baseline gap-x-4">
-      <dt className="font-semibold">{label}</dt>
-      <dd>
-        {required > 0 ? (
-          <>
-            <span className="text-2xl font-bold tabular-nums">{pct}%</span>
-            <span className="ml-2 text-base">{m.splitFound(formatNumber(found, locale), formatNumber(required, locale))}</span>
-          </>
-        ) : (
-          <span className="text-base">{m.noneOwed}</span>
-        )}
-      </dd>
-    </div>
+    <li>
+      <span className="sr-only">{sr}</span>
+      {/* Seen on screen as "25%  167 of 677 found"; a screen reader hears the one sentence above instead. */}
+      <span aria-hidden="true" className="grid grid-cols-[minmax(7rem,auto)_1fr] items-baseline gap-x-4">
+        <span className="font-semibold">{label}</span>
+        <span>
+          {required > 0 ? (
+            <>
+              <span className="text-2xl font-bold tabular-nums">{pct}%</span>
+              <span className="ml-2 text-base">{m.splitFound(formatNumber(found, locale), formatNumber(required, locale))}</span>
+            </>
+          ) : (
+            <span className="text-base">{m.noneOwed}</span>
+          )}
+        </span>
+      </span>
+    </li>
   );
 }
 
@@ -76,6 +81,9 @@ function Story({ s, m, locale }: { s: LeadStory; m: Messages; locale: Locale }) 
   );
 }
 
+/** How many Can't tell reasons the home page names under the bars. */
+const TOP_CAUSES = 3;
+
 /** The search box shows the place in the page's language: "Fremont, Alameda County" -> "Fremont, condado de Alameda". */
 const placeIn = (locale: Locale, place: string) =>
   locale === "es" ? place.replace(/([^,]+) County$/, (_, county: string) => `condado de ${county.trim()}`) : place;
@@ -88,6 +96,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const detail = accessDetail(data);
   const lang = languageFacts(data);
   const story = leadStory(data);
+  const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
   const items = searchIndex(data).map((i) => ({ ...i, href: localePath(locale, i.href), place: placeIn(locale, i.place) }));
   const counties = byCounty(data.districts);
   const reader =
@@ -104,13 +113,13 @@ export function HomePage({ locale }: { locale: Locale }) {
         <h1 id="page-title" className="max-w-[22ch] text-4xl sm:text-6xl">
           {h.title}
         </h1>
+        <p id="site-summary" className="max-w-[60ch] text-xl leading-relaxed sm:text-2xl">{h.summary}</p>
+        <div className="rounded-lg bg-accent p-6 sm:p-8">
+          <DistrictSearch items={items} locale={locale} />
+        </div>
         {story ? <Story s={story} m={m} locale={locale} /> : null}
         <p className="max-w-[65ch] text-lg">{h.intro(THRESHOLD_PERCENT)}</p>
       </section>
-
-      <div className="rounded-lg bg-accent p-6 sm:p-8">
-        <DistrictSearch items={items} locale={locale} />
-      </div>
 
       <section aria-labelledby="facts-heading" className="space-y-8">
         <h2 id="facts-heading" className="text-3xl sm:text-4xl">{h.factsHeading}</h2>
@@ -121,11 +130,19 @@ export function HomePage({ locale }: { locale: Locale }) {
               {lang.required > 0 ? (
                 <VerdictBars found={lang.found} notFound={lang.notFound} cantTell={lang.cantTell} total={lang.required} captionId="bars-caption" locale={locale} />
               ) : null}
+              {topCauses.length > 0 ? (
+                <p id="cant-tell-causes">
+                  {h.cantTellLine(
+                    m.words.verdict["Can't tell"],
+                    topCauses.map((c) => `${h.cantTellCause[c.cause]} (${formatNumber(c.count, locale)})`).join(", "),
+                  )}
+                </p>
+              ) : null}
               {lang.notChecked > 0 ? <p>{h.notCheckedYet(formatNumber(lang.notChecked, locale))}</p> : null}
-              <dl className="space-y-2 rounded-md bg-muted p-4">
+              <ul className="space-y-2 rounded-md bg-muted p-4">
                 <SplitStat label={m.words.language("Spanish")} found={lang.spanish.found} required={lang.spanish.required} locale={locale} />
                 <SplitStat label={h.everyOtherLanguage} found={lang.otherThanSpanish.found} required={lang.otherThanSpanish.required} locale={locale} />
-              </dl>
+              </ul>
               <p>
                 <Link href={localePath(locale, "/languages")} className="font-semibold text-primary underline">{h.seeEachLanguage}</Link>
               </p>

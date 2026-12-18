@@ -1,6 +1,7 @@
 // Words for the home page and its district search. Copied word for word from the page.
 // Kept free of server-only imports: the search box (a client component) reads `search` from here.
 import type { ReactNode } from "react";
+import type { CantTellCause } from "@/lib/data/cant-tell";
 
 export const home = {
   /** "a, b and c" */
@@ -113,5 +114,22 @@ export const home = {
         What I found for the {total} required {one ? "language" : "languages"}
       </>
     ),
+    /** What a screen reader hears for one bar row: "Found: 195 languages (24%)". */
+    srRow: (label: string, count: string, one: boolean, pct: number): string => `${label}: ${count} ${one ? "language" : "languages"} (${pct}%)`,
   },
+  summary:
+    "Fair Notice checks whether each California school district posts its yearly parent rights notice in the languages the law requires, and whether a screen reader can read it.",
+  /** "Spanish: 167 of 677 found (25%)" for screen readers; the big percent comes first on screen. */
+  splitSr: (label: string, found: string, required: string, pct: number): string => `${label}: ${found} of ${required} found (${pct}%)`,
+  cantTellLine: (word: string, reasons: string): string =>
+    `${word} means my tool could not settle it, not that the district failed. Most common reasons: ${reasons}.`,
+  cantTellCause: {
+    blocked: "the website blocked downloads",
+    "no-year": "no school year on the file",
+    "old-only": "only older notices posted",
+    "handbook-without-notice": "a handbook without the notice",
+    "old-copy": "only an older copy in that language",
+    "language-unclear": "the file's language was unclear",
+    "nothing-found": "no notice found on the site",
+  } as Record<CantTellCause, string>,
 };

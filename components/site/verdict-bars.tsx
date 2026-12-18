@@ -8,7 +8,7 @@ type Row = { label: string; count: number; mark: MarkShape; fill: string; text: 
 
 /**
  * Found / Not found online / Can't tell as three labelled bars, one per row, all on the same 0-to-total scale.
- * The words and numbers are real text (they carry the data for screen readers and zoom); the bars are drawn and hidden from them.
+ * The words and numbers are real text (they zoom and copy); a screen reader hears one short sentence per row instead, and the bars are hidden from it.
  */
 type BarsProps = { found: number; notFound: number; cantTell: number; total: number; captionId: string; locale?: Locale };
 
@@ -30,7 +30,8 @@ export function VerdictBars({ found, notFound, cantTell, total, captionId, local
           const share = total > 0 ? r.count / total : 0;
           return (
             <li key={r.label} className="space-y-1">
-              <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-lg">
+              <span className="sr-only">{home.bars.srRow(r.label, formatNumber(r.count, locale), r.count === 1, sharePercent(r.count, total))}</span>
+              <p aria-hidden="true" className="flex flex-wrap items-baseline justify-between gap-x-4 text-lg">
                 <span className={`inline-flex items-center gap-2 font-semibold ${r.text}`}>
                   <StatusMark shape={r.mark} />
                   {r.label}

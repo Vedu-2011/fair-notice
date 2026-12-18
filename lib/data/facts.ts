@@ -1,6 +1,7 @@
 // The two home-page facts, counted from the published rows (never typed).
 import { countsAsAnnualNotice, type DataSet, type Notice } from "@/lib/schema";
 import { findingFor, requiredLanguages } from "./derive";
+import { cantTellCause, type CantTellCause } from "./cant-tell";
 
 export type AccessFacts = {
   /** Annual parent rights notices that are PDFs and were opened and checked. */
@@ -100,6 +101,24 @@ export function languageFacts(data: DataSet): LanguageFacts | null {
     }
   }
   return f;
+}
+
+/**
+ * Why each "Can't tell" on the home page is a Can't tell: the same required pairs as languageFacts().cantTell, grouped by
+ * the cause the district page shows. Most common first; ties in a fixed order so the page never shuffles.
+ */
+export function cantTellCauses(data: DataSet): { cause: CantTellCause; count: number }[] {
+  const counts = new Map<CantTellCause, number>();
+  for (const d of data.districts) {
+    const notices = data.notices.filter((n) => n.districtCds === d.cds);
+    for (const language of requiredLanguages(data, d.cds)) {
+      const finding = findingFor(data.findings, d.cds, language);
+      if (finding?.verdict !== "Can't tell") continue;
+      const cause = cantTellCause(finding, notices);
+      counts.set(cause, (counts.get(cause) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()].map(([cause, count]) => ({ cause, count })).sort((a, b) => b.count - a.count || a.cause.localeCompare(b.cause));
 }
 
 export type MethodCounts = {
