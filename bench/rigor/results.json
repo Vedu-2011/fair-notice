@@ -1,0 +1,2520 @@
+{
+ "sampled": 300,
+ "read": 300,
+ "notRead": [],
+ "fields": {
+  "kind": {
+   "ai1_vs_ai2": {
+    "n": 300,
+    "agree": 215,
+    "pct": 71.7,
+    "range": [
+     66.3,
+     76.5
+    ],
+    "bothAnswered": 300,
+    "bothAgree": 215,
+    "bothPct": 71.7,
+    "bothRange": [
+     66.3,
+     76.5
+    ]
+   },
+   "ai1_vs_code": {
+    "n": 170,
+    "agree": 131,
+    "pct": 77.1,
+    "range": [
+     70.2,
+     82.7
+    ],
+    "bothAnswered": 170,
+    "bothAgree": 131,
+    "bothPct": 77.1,
+    "bothRange": [
+     70.2,
+     82.7
+    ]
+   },
+   "ai2_vs_code": {
+    "n": 170,
+    "agree": 79,
+    "pct": 46.5,
+    "range": [
+     39.1,
+     54.0
+    ],
+    "bothAnswered": 170,
+    "bothAgree": 79,
+    "bothPct": 46.5,
+    "bothRange": [
+     39.1,
+     54.0
+    ]
+   }
+  },
+  "notice": {
+   "ai1_vs_ai2": {
+    "n": 300,
+    "agree": 245,
+    "pct": 81.7,
+    "range": [
+     76.9,
+     85.6
+    ],
+    "bothAnswered": 300,
+    "bothAgree": 245,
+    "bothPct": 81.7,
+    "bothRange": [
+     76.9,
+     85.6
+    ]
+   }
+  },
+  "language": {
+   "ai1_vs_ai2": {
+    "n": 300,
+    "agree": 234,
+    "pct": 78.0,
+    "range": [
+     73.0,
+     82.3
+    ],
+    "bothAnswered": 206,
+    "bothAgree": 204,
+    "bothPct": 99.0,
+    "bothRange": [
+     96.5,
+     99.7
+    ]
+   },
+   "ai1_vs_code": {
+    "n": 155,
+    "agree": 148,
+    "pct": 95.5,
+    "range": [
+     91.0,
+     97.8
+    ],
+    "bothAnswered": 152,
+    "bothAgree": 148,
+    "bothPct": 97.4,
+    "bothRange": [
+     93.4,
+     99.0
+    ]
+   },
+   "ai2_vs_code": {
+    "n": 155,
+    "agree": 146,
+    "pct": 94.2,
+    "range": [
+     89.3,
+     96.9
+    ],
+    "bothAnswered": 150,
+    "bothAgree": 146,
+    "bothPct": 97.3,
+    "bothRange": [
+     93.3,
+     99.0
+    ]
+   }
+  },
+  "schoolYear": {
+   "ai1_vs_ai2": {
+    "n": 300,
+    "agree": 284,
+    "pct": 94.7,
+    "range": [
+     91.5,
+     96.7
+    ],
+    "bothAnswered": 60,
+    "bothAgree": 60,
+    "bothPct": 100.0,
+    "bothRange": [
+     94.0,
+     100.0
+    ]
+   },
+   "ai1_vs_code": {
+    "n": 53,
+    "agree": 47,
+    "pct": 88.7,
+    "range": [
+     77.4,
+     94.7
+    ],
+    "bothAnswered": 48,
+    "bothAgree": 47,
+    "bothPct": 97.9,
+    "bothRange": [
+     89.1,
+     99.6
+    ]
+   },
+   "ai2_vs_code": {
+    "n": 53,
+    "agree": 50,
+    "pct": 94.3,
+    "range": [
+     84.6,
+     98.1
+    ],
+    "bothAnswered": 51,
+    "bothAgree": 50,
+    "bothPct": 98.0,
+    "bothRange": [
+     89.7,
+     99.7
+    ]
+   }
+  }
+ },
+ "withText": {
+  "kind": {
+   "n": 164,
+   "agree": 97,
+   "pct": 59.1,
+   "range": [
+    51.5,
+    66.4
+   ],
+   "bothAnswered": 164,
+   "bothAgree": 97,
+   "bothPct": 59.1,
+   "bothRange": [
+    51.5,
+    66.4
+   ]
+  },
+  "notice": {
+   "n": 164,
+   "agree": 119,
+   "pct": 72.6,
+   "range": [
+    65.3,
+    78.8
+   ],
+   "bothAnswered": 164,
+   "bothAgree": 119,
+   "bothPct": 72.6,
+   "bothRange": [
+    65.3,
+    78.8
+   ]
+  },
+  "language": {
+   "n": 164,
+   "agree": 153,
+   "pct": 93.3,
+   "range": [
+    88.4,
+    96.2
+   ],
+   "bothAnswered": 150,
+   "bothAgree": 149,
+   "bothPct": 99.3,
+   "bothRange": [
+    96.3,
+    99.9
+   ]
+  },
+  "schoolYear": {
+   "n": 164,
+   "agree": 157,
+   "pct": 95.7,
+   "range": [
+    91.5,
+    97.9
+   ],
+   "bothAnswered": 38,
+   "bothAgree": 38,
+   "bothPct": 100.0,
+   "bothRange": [
+    90.8,
+    100.0
+   ]
+  },
+  "n": 164
+ },
+ "usedLabels": {
+  "kind": {
+   "n": 21,
+   "agree": 12,
+   "pct": 57.1,
+   "range": [
+    36.5,
+    75.5
+   ],
+   "bothAnswered": 21,
+   "bothAgree": 12,
+   "bothPct": 57.1,
+   "bothRange": [
+    36.5,
+    75.5
+   ]
+  },
+  "schoolYear": {
+   "n": 20,
+   "agree": 14,
+   "pct": 70.0,
+   "range": [
+    48.1,
+    85.5
+   ],
+   "bothAnswered": 14,
+   "bothAgree": 14,
+   "bothPct": 100.0,
+   "bothRange": [
+    78.5,
+    100
+   ]
+  },
+  "language": {
+   "n": 1,
+   "agree": 1,
+   "pct": 100.0,
+   "range": [
+    20.7,
+    100
+   ],
+   "bothAnswered": 1,
+   "bothAgree": 1,
+   "bothPct": 100.0,
+   "bothRange": [
+    20.7,
+    100
+   ]
+  },
+  "documents": 42
+ },
+ "disagreements": [
+  {
+   "id": "175969a6dde0",
+   "url": "https://docs.google.com/document/d/1aaup7srVPUROAd4eSu3eAqd065pDVGCuWdbI5Dz2MXo/edit",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "175969a6dde0",
+   "url": "https://docs.google.com/document/d/1aaup7srVPUROAd4eSu3eAqd065pDVGCuWdbI5Dz2MXo/edit",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ddca7504ba2d",
+   "url": "https://resources.finalsite.net/images/v1740088924/romolandnet/hqdl1dydjjn7p2mpqlzo/CopyofParticipantHandbook24-251.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ac72ba1687fc",
+   "url": "https://www.butteville.k12.ca.us/documents/handbooks/311885",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c0eedbe8e557",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/efe42ae6-cf45-4082-b98c-0f8e3ccd1c3f/BtL%20PASC%20Handbook%20-%20Intern%20Pathway.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "851271a233bd",
+   "url": "https://docs.google.com/document/d/1JmzllGm03sqzu1JP-5Vym5_3ehw4ojdhO2MVi39u0vE/edit",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "c0add5dfed76",
+   "url": "https://www.orangeusd.org/uploaded/District/Departments/SSCE/SPED/Notice_of_Procedural_Safeguards_ENGLISH_Febraury_2026.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c0add5dfed76",
+   "url": "https://www.orangeusd.org/uploaded/District/Departments/SSCE/SPED/Notice_of_Procedural_Safeguards_ENGLISH_Febraury_2026.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c0add5dfed76",
+   "url": "https://www.orangeusd.org/uploaded/District/Departments/SSCE/SPED/Notice_of_Procedural_Safeguards_ENGLISH_Febraury_2026.pdf",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "1c08d4145130",
+   "url": "https://www.luesd.k12.ca.us/documents/families/parent-&-student-handbook/18989",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "d416fb27d153",
+   "url": "https://drive.google.com/file/d/1tYXsoflz3LbRKyITsxaQaBCglBiNXAhE/view",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "uniform-complaint",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "d416fb27d153",
+   "url": "https://drive.google.com/file/d/1tYXsoflz3LbRKyITsxaQaBCglBiNXAhE/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "193dcba083ef",
+   "url": "https://drive.google.com/drive/folders/10JxZ4oM4VxhUP48ClA_0UJ2axl-t2poy?usp=sharing",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "193dcba083ef",
+   "url": "https://drive.google.com/drive/folders/10JxZ4oM4VxhUP48ClA_0UJ2axl-t2poy?usp=sharing",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b6ca78f9c925",
+   "url": "http://mybelleview.org/wp-content/uploads/2023/07/AB-452-Annual-Notice-23-24.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b6ca78f9c925",
+   "url": "http://mybelleview.org/wp-content/uploads/2023/07/AB-452-Annual-Notice-23-24.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "33a18e107c8d",
+   "url": "https://drive.google.com/file/d/1xi-yza4nz3sa9eypXRucRsXIQu0jA9ff/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "46403d2efb85",
+   "url": "https://drive.google.com/file/d/1V82F-7nNuiu0FYz0KdJWk3-fvunRri14/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ca54d1298b4d",
+   "url": "https://drive.google.com/file/d/1Rto5oy8KJ9-G3c7NGh-0pdu3-gjgb08B/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "9f1b81028a09",
+   "url": "https://www.rcoe.us/media/rkyfdlrb/rcoesubstitutehandbook.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "543217d74755",
+   "url": "https://www.vcpusd.org/documents/departments/educational-services/uniform-complaint-procedures-&-assurances/359736",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "4df50633a0ff",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/3600f456-4de5-41d9-a487-b0d61c6c0c34.pdf",
+   "field": "notice",
+   "firstAI": false,
+   "secondAI": true,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "07df6ca7c3a1",
+   "url": "https://www.etiwanda.k12.ca.us/documents/community/teacher-induction-program/handbook/277244",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b9046f3a9da3",
+   "url": "https://www.ocesd.net/documents/annual-parents-rights-notifications/387226",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e1ab9038b23e",
+   "url": "https://online.flippingbook.com/view/542751023",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "annual-parent-rights",
+   "code": "annual-parent-rights",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e1ab9038b23e",
+   "url": "https://online.flippingbook.com/view/542751023",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "58a4fed22ca5",
+   "url": "https://accounts.google.com/ServiceLogin?hl=en&passive=true&continue=https://drive.google.com/drive/folders/15ENXSLuOsxrd6rHax8b02tZWvA9vR71L&service=writely&ec=GAZAMQ",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f2ef08483c8c",
+   "url": "https://docs.google.com/document/d/1Z0_vRz1fCU18qr5HNum85cu5u7W4QUs7qOmFaCyrC6s/edit",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f2ef08483c8c",
+   "url": "https://docs.google.com/document/d/1Z0_vRz1fCU18qr5HNum85cu5u7W4QUs7qOmFaCyrC6s/edit",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "ce65bd3abacd",
+   "url": "https://www.pousd.org/uploads/1/2/6/4/12649520/governance_handbook.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "73cf7258fb97",
+   "url": "https://www.slocoe.org/wp-content/uploads/2025/10/Management-Handbook-July-2025.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "abef9a8c14d6",
+   "url": "https://www.mcoe.us/governance/files/documents/BE5144_03d.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "97af057db811",
+   "url": "https://www.dmusd.org/documents/Departments/Benefits/Document-Library/WC_Employee_Handbook_Revised_Mar_2015.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "4f6f4ab29f0d",
+   "url": "https://www.losbanosusd.k12.ca.us/o/cjhs/documents/cjhs-handbook/378422",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "18dcdd24b842",
+   "url": "https://www.djusd.net/UserFiles/Servers/Server_117089/File/About/Governance/Board/DJUSD%20Governance%20Handbook%20-%20appvd%20April%204,%202026.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "18dcdd24b842",
+   "url": "https://www.djusd.net/UserFiles/Servers/Server_117089/File/About/Governance/Board/DJUSD%20Governance%20Handbook%20-%20appvd%20April%204,%202026.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "18dcdd24b842",
+   "url": "https://www.djusd.net/UserFiles/Servers/Server_117089/File/About/Governance/Board/DJUSD%20Governance%20Handbook%20-%20appvd%20April%204,%202026.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "18dcdd24b842",
+   "url": "https://www.djusd.net/UserFiles/Servers/Server_117089/File/About/Governance/Board/DJUSD%20Governance%20Handbook%20-%20appvd%20April%204,%202026.pdf",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "d3d69e863aa2",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/4f8b805d-e984-4e10-a507-c640ddefa16c/MASTER%20Expulsion%20Appeal%20Handbook%20September%202021%20-%20Spanish%20-8-1-25-%20ADA%20Compliant-ADA.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e8efad4aa609",
+   "url": "https://www.kermanusd.com/documents/athletics/kerman-middle/handbooks/737654",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "76744a88f63a",
+   "url": "https://www.centralsd.net/o/dmes/documents/quicklinks/parent-and-student-handbook/216696",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f9c917fb6964",
+   "url": "https://www.pixley.k12.ca.us/documents/district-info/williams-complaint/uniform-complaint/272697",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "2e8cb2fcb7a3",
+   "url": "https://www.kvusd.org/family-resources/files/documents/Annual%20Notice%20to%20Parents%202025-2026%20ENG%20(PANS)%20FINAL.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b20cfc0fbc67",
+   "url": "https://santacruzcoe.org/wp-content/uploads/2021/07/parent_handbook_special_education_sp.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "d205499786f9",
+   "url": "https://www.lsusd.net/wp-content/uploads/2026/08/Employee-Handbook-26-27.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "d205499786f9",
+   "url": "https://www.lsusd.net/wp-content/uploads/2026/08/Employee-Handbook-26-27.pdf",
+   "field": "schoolYear",
+   "firstAI": null,
+   "secondAI": "2026-27",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "39840910f147",
+   "url": "https://drive.google.com/file/d/1jdrOGN0xVpQgiIMrxdOssyI735idyUrD/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "7e50a1db5cb4",
+   "url": "https://www.perrisesd.org/o/perrisel/documents/for-parents/-parent---student-handbook-/handbook/653983",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "84e8011fb300",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/de407691-8901-48a4-a9a6-af25a9d9132c/PARENT%20-%20STUDENT%20HANDBOOK%20202526%20with%20ELOP.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "3122365a31a8",
+   "url": "https://drive.google.com/file/d/1R84Ffud2-JDX8SgYmxGTxlH-6dp-eQdf/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b32558a726c6",
+   "url": "https://www.kermanusd.com/o/see/documents/handbooks/655155",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f18c6755df46",
+   "url": "https://www.perrisesd.org/o/perrisel/documents/for-parents/-parent---student-handbook-/653981",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "715ced059cf6",
+   "url": "https://www.egusd.net/StudentsFamilies/ResourcesSupports/District-Handbook/documents/StudentsFamilies/ResourcesSupports/District-Handbook/2023-24-Parent-Handbook.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "630f8c0d7979",
+   "url": "https://drive.google.com/file/d/1Y8a-gL-JtNlXldA3RG_PWS6l4mstZmMm/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "2a76b3b0e6f0",
+   "url": "https://docs.google.com/document/d/1EPdduN-lMXU7ZrcfWOLyAggTUcME6qG14VdX0MK5T8o/edit",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "2a76b3b0e6f0",
+   "url": "https://docs.google.com/document/d/1EPdduN-lMXU7ZrcfWOLyAggTUcME6qG14VdX0MK5T8o/edit",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "bdd11b2fd784",
+   "url": "https://calienteschooldistrict.org/html/wp-content/themes/kcsosSchool/assets/bp/Board_Policy_5000/Regulation 5020 Parent Rights And Responsibilities.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "bdd11b2fd784",
+   "url": "https://calienteschooldistrict.org/html/wp-content/themes/kcsosSchool/assets/bp/Board_Policy_5000/Regulation 5020 Parent Rights And Responsibilities.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "bbf2c80cd649",
+   "url": "https://www.ruesd.net/o/independence/documents/parents-&-students/parent/-student-handbook/dress-code/389941",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "8860fab313f7",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/188338fb-57ca-41b9-aebb-2ec7f6aafed7/Revised%20Handbook%202025-2026.pdf",
+   "field": "kind",
+   "firstAI": "other",
+   "secondAI": "handbook",
+   "code": "handbook",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "8860fab313f7",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/188338fb-57ca-41b9-aebb-2ec7f6aafed7/Revised%20Handbook%202025-2026.pdf",
+   "field": "schoolYear",
+   "firstAI": null,
+   "secondAI": "2025-26",
+   "code": "2025-26",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "5164629c5504",
+   "url": "https://www.sanantoniousd.org/documents/student-handbook/21557902",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "5164629c5504",
+   "url": "https://www.sanantoniousd.org/documents/student-handbook/21557902",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "bca274d83ce5",
+   "url": "https://www.svusd.us/wp-content/uploads/2025/09/Senior-Project-Handbook-25-26.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "bca274d83ce5",
+   "url": "https://www.svusd.us/wp-content/uploads/2025/09/Senior-Project-Handbook-25-26.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "2f8c647297ff",
+   "url": "https://www.centralsd.net/documents/departments/human-resources/annual-notices/annual-review/844736",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b58f74a38587",
+   "url": "https://www.canva.com/design/DAGA7Pq4yB0/vGOWSwmDb-B0h655V5iE-A/view?utm_content=DAGA7Pq4yB0&utm_campaign=designshare&utm_medium=embeds&utm_source=link",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": "english",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "9cf9601f2cdc",
+   "url": "https://drive.google.com/file/d/1NdHtoxhXNCsvS1FWSK-DtOjLTch7_Srv/view",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": "english",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "27ee5c977384",
+   "url": "https://drive.google.com/file/d/1JyBMnQLrhPDDF9JlnOtfGxIdeSG3Xuwb/view",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "27ee5c977384",
+   "url": "https://drive.google.com/file/d/1JyBMnQLrhPDDF9JlnOtfGxIdeSG3Xuwb/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "3a0749a6b995",
+   "url": "https://drive.google.com/drive/folders/1j5fZSknFPueofzCIhZ5Z3PxcR08snc3T",
+   "field": "kind",
+   "firstAI": "other",
+   "secondAI": "uniform-complaint",
+   "code": "uniform-complaint",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "3a0749a6b995",
+   "url": "https://drive.google.com/drive/folders/1j5fZSknFPueofzCIhZ5Z3PxcR08snc3T",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": "english",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "3a0749a6b995",
+   "url": "https://drive.google.com/drive/folders/1j5fZSknFPueofzCIhZ5Z3PxcR08snc3T",
+   "field": "schoolYear",
+   "firstAI": null,
+   "secondAI": "2025-26",
+   "code": "2025-26",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "3acf7f56ee38",
+   "url": "https://online.flippingbook.com/view/434644691",
+   "field": "schoolYear",
+   "firstAI": null,
+   "secondAI": "2026-27",
+   "code": "2026-27",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "6c48b8ebc9bf",
+   "url": "https://www.thermalito.org/_files/ugd/ec3160_9085dd3524494eb98d6f9d1c61d90cca.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "6c48b8ebc9bf",
+   "url": "https://www.thermalito.org/_files/ugd/ec3160_9085dd3524494eb98d6f9d1c61d90cca.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "944ea077c697",
+   "url": "https://docs.google.com/document/d/1UgVeyIzV6ubHFRIvIvmWgJTK59EzvV9m8iRoCtaTPL8/edit",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "944ea077c697",
+   "url": "https://docs.google.com/document/d/1UgVeyIzV6ubHFRIvIvmWgJTK59EzvV9m8iRoCtaTPL8/edit",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "71040c91eaca",
+   "url": "https://drive.google.com/file/d/1TTXRkqmlN96hx1lnxVKbRP5NvD6thIJz/view",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c1fdb1eb06a1",
+   "url": "https://drive.google.com/drive/folders/1ep4Yhwlt6AZNg9WNW0AvAkHZMfQb8OTc?usp=sharing",
+   "field": "kind",
+   "firstAI": "other",
+   "secondAI": "handbook",
+   "code": "handbook",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c1fdb1eb06a1",
+   "url": "https://drive.google.com/drive/folders/1ep4Yhwlt6AZNg9WNW0AvAkHZMfQb8OTc?usp=sharing",
+   "field": "notice",
+   "firstAI": false,
+   "secondAI": true,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "9e84f2df465c",
+   "url": "https://www.vcpusd.org/documents/departments/human-resources/mandated-information-&-employee-handbooks/employee-handbooks/360722",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "19327450b0c3",
+   "url": "https://drive.google.com/drive/folders/154IGROhV4Vqom6bbmydAfoU_1hYLn901",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "19327450b0c3",
+   "url": "https://drive.google.com/drive/folders/154IGROhV4Vqom6bbmydAfoU_1hYLn901",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "4c3bcf909482",
+   "url": "https://www.cojusd.org/documents/departments/personnel/personnel-procedures-handbook/section-w/511029",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "1a6182e6892c",
+   "url": "https://docs.google.com/document/d/1vTkNGE9kqm7tC6wBp5d8lXgFk1L-b2xHW9NqV3oGFjI/edit",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "7543a13bd7c4",
+   "url": "https://www.guernevilleschool.org/files/user/87/file/Employee-Handbook-2025-2026.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "10fc77b294ba",
+   "url": "https://resources.finalsite.net/images/v1789655931/kingscoeorg/z8y3cjzoskbsxpp4lbyi/ParentRightstoKnowSigned.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "10fc77b294ba",
+   "url": "https://resources.finalsite.net/images/v1789655931/kingscoeorg/z8y3cjzoskbsxpp4lbyi/ParentRightstoKnowSigned.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "54e94f2faebb",
+   "url": "https://drive.google.com/drive/u/1/folders/1BN_9EHzydn9LjTD0D918ekHEiUo2kEf4",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c30ee6251b07",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/f4af81e5-eddc-437c-b2c9-b7988bbc6cc5/2025-26%20Governance%20Handbook.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c30ee6251b07",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/f4af81e5-eddc-437c-b2c9-b7988bbc6cc5/2025-26%20Governance%20Handbook.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c30ee6251b07",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/f4af81e5-eddc-437c-b2c9-b7988bbc6cc5/2025-26%20Governance%20Handbook.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "744b4d750db6",
+   "url": "https://www.canva.com/design/DAGoxnruVp4/UE63jECpkh1iTlOTtHHhlg/view?utm_content=DAGoxnruVp4&utm_campaign=designshare&utm_medium=embeds&utm_source=link",
+   "field": "kind",
+   "firstAI": "other",
+   "secondAI": "handbook",
+   "code": "handbook",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "15691e21a46c",
+   "url": "https://docs.google.com/document/d/1uNhQAxNyjYOPPhp0JJ18Rt7E005-N2u0RE97i7FCL2k/edit",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "570358874324",
+   "url": "https://www.egusd.net/District/About-EGUSD/PoliciesProceduresNotices/documents/District/About-EGUSD/PoliciesProceduresNotices/9120-COMPLAINT-Form-revised-9-6-23-Vietnamese.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": "vietnamese",
+   "code": "english",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ed7cbd42b2d0",
+   "url": "https://www.clayschool.k12.ca.us/files/public_files/19-20-Annual-Notification-to-Parents-Guardians.pdf",
+   "field": "kind",
+   "firstAI": "other",
+   "secondAI": "annual-parent-rights",
+   "code": "annual-parent-rights",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ed7cbd42b2d0",
+   "url": "https://www.clayschool.k12.ca.us/files/public_files/19-20-Annual-Notification-to-Parents-Guardians.pdf",
+   "field": "notice",
+   "firstAI": false,
+   "secondAI": true,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b7b353a8ad48",
+   "url": "https://drive.google.com/file/d/11w4RdLC-XvfDGWaqYjPMntSAvsQYE4vg/view",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b7b353a8ad48",
+   "url": "https://drive.google.com/file/d/11w4RdLC-XvfDGWaqYjPMntSAvsQYE4vg/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b7b353a8ad48",
+   "url": "https://drive.google.com/file/d/11w4RdLC-XvfDGWaqYjPMntSAvsQYE4vg/view",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "d49b26898722",
+   "url": "https://drive.google.com/file/d/1LmY5IopdFmi8gFO4tPl2DCLX0xAJ0b9I/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c8ae21477db9",
+   "url": "https://www.clayschool.k12.ca.us/files/user/4/file/C19_Safety_Plan.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b0f06f196fe8",
+   "url": "https://resources.finalsite.net/images/v1670543106/tracyk12caus/qd5cwnob3esofj9ysjku/052609CoachAthletesHandbooksepcov.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b0f06f196fe8",
+   "url": "https://resources.finalsite.net/images/v1670543106/tracyk12caus/qd5cwnob3esofj9ysjku/052609CoachAthletesHandbooksepcov.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b0f06f196fe8",
+   "url": "https://resources.finalsite.net/images/v1670543106/tracyk12caus/qd5cwnob3esofj9ysjku/052609CoachAthletesHandbooksepcov.pdf",
+   "field": "schoolYear",
+   "firstAI": "2009-10",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e00d01684341",
+   "url": "https://drive.google.com/viewerng/viewer?a=v&pid=sites&srcid=bXBjc2Qub3JnfGNvbW1vbi1jb3JlLXN0YXRlLXN0YW5kYXJkc3xneDpjMzA2ZDQ4YzllZjQxNzY&u=0",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f0069df9e134",
+   "url": "https://www.earlimart.k12.ca.us/documents/educational-services/family-handbooks/737786",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "8fbc824dcd51",
+   "url": "https://www.morongo.k12.ca.us/documents/about/student-handbook/457182",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "1fb78c359fc6",
+   "url": "https://nevco.org/wp-content/uploads/2020/04/Expulsion-Handbook-updated-3-1-2017.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "37bb9a15268c",
+   "url": "https://drive.google.com/file/d/1idFSpvyKXhZJieD_LxrUxr2fUmNMkTml/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "182f9b899501",
+   "url": "https://drive.google.com/file/d/1Wk8N54h2npSKhdl7JBc_x65QWF4S1HCr/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "d7f0e8044f9f",
+   "url": "https://chatom.k12.ca.us/wp-content/uploads/2026/10/DBC-2026-2027-V2-SP.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "handbook",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "d7f0e8044f9f",
+   "url": "https://chatom.k12.ca.us/wp-content/uploads/2026/10/DBC-2026-2027-V2-SP.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "24b9703340ac",
+   "url": "https://www.lucerne.k12.ca.us/documents/district-site-menu/equity-in-education/uniform-complaints/148922",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "fc656baae213",
+   "url": "https://www.pusdk8.us/documents/staff/annual-notifications-to-employees/23-24-annual-notification-to-employee/525374",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f8193d51aa22",
+   "url": "https://drive.google.com/drive/folders/1lfNC16t-hHEHVRs1_WOoX2dbO3V1Dqkp?usp=sharing",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": "english",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "64018a6b80f1",
+   "url": "https://www.ocesd.net/documents/compliance-documents/uniform-complaint-procedures-(ucp)/345646",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "8f3bd727ee03",
+   "url": "https://www.canva.com/design/DAGyr4VJa1I/p4tACWwltmifPjA6U6BkDQ/view",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": "english",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "1ebf13f76c93",
+   "url": "https://www.cojusd.org/documents/departments/personnel/personnel-procedures-handbook/section-f/511014",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "cb179ec86bed",
+   "url": "https://media.edlio.net/ab93fd7d/1ce25344/c49f9a68/e1bc10373ef745b3955005af0181c68c?_=Parent%20and%20Family%20Bill%20of%20rights%20LAUSD-English.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "cb179ec86bed",
+   "url": "https://media.edlio.net/ab93fd7d/1ce25344/c49f9a68/e1bc10373ef745b3955005af0181c68c?_=Parent%20and%20Family%20Bill%20of%20rights%20LAUSD-English.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "cb179ec86bed",
+   "url": "https://media.edlio.net/ab93fd7d/1ce25344/c49f9a68/e1bc10373ef745b3955005af0181c68c?_=Parent%20and%20Family%20Bill%20of%20rights%20LAUSD-English.pdf",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "21370768c81e",
+   "url": "https://calienteschooldistrict.org/html/wp-content/themes/kcsosSchool/assets/bp/Board_Policy_5000/Policy 5020 Parent Rights And Responsibilities.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "21370768c81e",
+   "url": "https://calienteschooldistrict.org/html/wp-content/themes/kcsosSchool/assets/bp/Board_Policy_5000/Policy 5020 Parent Rights And Responsibilities.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f3ca777c45f2",
+   "url": "https://www.konoctiusd.org/district/public-information/files/documents/IPM%20plan.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f3ca777c45f2",
+   "url": "https://www.konoctiusd.org/district/public-information/files/documents/IPM%20plan.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "a5bb91930b77",
+   "url": "https://www.kermanusd.com/documents/students-&-parents/my-students/student-rights-and-responsibilities/secondary-handbooks/715006",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "4c8b52038b4a",
+   "url": "https://resources.finalsite.net/images/v1753115790/riversideunifiedorg/sdtwo7qmphrs3vbdlqoo/ClassifiedSubstituteHandbookRev7-2025_1.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "92218b94531f",
+   "url": "https://heyzine.com/flip-book/7f15fb21c1.html",
+   "field": "notice",
+   "firstAI": false,
+   "secondAI": true,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "fc3d7444c850",
+   "url": "https://drive.google.com/file/d/1mfcJ3KJVRlkdQ647JmZyEO7TMbT5zjjT/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "annual-parent-rights",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "6383dc403715",
+   "url": "https://docs.google.com/presentation/d/1cPw9qLMJvDexXOEzL_f7fKx9tcpjMmlyFgDRQ1PDg1o/edit",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "a2d66ba173e3",
+   "url": "https://drive.google.com/file/d/1a4gp3Ied2iC0PdaJDL0rPYlgQMxcwtYH/view",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "a2d66ba173e3",
+   "url": "https://drive.google.com/file/d/1a4gp3Ied2iC0PdaJDL0rPYlgQMxcwtYH/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e3020c1082fc",
+   "url": "https://kern.org/wp-content/uploads/2024/05/Expulsion-Appeals.pdf",
+   "field": "kind",
+   "firstAI": "uniform-complaint",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e3020c1082fc",
+   "url": "https://kern.org/wp-content/uploads/2024/05/Expulsion-Appeals.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b0f1ebec0b1f",
+   "url": "https://resources.finalsite.net/images/v1673459943/santapaulaunifiedorg/luukajuwyq7cyy9vvhpa/English_Full_Parent_Rights.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b0f1ebec0b1f",
+   "url": "https://resources.finalsite.net/images/v1673459943/santapaulaunifiedorg/luukajuwyq7cyy9vvhpa/English_Full_Parent_Rights.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f78920a6f166",
+   "url": "https://www.scottsvalleyusd.org/documents/important-links/uniform-complaint-procedure-(ucp)-form/427009",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "eda082525e5f",
+   "url": "https://www.wheatlandhigh.org/documents/parents/annual-notifications/260373",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "1c1c18978cd9",
+   "url": "https://drive.google.com/file/d/1c2bbhR0WeimMgSNaMICkRBRcPcWNcrJ-/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "4d67158a9594",
+   "url": "https://www.soulsbyvilleschool.com/documents/state-required-information/quarterly-report-on-williams-uniform-complaints-/2019-2020-quarterly-williams-uniform-complaints/43114",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "2907eb4d05b8",
+   "url": "https://www.orickschool.org/documents/resources/uniform-complaint-procedures/716693",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "5ad22e4545c9",
+   "url": "https://s3.amazonaws.com/scschoolfiles/5005/rdv_parent_student_handbook_2026-_2027_spanish.pdf",
+   "field": "notice",
+   "firstAI": false,
+   "secondAI": true,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "dd74fe5edab9",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/85d6f2a3-5a19-4e3a-924b-91002b6b2e0b/2026-27%20ASES%20Parent%20Handbook%20.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "46120c68a35b",
+   "url": "https://resources.finalsite.net/images/v1670543107/tracyk12caus/axohh1q4vdal6gmnuh2m/052609HighSchoolHandbooksepcov.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "46120c68a35b",
+   "url": "https://resources.finalsite.net/images/v1670543107/tracyk12caus/axohh1q4vdal6gmnuh2m/052609HighSchoolHandbooksepcov.pdf",
+   "field": "schoolYear",
+   "firstAI": "2005-06",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "5386887e79b6",
+   "url": "https://www.mcfarlandusd.com/files/user/3306/file/Prop-28-23-24-annual-report.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "5386887e79b6",
+   "url": "https://www.mcfarlandusd.com/files/user/3306/file/Prop-28-23-24-annual-report.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "5386887e79b6",
+   "url": "https://www.mcfarlandusd.com/files/user/3306/file/Prop-28-23-24-annual-report.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ad3b98fea01e",
+   "url": "https://www.ouesd.k12.ca.us/o/ages/documents/student-handbook/468730",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "cfd0809b73bc",
+   "url": "https://www.bigvalleyschool.org/documents/Jr-Sr High School/ASB-Club-Advisor-Handbook-8-2017.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "cfd0809b73bc",
+   "url": "https://www.bigvalleyschool.org/documents/Jr-Sr High School/ASB-Club-Advisor-Handbook-8-2017.pdf",
+   "field": "schoolYear",
+   "firstAI": "2017-18",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "6c081ded7bd9",
+   "url": "https://www.tcsos.us/wp-content/uploads/TCBOE-Expulsion-Appeal-Handbook-10172023.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ebef225e7710",
+   "url": "https://www.ouesd.k12.ca.us/o/sles/documents/2025/2026-student-handbook-/836129",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "9959e6da15ce",
+   "url": "https://www.brentwood.k12.ca.us/o/mcb/documents/family-handbook/456500",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b617c0a4396a",
+   "url": "https://drive.google.com/drive/u/1/folders/19Cl9XIa0SppS2mnlerl0wbJDcmEWnbjD",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "7820c49f97c7",
+   "url": "https://drive.google.com/file/d/1nwWJVUevGoWczP8V4zOYjkgOniFLOIUp/view",
+   "field": "notice",
+   "firstAI": false,
+   "secondAI": true,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "3a93c83e4d6e",
+   "url": "https://guernevilleschool.org/files/user/87/file/Employee-Handbook-2025-2026.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "5a86e06fbc2c",
+   "url": "https://www.arcohe.net/documents/parents/students/parent-student-handbook/84080",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b188738fa5aa",
+   "url": "https://drive.google.com/file/d/1PR68ar171JpKXUT01_VfyyVLmIRfYj8B/view",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b188738fa5aa",
+   "url": "https://drive.google.com/file/d/1PR68ar171JpKXUT01_VfyyVLmIRfYj8B/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "6452c274f4a9",
+   "url": "https://drive.google.com/file/d/1oEeLWocJr2mvje3rmdvfwh-XC-VmjfRs/view",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": "spanish",
+   "code": "spanish",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c7a15791377e",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/1d598e03-99d2-4b61-bc39-c6315a2a5607/EMPLOYEE%20HANDBOOK.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "bbaca30da4fd",
+   "url": "https://forestvilleusd.org/wp-content/uploads/2023/09/BP5020-Parent-Rights-And-Responsibilities.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "bbaca30da4fd",
+   "url": "https://forestvilleusd.org/wp-content/uploads/2023/09/BP5020-Parent-Rights-And-Responsibilities.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "84f72574f90d",
+   "url": "https://www.perrisesd.org/o/railway/documents/quick-links/parent-handbook/653357",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "abe84411de6b",
+   "url": "https://www.svusd.org/uploaded/SVUSD_Department_Files/HR/Forms/2020-21/Management_Team_Handbook.Final_1.21.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c4a0d6ac7f37",
+   "url": "https://www.canva.com/design/DAGyr4VJa1I/zNNCkx_myVbFBF8C7-w_CQ/view?utm_content=DAGyr4VJa1I&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1701d28252",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": "english",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ca06d58993ac",
+   "url": "https://www.tcoe.org/docs/default-source/human-resources/employee-benefits/women's-health-cancer-rights.pdf?sfvrsn=295717bb_12",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "8d37e620d1fa",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/5198/OSD/4943243/School_Handbook.pdf",
+   "field": "notice",
+   "firstAI": false,
+   "secondAI": true,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ba5cb3fade6b",
+   "url": "https://www.perrisesd.org/o/skyview/documents/sv-25-26-parent/student-handbook-english/653461",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "87ad01dbe1aa",
+   "url": "https://www.alpineschools.net/documents/departments/human-resources/employee-annual-notifications/safety/141516",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "849a5340f20c",
+   "url": "https://www.luesd.k12.ca.us/o/lms/documents/general-information/student-handbook/19015",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c7d7da181b7e",
+   "url": "https://www.sutter.k12.ca.us/documents/Departments/Special-Education/Infant-Program/Parents-Rights-Spanish.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c7d7da181b7e",
+   "url": "https://www.sutter.k12.ca.us/documents/Departments/Special-Education/Infant-Program/Parents-Rights-Spanish.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "184647cb3f3b",
+   "url": "https://drive.google.com/file/d/1p8RXzg3OnqCi2ND0cScDOlmhwwAhAzTM/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "0a16dfc98acc",
+   "url": "https://drive.google.com/file/d/1GYid668aFMGxcMXSUUCvdhRQ4fLDMA-8/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "annual-parent-rights",
+   "code": "annual-parent-rights",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "8af9476bbbfd",
+   "url": "https://www.brethartebullfrogs.org/documents/student-rights/student-handbook-|-rights-and-responsbilities/847397",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "39ee23fcfb2b",
+   "url": "https://www.mcfarlandusd.com/view/21439.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "1c30dcadcb27",
+   "url": "https://drive.google.com/file/d/1jt7lYDw8lwmXdsI-NB94vLYLU_ldYu-a/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "f629071e8c70",
+   "url": "https://drive.google.com/file/d/1lIsa-xskYSIX5jR2GXpWOIiA1CnwY_x3/view",
+   "field": "kind",
+   "firstAI": "other",
+   "secondAI": "uniform-complaint",
+   "code": "uniform-complaint",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "cbd2821095f5",
+   "url": "https://www.egusd.net/StudentsFamilies/ResourcesSupports/District-Handbook/documents/StudentsFamilies/ResourcesSupports/District-Handbook/2020-21-Parent-Handbook-Final.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c5c157d5184f",
+   "url": "https://resources.finalsite.net/images/v1673460546/santapaulaunifiedorg/lismwxa5bevhbni8ppqe/VC_SELPA_Parent_Rights_Abbr_Eng1.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "c5c157d5184f",
+   "url": "https://resources.finalsite.net/images/v1673460546/santapaulaunifiedorg/lismwxa5bevhbni8ppqe/VC_SELPA_Parent_Rights_Abbr_Eng1.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "ddab3792fc34",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/b5e79026-aa8a-43bc-b267-f18efd0f6db5/Intergrated%20Pest%20Management%202026-2027.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "ddab3792fc34",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/b5e79026-aa8a-43bc-b267-f18efd0f6db5/Intergrated%20Pest%20Management%202026-2027.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "409d550c5c75",
+   "url": "https://www.egusd.net/StudentsFamilies/ResourcesSupports/District-Handbook/documents/StudentsFamilies/ResourcesSupports/District-Handbook/2021-22-Parent-Handbook-Final.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "low",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "409d550c5c75",
+   "url": "https://www.egusd.net/StudentsFamilies/ResourcesSupports/District-Handbook/documents/StudentsFamilies/ResourcesSupports/District-Handbook/2021-22-Parent-Handbook-Final.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "78755e172a52",
+   "url": "https://drive.google.com/file/d/1C7u8cDg2HihboEgzdeCG0my7yiVAjBBd/view",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "78755e172a52",
+   "url": "https://drive.google.com/file/d/1C7u8cDg2HihboEgzdeCG0my7yiVAjBBd/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "2c507ce2bfd4",
+   "url": "https://www.rsusd.org/o/sunrise/documents/handbooks/96931",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b4299919adea",
+   "url": "https://content.myconnectsuite.com/api/documents/c57f4d3870d344e7bd040e72777eab30.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "d599ec6345f8",
+   "url": "https://napacoe.org/wp-content/uploads/2026/06/ncoe_governance_team_handbook_final_jJune_2026.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "6772f66b0ee6",
+   "url": "https://www.summbears.net/wp-content/uploads/Special-Education-Rights-of-Parents-and-Children.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "6772f66b0ee6",
+   "url": "https://www.summbears.net/wp-content/uploads/Special-Education-Rights-of-Parents-and-Children.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "6772f66b0ee6",
+   "url": "https://www.summbears.net/wp-content/uploads/Special-Education-Rights-of-Parents-and-Children.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "6772f66b0ee6",
+   "url": "https://www.summbears.net/wp-content/uploads/Special-Education-Rights-of-Parents-and-Children.pdf",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "94e1d1a497e8",
+   "url": "https://www.kvusd.org/family-resources/files/documents/2026-27%20PANs/PANS%202026-27%20&%20ENCL%20ENG.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "83bb00a1be33",
+   "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Board-Governance-Handbook.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "8007a9842d9b",
+   "url": "https://knightsferryesd.org/wp-content/uploads/2026/05/Parent-Notice-of-Rights-and-Responsibilities-26-27.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "596e4a5a7bfd",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/f0226692-19fc-4e63-b10e-e64eb14c78a5/SUHSD%20IPM%202026.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "596e4a5a7bfd",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/f0226692-19fc-4e63-b10e-e64eb14c78a5/SUHSD%20IPM%202026.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "596e4a5a7bfd",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/f0226692-19fc-4e63-b10e-e64eb14c78a5/SUHSD%20IPM%202026.pdf",
+   "field": "schoolYear",
+   "firstAI": "2026-27",
+   "secondAI": null,
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "96b185fa5025",
+   "url": "https://www.clayschool.k12.ca.us/files/user/1/file/AnnualNotifications-2018_0.pdf",
+   "field": "kind",
+   "firstAI": "other",
+   "secondAI": "annual-parent-rights",
+   "code": "annual-parent-rights",
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "96b185fa5025",
+   "url": "https://www.clayschool.k12.ca.us/files/user/1/file/AnnualNotifications-2018_0.pdf",
+   "field": "notice",
+   "firstAI": false,
+   "secondAI": true,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "431577bf663c",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/0506f6ef-584f-4cf9-9929-ce1ecdedce22.pdf",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": true
+  },
+  {
+   "id": "431577bf663c",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/0506f6ef-584f-4cf9-9929-ce1ecdedce22.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "499249bd8de8",
+   "url": "https://resources.finalsite.net/images/v1757437640/smcoeorg/uh28pnvgjxkuy70xveze/SUPPLEMENTEDSMCSELPAParentRights2025.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "499249bd8de8",
+   "url": "https://resources.finalsite.net/images/v1757437640/smcoeorg/uh28pnvgjxkuy70xveze/SUPPLEMENTEDSMCSELPAParentRights2025.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "dabc346c7446",
+   "url": "https://www.kermanusd.com/o/ges/documents/students-&-parents/handbooks/655611",
+   "field": "language",
+   "firstAI": null,
+   "secondAI": "english",
+   "code": null,
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "8a7e003a951a",
+   "url": "https://chatom.k12.ca.us/wp-content/uploads/2022/07/Student-Accident-Sickness-Ins-SP.pdf",
+   "field": "language",
+   "firstAI": "spanish",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "bbd2e3344138",
+   "url": "https://d16k74nzx9emoe.cloudfront.net/65e5932d-e196-4b49-a10c-178f8f5fa923/Parents%20Notice%20of%20Rights%20and%20Responsibilities%20-%20Part%20B.pdf",
+   "field": "language",
+   "firstAI": "english",
+   "secondAI": null,
+   "code": null,
+   "confidence": "low",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "1ff18e552940",
+   "url": "https://docs.google.com/document/d/1n1TArkyd3Tb6MeXmAsIvDT5yDD_9D8hMbe-QQfK6h8k/edit",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "fe48a716867e",
+   "url": "https://drive.google.com/file/d/1C8i9w68ZHbKtU1DPn3UtQYrkr68aXs9g/view",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "fe48a716867e",
+   "url": "https://drive.google.com/file/d/1C8i9w68ZHbKtU1DPn3UtQYrkr68aXs9g/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e38d38c9ca95",
+   "url": "https://drive.google.com/file/d/1oRRQfMVTbt9MpAvF04dH1tmkObeXk-IV/view",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e38d38c9ca95",
+   "url": "https://drive.google.com/file/d/1oRRQfMVTbt9MpAvF04dH1tmkObeXk-IV/view",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "b7592b219a6a",
+   "url": "https://online.flippingbook.com/view/585100443",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "medium",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e6c316a2fc18",
+   "url": "https://media.edlio.net/ab93fd7d/1ce25344/c49f9a68/caf55d708aae4895981315db4dee8b96?_=Parent%20and%20Family%20Bill%20of%20rights%20LAUSD-Spanish.pdf",
+   "field": "kind",
+   "firstAI": "annual-parent-rights",
+   "secondAI": "other",
+   "code": "annual-parent-rights",
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "e6c316a2fc18",
+   "url": "https://media.edlio.net/ab93fd7d/1ce25344/c49f9a68/caf55d708aae4895981315db4dee8b96?_=Parent%20and%20Family%20Bill%20of%20rights%20LAUSD-Spanish.pdf",
+   "field": "notice",
+   "firstAI": true,
+   "secondAI": false,
+   "code": null,
+   "confidence": "high",
+   "usedInPublishedData": false
+  },
+  {
+   "id": "dc2021f77717",
+   "url": "https://drive.google.com/file/d/18rUvaBhxAkg9rJDosPGFLYrRfhoSl7dS/view",
+   "field": "kind",
+   "firstAI": "handbook",
+   "secondAI": "other",
+   "code": "handbook",
+   "confidence": "high",
+   "usedInPublishedData": false
+  }
+ ],
+ "confidence": {
+  "high": 115,
+  "medium": 106,
+  "low": 79
+ }
+}
