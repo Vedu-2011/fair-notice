@@ -39,6 +39,22 @@ def normalize_found_via(found_via, page_url):
     if found_via == "sitemap" and not re.search(r"sitemap[^/]*\.xml", page_url or "", re.I): return "district-page"
     return found_via or "district-page"
 
+BILINGUAL_MIN_SHARE = 0.25   # a second language must be about a quarter of the text; a short glossary is not a translation
+
+def extra_language_rows(r, n, e):
+    """One file written in two languages ("Annual Notice - English & Spanish") is a posted copy in BOTH. The app's contract
+    holds one language per notice row, so each extra language gets its own row for the same file. Only the first row carries
+    the PDF checks and readability, so no file is counted twice in those numbers. Opened files only: the language was read from the text."""
+    if n["kind"] not in ("annual-parent-rights", "handbook") or r.get("robots_skipped") or n.get("languageDetected") is None: return []
+    out = []
+    for code, share in sorted((r.get("lang_shares") or {}).items(), key=lambda kv: -kv[1]):
+        name = iso_name(code)
+        if code == r.get("lang_primary") or not name or share < BILINGUAL_MIN_SHARE or name == n["languageDetected"]: continue
+        nid = hashlib.sha1((n["id"] + "|" + code).encode()).hexdigest()[:16]
+        row = {k: v for k, v in n.items() if k != "readability"}
+        out.append((dict(row, id=nid, languageDetected=name, pdf=None), dict(e, id=nid, bestFor=[], extraLanguageOf=n["id"])))
+    return out
+
 def district_rows(cds, labels, mode=None):
     d, rows = district_docs(cds, labels, mode)
     if d is None: return None, [], []
@@ -67,6 +83,8 @@ def district_rows(cds, labels, mode=None):
                            bestFor=[iso_name(x) for x in best_ids.get(id(r), [])], containsNotice=bool(r.get("contains_notice")),
                            yearSource=r.get("year_source"), linkText=c.get("link_text"), pageUrl=c.get("page_url"), pages=r.get("pages"),
                            aiUsed=bool(r.get("ai")), robotsOverride=bool(r.get("robots_override") or r.get("robots_blocked")), robotsSkipped=bool(r.get("robots_skipped")), localPdf=r.get("local_pdf")))
+        for xn, xe in extra_language_rows(r, n, extras[-1]):
+            notices.append(xn); extras.append(xe)
     return d, notices, extras
 
 def build(mode, cds_list=None, labels=None):
