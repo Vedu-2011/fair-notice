@@ -1,5 +1,5 @@
 {
- "tested": 455,
+ "tested": 456,
  "mismatchedWithCrawl": 0,
  "rules": [
   {
@@ -12,7 +12,7 @@
    "rank": 2,
    "rule": "5-1",
    "description": "The PDF/UA version and conformance level of a file shall be specified using the PDF/UA Identification extension schema",
-   "pdfsFailing": 307
+   "pdfsFailing": 308
   },
   {
    "rank": 3,
@@ -42,7 +42,7 @@
    "rank": 7,
    "rule": "7.3-1",
    "description": "Figure tags shall include an alternative representation or replacement text that represents the contents marked with the Figure tag as noted in ISO 32000-1:2008, 14.7.2, Table 323",
-   "pdfsFailing": 164
+   "pdfsFailing": 165
   },
   {
    "rank": 8,

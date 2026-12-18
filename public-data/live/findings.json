@@ -2,13 +2,12 @@
  {
   "districtCds": "01100170000000",
   "language": "Chinese",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Chinese.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.acoe.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -118,13 +117,12 @@
  {
   "districtCds": "01611760000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A page about notices or translations was seen but could not be opened, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://fremontunified.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A page about notices or translations was seen but could not be opened, so it cannot say about this one."
    }
   ]
  },
@@ -170,25 +168,27 @@
  {
   "districtCds": "01612340000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.newarkunified.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "01612420000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "b4a8207d7ea1bb55",
+    "url": "https://heyzine.com/flip-book/3ec2e5f42e.html",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -315,13 +315,12 @@
  {
   "districtCds": "01751010000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.pleasantonusd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -356,13 +355,12 @@
  {
   "districtCds": "04614080000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.biggs.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -417,13 +415,12 @@
  {
   "districtCds": "04615230000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.palermoschools.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -619,13 +616,12 @@
  {
   "districtCds": "07617620000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A notice page had almost no text I could read, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.ouesd.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A notice page had almost no text I could read, so it cannot say about this one."
    }
   ]
  },
@@ -671,13 +667,12 @@
  {
   "districtCds": "09618380000000",
   "language": "Chinese",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Chinese.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.buckeyeusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -904,11 +899,11 @@
   "districtCds": "10623560000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -939,13 +934,12 @@
  {
   "districtCds": "10624140000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.sanger.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -1015,13 +1009,12 @@
  {
   "districtCds": "10739650000000",
   "language": "Punjabi",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Punjabi.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.centralunified.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -1115,13 +1108,12 @@
  {
   "districtCds": "10767780000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A page about notices or translations was seen but could not be opened, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.washingtonunified.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A page about notices or translations was seen but could not be opened, so it cannot say about this one."
    }
   ]
  },
@@ -1200,12 +1192,15 @@
  {
   "districtCds": "11754810000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "a8032c5b03f2d546",
+    "url": "https://d16k74nzx9emoe.cloudfront.net/47cc2b2d-6306-4bd6-89c7-e4c4351c54b3/Spanish%20OUSD%20SPARK%20Handbook%2026_27%20.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -1530,13 +1525,12 @@
  {
   "districtCds": "14766870000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A notice page had almost no text I could read, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.bishopschools.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A notice page had almost no text I could read, so it cannot say about this one."
    }
   ]
  },
@@ -2069,13 +2063,12 @@
  {
   "districtCds": "16639580000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.kitcarsonschool.com",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -2190,13 +2183,15 @@
  {
   "districtCds": "17640550000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.middletownusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "85a488adf2ccb521",
+    "url": "https://drive.google.com/file/d/1fci3YSptEOwUHLkHyjwczHBLWh8Gxfqj/view",
+    "text": "Spanish notice, school year 2025-26"
    }
   ]
  },
@@ -2239,26 +2234,24 @@
  {
   "districtCds": "19101990000000",
   "language": "Hebrew",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Hebrew.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.lacoe.edu",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "19101990000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.lacoe.edu",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -2304,13 +2297,15 @@
  {
   "districtCds": "19642790000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.azusa.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "9233d77bc0590213",
+    "url": "https://drive.google.com/file/d/1NO8VwwN9ftKCxxHP-oEmx53hMmS51h1y/view",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -2470,13 +2465,12 @@
  {
   "districtCds": "19644440000000",
   "language": "Japanese",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Japanese.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.ccusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -2789,13 +2783,12 @@
  {
   "districtCds": "19646830000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.lvusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -2814,13 +2807,12 @@
  {
   "districtCds": "19647090000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.lennox.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -3124,12 +3116,13 @@
  {
   "districtCds": "19649640000000",
   "language": "Chinese",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Not found online",
+  "reason": "A current English notice was found on the district site, but none in Chinese.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "page-checked",
+    "url": "https://www.smusd.us",
+    "text": "District website checked by the crawler."
    }
   ]
  },
@@ -3254,13 +3247,12 @@
  {
   "districtCds": "19650940000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.wcusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -3544,6 +3536,12 @@
   "evidence": [
    {
     "kind": "notice",
+    "noticeId": "6c409438371c6df1",
+    "url": "https://drive.google.com/file/d/160TxDQktx3gwNuCU1lk5YReFkGkBR6XN/view",
+    "text": "Spanish notice, school year 2026-27"
+   },
+   {
+    "kind": "notice",
     "noticeId": "71b6d1f320df82bd",
     "url": "https://drive.google.com/file/d/1RW08ziBLmBH4cPlwMP1_JkbB7ZVnx35Z/view",
     "text": "Spanish notice, school year 2026-27"
@@ -3552,12 +3550,6 @@
     "kind": "notice",
     "noticeId": "a46220ad561883bc",
     "url": "https://drive.google.com/file/d/1EaMFWnznRhlWMPcLzFJgOKDEfd7Dpbuw/view",
-    "text": "Spanish notice, school year 2026-27"
-   },
-   {
-    "kind": "notice",
-    "noticeId": "a76b882a50b62693",
-    "url": "https://drive.google.com/file/d/1eWIsEi2aiR3ud4QdOsDQfsgRpMCLyaw8/view",
     "text": "Spanish notice, school year 2026-27"
    }
   ]
@@ -3665,11 +3657,11 @@
   "districtCds": "21654170000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -3794,11 +3786,11 @@
   "districtCds": "23655650000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -4309,25 +4301,30 @@
  {
   "districtCds": "27660920000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "7e655d78c1e0cf1b",
+    "url": "https://files.smartsites.parentsquare.com/11593/antp_2026spanpdf_secured.pdf",
+    "text": "Link on the district's page: \".pdf 2026-07-24 Manual anual para padres, tutores y estudiantes 2026-2027 Espanol (compatible con lectores de…\" (school year 2026-27; file not opened)"
    }
   ]
  },
  {
   "districtCds": "27661420000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.salinascityesd.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "b41239b05a268a1f",
+    "url": "https://heyzine.com/flip-book/76993d50cc.html",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -4589,13 +4586,12 @@
  {
   "districtCds": "30664230000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://anaheimelementary.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -5025,38 +5021,39 @@
  {
   "districtCds": "30736430000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "link-only",
+  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "de7e5dee37ca9cfd",
+    "url": "https://www.tustin.k12.ca.us/fs/resource-manager/view/487ba438-eb4f-446a-a998-c2f68e4ceab7",
+    "text": "Link on the district's page: \"Derechos y Responsabilidades de los Padres/Tutores Legales/Alumnos (PDF) 2026-27 Parent Student Rights and Re…\" (school year 2026-27; file not opened)"
    }
   ]
  },
  {
   "districtCds": "30736500000000",
   "language": "Chinese",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Chinese.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://iusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "30736500000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://iusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -5075,13 +5072,15 @@
  {
   "districtCds": "31667870000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.auburn.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "e8cb4450cedb4434",
+    "url": "https://d16k74nzx9emoe.cloudfront.net/67666938-96a0-4726-a6d1-46d52bb9b29e/25-26%20Annual%20Parent%20Notification-English-Spanish.pdf",
+    "text": "Spanish notice, school year 2025-26"
    }
   ]
  },
@@ -5100,25 +5099,27 @@
  {
   "districtCds": "31669100000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "e5f5d608c4810331",
+    "url": "https://www.rcsdk8.org/sites/main/files/misc/_spanish_2026_2027_annual_family_notice_1_3.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
  {
   "districtCds": "31669280000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.rjuhsd.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -5161,12 +5162,15 @@
  {
   "districtCds": "33103300000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "0a1f47d0b4ff7eb3",
+    "url": "https://www.rcoe.us/media/ierfi5zv/2026-student-parent-handbook-spanish.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -5269,13 +5273,15 @@
  {
   "districtCds": "33670900000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://jurupausd.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "18de83f73a9a095f",
+    "url": "https://jurupausd.org/our-district/ps/Admin/Documents/Parent%20Guide%20English%20&%20Spanish.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -5729,39 +5735,36 @@
  {
   "districtCds": "34765050000000",
   "language": "Russian",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Russian.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.trusd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "34765050000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.trusd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "34765050000000",
   "language": "Ukrainian",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Ukrainian.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.trusd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -5817,11 +5820,11 @@
   "districtCds": "35675530000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -5867,26 +5870,27 @@
  {
   "districtCds": "36675870000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.aesd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "36676110000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.busdk12.com",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "7e50944b6aece0dc",
+    "url": "https://drive.google.com/file/d/1QngOQaeK8aR4OcNmQ1uZcg68O3N2bO_9/view",
+    "text": "Spanish notice, school year 2025-26"
    }
   ]
  },
@@ -6262,13 +6266,15 @@
  {
   "districtCds": "36750770000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.avusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "b1667fe9c9bf1d9d",
+    "url": "https://drive.google.com/file/d/13mkk7pwIMM-FZXSGwuyfIGfj2A7mWV6u/view",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -6353,26 +6359,24 @@
  {
   "districtCds": "37679910000000",
   "language": "Chaldean Neo-Aramaic (Chaldean)",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Chaldean Neo-Aramaic (Chaldean).",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.cajonvalley.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "37679910000000",
   "language": "Pashto",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Pashto.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.cajonvalley.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -6487,51 +6491,51 @@
  {
   "districtCds": "37681220000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
+    "kind": "notice",
+    "noticeId": "b9a19c1eb3729e53",
+    "url": "https://drive.google.com/file/d/1Ryd2iZzvDcOPaFFgfWmxeyq6Fn6JQZz3/view",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
  {
   "districtCds": "37681300000000",
   "language": "Arabic",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Arabic.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.guhsd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "37681300000000",
   "language": "Chaldean Neo-Aramaic (Chaldean)",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Chaldean Neo-Aramaic (Chaldean).",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.guhsd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "37681300000000",
   "language": "Pashto",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Pashto.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.guhsd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -6760,13 +6764,12 @@
  {
   "districtCds": "37683460000000",
   "language": "Chinese",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Chinese.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.sduhsd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -6788,13 +6791,12 @@
  {
   "districtCds": "37683610000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.santeesd.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -7101,6 +7103,12 @@
     "noticeId": "7812993ce16c9ac4",
     "url": "https://resources.finalsite.net/images/v1784222033/lusdnet/xzvfzlglvuebjdo4pyfn/B-ParentRights-SPANISH2026-27.pdf",
     "text": "Spanish notice, school year 2026-27"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "92a3b8fb36de4d39",
+    "url": "https://resources.finalsite.net/images/v1785165078/lusdnet/ygyjbykncsvlxkp4vm8c/2026-2027LUSDTK-8Handbook_Spanishw-cover.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -7239,26 +7247,24 @@
  {
   "districtCds": "39767600000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A file that may be a Spanish copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.lammersvilleschooldistrict.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A file that may be a Spanish copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "39767600000000",
   "language": "Telugu",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Telugu.",
+  "verdict": "Can't tell",
+  "reason": "A file that may be a Telugu copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.lammersvilleschooldistrict.net",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A file that may be a Telugu copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one."
    }
   ]
  },
@@ -7439,13 +7445,12 @@
  {
   "districtCds": "41688580000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.thebayshoreschool.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -7493,11 +7498,11 @@
   "districtCds": "41688900000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -7588,13 +7593,15 @@
  {
   "districtCds": "41689990000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.ravenswoodschools.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "b2ff84955514c0ee",
+    "url": "https://d16k74nzx9emoe.cloudfront.net/4a03f96b-0446-4d37-924a-124b6fe33fe3/2026-27%20Info%20Handbook%20and%20Annual%20Notifications.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -7796,14 +7803,20 @@
   "evidence": [
    {
     "kind": "notice",
-    "noticeId": "447f363983f0ac51",
-    "url": "https://docs.google.com/document/d/1HrzCAqDaqDCAWWKg9VNgSYYdQJ225ntHDpexepGuDiE/edit",
+    "noticeId": "9a0b551b16f585f2",
+    "url": "https://docs.google.com/document/d/1dsZaJfTlFlTr54uWlIG01r8Qx_IlgnAQiX52ndQgaLM/edit",
+    "text": "Spanish notice, school year 2026-27"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "03518db0eb228334",
+    "url": "https://www.gusd.us/ellwood/files/documents/Ellwood%202025-2026%20GUSD%20Universal%20School%20Handbook%20(Bilingual)%20v.7.23.2025.pdf",
     "text": "Spanish notice, school year 2025-26"
    },
    {
     "kind": "notice",
-    "noticeId": "7dcc47a4b0dc5cd3",
-    "url": "https://www.gusd.us/pupil-services/files/documents/GUSD%20Annual%20Notice%20of%20Rights%20and%20Responsibilities%202025:26.pdf",
+    "noticeId": "03926f215dff6e05",
+    "url": "https://docs.google.com/document/d/1PVSSGJknkRA3F7-AY0EZsR7CaeQfSuO8DJxfYWFGhXg/edit",
     "text": "Spanish notice, school year 2025-26"
    }
   ]
@@ -7868,13 +7881,12 @@
  {
   "districtCds": "42693100000000",
   "language": "Mixteco",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Mixteco.",
+  "verdict": "Can't tell",
+  "reason": "A file that may be a Mixteco copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.smjuhsd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A file that may be a Mixteco copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one."
    }
   ]
  },
@@ -8101,11 +8113,11 @@
   "districtCds": "43694010000000",
   "language": "Spanish",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A copy in this language was found, but not for the current school year or not clearly labeled."
    }
   ]
  },
@@ -8470,13 +8482,12 @@
  {
   "districtCds": "43697080000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A notice page had almost no text I could read, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.unionsd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A notice page had almost no text I could read, so it cannot say about this one."
    }
   ]
  },
@@ -8825,13 +8836,15 @@
  {
   "districtCds": "49706490000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://cinnabar.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "83cb3c2efb0e1c7e",
+    "url": "https://img1.wsimg.com/blobby/go/83f84bf2-db30-4e93-85c7-376e6fb3db9d/downloads/7c0f41fe-987c-4630-9be9-4e24e67239aa/2026-2027%20Parent%20handbook%20(Spanish)%20v2.pdf?ver=1796942894315",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -8941,26 +8954,27 @@
  {
   "districtCds": "49708390000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.ogusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "04c4eeeb97cc9ec6",
+    "url": "https://drive.google.com/file/d/10v75XOIISBC5-EMv6cinhKiLj3hOAKy0/view",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
  {
   "districtCds": "49708470000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A file that may be a Spanish copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.oldadobe.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A file that may be a Spanish copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one."
    }
   ]
  },
@@ -8991,13 +9005,12 @@
  {
   "districtCds": "49708700000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A page about notices or translations was seen but could not be opened, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.pousd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A page about notices or translations was seen but could not be opened, so it cannot say about this one."
    }
   ]
  },
@@ -9118,13 +9131,15 @@
  {
   "districtCds": "49753580000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.wusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "e0f0602e345617f6",
+    "url": "https://docs.google.com/document/d/1o8T_xKhAHrkOTL8R0H1qL2v0oQURPv0qyfsxjcug70w/edit?tab=t.wsqjoo9ehhdq",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -9188,13 +9203,12 @@
  {
   "districtCds": "50710680000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.denairusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -9348,13 +9362,12 @@
  {
   "districtCds": "50712900000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.sylvan.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -9472,13 +9485,15 @@
  {
   "districtCds": "51714150000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.meridiantigers.com",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "365f8392b67b2944",
+    "url": "https://d16k74nzx9emoe.cloudfront.net/f6b43607-01fc-4b44-b409-19e8ccae5aae/Meridian_Parent_Student_Handbook_2026-2027_Spanish.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -9509,13 +9524,12 @@
  {
   "districtCds": "51714640000000",
   "language": "Farsi",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Farsi.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.ycusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
@@ -9603,12 +9617,15 @@
  {
   "districtCds": "52715220000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "bcea04ed57c6b4a6",
+    "url": "https://d16k74nzx9emoe.cloudfront.net/c4450a5f-3c66-42b4-8070-2cc87cb68ef5/Transportation%20Parent%20Handbook%2025-26%20SPANISH.pdf",
+    "text": "Spanish notice, school year 2025-26"
    }
   ]
  },
@@ -9676,11 +9693,11 @@
   "districtCds": "53750280000000",
   "language": "Hmong",
   "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "reason": "A file that may be a Hmong copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",
   "evidence": [
    {
     "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "text": "A file that may be a Hmong copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one."
    }
   ]
  },
@@ -10278,14 +10295,26 @@
   "districtCds": "56725610000000",
   "language": "Spanish",
   "verdict": "Found",
-  "evidenceBasis": "link-only",
-  "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
     "kind": "notice",
-    "noticeId": "f28f9260120bf926",
-    "url": "https://files.smartsites.parentsquare.com/5005/rds_student_handbook_2025-2026spanish.pdf",
-    "text": "Link on the district's page: \"Spanish\" (school year 2025-26; file not opened)"
+    "noticeId": "4ecdd18ca6916c4f",
+    "url": "https://s3.amazonaws.com/scschoolfiles/5005/2026-27_rio_rosales__parent-_student__handbook_spanish_.pdf",
+    "text": "Spanish notice, school year 2026-27"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "5bbc95a2df77d0aa",
+    "url": "https://s3.amazonaws.com/scschoolfiles/5005/_rp_26_27_student_handbook_spanish.pdf",
+    "text": "Spanish notice, school year 2026-27"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "6960006918d88999",
+    "url": "https://s3.amazonaws.com/scschoolfiles/5005/2025-2026_handbook_rio_real_spanish_k-5.pdf",
+    "text": "Spanish notice, school year 2025-26"
    }
   ]
  },
@@ -10307,12 +10336,15 @@
  {
   "districtCds": "56726110000000",
   "language": "Spanish",
-  "verdict": "Can't tell",
-  "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "note",
-    "text": "My crawler did not find a current notice in any language, so it cannot say about this one."
+    "kind": "notice",
+    "noticeId": "59d105281c0b5793",
+    "url": "https://www.somisusd.org/uploaded/Somis-Student-and-Parent-Handbook-Spanish-2026-2027-Corrected-Verified-2026-10-09.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ]
  },
@@ -10421,39 +10453,36 @@
  {
   "districtCds": "57726940000000",
   "language": "Farsi",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Farsi.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.wusd.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "57726940000000",
   "language": "Pashto",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Pashto.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.wusd.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },
  {
   "districtCds": "57726940000000",
   "language": "Punjabi",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Punjabi.",
+  "verdict": "Can't tell",
+  "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.wusd.k12.ca.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
    }
   ]
  },

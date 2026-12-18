@@ -68,6 +68,12 @@ def percent(a, b):
     return round(100 * a / b, 1)
 
 
+def load_health():
+    """health.json from the crawl export: {7-digit cds: how completely the crawler read the site}. None if the export has none."""
+    path = DATA / "crawl" / "out-honor" / "health.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
 def recount():
     written = site_map()
     w = lambda label: written.get(label.strip(), label.strip())  # noqa: E731
@@ -142,6 +148,35 @@ def recount():
             return True
         return n["format"] == "html" and x.get("yearSource") == "link-text" and n.get("containsNotice") is not False
 
+    health = load_health()
+
+    def could_hold(lang, text, labels, years):
+        """Could a file with this link text, language labels and school years be the current copy in `lang`?"""
+        if OTHER_AUDIENCE.search(text or "") or re.search(r"uniform complaint|williams|\bUCP\b", text or "", re.I):
+            return False
+        if years and not any(y in YEARS for y in years):
+            return False
+        return not labels or lang in {w(x) for x in labels}
+
+    def notfound_blocked(district, lang, notes):
+        """True when the crawler did not read the district's site completely enough to say "Not found online" (Dec 17 gate)."""
+        if health is None:
+            return False
+        h = health.get(district[:7])
+        if not h or not h.get("recorded"):
+            return True
+        if h.get("hit_cap") or h.get("unread_notice_pages") or h.get("dropped_at_depth") or h.get("failed_notice_pages") or h.get("thin_notice_pages"):
+            return True
+        if any(could_hold(lang, u.get("linkText"), u.get("languages"), u.get("years")) for u in h.get("unopened", [])):
+            return True
+        for n in notes:
+            if n.get("checkSkipped") and n["kind"] in ("annual-parent-rights", "handbook"):
+                label = [n["languageClaimed"]] if n["languageClaimed"] else []
+                if could_hold(lang, (extras.get(n["id"], {}).get("linkText") or ""), label, [n["schoolYear"]] if n["schoolYear"] else []):
+                    return True
+        arabic = ("Arabic", "Farsi", "Urdu", "Pashto")
+        return lang in arabic and any(w(lang_of(n) or "") in arabic for n in notes if n["kind"] in ("annual-parent-rights", "handbook"))
+
     def verdict(district, lang):
         notes = by_district[district]
         current = [n for n in notes if not n.get("checkSkipped") and n["schoolYear"] in YEARS
@@ -154,6 +189,8 @@ def recount():
         unreadable = any(not n["languageDetected"] for n in current)
         english = any(lang_of(n) == "English" for n in current)
         if older or unreadable or not english or not verified.get(district):
+            return "Can't tell"
+        if notfound_blocked(district, lang, notes):
             return "Can't tell"
         return "Not found online"
 
