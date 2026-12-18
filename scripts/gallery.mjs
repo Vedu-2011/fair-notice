@@ -32,6 +32,7 @@ for (const [name, path, sel, pad, caption] of shots) {
       <div style="font-family:var(--font-serif);font-weight:600;font-size:46px;line-height:1.15;color:#1d1b18;margin-top:10px;white-space:nowrap" id="cap">${caption}</div>
     </div>
     <img alt="" src="data:image/png;base64,${png}" style="position:absolute;left:56px;top:180px;width:1388px;height:772px;border-radius:14px;box-shadow:0 10px 30px rgba(29,27,24,.14),0 2px 6px rgba(29,27,24,.08)">
+    <div style="position:absolute;left:56px;top:${180 + 772 - 120}px;width:1388px;height:120px;border-radius:0 0 14px 14px;background:linear-gradient(rgba(248,245,238,0),#f8f5ee 85%)"></div>
   </div>`);
   await out.evaluate(() => { const c = document.getElementById("cap"); let f = 46; while (c.scrollWidth > c.clientWidth && f > 30) { f -= 1; c.style.fontSize = f + "px"; } if (c.scrollWidth > c.clientWidth) throw new Error("caption too long"); });
   await out.screenshot({ path: `docs/gallery/${name}.png` });
