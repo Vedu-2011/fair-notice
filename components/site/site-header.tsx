@@ -24,6 +24,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <li><Link href={to("/")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.home}</Link></li>
             <li><Link href={to("/languages")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.languages}</Link></li>
             <li><Link href={to("/method")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.method}</Link></li>
+            <li><Link href={to("/research")} className="underline decoration-2 underline-offset-4 hover:text-primary">{m.nav.research}</Link></li>
           </ul>
         </nav>
       </div>

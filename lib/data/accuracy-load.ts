@@ -13,6 +13,9 @@ import {
   RigorResults,
   RigorSwap,
   summarizeRigor,
+  RigorFile,
+  summarizeRigorFile,
+  type RigorSummary,
   type AiCheck,
 } from "@/lib/content/accuracy";
 
@@ -57,4 +60,23 @@ export function getAiCheck(): AiCheck | null {
     aiCheck = results === null || swap === null ? null : summarizeRigor(RigorResults.parse(results), RigorSwap.parse(swap));
   }
   return aiCheck;
+}
+
+let rigor: RigorSummary | null | undefined;
+
+/** public-data/live/rigor.json (the 1000-document re-check); null when the file is missing. */
+export function getRigor(): RigorSummary | null {
+  if (rigor === undefined) {
+    const file = join(process.cwd(), "public-data", "live", "rigor.json");
+    rigor = null;
+    if (existsSync(file)) {
+      try {
+        rigor = summarizeRigorFile(RigorFile.parse(JSON.parse(readFileSync(file, "utf8"))));
+      } catch (error) {
+        // A bad file must not take the page down: the page leaves this block out and says nothing else changed.
+        console.error("public-data/live/rigor.json could not be read:", error instanceof Error ? error.message : error);
+      }
+    }
+  }
+  return rigor;
 }

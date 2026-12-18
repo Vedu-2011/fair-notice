@@ -9,7 +9,7 @@ const DATA_DIR = join(process.cwd(), "public-data", LIVE ? "live" : "sample");
 const DISTRICTS = LIVE
   ? ["19647330000000", "38684780000000", "30736500000000", "17640140000000", "06616140000000", "01611270000000"]
   : ["99000010000000", "99000020000000", "99000030000000", "99000040000000", "99000050000000"];
-const PAGES = ["/es", "/es/languages", "/es/method", ...DISTRICTS.map((cds) => `/es/district/${cds}`)];
+const PAGES = ["/es", "/es/languages", "/es/method", "/es/research", ...DISTRICTS.map((cds) => `/es/district/${cds}`)];
 const SIZES = [
   { width: 375, height: 812 },
   { width: 1440, height: 900 },
