@@ -35,7 +35,7 @@ answers: Found, Not found online, or Can't tell. It never says a district broke 
 way a district can send notices, and every page says so.
 
 It also checks whether a screen reader can read each PDF, with three plain checks: does it have tags (so the reading order is marked),
-does it have a title, and does it say which language it is in. Those three lead everywhere on the site. The full PDF/UA test, a very
+does it have a title, and does it say which language it is in. Those three lead on the home page, on every district page and on the Method page. The full PDF/UA test, a very
 strict international standard, is a smaller second line. A "What a screen reader does with these files" section explains in plain words what a screen reader will probably do with each file, and a request box
 writes the letter a family can send to ask for a copy.
 
@@ -101,7 +101,7 @@ I also learned that a test on the same examples you used to fix something will f
 
 ## Experts I asked
 I wrote to researchers who study this, and two answered. I name only them, and I quote only the one who said I could.
-- **Royce Kimmons, PhD, Brigham Young University** (email to me, Dec 17, 2026, quoted with permission): "Some checks can be determined with strong reliability (such as the Flesch-Kincaid reading level or whether an alt text for an image exists), while others are more subjective". What changed: the Method page now puts his words next to the split I use. Code measures what can be measured (which languages a school owes, reading level, the PDF checks). An AI only suggests labels, every answer that would change without an AI label is marked, and a second AI re-read a random sample of those labels. That split was already in the build; his advice is why the page says it first and plainly.
+- **Royce Kimmons, PhD, Brigham Young University** (email to me, Dec 17, 2026, quoted with permission): "Some checks can be determined with strong reliability (such as the Flesch-Kincaid reading level or whether an alt text for an image exists), while others are more subjective". What changed: the Method page now puts his words next to the split I use. Code measures what can be measured (which languages a school owes, reading level, the PDF checks). An AI only suggests labels, every answer that would change without an AI label is marked, and a second AI re-read a random sample of those labels. That split was already in the build. I put his words on the Method page next to it.
 - **Jonathan Lazar, University of Maryland** advised me to report a few key PDF features instead of only PDF/UA, which very few files pass. What changed: the home page, every district page and the Method page now lead with the three plain checks ([m:heroPdfsThreeChecks] of [m:heroPdfsChecked] yearly notices have all three), and the full PDF/UA result ([m:heroPdfUaPassed] of [m:heroPdfUaTested]) is a smaller second line.
 
 ## For researchers: the Research page and the open data
