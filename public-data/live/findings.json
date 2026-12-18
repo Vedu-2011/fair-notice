@@ -89,13 +89,12 @@
  {
   "districtCds": "01611680000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Can't tell",
+  "reason": "A file that may be a Spanish copy could not be opened, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.emeryusd.org",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A file that may be a Spanish copy could not be opened, so it cannot say about this one."
    }
   ]
  },
@@ -3116,13 +3115,12 @@
  {
   "districtCds": "19649640000000",
   "language": "Chinese",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Chinese.",
+  "verdict": "Can't tell",
+  "reason": "A page about notices or translations was seen but could not be opened, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.smusd.us",
-    "text": "District website checked by the crawler."
+    "kind": "note",
+    "text": "A page about notices or translations was seen but could not be opened, so it cannot say about this one."
    }
   ]
  },
@@ -6266,15 +6264,12 @@
  {
   "districtCds": "36750770000000",
   "language": "Spanish",
-  "verdict": "Found",
-  "evidenceBasis": "opened",
-  "reason": "A Spanish copy of the annual parent rights notice is posted.",
+  "verdict": "Can't tell",
+  "reason": "A file that may be a Spanish copy could not be opened, so it cannot say about this one.",
   "evidence": [
    {
-    "kind": "notice",
-    "noticeId": "b1667fe9c9bf1d9d",
-    "url": "https://drive.google.com/file/d/13mkk7pwIMM-FZXSGwuyfIGfj2A7mWV6u/view",
-    "text": "Spanish notice, school year 2026-27"
+    "kind": "note",
+    "text": "A file that may be a Spanish copy could not be opened, so it cannot say about this one."
    }
   ]
  },
