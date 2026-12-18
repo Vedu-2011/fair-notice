@@ -145,7 +145,7 @@ export const district = {
     ),
     whyLabel: "Why I can't tell:",
     whatToDoLabel: "What you can do:",
-    goToRequest: "Go to the request",
+    goToRequest: "Get the letter",
     handbookLink: "The link names a family handbook, which may include the yearly notice. I did not open it to check.",
     notChecked: "This language has not been checked yet.",
     whatWasChecked: "What was checked",

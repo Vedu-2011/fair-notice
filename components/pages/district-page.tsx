@@ -276,13 +276,15 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale }: An
   const namedLanguages = rows.filter((r) => r.language !== NO_LANGUAGE).length;
   const found = required.filter((r) => r.finding?.verdict === "Found").length;
   const linkOnly = required.filter(isLinkOnly).length;
+  // Red only when a language is missing; "Can't tell" alone is not a miss.
+  const anyNotFound = required.some((r) => r.finding?.verdict === "Not found online");
   return (
     <section aria-labelledby="answer-heading" className="space-y-6 border-t-4 border-foreground pt-6">
       <h2 id="answer-heading" className="text-3xl sm:text-4xl">{t.heading}</h2>
       {!pending && required.length > 0 ? (
         <>
           <p className="max-w-[38ch] font-serif text-2xl font-semibold leading-snug sm:text-3xl">
-            <span className={`mr-2 inline-block text-6xl font-bold leading-none ${found === 0 ? "text-ink" : "text-primary"}`}>{formatNumber(found, locale)}</span>{" "}
+            <span className={`mr-2 inline-block text-6xl font-bold leading-none ${found > 0 ? "text-primary" : anyNotFound ? "text-ink" : "text-unknown"}`}>{formatNumber(found, locale)}</span>{" "}
             {t.foundOf(required.length)}
           </p>
           {linkOnly > 0 ? <p className="text-xl">{t.linkOnlyShare(linkOnly, found)}</p> : null}

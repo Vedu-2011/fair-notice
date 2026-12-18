@@ -103,17 +103,27 @@ function FilePage({
   );
 }
 
+/** How an empty page reads: a cross for "not found", a question mark for "can't tell" or "not checked", a check for a Found with no file to show. */
+type EmptyTone = "missing" | "unknown" | "found";
+
+const TONE: Record<EmptyTone, { box: string; mark: string; shape: "cross" | "question" | "check" }> = {
+  missing: { box: "bg-card text-ink", mark: "text-ink", shape: "cross" },
+  unknown: { box: "bg-unknown-bg text-unknown", mark: "text-unknown", shape: "question" },
+  found: { box: "bg-found-bg text-found", mark: "text-found", shape: "check" },
+};
+
 function EmptyPage({
   text,
   label,
   detail,
-  cantTell,
+  tone,
 }: {
   text: string;
   label: string;
   detail: string;
-  cantTell: boolean;
+  tone: EmptyTone;
 }) {
+  const t = TONE[tone];
   return (
     <figure className="space-y-3">
       <div
@@ -121,15 +131,15 @@ function EmptyPage({
         style={{ background: EMPTY_STRIPES }}
       >
         <p
-          className={`rounded-md px-2 py-2 text-center font-serif text-base font-semibold leading-snug sm:px-3 sm:text-xl ${cantTell ? "bg-unknown-bg text-unknown" : "bg-card text-ink"}`}
+          className={`rounded-md px-2 py-2 text-center font-serif text-base font-semibold leading-snug sm:px-3 sm:text-xl ${t.box}`}
         >
           {text}
         </p>
       </div>
       <figcaption>
         <span className="flex items-center gap-2 text-lg font-semibold">
-          <span className={cantTell ? "text-unknown" : "text-ink"}>
-            <StatusMark shape={cantTell ? "question" : "cross"} />
+          <span className={t.mark}>
+            <StatusMark shape={t.shape} />
           </span>
           {label}
         </span>
@@ -168,6 +178,19 @@ export function ParentView({
   const others = required
     .filter((r) => r !== target && r.finding?.verdict === "Not found online")
     .map((r) => m.words.languageInSentence(r.language));
+  // Every verdict gets its own words: an unchecked language is never shown as "not found", and a Found with no stored
+  // file (a link-only Found) says Found instead of showing an empty "not found" page.
+  const emptyText =
+    verdict === "Not found online"
+      ? p.notFound(inSentence)
+      : verdict === "Can't tell"
+        ? p.cantTell(inSentence)
+        : verdict === "Found"
+          ? target.finding?.evidenceBasis === "link-only"
+            ? m.words.foundLinkOnly
+            : m.words.verdict.Found
+          : m.words.notCheckedYet;
+  const emptyTone: EmptyTone = verdict === "Not found online" ? "missing" : verdict === "Found" ? "found" : "unknown";
   const code = letterLangFor(target.language);
   const detail = p.requiredAt(target.schools.length, THRESHOLD_PERCENT);
 
@@ -176,7 +199,7 @@ export function ParentView({
       <h3 className="text-2xl sm:text-3xl">
         {missing ? p.heading(inSentence) : p.headingFound}
       </h3>
-      <div className="grid gap-6 md:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] md:items-end md:gap-10">
+      <div className="grid gap-6 md:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] md:items-center md:gap-10">
         <div className="grid grid-cols-2 gap-5 sm:gap-8">
           {english ? (
             <FilePage
@@ -190,7 +213,7 @@ export function ParentView({
               text={p.noEnglish}
               label={p.english}
               detail=""
-              cantTell={false}
+              tone="missing"
             />
           )}
           {found ? (
@@ -202,14 +225,10 @@ export function ParentView({
             />
           ) : (
             <EmptyPage
-              text={
-                verdict === "Can't tell"
-                  ? p.cantTell(inSentence)
-                  : p.notFound(inSentence)
-              }
+              text={emptyText}
               label={name}
               detail={detail}
-              cantTell={verdict !== "Not found online"}
+              tone={emptyTone}
             />
           )}
         </div>

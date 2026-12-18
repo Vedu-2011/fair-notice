@@ -99,7 +99,7 @@ export const home = {
       `Each county is shaded by the share of its required languages I found posted online. Darker means more found. Striped counties have no school where ${pct}% or more of students speak one language other than English, so the law asks only for English there.`,
     label: "Map of California's 58 counties. Each county is a link to its row in the list below.",
     skip: "Skip the map and go to the county list",
-    hint: "Point at a county, or press Tab to move through them, to see its numbers here. Click one to open its district list.",
+    hint: "Point at a county, or move to it with the Tab key, to see its numbers here. Click or tap a county to open its district list.",
     countyName: (county: string) => `${county} County`,
     linkLabel: (county: string, found: string, required: string, pct: number) =>
       `${county} County: ${found} of ${required} required languages found online (${pct}%)`,

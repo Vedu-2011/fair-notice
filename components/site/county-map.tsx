@@ -54,8 +54,12 @@ export function CountyMap({
   hint,
   children,
 }: CountyMapProps) {
-  const [active, setActive] = useState<number | null>(null);
-  const current = active === null ? null : counties[active];
+  // Hover and keyboard focus are kept apart, so moving the mouse never hides the outline of the county that has focus.
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number | null>(null);
+  const shown = hovered ?? focused;
+  const current = shown === null ? null : counties[shown];
+  const outlined = [...new Set([focused, hovered])].filter((i): i is number => i !== null);
   return (
     <div className="grid items-start gap-6 md:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] md:gap-10">
       <div className="relative">
@@ -70,7 +74,7 @@ export function CountyMap({
           role="group"
           aria-label={mapLabel}
           className="county-map block h-auto w-full max-w-[30rem]"
-          onMouseLeave={() => setActive(null)}
+          onMouseLeave={() => setHovered(null)}
         >
           <defs>
             <pattern
@@ -106,7 +110,7 @@ export function CountyMap({
               return (
                 <g
                   key={c.name}
-                  onMouseEnter={() => setActive(i)}
+                  onMouseEnter={() => setHovered(i)}
                   aria-hidden="true"
                 >
                   {shape}
@@ -118,22 +122,22 @@ export function CountyMap({
                 key={c.name}
                 href={`#${id}`}
                 aria-label={c.label}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onBlur={() => setActive((a) => (a === i ? null : a))}
+                onMouseEnter={() => setHovered(i)}
+                onFocus={() => setFocused(i)}
+                onBlur={() => setFocused((f) => (f === i ? null : f))}
                 onClick={() => openRow(id)}
               >
                 {shape}
               </a>
             );
           })}
-          {current ? (
-            // Drawn last so its outline sits on top of the neighbors: a pale halo, then a dark line, so it shows on any shade.
-            <g pointerEvents="none" aria-hidden="true" fill="none" strokeLinejoin="round">
-              <path d={current.d} stroke="var(--background)" strokeWidth="5.5" />
-              <path d={current.d} stroke="var(--foreground)" strokeWidth="2.5" />
+          {outlined.map((i) => (
+            // Drawn last so the outline sits on top of the neighbors: a pale halo, then a dark line, so it shows on any shade.
+            <g key={i} pointerEvents="none" aria-hidden="true" fill="none" strokeLinejoin="round">
+              <path d={counties[i].d} stroke="var(--background)" strokeWidth="5.5" />
+              <path d={counties[i].d} stroke="var(--foreground)" strokeWidth="2.5" />
             </g>
-          ) : null}
+          ))}
         </svg>
       </div>
       <div className="space-y-6">

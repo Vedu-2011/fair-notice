@@ -45,7 +45,7 @@ describe("request letters", () => {
     expect(lettersFor(["Chinese", "Spanish"]).required.map((l) => l.lang)).toEqual(["zh-Hans", "zh-Hant", "es"]);
   });
 
-  it("'Go to the request' picks the right letter for each language name", () => {
+  it("'Get the letter' picks the right letter for each language name", () => {
     expect(letterLangFor("Spanish")).toBe("es");
     expect(letterLangFor("Chinese")).toBe("zh-Hans");
     expect(letterLangFor("Mandarin (Putonghua)")).toBe("zh-Hans");

@@ -158,7 +158,7 @@ test("Can't tell says why and what a parent can do", async ({ page }) => {
   const card = page.locator("#lang-hmong");
   await expect(card).toContainText("Why I can't tell:");
   await expect(card).toContainText("Ask the school office for this year's notice in Hmong.");
-  const go = card.getByRole("link", { name: "Go to the request" });
+  const go = card.getByRole("link", { name: "Get the letter" });
   await expect(go).toHaveAttribute("href", "?lang=hmn#do-heading");
   // Following it opens the request box on the Hmong letter, not the first one in the list.
   await go.click();

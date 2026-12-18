@@ -3,7 +3,7 @@ import type { Messages } from "../types";
 
 /** The model and note names in the data files are English. These are the ones the data uses today. */
 const MODEL_ES: Record<string, string> = {
-  "claude-haiku (headless, subscription)": "claude-haiku (sin interfaz, con suscripción)",
+  "claude-haiku (headless, subscription)": "claude-haiku",
   "claude-haiku (sample)": "claude-haiku (ejemplo)",
 };
 const NOTE_ES: Record<string, string> = {

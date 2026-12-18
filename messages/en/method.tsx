@@ -1,6 +1,9 @@
 // Words for the "How it works" page (/method). Copied word for word from the page; JSX keeps the same inline marks.
 import type { ReactNode } from "react";
 
+/** The data files keep a run note next to the model name; the page shows only the name. */
+const modelName = (model: string): string => model.replace(/\s*\(headless, subscription\)$/, "");
+
 export const method = {
   /** Spanish only: how the translation was made. Empty in English, so nothing renders. */
   translationNote: "",
@@ -162,7 +165,7 @@ export const method = {
     labeled: (docs: string, models: string): ReactNode => (
       <>In this data set, {docs} at least one AI-suggested label{models}. Each such file says so on its district page.</>
     ),
-    models: (list: string[]): string => (list.length > 0 ? ` (model: ${list.join(", ")})` : ""),
+    models: (list: string[]): string => (list.length > 0 ? ` (model: ${list.map(modelName).join(", ")})` : ""),
     field: (label: string, n: string): ReactNode => <>{label}: {n}</>,
     noneLabeled: "No document in this data set has an AI-suggested label.",
     item: "item",
@@ -174,7 +177,7 @@ export const method = {
     /** The run's note from the manifest, after a space. */
     note: (note: string): ReactNode => ` ${note}`,
     /** The model name from the manifest. */
-    model: (model: string): ReactNode => model,
+    model: (model: string): ReactNode => modelName(model),
     letters: (n: number): ReactNode => (
       <>
         The parent request on each district page was written in English and machine-translated into{" "}

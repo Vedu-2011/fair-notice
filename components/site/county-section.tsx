@@ -17,7 +17,7 @@ function byCounty(districts: District[]): Map<string, District[]> {
   return new Map([...groups.entries()].map(([county, list]) => [county, [...list].sort((a, b) => a.name.localeCompare(b.name))]));
 }
 
-function mapCounties(shares: Map<string, CountyShare>, locale: Locale): MapCounty[] {
+function mapCounties(shares: Map<string, CountyShare>, listed: Set<string>, locale: Locale): MapCounty[] {
   const mm = getMessages(locale).home.map;
   const n = (x: number) => formatNumber(x, locale);
   return CA_COUNTY_PATHS.map(({ name, d }) => {
@@ -27,12 +27,13 @@ function mapCounties(shares: Map<string, CountyShare>, locale: Locale): MapCount
     }
     const districtsLine = mm.readoutDistricts(n(s.districtsOwing), n(s.districts), s.districtsOwing === 1);
     if (s.percent === null || s.step === null) {
-      return { name, d, id: s.id, fill: null, label: mm.linkLabelNone(name), readout: { title: mm.countyName(name), lines: [mm.readoutNone, districtsLine] } };
+      return { name, d, id: listed.has(name) ? s.id : null, fill: null, label: mm.linkLabelNone(name), readout: { title: mm.countyName(name), lines: [mm.readoutNone, districtsLine] } };
     }
     return {
       name,
       d,
-      id: s.id,
+      // Link only to rows the list below really has.
+      id: listed.has(name) ? s.id : null,
       fill: SHARE_STEPS[s.step].fill,
       label: mm.linkLabel(name, n(s.found), n(s.required), s.percent),
       readout: { title: mm.countyName(name), lines: [mm.readoutFound(n(s.found), n(s.required), s.percent), districtsLine] },
@@ -102,7 +103,7 @@ export function CountySection({ data, locale }: { data: DataSet; locale: Locale 
       </div>
       {hasMap ? (
         <CountyMap
-          counties={mapCounties(shares, locale)}
+          counties={mapCounties(shares, new Set(groups.keys()), locale)}
           width={CA_MAP_SIZE.width}
           height={CA_MAP_SIZE.height}
           mapLabel={mm.label}
