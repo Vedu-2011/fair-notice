@@ -103,7 +103,7 @@ test("what you can do: request in required languages, lang attribute, copy", asy
 
 test("method shows counts, AI section, robots rule and the 48980 point", async ({ page }) => {
   await page.goto("/method");
-  await expect(page.getByRole("heading", { name: "Where AI helps, and where code decides" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What code measures vs what AI decided" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Robots rule" })).toBeVisible();
   await expect(page.getByText("1 file is marked that way.", { exact: false })).toBeVisible();
   await expect(page.getByText("§ 48980 itself says nothing about translation", { exact: false })).toBeVisible();
