@@ -5,6 +5,6 @@
 set -e
 cd "$(dirname "$0")/.."
 DATA=~/Hackathons/_data/fairnotice/crawl
-export PYTHONPATH=pipeline/crawl FN_REGAP_OUT=candidates_regap_500 FN_REGAP_BACKUP=candidates_before_500 FN_CONC=30
+export PYTHONPATH=pipeline/crawl FN_REGAP_OUT=candidates_regap_500 FN_REGAP_BACKUP=candidates_before_500 FN_CONC=30 FN_MAX_PAGES=250
 "$DATA/.venv/bin/python" -m fncrawl.regap run "${1:-$DATA/findings_before_500.json}"
 echo "CRAWL500-DONE $(date)"

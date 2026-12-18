@@ -8,8 +8,9 @@ from .links import extract_links_ctx, norm_url, page_info, reg_domain
 from .paths import ROOT
 
 OUT = ROOT / "candidates"; OUT.mkdir(exist_ok=True)
-MAX_PAGES = 60
+MAX_PAGES = int(os.environ.get("FN_MAX_PAGES", "60"))   # pages read per district; the 500 re-crawl sets 250 so big districts are read to the end
 MAX_DEPTH = 3
+MAX_NOTICE_DEPTH = 5       # a page whose own link words say notice / translation is followed two clicks deeper (Irvine's annual-parent page sits 4 clicks down)
 THIN_PAGE_CHARS = 400       # a notice page with less text than this (and no document links) was not really readable
 SKIP_PATH = re.compile(r"/(calendar|events?|news|staff|directory|athletics|sports|lunch|menu|jobs|careers|employment|bid|bids|rfp|purchasing|login|search|tag|category|author|feed|wp-json|photo|gallery)(/|$|\?)", re.I)
 
@@ -106,8 +107,9 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
                 # html page: follow?
                 same = reg_domain(host) == base_dom
                 if not same or SKIP_PATH.search(urlparse(lurl).path) or nlu in seen_pages: continue
-                if depth + 1 > MAX_DEPTH:
-                    if notice > 0 or translation: dropped_at_depth.append(lurl)      # a notice / translation page one click too deep
+                noticeish_link = notice > 0 or translation
+                if depth + 1 > (MAX_NOTICE_DEPTH if noticeish_link else MAX_DEPTH):
+                    if noticeish_link: dropped_at_depth.append(lurl)      # a notice / translation page too deep even for the notice allowance
                     continue
                 same_host = host.removeprefix("www.") == site_host
                 is_map = depth <= 1 and same_host and bool(SITEMAP_LINK.search(ltext2 + " " + urlparse(lurl).path))   # a visible site map lists every page
@@ -120,7 +122,7 @@ async def crawl_district(f: Fetcher, d: dict, sem: asyncio.Semaphore):
             if page_notice and len(cands) == ncand_before and main_text_chars(tree) < THIN_PAGE_CHARS: thin_notice_pages.append(r.final_url)   # heading only, or a viewer drawn by JavaScript
         unread = [(p_, u_) for p_, _, u_, _, _, _ in pq if norm_url(u_) in noticeish and norm_url(u_) not in seen_pages]
         health = dict(hit_cap=bool(pq) and pages >= MAX_PAGES, unread_notice_pages=len({norm_url(u_) for _, u_ in unread}),
-                      dropped_at_depth=len(set(dropped_at_depth)), thin_notice_pages=len(set(thin_notice_pages)), failed_notice_pages=len(set(failed_notice_pages)), site_unreadable=bool(fail))
+                      dropped_at_depth=len(set(dropped_at_depth)), dropped_examples=sorted(set(dropped_at_depth))[:5], thin_notice_pages=len(set(thin_notice_pages)), failed_notice_pages=len(set(failed_notice_pages)), site_unreadable=bool(fail))
         res = dict(cds=cds, name=d["name"], site_url=site, pages_fetched=pages, error=fail, visited=visited, candidates=list(cands.values()), health=health)
         outp.write_text(json.dumps(res))
         return res

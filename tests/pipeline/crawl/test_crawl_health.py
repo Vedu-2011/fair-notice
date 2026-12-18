@@ -13,7 +13,7 @@ def run(pages, cds="9900200", max_pages=None, monkeypatch=None):
 
 def test_a_small_site_read_to_the_end_is_healthy():
     h = run({"https://t.example/": '<a href="/parents">Parents</a>', "https://t.example/parents": "<h1>Parents</h1><p>" + "words " * 100 + "</p>"})
-    assert h == dict(hit_cap=False, unread_notice_pages=0, dropped_at_depth=0, thin_notice_pages=0, failed_notice_pages=0, site_unreadable=False)
+    assert h == dict(hit_cap=False, unread_notice_pages=0, dropped_at_depth=0, dropped_examples=[], thin_notice_pages=0, failed_notice_pages=0, site_unreadable=False)
 
 
 def test_page_limit_with_pages_left_is_recorded(monkeypatch):
@@ -34,10 +34,30 @@ def test_notice_page_that_could_not_be_opened_is_recorded():
     assert run(pages)["failed_notice_pages"] == 1
 
 
-def test_notice_page_one_click_too_deep_is_recorded():
-    pages = {"https://t.example/": '<a href="/a">Parent Handbook A</a>', "https://t.example/a": '<a href="/b">Parent Handbook B</a>',
-             "https://t.example/b": '<a href="/c">Parent Handbook C</a>', "https://t.example/c": '<a href="/d">Parent Handbook D</a>'}
-    assert run(pages)["dropped_at_depth"] == 1
+def _chain(n):
+    """front page -> /p1 -> ... -> /pN, every link says "Parent Handbook"."""
+    pages = {"https://t.example/": '<a href="/p1">Parent Handbook 1</a>'}
+    for i in range(1, n + 1):
+        pages[f"https://t.example/p{i}"] = f'<a href="/p{i + 1}">Parent Handbook {i + 1}</a>' if i < n else "<h1>Parent Handbook</h1><p>" + "words " * 100 + "</p>"
+    return pages
+
+
+def test_notice_page_four_clicks_down_is_still_read():
+    h = run(_chain(4))
+    assert h["dropped_at_depth"] == 0 and h["failed_notice_pages"] == 0
+
+
+def test_notice_page_too_deep_even_for_the_notice_allowance_is_recorded():
+    h = run(_chain(8))
+    assert h["dropped_at_depth"] == 1 and h["dropped_examples"] == ["https://t.example/p6"]
+
+
+def test_other_pages_are_still_limited_to_three_clicks():
+    pages = {"https://t.example/": '<a href="/about">About us</a>', "https://t.example/about": '<a href="/about/a">Our schools</a>',
+             "https://t.example/about/a": '<a href="/about/a/b">Our history</a>', "https://t.example/about/a/b": '<a href="/about/a/b/c">Our story</a>',
+             "https://t.example/about/a/b/c": "<p>end</p>"}
+    h = run(pages)
+    assert h["dropped_at_depth"] == 0
 
 
 def test_export_lists_notice_files_that_were_never_opened():
