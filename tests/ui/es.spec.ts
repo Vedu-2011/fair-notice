@@ -169,8 +169,8 @@ test("/es/method: the expert quote stays in his English words, with my translati
 
 test("/es home: the screen reader fact leads with the three plain checks in Spanish", async ({ page }) => {
   await page.goto("/es");
-  const fact = page.locator("#fact-reader");
-  await expect(fact).toContainText("pasan las tres pruebas sencillas");
+  await expect(page.locator("#fact-reader")).toContainText("pasan las tres pruebas sencillas");
+  const fact = page.locator('li[aria-labelledby="fact-reader"]');
   for (const label of ["Tiene etiquetas (orden de lectura)", "Tiene título", "Dice en qué idioma está"]) {
     await expect(fact).toContainText(label);
   }
