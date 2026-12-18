@@ -56,8 +56,12 @@ def test_other_pages_are_still_limited_to_three_clicks():
     pages = {"https://t.example/": '<a href="/about">About us</a>', "https://t.example/about": '<a href="/about/a">Our schools</a>',
              "https://t.example/about/a": '<a href="/about/a/b">Our history</a>', "https://t.example/about/a/b": '<a href="/about/a/b/c">Our story</a>',
              "https://t.example/about/a/b/c": "<p>end</p>"}
-    h = run(pages)
+    f = FakeFetcher(pages)
+    path = crawl.OUT / "9900200.json"
+    if path.exists(): path.unlink()
+    h = asyncio.run(crawl.crawl_district(f, dict(cds="9900200", name="Test USD", site_url="https://t.example"), asyncio.Semaphore(1)))["health"]
     assert h["dropped_at_depth"] == 0
+    assert "https://t.example/about/a/b/c" not in f.asked  # an ordinary page four clicks down is never fetched
 
 
 def test_export_lists_notice_files_that_were_never_opened():

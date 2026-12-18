@@ -11,6 +11,7 @@ const isNoticeFile = (n: Notice) => n.kind === "annual-parent-rights" || n.kind 
 /** Starts of the reasons the pipeline writes (public-data/*\/findings.json). */
 const OLD_COPY_REASON = "A copy in this language was found";
 const LANGUAGE_UNCLEAR_REASON = "A current notice was found whose language could not be read";
+const ARABIC_MIXUP_REASON = "A notice in Arabic, Farsi or Urdu was found";
 /** Reasons the "Not found online" gate writes when my crawler did not finish reading the site (pipeline/publish/publish.py). */
 const CRAWL_GAP_REASONS = [
   "I have no record of how completely",
@@ -19,14 +20,13 @@ const CRAWL_GAP_REASONS = [
   "A page about notices or translations was seen but could not be opened",
   "A notice page had almost no text",
   "A file that may be",
-  "A notice in Arabic, Farsi or Urdu was found",
 ];
 const ROBOTS_BLOCKED_FILE = /is blocked by the district's robots\.txt/;
 
 /** The most useful single reason. Order: what the parent can act on first. */
 export function cantTellCause(finding: Pick<Finding, "reason">, districtNotices: Notice[]): CantTellCause {
   if (finding.reason.startsWith(OLD_COPY_REASON)) return "old-copy";
-  if (finding.reason.startsWith(LANGUAGE_UNCLEAR_REASON)) return "language-unclear";
+  if (finding.reason.startsWith(LANGUAGE_UNCLEAR_REASON) || finding.reason.startsWith(ARABIC_MIXUP_REASON)) return "language-unclear";
   if (ROBOTS_BLOCKED_FILE.test(finding.reason)) return "blocked";
   if (CRAWL_GAP_REASONS.some((r) => finding.reason.startsWith(r))) return "crawl-gap";
   const files = districtNotices.filter(isNoticeFile);

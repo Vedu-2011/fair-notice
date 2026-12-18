@@ -252,6 +252,11 @@ def load_health(source_dir):
     return {cds14(k): v for k, v in json.loads(path.read_text(encoding="utf-8")).items()}
 
 
+def _a(word):
+    """"a Spanish" / "an Arabic"."""
+    return ("an " if word[:1].upper() in "AEIOU" else "a ") + word
+
+
 def could_hold(language, text, languages, years):
     """Could a file with this link text / language labels / school years be the current copy in `language`?"""
     if NOT_PARENT_HANDBOOK.search(text or "") or re.search(r"uniform complaint|williams|\bUCP\b", text or "", re.I):
@@ -282,10 +287,10 @@ def notfound_blocker(language, notices, links, health):
         return "A notice page had almost no text I could read, so it cannot say about this one."
     for u in health.get("unopened", []):
         if could_hold(language, u["linkText"], u["languages"], u["years"]):
-            return f"A file that may be a {written(language)} copy could not be opened, so it cannot say about this one."
+            return f"A file that may be {_a(written(language))} copy could not be opened, so it cannot say about this one."
     for n in notices:
         if n.get("checkSkipped") and n["kind"] in LINK_KINDS and could_hold(language, (links.get(n["id"]) or {}).get("text"), [n["languageClaimed"]] if n["languageClaimed"] else [], [n["schoolYear"]] if n["schoolYear"] else []):
-            return (f"A file that may be a {written(language)} copy is blocked by the district's robots.txt, so I did not open it "
+            return (f"A file that may be {_a(written(language))} copy is blocked by the district's robots.txt, so I did not open it "
                     "and it cannot say about this one.")
     if written(language) in ARABIC_SCRIPT and any(written(notice_language(n) or "") in ARABIC_SCRIPT for n in notices if n["kind"] in LINK_KINDS):
         return "A notice in Arabic, Farsi or Urdu was found, and my reader mixes those three up, so it cannot say about this one."
