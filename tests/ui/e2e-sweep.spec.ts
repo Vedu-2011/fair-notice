@@ -270,7 +270,8 @@ for (const route of SWITCH_PAGES) {
     await page.goto(route);
     // The print sheet hides the site header; its own switch lives in the sheet or is absent, so go through the header only when it is there.
     const toEs = page.getByRole("link", { name: "Español" });
-    if ((await toEs.count()) === 0) test.skip(true, "this page has no language switch (print sheet)");
+    // Only the print sheet may lack a switch; on every other page a missing switch is a failure, not a skip.
+    if (route.endsWith("/print") && (await toEs.count()) === 0) test.skip(true, "the print sheet has no language switch");
     await toEs.first().click();
     await expect(page).toHaveURL(new RegExp(`${withLang("es", route).replace(/\//g, "\\/")}$`));
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
@@ -287,9 +288,13 @@ for (const lang of ["en", "es"] as const) {
     for (const d of SAMPLE.slice(0, 6)) {
       const path = `${lang === "es" ? "/es" : ""}/district/${d.cds}/print`;
       await page.goto(path);
+      const printButton = page.getByRole("button", { name: lang === "es" ? /Imprimir/ : "Print this page" });
+      // On screen they exist (so "hidden" below means something); under print media they go away.
+      await expect(page.locator("header").first()).toBeVisible();
+      await expect(printButton).toBeVisible();
       await page.emulateMedia({ media: "print" });
       await expect(page.locator("header").first()).toBeHidden();
-      await expect(page.getByRole("button", { name: lang === "es" ? /Imprimir/ : "Print this page" })).toBeHidden();
+      await expect(printButton).toBeHidden();
       await expect(page.locator(".print-sheet h1")).toBeVisible();
       const pdf = await page.pdf({ format: "Letter", preferCSSPageSize: true });
       const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;

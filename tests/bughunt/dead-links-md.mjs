@@ -117,9 +117,9 @@ ${list("restricted").some((r) => foundUrls.has(r.url)) ? "\n**A \"yes\" in the l
 | law.cornell.edu 5 CCR 11316, auditor.ca.gov 2005-137.pdf, verapdf.org | 200 | fine |
 
 ## What to do about it
-1. The **dead** list above: each is a notice or handbook file a district removed or moved after the crawler saw it. The finding rows say what the crawler saw on its date, so the
+1. The **dead** list above: each is a notice or handbook file that did not load on Dec 19 (the file or the whole site name is gone; 3 are a site name that no longer resolves, which could also be a DNS problem on this Mac, so check those from another network). The finding rows say what the crawler saw on its date, so the
    verdicts stay. If one of them sits behind a Found verdict (last column), the district page still says "Found" on the crawl date; re-run the crawler for that district before any re-publish.
-2. The blocked sites are almost all Cloudflare-fronted district sites. A real person can open them; a script cannot. If Vedhanth wants those checked, it takes a person or a residential-IP browser run.
+2. The blocked sites are almost all Cloudflare-fronted district sites. A real person can open them; a script cannot. If the owner wants those checked, it takes a person or a residential-IP browser run.
 `;
 writeFileSync(outFile, md);
 console.log(JSON.stringify(tally));

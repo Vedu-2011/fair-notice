@@ -49,7 +49,7 @@ async function worker() {
       if (j.print) {
         const pdf = await page.pdf({ format: "Letter", preferCSSPageSize: true });
         const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-        if (pages > 1) note(`print sheet is ${pages} pages`);
+        if (pages !== 1) note(`print sheet is ${pages} pages (expected exactly 1)`);
       }
     } catch (e) {
       note("exception " + String(e).slice(0, 160));
