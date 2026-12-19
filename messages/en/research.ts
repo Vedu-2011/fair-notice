@@ -107,7 +107,7 @@ export const research = {
     kimmonsAdvice:
       "Dr. Kimmons also told me to re-check a random sample of anything an AI decides, and to be humble when I report AI results.",
     kimmonsChanged: (read: string | null): string =>
-      `What I changed: code measures what can be measured (which languages a school owes, reading level, the PDF checks). An AI only suggests labels, and every answer that would change without an AI label is marked. A second AI reader then re-checked ${read ? `${read} documents picked at random` : "a random sample"}, and this page reports how often the two agreed.`,
+      `What I changed: code measures what can be measured (which languages a school owes, reading level, the PDF checks). An AI only suggests labels, and every answer that would change without an AI label is marked. A second AI reader then re-checked ${read ? `${read} documents picked at random, and the section above shows how often the two agreed.` : "a random sample of them."}`,
     saidLabel: "What they told me:",
     changedLabel: "What I changed:",
     others: [
