@@ -197,7 +197,47 @@ def publishable(rec):
     return {k: rec[k] for k in keep}
 
 
+BASICS = ("tagged", "hasText", "langSet", "titleSet")
+
+
+def attach_features(notices, cache):
+    """Put each cached record on its published notice (notice["pdf"]["features"]).
+    A record is used only if its four basics equal the notice's own (same file as the one the crawl checked).
+    Returns (attached, skipped_because_basics_differ)."""
+    attached = skipped = 0
+    for n in notices:
+        pdf = n.get("pdf")
+        rec = publishable(cache.get(n["id"]))
+        if not pdf or not rec:
+            continue
+        if any(bool(cache[n["id"]][k]) != bool(pdf[k]) for k in BASICS):
+            skipped += 1
+            continue
+        pdf["features"] = rec
+        attached += 1
+    return attached, skipped
+
+
+def merge_into_published(data_dir, cache_path):
+    """Add features to an already published notices.json without a full re-run (publish.py does the same on a full run)."""
+    data_dir = Path(data_dir)
+    notices = json.loads((data_dir / "notices.json").read_text(encoding="utf-8"))
+    for n in notices:
+        if n.get("pdf"):
+            n["pdf"].pop("features", None)
+    cache = json.loads(Path(cache_path).read_text(encoding="utf-8"))
+    attached, skipped = attach_features(notices, cache)
+    (data_dir / "notices.json").write_text(json.dumps(notices, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"attached": attached, "skippedBasicsDiffer": skipped, "pdfNotices": sum(1 for n in notices if n.get("pdf"))}
+
+
 if __name__ == "__main__":
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA / "crawl" / "out-honor"
-    cache = collect(src, src.parent / "pdf_features.json")
-    print(json.dumps({"files": len(cache), "errors": sum(1 for r in cache.values() if r.get("error"))}))
+    # python pdf_features.py                 read the PDFs, fill the cache
+    # python pdf_features.py merge [dir]     add the cache to public-data/<set>/notices.json
+    if len(sys.argv) > 1 and sys.argv[1] == "merge":
+        target = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parents[1] / "public-data" / "live"
+        print(json.dumps(merge_into_published(target, DATA / "crawl" / "pdf_features.json")))
+    else:
+        src = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA / "crawl" / "out-honor"
+        cache = collect(src, src.parent / "pdf_features.json")
+        print(json.dumps({"files": len(cache), "errors": sum(1 for r in cache.values() if r.get("error"))}))

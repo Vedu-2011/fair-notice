@@ -10,6 +10,42 @@ export const VeraPdfResult = z.object({
   failedRules: z.number().int().nonnegative(),
 });
 
+/**
+ * How the pictures in a PDF are described for a screen reader. Only the tag tree can hold alt text.
+ * no-pictures: no Figure tags and no images on the pages · all / some / none: share of Figure tags that have alt text ·
+ * pictures-untagged: images on the pages but no Figure tag for them (no tag tree, or the images are marked decorative).
+ */
+export const ALT_STATUSES = ["no-pictures", "all", "some", "none", "pictures-untagged"] as const;
+export const AltStatus = z.enum(ALT_STATUSES);
+export type AltStatus = z.infer<typeof AltStatus>;
+
+/** Key PDF features read from the file (expert advice, Dec 17-18). Counts come from the tag tree; see docs/PDF-FEATURES.md. */
+export const PdfFeatures = z.object({
+  /** Language code the file declares (for example "en"). null = none set. */
+  lang: z.string().min(1).nullable(),
+  /** Share of sampled pages (up to 8) that hold real text. null = could not be measured. */
+  textPagesPct: z.number().int().min(0).max(100).nullable(),
+  alt: z.object({
+    status: AltStatus,
+    figures: z.number().int().nonnegative(),
+    figuresWithAlt: z.number().int().nonnegative(),
+    /** Images drawn on the first 60 pages. null = could not be counted. */
+    images: z.number().int().nonnegative().nullable(),
+  }),
+  structure: z.object({
+    elements: z.number().int().nonnegative(),
+    headings: z.number().int().nonnegative(),
+    paragraphs: z.number().int().nonnegative(),
+    lists: z.number().int().nonnegative(),
+    tables: z.number().int().nonnegative(),
+    tableHeaders: z.number().int().nonnegative(),
+    links: z.number().int().nonnegative(),
+    /** true = the tag tree was cut off at 200,000 tags, so counts are a minimum. */
+    truncated: z.boolean().optional(),
+  }),
+});
+export type PdfFeatures = z.infer<typeof PdfFeatures>;
+
 /** Simple screen-reader checks on one PDF. */
 export const PdfCheck = z.object({
   tagged: z.boolean(),
@@ -18,6 +54,8 @@ export const PdfCheck = z.object({
   titleSet: z.boolean(),
   pages: z.number().int().positive(),
   verapdf: VeraPdfResult.optional(),
+  /** Key features (alt text, tag counts). Missing = not read for this file. */
+  features: PdfFeatures.optional(),
 });
 export type PdfCheck = z.infer<typeof PdfCheck>;
 

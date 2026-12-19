@@ -24,6 +24,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "threshold"))
 sys.path.insert(0, str(HERE))
 import threshold as engine  # noqa: E402
+import pdf_features  # noqa: E402
 import vera_rules  # noqa: E402
 
 DATA = Path.home() / "Hackathons" / "_data" / "fairnotice"
@@ -362,6 +363,9 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
     districts = load_districts(crawl_dir / "districts.csv")
     raw_notices, notices_file, nulled = load_notices(crawl_dir)
     notices = [clean_notice(r) for r in raw_notices if r["districtCds"] in districts]
+    feature_file = crawl_dir.parent / "pdf_features.json"  # made by pipeline/publish/pdf_features.py; optional
+    if feature_file.is_file():
+        pdf_features.attach_features(notices, json.loads(feature_file.read_text(encoding="utf-8")))
     links = link_facts(raw_notices)
     health = load_health(crawl_dir)
     by_district = defaultdict(list)
