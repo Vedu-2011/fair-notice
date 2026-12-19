@@ -30,7 +30,8 @@ export function buildReleaseRows(data) {
   const noticeById = new Map(data.notices.map((n) => [n.id, n]));
   const schoolByCds = new Map(data.schools.map((s) => [s.cds, s]));
 
-  const verdicts = findings.map(({ evidence: _evidence, notice_id: _id, notice_url: _url, found_via: _via, evidence_url: _eu, ...row }) => row);
+  // toCsv writes only the columns VERDICTS_COLUMNS lists, so the extra fields on each finding are left out of the file.
+  const verdicts = findings;
   const verdictOf = new Map(findings.map((f) => [`${f.district_cds}|${f.language}`, f.verdict]));
 
   const pairs = data.languageNeeds
