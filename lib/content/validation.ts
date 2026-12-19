@@ -25,7 +25,8 @@ export const ValidationFile = z.object({
   notFound: Verdict,
   cantTell: z.object({
     pairs: z.number().int(),
-    readerYesVerified: z.number().int().nonnegative(),
+    readerYes: z.number().int().nonnegative(),
+    readerYesOpened: z.number().int().nonnegative(),
     readerNo: z.number().int().nonnegative(),
     readerCantCheck: z.number().int().nonnegative(),
     readerSettled: z.number().int().nonnegative(),

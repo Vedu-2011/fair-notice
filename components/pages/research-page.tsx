@@ -177,7 +177,7 @@ function ValidationBlock({ v, w, n, locale }: { v: ValidationSummary; w: Words; 
       <p className="max-w-[65ch]">{t.notFoundNote(n(v.notFound.pairs))}</p>
       {ct.hidPostedPct !== null && ct.hidPostedWilson95 ? (
         <p className="max-w-[65ch]">
-          {t.cantTell(n(ct.readerYesVerified), n(ct.readerSettled), pct(ct.hidPostedPct), pct(ct.hidPostedWilson95[0]), pct(ct.hidPostedWilson95[1]), n(ct.readerCantCheck))}
+          {t.cantTell(n(ct.readerYes), n(ct.readerYesOpened), n(ct.readerSettled), pct(ct.hidPostedPct), pct(ct.hidPostedWilson95[0]), pct(ct.hidPostedWilson95[1]), n(ct.readerCantCheck))}
         </p>
       ) : null}
       <p className="max-w-[65ch]">

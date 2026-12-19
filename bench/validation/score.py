@@ -59,7 +59,7 @@ def main():
         if ans == "YES":
             if a.get("evidence") == "listed-only":
                 basis = "listed-only"
-            elif v and v.get("status") == 200 and (year_ok(v) or bool(CURRENT & {a.get("year")})):
+            elif v and v.get("status") == 200 and year_ok(v):
                 basis = "opened-verified"
             else:
                 basis = "unverified"
@@ -120,13 +120,14 @@ def main():
     cc = Counter(r["readerAnswer"] for r in ct)
     ct_settled = cc["YES"] + cc["NO"]
     ct_yes_ok = sum(1 for r in ct if r["readerAnswer"] == "YES" and r["readerBasis"] != "unverified")
+    ct_yes_opened = sum(1 for r in ct if r["readerAnswer"] == "YES" and r["readerBasis"] == "opened-verified")
     fr = [r for r in rows if r["verdict"] == "Found"]
     fc = Counter(r["citedRefetch"] for r in fr)
     summary = {
         "study": "R2 validation", "seed": sample["seed"], "drawnAt": sample["drawnAt"], "sample": len(rows), "quota": sample["quota"],
         "population": sample["population"], "reader": "claude haiku, one fresh headless session per pair, browses with bench/blind_browse.py only",
         "found": block("Found"), "notFound": block("Not found online"),
-        "cantTell": {"pairs": len(ct), "readerYes": cc["YES"], "readerYesVerified": ct_yes_ok, "readerNo": cc["NO"], "readerCantCheck": cc["CANT_CHECK"],
+        "cantTell": {"pairs": len(ct), "readerYes": cc["YES"], "readerYesOpened": ct_yes_opened, "readerNo": cc["NO"], "readerCantCheck": cc["CANT_CHECK"],
                      "readerSettled": ct_settled, "hidPostedPct": round(100 * ct_yes_ok / ct_settled, 1) if ct_settled else None,
                      "hidPostedWilson95": wilson(ct_yes_ok, ct_settled)},
         "foundCitedRefetch": dict(fc),

@@ -35,3 +35,49 @@ def test_blind_input_never_holds_a_verdict_or_evidence():
     # The reader's input file is written next to the sample; check the writer only passes the five allowed keys.
     src = (ROOT / "bench" / "validation" / "make_sample.py").read_text()
     assert '("id", "district", "county", "siteUrl", "language")' in src
+
+
+def _rows():
+    import csv
+    with (ROOT / "data" / "validation" / "r2.csv").open(encoding="utf-8", newline="") as h:
+        return list(csv.DictReader(h))
+
+
+def test_summary_matches_a_fresh_recount_of_r2_csv():
+    summary = json.loads((ROOT / "data" / "validation" / "r2-summary.json").read_text())
+    rows = _rows()
+    assert len(rows) == 120
+    for key, verdict in (("found", "Found"), ("notFound", "Not found online")):
+        c = Counter(r["agreement"] for r in rows if r["verdict"] == verdict)
+        s = summary[key]
+        assert (s["agree"], s["disagree"], s["unsettled"]) == (c["agree"], c["disagree"], c["unsettled"])
+        assert s["wilson95"] == score.wilson(c["agree"], c["agree"] + c["disagree"])
+        assert s["precisionPct"] == round(100 * c["agree"] / (c["agree"] + c["disagree"]), 1)
+
+
+def test_agreement_follows_the_reader_answer_rule():
+    for r in _rows():
+        if r["verdict"] == "Can't tell":
+            assert r["agreement"] == "n/a"
+        elif r["readerAnswer"] == "CANT_CHECK":
+            assert r["agreement"] == "unsettled"
+        elif r["readerAnswer"] == "YES" and r["readerBasis"] == "unverified":
+            assert r["agreement"] == "unsettled"
+        elif (r["verdict"] == "Found") == (r["readerAnswer"] == "YES"):
+            assert r["agreement"] == "agree"
+        else:
+            assert r["agreement"] == "disagree"
+
+
+def test_opened_verified_needs_a_current_year_from_the_refetch_not_the_readers_own_claim():
+    src = (ROOT / "bench" / "validation" / "score.py").read_text()
+    assert 'bool(CURRENT & {a.get("year")})' not in src
+
+
+def test_blind_input_file_has_only_the_five_allowed_keys_when_present():
+    f = Path.home() / "Hackathons" / "_data" / "fairnotice" / "bench" / "validation-input-r2.json"
+    if not f.exists():
+        return
+    data = json.loads(f.read_text())
+    items = data["items"] if isinstance(data, dict) else data
+    assert items and all(set(i) == {"id", "district", "county", "siteUrl", "language"} for i in items)

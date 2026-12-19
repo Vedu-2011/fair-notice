@@ -57,7 +57,7 @@
  "cantTell": {
   "pairs": 50,
   "readerYes": 7,
-  "readerYesVerified": 7,
+  "readerYesOpened": 2,
   "readerNo": 22,
   "readerCantCheck": 21,
   "readerSettled": 29,

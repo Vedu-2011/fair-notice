@@ -46,7 +46,7 @@ send notices, so none of this says a district broke a rule.
 
 Reader YES answers are sorted by basis:
 
-- **opened-verified**: the reader read the file and my re-fetch confirmed it.
+- **opened-verified**: the reader read the file and my script's own re-fetch found a current year in its text or address. The reader's own word about the year is not enough.
 - **listed-only**: a district page lists a file whose title names the language and a current year, but robots.txt blocks
   opening it. It counts as YES, and I report the opened-only figure next to it.
 - **unverified**: the reader said it opened the file but my re-fetch failed. Scored "unsettled".
@@ -66,8 +66,8 @@ the reader found.
 If every unsettled pair is counted as a miss, "Found" is 35 of 50 (70.0%) and "Not found online" is 18 of 20 (90.0%).
 
 Of the 35 "Found" agreements, 26 are listed-only and 9 are opened-verified. That is why the opened-only row is lower and
-wider. The scripted re-fetch of the cited "Found" files says: 16 confirmed (Spanish text with a current year), 16 opened
-but not confirmed, 18 blocked by robots.txt.
+wider. The scripted re-fetch of the cited "Found" files says: 16 "confirmed" (Spanish text with a current year; that only means
+the file looks like a current Spanish notice, and V071 is one of the 16), 16 opened but not confirmed, 18 blocked by robots.txt.
 
 For Spanish "Not found online" pairs: 14 agree, 1 disagrees, 1 unsettled.
 
@@ -76,8 +76,8 @@ All reader answers: YES 43, NO 44, CANT_CHECK 33.
 ### "Can't tell" — did it hide a posted notice?
 
 Of 50 "Can't tell" pairs, the reader found a current notice posted for **7**, said NO for 22, and could not check 21. Of the 29
-it could settle, that is **7 of 29 = 24.1%** (range 12.2–42.1%). Five of the 7 are listed-only; two (V019 Oakley, V062
-Maxwell) are opened-verified. So "Can't tell" does sometimes hide a posted notice, and I keep that label honest on the site
+it could settle, that is **7 of 29 = 24.1%** (range 12.2–42.1%). Five of the 7 are listed-only (a district page lists the file, robots.txt blocks opening it); two (V019 Oakley, V062
+Maxwell) are opened-verified. So "Can't tell" can hide a posted notice, and I keep that label honest on the site
 rather than treating it as "not posted".
 
 ## Disagreements (verdicts NOT changed)
