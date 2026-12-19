@@ -254,7 +254,14 @@ def load_health(source_dir):
     path = Path(source_dir) / "health.json"
     if not path.is_file():
         return None
-    return {cds14(k): v for k, v in json.loads(path.read_text(encoding="utf-8")).items()}
+    health = {cds14(k): v for k, v in json.loads(path.read_text(encoding="utf-8")).items()}
+    # Files the handbook and school-site search could not open (pipeline/handbook/apply.py). Optional.
+    extra = Path(source_dir) / "health.handbook.json"
+    if extra.is_file():
+        for k, v in json.loads(extra.read_text(encoding="utf-8")).items():
+            if cds14(k) in health:
+                health[cds14(k)] = {**health[cds14(k)], "unopened": [*health[cds14(k)].get("unopened", []), *v["unopened"]]}
+    return health
 
 
 def _a(word):

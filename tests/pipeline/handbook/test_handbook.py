@@ -78,3 +78,20 @@ def test_make_finding_found_carries_where_it_was_found():
          "schoolYear": "2026-27", "url": "https://d.example/h.pdf", "format": "pdf", "foundVia": "school-page", "containsNotice": True}
     f = p.make_finding(CDS, "Spanish", {"site_verified": True}, [n])
     assert f["verdict"] == "Found" and f["foundWhere"] == "school site"
+
+
+def test_unopened_file_whose_link_names_the_language_is_reported_for_the_health_gate():
+    private = doc(url="https://docs.google.com/document/d/x/edit", fetched=False, reason="http 401", kind=None, schoolYear=None, languages=[],
+                  linkText="Parent/Student Handbook - SPAN")
+    other = doc(url="https://d.example/y.pdf", fetched=False, reason="http 403", linkText="Bus routes", kind=None, schoolYear=None, languages=[])
+    out = ap.unopened_items({CDS: {"languages": ["Spanish"], "units": [], "docs": [private, other]}})
+    assert list(out) == ["0100001"]
+    assert [i["url"] for i in out["0100001"]["unopened"]] == [private["url"]]
+
+
+def test_health_handbook_file_adds_unopened_files_to_the_district_health(tmp_path):
+    (tmp_path / "health.json").write_text(json.dumps({"0100001": {"recorded": True, "unopened": []}}))
+    (tmp_path / "health.handbook.json").write_text(json.dumps({"0100001": {"unopened": [{"linkText": "Handbook - SPAN", "languages": ["Spanish"], "years": []}]}}))
+    health = p.load_health(tmp_path)
+    assert health[CDS]["unopened"][0]["linkText"] == "Handbook - SPAN"
+    assert p.notfound_blocker("Spanish", [], {}, health[CDS])

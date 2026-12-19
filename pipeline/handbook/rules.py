@@ -37,5 +37,5 @@ def judge(doc: dict, language: str) -> tuple[str, str]:
 
 def _link_names(doc: dict, language: str) -> bool:
     import re
-    names = {"Spanish": r"spanish|espa[nñ]ol", "Chinese": r"chinese|中文|mandarin|cantonese", "Hebrew": r"hebrew|עברית"}
+    names = {"Spanish": r"spanish|\bspan\b|espa[nñ]ol", "Chinese": r"chinese|中文|mandarin|cantonese", "Hebrew": r"hebrew|עברית"}
     return bool(re.search(names.get(language, language), f"{doc.get('linkText', '')} {doc.get('url', '')}", re.I))

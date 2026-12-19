@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rules import judge, where_found  # noqa: E402
+from rules import _link_names, judge, where_found  # noqa: E402
 
 PST = timezone(timedelta(hours=-8))
 
@@ -28,6 +28,24 @@ def notice_row(cds14: str, language: str, doc: dict) -> dict:
         "foundVia": via, "checkedAt": datetime.now(PST).isoformat(timespec="seconds"), "pdf": None,
         "containsNotice": doc.get("containsNotice"),
     }
+
+
+def unopened_items(search: dict) -> dict:
+    """Files whose link names a required language but that this search could not open (private, 401/403, robots). publish.py reads them
+    from health.handbook.json so such a pair says "Can't tell" instead of "Not found online"."""
+    out = {}
+    for cds14, v in search.items():
+        items = []
+        for language in v["languages"]:
+            for doc in v["docs"]:
+                if doc["fetched"] or not _link_names(doc, language):
+                    continue
+                items.append({"linkText": doc.get("linkText") or "", "url": doc["url"], "languages": [language],
+                              "years": [doc["schoolYear"]] if doc.get("schoolYear") else [],
+                              "why": "robots.txt" if doc.get("robotsBlocked") else (doc.get("reason") or "not opened")})
+        if items:
+            out[cds14[:7]] = {"unopened": list({i["url"] + i["languages"][0]: i for i in items}.values())}
+    return out
 
 
 def run(search: dict):
@@ -56,11 +74,14 @@ def main():
     ap.add_argument("search")
     ap.add_argument("--notices-out")
     ap.add_argument("--report", required=True)
+    ap.add_argument("--health-out")
     a = ap.parse_args()
     report, rows = run(json.loads(Path(a.search).read_text()))
     Path(a.report).write_text(json.dumps(report, indent=1, ensure_ascii=False))
     if a.notices_out:
         Path(a.notices_out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    if a.health_out:
+        Path(a.health_out).write_text(json.dumps(unopened_items(json.loads(Path(a.search).read_text())), indent=1, ensure_ascii=False))
     flips = sum(1 for r in report.values() if r["counts"])
     print(f"{len(report)} pairs, {flips} flip, {len(rows)} notice rows")
 
