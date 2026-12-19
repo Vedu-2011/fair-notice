@@ -11,6 +11,7 @@ export const research: Messages["research"] = {
     question: "La pregunta",
     measured: "Cómo se midió",
     sure: "Qué tan seguro estoy",
+    experts: "Lo que me dijeron los expertos",
     limits: "Límites",
     open: "Preguntas abiertas que un estudio podría probar",
     use: "Usar los datos",
@@ -97,6 +98,38 @@ export const research: Messages["research"] = {
       "Ninguna persona capacitada ha codificado todavía ninguna de estas respuestas. Ese es el siguiente paso más útil, y es una de las preguntas abiertas de abajo.",
     notRunYet: "En esta copia del sitio no hay resultados de pruebas cargados.",
     docs: "Cada error y su razón están escritos en docs/ACCURACY.md y docs/RIGOR.md.",
+  },
+
+  experts: {
+    heading: "Lo que me dijeron los expertos, y lo que cambié",
+    intro:
+      "Les escribí a investigadores que estudian las escuelas, el acceso en otros idiomas y los PDF accesibles, y les mandé este sitio. Sus consejos cambiaron cómo mido y cómo presento los resultados. Solo nombro y cito a la única persona que me dio permiso. A las demás las describo por su campo. Ninguna de estas personas revisó mis datos ni respalda Fair Notice. Cualquier error es mío.",
+    kimmonsAdvice:
+      "Kimmons también me dijo que volviera a revisar una muestra al azar de todo lo que decide una IA, y que fuera humilde al presentar resultados de IA.",
+    kimmonsChanged: (read) =>
+      `Lo que cambié: el código mide lo que se puede medir (qué idiomas debe una escuela, el nivel de lectura, las revisiones de PDF). Una IA solo sugiere etiquetas, y cada respuesta que cambiaría sin una etiqueta de IA está marcada. Después, un segundo lector de IA volvió a revisar ${read ? `${read} documentos elegidos al azar, y la sección de arriba muestra con qué frecuencia los dos coincidieron.` : "una muestra al azar de esas etiquetas."}`,
+    saidLabel: "Lo que me dijeron:",
+    changedLabel: "Lo que cambié:",
+    others: [
+      {
+        who: "Docente de política educativa en una universidad",
+        said: "Tanto los estudiantes que todavía están aprendiendo inglés como los que ya lo hablan con fluidez cuentan para el 15%. Los límites de cada escuela y los estudiantes que se cambian de escuela hacen difícil un conteo exacto.",
+        changed: "Así ya contaba yo, por eso el conteo no cambió. Agregué los límites escolares y los cambios de escuela a los límites de la página Método.",
+      },
+      {
+        who: "Especialista en las normas de accesibilidad de PDF",
+        said: "Los peores problemas para quienes usan un lector de pantalla son los archivos sin texto de verdad, un orden de lectura equivocado, la falta de estructura, y tablas, imágenes, formularios y enlaces sin marcar. veraPDF no puede revisar la mayoría de estas cosas. Contar las reglas que no se cumplen no da una puntuación de accesibilidad.",
+        changed: "La página Método ahora dice lo que veraPDF no puede revisar, como el orden de lectura, las tablas y si el texto alternativo es correcto, y que el número de reglas que no se cumplen no es una puntuación.",
+      },
+      {
+        who: "Especialista en políticas de acceso en otros idiomas",
+        said: "El aviso debería estar en internet, pero un distrito puede ponerlo dentro de un manual o un calendario, o solo en los sitios web de sus escuelas.",
+        changed: "Es una razón más por la que «No encontrado en internet» no es una prueba. Mi siguiente paso es revisar también los sitios web de las escuelas, no solo los de los distritos.",
+      },
+    ],
+    plainChecks:
+      "Por qué el sitio empieza con tres revisiones sencillas de PDF (tiene etiquetas, tiene título, tiene el idioma marcado) y muestra la prueba completa de PDF/UA en segundo lugar: PDF/UA es una exigencia muy alta que pocos archivos cumplen, así que pasar o no pasar dice poco sobre qué archivos puede usar un lector de pantalla. Unas pocas revisiones clave dicen más. Lectura de fondo:",
+    thanks: "Gracias a cada especialista que se tomó el tiempo de contestarle a un estudiante de secundaria.",
   },
 
   limits: {

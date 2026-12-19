@@ -42,6 +42,41 @@ const RULES: Rule[] = [
     re: /^A current notice was found whose language could not be read, so it cannot say about this one\.$/,
     es: () => ["Encontré un aviso actual, pero no pude saber en qué idioma está, así que no puedo decir nada sobre este idioma."],
   },
+  // live: why a pair is Can't tell instead of Not found online (the gate in pipeline/publish/publish.py)
+  {
+    re: /^I have no record of how completely the crawler read this district's site, so it cannot say about this one\.$/,
+    es: () => ["No tengo registro de qué tan completo leyó mi herramienta de búsqueda el sitio de este distrito, así que no puedo decir nada sobre este idioma."],
+  },
+  {
+    re: /^The district's home page could not be opened by my crawler, so it cannot say about this one\.$/,
+    es: () => ["Mi herramienta de búsqueda no pudo abrir la página principal del distrito, así que no puedo decir nada sobre este idioma."],
+  },
+  {
+    re: /^My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one\.$/,
+    es: () => ["Mi herramienta de búsqueda se detuvo en su límite de páginas antes de terminar de leer el sitio de este distrito, así que no puedo decir nada sobre este idioma."],
+  },
+  {
+    re: /^A page about notices or translations was seen but could not be opened, so it cannot say about this one\.$/,
+    es: () => ["Vi una página sobre avisos o traducciones, pero no se pudo abrir, así que no puedo decir nada sobre este idioma."],
+  },
+  {
+    re: /^A notice page had almost no text I could read, so it cannot say about this one\.$/,
+    es: () => ["Una página de avisos tenía casi nada de texto que yo pudiera leer, así que no puedo decir nada sobre este idioma."],
+  },
+  {
+    re: /^A file that may be an? (.+) copy could not be opened, so it cannot say about this one\.$/,
+    es: (m, lang) => [`No se pudo abrir un archivo que podría ser una copia en ${lang(m[1])}, así que no puedo decir nada sobre este idioma.`],
+  },
+  {
+    re: /^A file that may be an? (.+) copy is blocked by the district's robots\.txt, so I did not open it and it cannot say about this one\.$/,
+    es: (m, lang) => [
+      `El archivo robots.txt del distrito bloquea un archivo que podría ser una copia en ${lang(m[1])}, así que no lo abrí y no puedo decir nada sobre este idioma.`,
+    ],
+  },
+  {
+    re: /^A notice in Arabic, Farsi or Urdu was found, and my reader mixes those three up, so it cannot say about this one\.$/,
+    es: () => ["Encontré un aviso en árabe, farsi o urdu, y mi lector confunde esos tres idiomas, así que no puedo decir nada sobre este idioma."],
+  },
   // live: evidence
   {
     re: /^Link on the district's page: "(.*)" \(school year (\d{4}-\d{2}); file not opened\)$/,

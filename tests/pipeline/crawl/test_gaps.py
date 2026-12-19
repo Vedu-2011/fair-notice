@@ -266,3 +266,11 @@ def test_a_language_in_a_longer_title_is_not_language_only():
 def test_bold_text_inside_a_link_is_not_a_heading_for_the_links_after_it():
     out = _ctx('<a href="/f/cal.pdf"><strong>Calendar 2026-27</strong></a><a href="/f/rights-es.pdf">Parent Rights (Spanish)</a>')
     assert out["rights-es.pdf"] == "Parent Rights (Spanish)"
+
+
+def test_spanish_handbook_titles_with_los_count_as_notice_links():
+    """Sanger Unified's Spanish handbook is titled "Manual Para Los Padres"; the old phrase list needed "Manual para padres"."""
+    from fncrawl.keywords import link_scores
+    for t in ("Manual Para Los Padres", "Manual de los Padres y Estudiantes", "Guía para los padres", "Manual para padres"):
+        assert link_scores(t, "https://drive.google.com/open?id=x")[0] > 0, t
+    assert link_scores("Mapa del sitio", "https://d.example/mapa")[0] == 0

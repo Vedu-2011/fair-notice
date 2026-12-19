@@ -4,6 +4,7 @@ import asyncio, json, re, shutil, sys, hashlib
 from pathlib import Path
 from selectolax.lexbor import LexborHTMLParser
 from .fetch import Fetcher
+from .links import doc_tab
 from .dochelp import fetch_doc, pdf_text, save_pdf
 from .keywords import languages_in, years_in, LANG_RE, squash
 from .langid import lang_shares, primary_and_all
@@ -11,7 +12,12 @@ from .pdfcheck import pdf_facts
 from .paths import ROOT
 
 DOCS = ROOT / "docs_cache"; DOCS.mkdir(exist_ok=True)
-STRONG_NOTICE = re.compile(r"48\s*980|annual\s+(?:parent\s+)?notifi?cation|annual\s+notice|notification\s+of\s+parent|parents?['’]?\s*rights|notificaci[oó]n\s+anual|derechos\s+de\s+los\s+padres", re.I)
+STRONG_NOTICE = re.compile(r"48\s*980|annual\s+(?:parent\s+)?notifi?cation|annual\s+notice|notification\s+of\s+parent|parents?['’]?\s*rights|notificaci[oó]n\s+anual|derechos\s+de\s+los\s+padres"
+                          r"|notificaciones\s+anuales|aviso\s+anual|anual\s+para\s+padres|derechos\s+y\s+responsabilidades\s+de\s+(?:los\s+)?(?:padres|familias)", re.I)
+# A packet whose TITLE names the parent notices ("First Day Packet with Parent Notifications"). It counts as the annual notice
+# only when the text really holds the notice (48980, or 3+ strong phrases).
+PACKET_TITLE = re.compile(r"parent\s+notifications?|notifications?\s+(?:to|for)\s+parents|first[\s-]day\s+(?:packet|forms)|back[\s-]to[\s-]school\s+packet"
+                          r"|notificaciones\s+(?:a|para)\s+(?:los\s+)?padres|derechos\s+y\s+responsabilidades", re.I)
 HANDBOOK = re.compile(r"handbook|manual\s+(?:para\s+)?(?:padres|familia|del\s+estudiante)|gu[ií]a\s+para\s+(?:padres|familia)", re.I)
 UNIFORM = re.compile(r"uniform\s+complaint|\bUCP\b|1312\.3|williams\s+(?:act|uniform)|quejas", re.I)
 SOFT404 = re.compile(r"page not found|404|no longer exists|doesn.t exist|cannot be found|access denied|sign in to continue", re.I)
@@ -97,7 +103,7 @@ def kind_of(scan_text: str, link_text: str, url: str, first_text: str, pages: in
     contains = bool(re.search(r"48\s*980", scan_text)) or strong >= 3
     if UNIFORM.search(title) and not re.search(r"48\s*980", first_text[:3000]): k = "uniform-complaint"
     elif HANDBOOK.search(title) and (pages is None or pages >= 8 or contains): k = "handbook"
-    elif STRONG_NOTICE.search(title): k = "annual-parent-rights"
+    elif STRONG_NOTICE.search(title) or (contains and PACKET_TITLE.search(title)): k = "annual-parent-rights"
     elif re.search(r"48\s*980", first_text[:3000]) or STRONG_NOTICE.search(first_text[:1500]): k = "annual-parent-rights"
     elif HANDBOOK.search(first_text[:1500]) and (pages is None or pages >= 8): k = "handbook"
     elif UNIFORM.search(first_text[:1500]): k = "uniform-complaint"
@@ -130,7 +136,8 @@ async def classify_one(f: Fetcher, c: dict):
     row = dict(url=url, link_text=c.get("link_text", ""), page_url=c.get("page_url", ""), depth=c.get("depth"), lang_hints=c.get("lang_hints", []),
                year_hints=c.get("year_hints", []), cand_kind=c.get("kind"), notice_score=c.get("notice_score"))
     gd = re.search(r"docs\.google\.com/document/d/([\w-]+)", url)
-    fetch_url = f"https://docs.google.com/document/d/{gd.group(1)}/export?format=txt" if gd else url
+    tab = doc_tab(url) if gd else ""
+    fetch_url = f"https://docs.google.com/document/d/{gd.group(1)}/export?format=txt" + (f"&tab={tab}" if tab else "") if gd else url
     r, kind = await fetch_doc(f, fetch_url)
     if kind == "html" and "heyzine.com/flip-book" in url:
         m = re.search(r'https?:(?:\\?/){2}[^"\' <]*heyzine\.com(?:\\?/)flip-book(?:\\?/)pdf(?:\\?/)[0-9a-f]+\.pdf', r.text())
@@ -216,8 +223,36 @@ async def main(cds_filter: set | None = None):
     await f.close()
     print("classified", len(out))
 
+def rekind(only_cds: set | None = None) -> dict:
+    """Re-read saved PDFs with the newer phrase lists (Spanish headings, packet titles). No network. Only ever turns
+    "no notice inside" into "notice inside" and "other" into annual/handbook; the old answers stay in *_before_rekind."""
+    stats = dict(checked=0, kind_changed=0, notice_flipped=0)
+    allowed = None
+    if only_cds:
+        allowed = set()
+        for p in (ROOT / "candidates").glob("*.json"):
+            d = json.loads(p.read_text())
+            if d["cds"] in only_cds: allowed |= {hashlib.sha1(c["url"].encode()).hexdigest() for c in d["candidates"]}
+    for p in DOCS.glob("*.json"):
+        if allowed is not None and p.stem not in allowed: continue
+        r = json.loads(p.read_text())
+        if r.get("rekinded") or r.get("kind") not in ("handbook", "other") or not r.get("local_pdf") or not Path(r["local_pdf"]).exists(): continue
+        stats["checked"] += 1
+        try: text = scan_pdf_text(r["local_pdf"])
+        except Exception: continue
+        k, strong, contains = kind_of(text, r.get("link_text", ""), r["url"], r.get("first_text", ""), r.get("pages"))
+        upd = dict(rekinded=True, strong_hits=max(strong, r.get("strong_hits") or 0))
+        if contains and not r.get("contains_notice"):
+            upd.update(contains_notice=True, contains_notice_before_rekind=False); stats["notice_flipped"] += 1
+        if k in ("annual-parent-rights", "handbook") and r.get("kind") == "other":
+            upd.update(kind=k, kind_before_rekind="other"); stats["kind_changed"] += 1
+        r.update(upd); p.write_text(json.dumps(r))
+    return stats
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "rekind":
+        print(rekind(set(open(a[1][1:]).read().split()) if len(a) > 1 and a[1].startswith("@") else None)); sys.exit()
     if a and a[0] == "rescan-handbooks":
         print(rescan_handbooks(set(open(a[1][1:]).read().split()) if len(a) > 1 and a[1].startswith("@") else None)); sys.exit()
     asyncio.run(main(set(open(a[0][1:]).read().split()) if a and a[0].startswith("@") else None))

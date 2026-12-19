@@ -11,8 +11,8 @@ from . import crawl
 from .fetch import Fetcher
 from .paths import ROOT
 
-OUT_R = ROOT / "candidates_regap"
-BACKUP = ROOT / "candidates_before_gapfix"
+OUT_R = ROOT / os.environ.get("FN_REGAP_OUT", "candidates_regap")                    # a new job sets both, so older passes stay untouched
+BACKUP = ROOT / os.environ.get("FN_REGAP_BACKUP", "candidates_before_gapfix")
 OPEN_VERDICTS = ("Not found online", "Can't tell")
 
 def districts_to_redo(findings: list[dict]) -> list[str]:
@@ -72,6 +72,7 @@ def merge() -> dict:
         out["candidates"] = merge_candidates(base["candidates"], new["candidates"])
         out["pages_fetched"] = max(base.get("pages_fetched", 0), new.get("pages_fetched", 0))
         out["visited"] = new.get("visited") or base.get("visited", [])
+        if new.get("health"): out["health"] = new["health"]
         redo += changed_urls(base["candidates"], new["candidates"])
         old_p.write_text(json.dumps(out))
         stats["districts"] += 1; stats["candidates_before"] += len(base["candidates"]); stats["candidates_after"] += len(out["candidates"])
