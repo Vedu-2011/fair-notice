@@ -36,3 +36,6 @@ blob-report/
 .vercel
 # the preprint PDF is a deliverable
 !docs/paper/fair-notice-preprint.pdf
+
+# copy of data/release/v1 made by scripts/data-release/run.mjs (prebuild); the committed copy is data/release/v1
+public/data/release/
