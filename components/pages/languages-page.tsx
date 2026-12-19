@@ -84,7 +84,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
         <p className="max-w-[65ch] text-xl">{m.intro(THRESHOLD_PERCENT, data.manifest.languageDataYear || null)}</p>
       </section>
 
-      <section aria-labelledby="by-language-heading" className="space-y-4">
+      <section className="space-y-4">
         <h2 id="by-language-heading" className="text-3xl sm:text-4xl">{m.eachHeading}</h2>
         <TableBox labelId="by-language-heading">
           <table className="w-full min-w-[40rem] text-lg">
@@ -131,7 +131,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
         <ul className="space-y-2">{languages.map((r) => <DistrictList key={r.language} row={r} locale={locale} />)}</ul>
       </section>
 
-      <section aria-labelledby="by-county-heading" className="space-y-4">
+      <section className="space-y-4">
         <h2 id="by-county-heading" className="text-3xl sm:text-4xl">{m.countyHeading}</h2>
         <p className="max-w-[65ch]">{m.countyIntro(plural(owingCounties.length, m.countyHas[0], m.countyHas[1], locale))}</p>
         <TableBox labelId="by-county-heading">
