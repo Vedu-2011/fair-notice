@@ -107,7 +107,7 @@ export const research: Messages["research"] = {
     kimmonsAdvice:
       "Kimmons también me dijo que volviera a revisar una muestra al azar de todo lo que decide una IA, y que fuera humilde al presentar resultados de IA.",
     kimmonsChanged: (read) =>
-      `Lo que cambié: el código mide lo que se puede medir (qué idiomas debe una escuela, el nivel de lectura, las revisiones de PDF). Una IA solo sugiere etiquetas, y cada respuesta que cambiaría sin una etiqueta de IA está marcada. Después, un segundo lector de IA volvió a revisar ${read ? `${read} documentos elegidos al azar, y la sección de arriba muestra con qué frecuencia los dos coincidieron.` : "una muestra al azar de ellas."}`,
+      `Lo que cambié: el código mide lo que se puede medir (qué idiomas debe una escuela, el nivel de lectura, las revisiones de PDF). Una IA solo sugiere etiquetas, y cada respuesta que cambiaría sin una etiqueta de IA está marcada. Después, un segundo lector de IA volvió a revisar ${read ? `${read} documentos elegidos al azar, y la sección de arriba muestra con qué frecuencia los dos coincidieron.` : "una muestra al azar de esas etiquetas."}`,
     saidLabel: "Lo que me dijeron:",
     changedLabel: "Lo que cambié:",
     others: [
