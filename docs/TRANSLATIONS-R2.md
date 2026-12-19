@@ -66,3 +66,11 @@ Remaining flags, and what I did:
 | Armenian | 42 | 3 | 2 | 0 | 1 |
 
 Each page reads these from `languageTables()` (`lib/data/guide-stats.ts`). `tests/schema/parent-guides.test.ts` recounts the schools and districts straight from `language-needs.json` and checks the counts add up.
+
+## Independent review (fresh Sonnet reader, diff only) and what I did
+Fixed: made-up sample numbers could show on the guide pages when the build is not on live data (now hidden); English words inside translations now carry `lang="en"` (WCAG 3.1.2); a test now fails if any district was not checked, because the sentence says "I looked at those districts".
+Left, and why:
+- The Vietnamese page may use a system font for some stacked-accent letters (the body font has no Vietnamese subset). Not seen as broken in the screenshots, not tested on other devices.
+- law[3] and ask[2] (CDE monitors districts) rest on EC 48985(b), read via a secondary site. The "fluent students count" rule comes from the State Auditor report 2005-137, which the page's source line does not name. Both are listed in the handoff for the planner.
+- No link from the home page or footer to the guides yet; and `/es` is not in the guides' hreflang group. The planner decides where to link.
+- One-day check dates would read "between X and X". Live data spans Dec 12 to 18, so it does not show today.

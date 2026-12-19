@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { franc } from "franc-all";
@@ -76,9 +76,11 @@ describe("parent guides", () => {
     expect(a.languages).toEqual({ en: "/parents", "zh-Hans": "/zh", vi: "/vi", hy: "/hy" });
   });
 
-  it("every translated page has its own record in docs/TRANSLATIONS-R2.md", () => {
+  it("the translation record docs/TRANSLATIONS-R2.md exists and names each language", () => {
     const file = join(process.cwd(), "docs", "TRANSLATIONS-R2.md");
     expect(existsSync(file)).toBe(true);
+    const doc = readFileSync(file, "utf8");
+    for (const name of ["Chinese", "Vietnamese", "Armenian"]) expect(doc).toContain(name);
   });
 });
 
@@ -96,6 +98,8 @@ describe("parent guide numbers (live data)", () => {
       expect(row.schools).toBe(new Set(rows.map((n) => n.cds)).size);
       expect(row.districts).toBe(new Set(rows.map((n) => n.districtCds)).size);
       expect(row.counts.Found + row.counts["Not found online"] + row.counts["Can't tell"] + row.counts.notChecked).toBe(row.districts);
+      // The page says "I looked at those districts"; a district nobody checked must not be reported that way.
+      expect(row.counts.notChecked).toBe(0);
     }
     expect(data.manifest.languageDataYear).toBe("2025-26");
   });

@@ -21,12 +21,22 @@ function numbersLine(text: GuideText, stats: GuideStats, language: string, htmlL
   });
 }
 
-function Steps({ items, ordered }: { items: string[]; ordered: boolean }) {
+// English words that name things on the English site. Inside a translation they get lang="en" so a screen reader says them in English.
+const ENGLISH_PHRASES = /(Not found online|Found|Can't tell|Each required language, in detail|How it works|Fair Notice)/g;
+
+function withEnglish(text: string, translated: boolean): React.ReactNode {
+  if (!translated) return text;
+  return text.split(ENGLISH_PHRASES).map((part, i) =>
+    i % 2 === 1 ? <span key={i} lang="en">{part}</span> : part,
+  );
+}
+
+function Steps({ items, ordered, translated }: { items: string[]; ordered: boolean; translated: boolean }) {
   const Tag = ordered ? "ol" : "ul";
   return (
     <Tag className={`mt-4 max-w-[65ch] space-y-3 pl-6 ${ordered ? "list-decimal" : "list-disc"} marker:font-semibold`}>
       {items.map((t) => (
-        <li key={t} className="pl-1">{t}</li>
+        <li key={t} className="pl-1">{withEnglish(t, translated)}</li>
       ))}
     </Tag>
   );
@@ -64,12 +74,12 @@ export function GuideBody({ guide }: { guide: GuideMeta | "en" }) {
 
       <section aria-labelledby="law">
         <h2 id="law" className="font-serif text-3xl font-bold">{raw.lawHeading}</h2>
-        <Steps items={raw.law.map(f)} ordered={false} />
+        <Steps items={raw.law.map(f)} ordered={false} translated={!isEn} />
       </section>
 
       <section aria-labelledby="check">
         <h2 id="check" className="font-serif text-3xl font-bold">{raw.checkHeading}</h2>
-        <Steps items={raw.check.map(f)} ordered />
+        <Steps items={raw.check.map(f)} ordered translated={!isEn} />
         <p className="mt-5">
           <Link href="/" lang="en" className="inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:underline">
             <span lang={htmlLang}>{raw.openSite}</span>
@@ -79,7 +89,7 @@ export function GuideBody({ guide }: { guide: GuideMeta | "en" }) {
 
       <section aria-labelledby="ask">
         <h2 id="ask" className="font-serif text-3xl font-bold">{raw.askHeading}</h2>
-        <Steps items={raw.ask.map(f)} ordered={false} />
+        <Steps items={raw.ask.map(f)} ordered={false} translated={!isEn} />
       </section>
 
       <section aria-labelledby="numbers">
@@ -97,7 +107,7 @@ export function GuideBody({ guide }: { guide: GuideMeta | "en" }) {
           </ul>
         ) : ownStats ? (
           <>
-            <p className="mt-4 max-w-[65ch]">{numbersLine(raw, ownStats, language, htmlLang)}</p>
+            <p className="mt-4 max-w-[65ch]">{withEnglish(numbersLine(raw, ownStats, language, htmlLang), !isEn)}</p>
             {raw.numbersNote ? <p className="mt-3 max-w-[65ch] text-muted-foreground">{raw.numbersNote}</p> : null}
           </>
         ) : null}
@@ -105,9 +115,9 @@ export function GuideBody({ guide }: { guide: GuideMeta | "en" }) {
 
       <section aria-labelledby="sources">
         <h2 id="sources" className="font-serif text-3xl font-bold">{raw.sourcesHeading}</h2>
-        <p className="mt-4 max-w-[65ch]">{f(raw.sources)}</p>
+        <p className="mt-4 max-w-[65ch]">{withEnglish(f(raw.sources), !isEn)}</p>
         <p className="mt-3">
-          <a href="/method" lang="en" className="text-primary underline">{raw.methodLink}</a>
+          <a href="/method" className="text-primary underline">{withEnglish(raw.methodLink, !isEn)}</a>
         </p>
       </section>
     </article>

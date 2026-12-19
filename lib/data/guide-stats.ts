@@ -16,12 +16,12 @@ export type GuideStats = {
   year: string;
 };
 
-/** null when the language data is still pending or nobody owes this language. */
+/** null when the language data is still pending, nobody owes this language, or the data is the made-up sample set (never show made-up counts as real). */
 export function guideStats(guide: Pick<GuideMeta, "dataLanguage">): GuideStats | null {
   const data = getData();
   const tables = languageTables(data);
   const row = tables?.languages.find((l) => l.language === guide.dataLanguage);
-  if (!row || !data.manifest.languageDataYear) return null;
+  if (data.manifest.madeUp || !row || !data.manifest.languageDataYear) return null;
   return {
     schools: row.schools,
     districts: row.districts,
