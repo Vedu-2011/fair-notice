@@ -88,6 +88,12 @@
   "disagree": 1,
   "unsettled": 1
  },
+ "disagreementReview": {
+  "reader-missed": 2,
+  "published-missed": 1,
+  "published-wrong": 1,
+  "unsettled": 1
+ },
  "readerAnswers": {
   "CANT_CHECK": 33,
   "YES": 43,

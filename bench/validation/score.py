@@ -96,7 +96,7 @@ def main():
             "readerAnswer": ans, "readerUrl": a.get("url") or "", "readerYear": a.get("year") or "", "readerWhat": a.get("what") or "",
             "readerEvidence": a.get("evidence") or "", "readerPageLoads": a.get("pageLoadsUsed") or "",
             "readerBasis": basis, "agreement": agree, "why": why,
-            "followUp": followup.get(it["id"], ""), "readerNotes": (a.get("notes") or "").replace("\n", " "),
+            "followUpClass": followup.get(it["id"], {}).get("class", ""), "followUp": followup.get(it["id"], {}).get("text", ""), "readerNotes": (a.get("notes") or "").replace("\n", " "),
         })
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "r2.csv").open("w", encoding="utf-8", newline="") as h:
@@ -132,6 +132,7 @@ def main():
         "foundCitedRefetch": dict(fc),
         "foundByEvidence": {b: dict(Counter(r["agreement"] for r in fr if r["evidenceBasis"] == b)) for b in sorted({r["evidenceBasis"] for r in fr})},
         "notFoundSpanish": dict(Counter(r["agreement"] for r in rows if r["verdict"] == "Not found online" and r["language"] == "Spanish")),
+        "disagreementReview": dict(Counter(r["followUpClass"] for r in rows if r["followUpClass"])),
         "readerAnswers": dict(Counter(r["readerAnswer"] for r in rows)),
     }
     (OUT / "r2-summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")

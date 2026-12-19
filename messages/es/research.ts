@@ -94,6 +94,24 @@ export const research: Messages["research"] = {
       `Una revisión simple con código. En ${langN} documentos donde el propio texto dice el idioma, el primer lector coincidió con el texto el ${langFirst}% de las veces y el segundo el ${langSecond}%. En ${yearN} documentos donde el texto dice un año escolar, coincidieron el ${yearFirst}% y el ${yearSecond}%.`,
     swap: (changed: string, pairs: string, marked: string, dependent: string, foundChanged: string): string =>
       `Prueba de intercambio. Cuando puse las clasificaciones del segundo lector en lugar de las del primero y volví a correr todo, ${changed} de ${pairs} respuestas cambiaron. ${marked} de esas ${changed} estaban entre las ${dependent} que ya había marcado como dependientes de una clasificación de IA. ${foundChanged} de los cambios tenían que ver con una respuesta Encontrado.`,
+    validation: {
+      heading: "Una revisión nueva de 120 respuestas",
+      intro: (n: string, found: string, nf: string, ct: string): string =>
+        `El 19 de diciembre saqué ${n} respuestas al azar de los resultados publicados, repartidas por veredicto: ${found} Encontrado, ${nf} No encontrado en internet (son todas las que hay) y ${ct} No se pudo saber. Para cada una, un lector de IA nuevo (Claude Haiku) que nunca vio mi respuesta fue al sitio del distrito y buscó un aviso de 2025-26 o 2026-27 en ese idioma. Solo podía navegar con una herramienta que respeta robots.txt y se detiene a las 15 páginas. Un programa también volvió a abrir cada archivo al que apuntan mis respuestas Encontrado.`,
+      caption: (n: string): string => `Lector contra mi respuesta publicada, ${n} combinaciones`,
+      cols: { verdict: "Mi respuesta", agree: "El lector coincide", disagree: "El lector no coincide", unsettled: "El lector no pudo decidir", precision: "Correcto, de las que se decidieron", range: "Rango al 95%" },
+      rowFoundOpened: "Encontrado, contando solo archivos que el lector abrió",
+      cell: (right: string, of: string, pct: string): string => `${right} de ${of} (${pct}%)`,
+      foundNote: (listed: string, agree: string): string =>
+        `De las ${agree} respuestas Encontrado en que el lector coincidió, ${listed} se apoyan en una página del distrito que lista el archivo con el idioma y el año en el título, mientras robots.txt impidió al lector abrirlo. La última fila cuenta solo archivos que el lector abrió y que mi programa volvió a abrir.`,
+      notFoundNote: (nf: string): string =>
+        `Se revisaron las ${nf} respuestas No encontrado en internet, así que este rango es solo una guía aproximada de qué tan segura es la revisión del lector. No viene de un muestreo.`,
+      cantTell: (yes: string, settled: string, pct: string, low: string, high: string, unsure: string): string =>
+        `No se pudo saber: de ${settled} que el lector pudo decidir, encontró un aviso vigente publicado en ${yes} (${pct}%, rango de ${low}% a ${high}%). No pudo decidir ${unsure}. Una respuesta No se pudo saber sí esconde avisos publicados.`,
+      disagreements: (missed: string, wrong: string, missedNf: string, open: string): string =>
+        `Revisé cada desacuerdo en Encontrado y No encontrado en internet. ${missed} fueron casos en que el lector no vio un archivo que mi programa pudo volver a abrir, ${wrong} fue un error mío (un manual de transporte en español que mis reglas de frases marcaron como el aviso), ${missedNf} fue un aviso real en español que yo no encontré, y ${open} no se pudo decidir. No cambié ninguna respuesta publicada. Están en la lista de docs/VALIDATION-R2.md.`,
+      limits: "El lector es una IA, no una persona, y solo tiene 15 páginas. Un No de su parte significa que no encontró un aviso, no que no exista. Ninguna persona capacitada ha revisado todavía estas respuestas.",
+    },
     noHuman:
       "Ninguna persona capacitada ha codificado todavía ninguna de estas respuestas. Ese es el siguiente paso más útil, y es una de las preguntas abiertas de abajo.",
     notRunYet: "En esta copia del sitio no hay resultados de pruebas cargados.",

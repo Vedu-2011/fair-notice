@@ -18,6 +18,7 @@ import {
   type RigorSummary,
   type AiCheck,
 } from "@/lib/content/accuracy";
+import { ValidationFile, type ValidationSummary } from "@/lib/content/validation";
 
 let cache: Accuracy | null | undefined;
 
@@ -79,4 +80,22 @@ export function getRigor(): RigorSummary | null {
     }
   }
   return rigor;
+}
+
+let validation: ValidationSummary | null | undefined;
+
+/** data/validation/r2-summary.json (the 120-answer fresh check); null when the file is missing or unreadable. */
+export function getValidation(): ValidationSummary | null {
+  if (validation === undefined) {
+    const file = join(process.cwd(), "data", "validation", "r2-summary.json");
+    validation = null;
+    if (existsSync(file)) {
+      try {
+        validation = ValidationFile.parse(JSON.parse(readFileSync(file, "utf8")));
+      } catch (error) {
+        console.error("data/validation/r2-summary.json could not be read:", error instanceof Error ? error.message : error);
+      }
+    }
+  }
+  return validation;
 }
