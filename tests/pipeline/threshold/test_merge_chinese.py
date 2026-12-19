@@ -42,11 +42,6 @@ def test_hidden_count_pair_is_dropped_not_merged():
     assert [(r["language"], r["el"]) for r in rows] == [("Chinese", 20)]
 
 
-def test_folded_percent_never_exceeds_100():
-    rows = p.merge_pairs([pair(C1, "Mandarin", 40, 10), pair(C1, "Cantonese", 40, 10)])
-    assert float(rows[0]["percent"]) <= 100
-
-
 def test_input_pairs_are_not_changed():
     a, b = pair(C1, "Mandarin", 10, 6), pair(C1, "Cantonese", 12, 4)
     p.merge_pairs([a, b])

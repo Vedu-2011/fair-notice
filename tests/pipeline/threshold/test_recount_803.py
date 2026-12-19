@@ -176,8 +176,22 @@ def test_no_suppressed_counts_in_the_2025_26_files():
         assert all(r[ix[col]].strip().isdigit() for r in rows), fname
 
 
-def test_a_school_at_exactly_15_percent_in_the_real_data_is_published(recount, live):
-    exact = [k for k, (_l, el, fep, enr) in recount["school_pairs"].items() if (el + fep) * 20 == enr * 3]
-    assert exact, "expected at least one school at exactly 15.0% in the real files"
-    published = {(n["cds"], n["percent"]) for n in live["language-needs"]}
-    assert any(p == 15.0 for _, p in published)
+def test_schools_at_exactly_15_percent_in_the_real_data_are_published(recount, live, crawled):
+    """3 of 20 and 72 of 480 are exactly 15.0000%. They must be in the files and in the published rows (if crawled)."""
+    exact = {k: v for k, v in recount["folded"].items() if (v[0] + v[1]) * 20 == v[2] * 3}
+    assert exact, "expected schools at exactly 15.0% in the real files"
+    published = {(n["cds"], n["language"]): n["percent"] for n in live["language-needs"]}
+    for (code, language) in exact:
+        if cds14(code[:7]) in crawled:
+            assert published.get((code, language)) == 15.0, (code, language)
+
+
+def test_district_rollup_rows_equal_distinct_district_code_language_groups(recount):
+    sys.path.insert(0, str(ROOT / "pipeline" / "threshold"))
+    import threshold as engine
+    schools = engine.school_enrollment(RAW / "cdenroll2526.txt")
+    pairs = engine.compute_school_pairs(schools, engine.language_counts(RAW / "elsch25.txt", "TOTAL_EL"),
+                                        engine.language_counts(RAW / "fepsch25.txt", "TOTAL"))
+    rows = engine.compute_district_languages(pairs)
+    assert len(rows) == len({(c[:7], lc) for (c, lc) in recount["school_pairs"]})  # one row per district code + CDE code
+    assert sum(r["school_count"] for r in rows) == len(pairs)

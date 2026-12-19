@@ -62,7 +62,7 @@ def test_just_below_15_percent_excluded(tmp_path, enrollment, count):
 
 
 def test_matches_fraction_oracle_for_every_small_school(tmp_path):
-    """Every enrollment 1..120 and every count 0..enrollment: engine decision == exact-fraction decision."""
+    """Every enrollment 1..120 and every count 1..enrollment: engine decision == exact-fraction decision."""
     for enrollment in range(1, 121):
         code = cds(1, enrollment)
         for count in range(1, enrollment + 1):
@@ -89,7 +89,7 @@ def test_el_plus_fep_added_before_comparing(tmp_path):
 
 
 def test_percent_string_is_four_decimals_and_never_below_15_for_a_kept_pair():
-    # 1/6.6667 style rounding: the printed percent of a kept pair is never below 15.0000.
+    # The printed percent of a kept pair is never below 15.0000 and always has four decimals.
     rng = random.Random(7)
     for _ in range(3000):
         enrollment = rng.randint(1, 100000)
@@ -207,7 +207,7 @@ def test_utf8_bom_is_stripped(tmp_path):
     assert code in t.school_enrollment(p)
 
 
-def test_charter_column_optional_and_yes_values(tmp_path):
+def test_charter_yes_values(tmp_path):
     codes = [cds(1, i) for i in range(1, 5)]
     rows = [enr_row(codes[0], "A", 10, charter="Y"), enr_row(codes[1], "B", 10, charter="yes"),
             enr_row(codes[2], "C", 10, charter="No"), enr_row(codes[3], "D", 10, charter="")]
@@ -274,6 +274,14 @@ def test_suppressed_el_count_flagged_when_pair_still_qualifies(tmp_path):
     assert row["count_unknown"] is True and row["el"] == "" and row["fep"] == 20
 
 
+def test_known_limit_hidden_count_counts_as_zero_when_deciding(tmp_path):
+    """A hidden ('*') count is treated as 0 for the 15% decision, so a pair that only qualifies if the hidden count
+    is large is left out (understates, never overstates). CDE's 2025-26 school files have no hidden counts at all
+    (test_recount_803.py::test_no_suppressed_counts_in_the_2025_26_files), so nothing is lost today."""
+    code = cds(1, 1)
+    assert build(tmp_path, [(code, "S", 100)], [L(code, "01", "Spanish", "*")], [L(code, "01", "Spanish", 10)]) == []
+
+
 def test_both_counts_suppressed_means_no_pair(tmp_path):
     code = cds(1, 1)
     assert build(tmp_path, [(code, "S", 100)], [L(code, "01", "Spanish", "*")], [L(code, "01", "Spanish", "*")]) == []
@@ -299,7 +307,7 @@ def test_language_label_whitespace_and_unicode_normalized():
 
 # ---------- numerator can never exceed enrollment ----------
 
-def test_el_plus_fep_over_enrollment_raises_even_when_both_suppressed_elsewhere(tmp_path):
+def test_el_plus_fep_over_enrollment_raises(tmp_path):
     code = cds(1, 1)
     with pytest.raises(ValueError, match="exceeds"):
         build(tmp_path, [(code, "S", 10)], [L(code, "01", "Spanish", 6)], [L(code, "01", "Spanish", 5)])
@@ -355,18 +363,28 @@ def test_same_district_two_languages_two_rows_and_two_districts_same_language(tm
     assert [(r["district"], r["language"]) for r in rows] == [("D1", "Spanish"), ("D1", "Korean"), ("D2", "Spanish")]  # sorted by district, then CDE code (01 < 02)
 
 
-def test_equal_percent_schools_keep_a_stable_order(tmp_path):
+def test_equal_percent_schools_are_listed_by_school_code(tmp_path):
     s = [(cds(1, i), f"S{i}", 100, "D") for i in (3, 1, 2)]
     el = [L(x[0], "01", "Spanish", 20) for x in s]
     (row,) = t.compute_district_languages(build(tmp_path, s, el, []))
     assert row["schools"] == "S1 (20.00%); S2 (20.00%); S3 (20.00%)"
 
 
-def test_same_district_name_in_two_counties_is_not_confused_by_lc(tmp_path):
-    """Rollup groups by district NAME + code; two schools of one district share one row (documents the key)."""
+def test_two_districts_with_one_name_stay_separate(tmp_path):
+    """CDE has different districts with the same name (Washington Unified in Yolo and in Fresno County).
+    The rollup used to group by name and merge them; it now groups by the county+district code."""
+    s = [(cds(1, 1), "A", 100, "Washington Unified"), (cds(2, 1), "B", 100, "Washington Unified")]
+    el = [L(x[0], "01", "Spanish", 20) for x in s]
+    rows = t.compute_district_languages(build(tmp_path, s, el, []))
+    assert [(r["district"], r["district_cds"], r["school_count"]) for r in rows] == [
+        ("Washington Unified", "0100001" + "0000000", 1), ("Washington Unified", "0100002" + "0000000", 1)]
+
+
+def test_two_schools_of_one_district_share_one_row(tmp_path):
     s = [(cds(1, 1), "A", 100, "Union ESD"), (cds(1, 2), "B", 100, "Union ESD")]
     el = [L(x[0], "01", "Spanish", 20) for x in s]
-    assert len(t.compute_district_languages(build(tmp_path, s, el, []))) == 1
+    (row,) = t.compute_district_languages(build(tmp_path, s, el, []))
+    assert row["school_count"] == 2 and row["district_cds"] == "0100001" + "0000000"
 
 
 # ---------- run(): files on disk ----------
@@ -381,7 +399,7 @@ def test_run_writes_both_csvs_with_stable_headers(tmp_path):
     t.run(enr, el, fep, out)
     head = (out / "schools-15pct.csv").read_text().splitlines()[0]
     assert head == ",".join(t.SCHOOL_COLUMNS)
-    assert (out / "districts-languages.csv").read_text().splitlines()[0] == "district,lc,language,school_count,schools"
+    assert (out / "districts-languages.csv").read_text().splitlines()[0] == "district,lc,language,school_count,schools,district_cds"
 
 
 def test_run_refuses_empty_result(tmp_path):

@@ -110,15 +110,19 @@ def compute_school_pairs(schools, el, fep):
 
 
 def compute_district_languages(pairs):
-    """One row per (district, language): schools that cross 15% and their percents."""
+    """One row per (district, language): schools that cross 15% and their percents.
+
+    Grouped by the 7-digit county+district code, not the name: CDE has different districts with one name
+    (Washington Unified, Jefferson Elementary, ...), and the name alone would merge them.
+    """
     groups = defaultdict(list)
     for p in pairs:
-        groups[(p["district"], p["lc"], p["language"])].append(p)
+        groups[(p["cds_code"][:7], p["lc"], p["language"])].append(p)
     rows = []
-    for (district, lc, language), items in sorted(groups.items()):
+    for (district_code, lc, language), items in sorted(groups.items()):
         items = sorted(items, key=lambda p: -float(p["percent"]))
         rows.append({
-            "district": district, "lc": lc, "language": language,
+            "district": items[0]["district"], "district_cds": district_code + "0000000", "lc": lc, "language": language,
             "school_count": len(items),
             "schools": "; ".join(f"{p['school']} ({float(p['percent']):.2f}%)" for p in items),
         })
@@ -142,7 +146,7 @@ def run(enroll, el_file, fep_file, out_dir):
     out_dir = Path(out_dir)
     write_csv(out_dir / "schools-15pct.csv", SCHOOL_COLUMNS, pairs)
     write_csv(out_dir / "districts-languages.csv",
-              ("district", "lc", "language", "school_count", "schools"), districts)
+              ("district", "lc", "language", "school_count", "schools", "district_cds"), districts)
     return pairs, districts
 
 
