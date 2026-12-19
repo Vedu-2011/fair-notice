@@ -1,0 +1,20 @@
+@page { size: Letter; margin: 0.9in 0.9in 0.9in 0.9in; }
+html { font-family: "Charter", "Georgia", serif; font-size: 11pt; line-height: 1.45; color: #111; }
+body { max-width: none; margin: 0; }
+header#title-block-header { margin-bottom: 1.2em; }
+h1.title { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 20pt; line-height: 1.2; margin: 0 0 0.4em; }
+p.author, p.date { margin: 0.1em 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; }
+h1 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14pt; margin: 1.3em 0 0.4em; break-after: avoid; }
+h2 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11.5pt; margin: 1.1em 0 0.3em; break-after: avoid; }
+p { margin: 0.5em 0; orphans: 3; widows: 3; }
+ul, ol { margin: 0.4em 0 0.4em 1.2em; padding: 0; }
+li { margin: 0.2em 0; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.8pt; break-inside: avoid; }
+th { background: #e8edf2; text-align: left; padding: 4px 6px; }
+td { padding: 4px 6px; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f7f9; }
+code { font-family: "Menlo", monospace; font-size: 8.8pt; overflow-wrap: anywhere; }
+a { color: #0b3d91; }
+
+img { max-width: 100%; height: auto; }
+figure, p > img { display: block; margin: 0.6em auto; }

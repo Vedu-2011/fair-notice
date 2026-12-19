@@ -3,6 +3,7 @@ node_modules/
 .next/
 out/
 build/
+!docs/paper/build/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
@@ -33,3 +34,5 @@ blob-report/
 .DS_Store
 .claude/worktrees/
 .vercel
+# the preprint PDF is a deliverable
+!docs/paper/fair-notice-preprint.pdf

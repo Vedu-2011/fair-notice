@@ -1,0 +1,54 @@
+{
+ "pairs": {
+  "Chinese": {
+   "Not found online": 3,
+   "Can't tell": 34,
+   "Found": 8
+  },
+  "All 803 pairs": {
+   "Not found online": 20,
+   "Can't tell": 556,
+   "Found": 227
+  },
+  "Spanish": {
+   "Can't tell": 463,
+   "Found": 198,
+   "Not found online": 16
+  },
+  "21 other languages": {
+   "Can't tell": 50,
+   "Found": 14,
+   "Not found online": 1
+  },
+  "Vietnamese": {
+   "Can't tell": 9,
+   "Found": 7
+  }
+ },
+ "students": {
+  "Spanish": {
+   "Can't tell": 890409,
+   "Found": 487825,
+   "Not found online": 6225
+  },
+  "All languages": {
+   "Can't tell": 937593,
+   "Not found online": 11236,
+   "Found": 532036
+  },
+  "Chinese": {
+   "Not found online": 4911,
+   "Can't tell": 22466,
+   "Found": 17984
+  },
+  "21 other languages": {
+   "Can't tell": 16343,
+   "Found": 15208,
+   "Not found online": 100
+  },
+  "Vietnamese": {
+   "Can't tell": 8375,
+   "Found": 11019
+  }
+ }
+}
