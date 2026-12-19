@@ -24,6 +24,20 @@ const DATA_FILES = ["findings.csv", "findings.json", "districts.csv", "notices.c
 
 const external = { rel: "noopener noreferrer" } as const;
 
+/** Where I read each state's rule. Some are public copies because the state site needs JavaScript or blocks tools. */
+const STATE_RULE_URLS: Record<string, string> = {
+  ny: "https://www.law.cornell.edu/regulations/new-york/8-NYCRR-154-2.3",
+  tx: "https://texas.public.law/statutes/tex._educ._code_section_29.056",
+  wa: "https://app.leg.wa.gov/RCW/default.aspx?cite=28A.183.040",
+  il: "https://www.ilga.gov/Documents/legislation/ilcs/documents/010500050K14C-4.htm",
+  ma: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXII/Chapter71A/Section12",
+  fl: "https://www.flrules.org/gateway/ruleNo.asp?id=6A-6.0902",
+  mn: "https://www.revisor.mn.gov/statutes/cite/124D.61",
+  or: "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-581-021-0260",
+  nj: "https://www.nj.gov/education/code/current/title6a/chap15.pdf",
+  hi: "https://boe.hawaii.gov/policies/Board%20Policies/Multilingualism%20for%20Equitable%20Education.pdf",
+};
+
 function Section({ id, heading, children }: { id: string; heading: string; children: ReactNode }) {
   return (
     <section aria-labelledby={`${id}-heading`} id={id} className="scroll-mt-6 space-y-4">
@@ -166,6 +180,44 @@ function HowSure({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num; loca
   );
 }
 
+/** "Could this work elsewhere?": ten other states and the federal rules, with where I read each one. */
+function Elsewhere({ w }: { w: Words }) {
+  const e = w.elsewhere;
+  return (
+    <Section id="elsewhere" heading={e.heading}>
+      <p className="max-w-[65ch]">{e.intro}</p>
+      <div role="region" aria-label={e.tableCaption} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+        <table className="w-full min-w-[48rem] text-lg">
+          <caption className="sr-only">{e.tableCaption}</caption>
+          <thead className="bg-muted">
+            <tr>
+              <th scope="col" className="px-4 py-3 text-left">{e.cols.state}</th>
+              <th scope="col" className="px-4 py-3 text-left">{e.cols.rule}</th>
+              <th scope="col" className="px-4 py-3 text-left">{e.cols.number}</th>
+              <th scope="col" className="px-4 py-3 text-left">{e.cols.what}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {e.rows.map((row) => (
+              <tr key={row.id} className="align-top even:bg-muted/50">
+                <th scope="row" className="px-4 py-3 text-left font-semibold">{row.state}</th>
+                <td className="px-4 py-3">
+                  <a href={STATE_RULE_URLS[row.id]} aria-label={e.sourceLabel(row.state, row.rule)} className={LINK} {...external}>{row.rule}</a>
+                </td>
+                <td className="px-4 py-3">{row.number}</td>
+                <td className="px-4 py-3">{row.what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="max-w-[65ch]">{e.federal}</p>
+      <p className="max-w-[65ch]">{e.meaning}</p>
+      <p className="max-w-[65ch] text-muted-foreground">{e.unclear}</p>
+    </Section>
+  );
+}
+
 export function ResearchPage({ locale }: { locale: Locale }) {
   const { research: w, common } = getMessages(locale);
   const n: Num = (x) => formatNumber(x, locale);
@@ -189,7 +241,7 @@ export function ResearchPage({ locale }: { locale: Locale }) {
         {f.madeUp ? <p className="rounded-md bg-sample-bg p-4 font-semibold text-sample-fg">{w.madeUp}</p> : null}
         <nav aria-label={w.contentsLabel}>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-lg">
-            {(["question", "measured", "sure", "experts", "limits", "open", "use"] as const).map((id) => (
+            {(["question", "measured", "sure", "experts", "limits", "open", "elsewhere", "use"] as const).map((id) => (
               <li key={id}><a href={`#${id}`} className={LINK}>{w.contents[id]}</a></li>
             ))}
           </ul>
@@ -256,6 +308,8 @@ export function ResearchPage({ locale }: { locale: Locale }) {
           ))}
         </ol>
       </Section>
+
+      <Elsewhere w={w} />
 
       <Section id="use" heading={w.use.heading}>
         <p className="max-w-[65ch]">{w.use.intro}</p>

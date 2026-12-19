@@ -41,9 +41,9 @@ for (const p of PAGES) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-  test(`${p.path}: every heading has text, the seven sections exist, 5 to 7 open questions, downloads and email link`, async ({ page }) => {
+  test(`${p.path}: every heading has text, the eight sections exist, 5 to 7 open questions, downloads and email link`, async ({ page }) => {
     await page.goto(p.path);
-    for (const id of ["question", "measured", "sure", "experts", "limits", "open", "use"]) {
+    for (const id of ["question", "measured", "sure", "experts", "limits", "open", "elsewhere", "use"]) {
       await expect(page.locator(`section#${id} > h2`)).toHaveCount(1);
     }
     const questions = await page.locator("section#open ol > li").count();
