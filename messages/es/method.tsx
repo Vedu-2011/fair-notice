@@ -242,6 +242,7 @@ export const method: Messages["method"] = {
       more: "Las cuatro clasificaciones, con rangos del 95%, en la página de investigación",
     },
     expertAttribution: (name, org) => `${name}, ${org} (correo electrónico que me envió el 17 de diciembre de 2026, citado con su permiso)`,
+    expertsLink: "Lo que me dijeron los expertos, y lo que cambié",
     expertTranslationLabel: "En español (traducción mía, no del autor):",
     expertTranslation:
       "Algunas revisiones se pueden hacer con mucha confianza (como el nivel de lectura Flesch-Kincaid, o si una imagen tiene texto alternativo), mientras que otras son más subjetivas.",
@@ -429,7 +430,9 @@ export const method: Messages["method"] = {
     ),
     fourChecks:
       "Pasar las tres pruebas sencillas y la de texto de verdad no prueba que un archivo sea totalmente accesible. No pasarlas quiere decir que un lector de pantalla probablemente tendrá problemas.",
-    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo.",
+    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como el orden de lectura, si las tablas están bien marcadas o si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo. El número de reglas que un archivo no cumple no es una puntuación de accesibilidad.",
+    boundaries:
+      "Los límites de cada escuela y los estudiantes que se cambian de escuela hacen difícil un conteo exacto. Los conteos vienen de los archivos del estado, así que una escuela cerca de la línea puede estar en realidad del otro lado.",
     robots:
       "Los archivos cubiertos por el robots.txt de un sitio no se descargan, así que les faltan las revisiones para lectores de pantalla.",
     older:

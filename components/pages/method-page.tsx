@@ -1,5 +1,6 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Locale } from "@/lib/i18n/locale";
+import { localePath, type Locale } from "@/lib/i18n/locale";
 import { CCR_11316, EC_48985, LAW_ES } from "@/lib/content/law";
 import { THRESHOLD_PERCENT } from "@/lib/schema";
 import { getData, getPdfUaRules } from "@/lib/data/load";
@@ -412,6 +413,9 @@ export function MethodPage({ locale }: { locale: Locale }) {
         ) : null}
         <p>{m.ai.letters(REQUEST_LETTERS.filter((l) => l.machineTranslated).length)}</p>
         <ExpertQuote m={m} />
+        <p>
+          <Link href={`${localePath(locale, "/research")}#experts`} className="font-semibold text-primary underline">{m.ai.expertsLink}</Link>
+        </p>
       </section>
 
       <section aria-labelledby="pdf-heading" className="space-y-4">
@@ -457,6 +461,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
           <li>{m.limits.notFound}</li>
           <li>{m.limits.blocked}</li>
           <li>{m.limits.lastYear(THRESHOLD_PERCENT)}</li>
+          <li>{m.limits.boundaries}</li>
           <li>{m.limits.fourChecks}</li>
           <li>{m.limits.vera}</li>
           <li>{m.limits.robots}</li>
