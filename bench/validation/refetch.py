@@ -89,4 +89,5 @@ def main():
     print(len(res), Counter(str(r["status"]) for r in res))
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,8 @@
+{
+  "note": "My own follow-up look at every pair where the blind reader and the published verdict disagreed, done after scoring. Verdicts were NOT changed. Method: re-fetch the cited file with a script and read its text.",
+  "V016": "Reader missed it. The cited file (2026-27 Info Handbook and Annual Notifications) still loads and its text is in Spanish and English with 2026-27 in it. Published verdict looks right.",
+  "V078": "Reader missed it. The cited file (Annual-Notification-Spanish.pdf, 267 pages, 2025-26) still loads, is in Spanish and cites Education Code 48980. Published verdict looks right.",
+  "V071": "Published verdict looks wrong. The cited file is an 11-page Spanish Transportation Parent Handbook (25-26); its text never mentions 48980 or parent rights. The crawler's phrase rules marked it as holding the notice. Not changed; listed for the planner.",
+  "V086": "Could not settle. The cited file is a flip-book viewer page that a script cannot read, and the reader found no Spanish parent-rights notice on the site.",
+  "V048": "Reader found a real file: a 2025-26 Spanish Annual Notification Report (cites Education Code 48980) on LACOE's Schools page. It covers LACOE's own schools (juvenile court, county community and alternative schools), and the 2026-27 report is English only. So 'Not found online' missed a Spanish notice; whether it counts for the whole county office is a judgment call. Not changed."
+}
