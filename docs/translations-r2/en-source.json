@@ -1,0 +1,35 @@
+{
+ "title": "School notices in {language}: a short guide for parents",
+ "machineLabel": "Machine translation, checked by back-translation. An AI wrote this page from the English guide. A second AI then translated it back into English, and the two English versions were compared for meaning. No person who speaks {language} has checked it. If anything looks wrong or unclear, trust the English guide and ask your school.",
+ "lead": "California has a rule about which languages a school must use when it writes to parents. This page explains the rule, how to see whether your school district posted its yearly notice in your language, and who to ask.",
+ "lawHeading": "What the law says",
+ "law": [
+  "California Education Code section 48985 says that when 15 percent or more of the students at a public school have one main language other than English, the school must also send its notices to parents in that language.",
+  "Students who are still learning English and students who have become fluent both count toward the 15 percent. The count comes from the enrollment data schools send to the California Department of Education (CDE) each year.",
+  "The Annual Notification of Parent Rights (Education Code section 48980), which a district sends at the start of each school year, is one of these notices.",
+  "Each year, by August 1, CDE tells each district which of its schools and languages need translated notices. CDE also checks whether districts follow the rule."
+ ],
+ "checkHeading": "How to check your school",
+ "check": [
+  "Find your district's name. It is on your school's website and on letters from the school.",
+  "Open Fair Notice and type your district's name in the search box. The search page is in English and Spanish only. If you need help with the search, ask someone you trust, or go straight to “Who to ask” below.",
+  "On your district's page, find {language} under “Each required language, in detail.” The page uses three English answers: “Found” (a notice in {language} is posted on the district's website), “Not found online” (I found the district's English notice but none in {language}), and “Can't tell” (I could not work out the answer).",
+  "“Not found online” does not mean the district failed to follow the rule. Posting online is not the only way to send notices. A district may mail them, hand them out, or send them by app. This site only shows what is posted on a district's website."
+ ],
+ "openSite": "Open Fair Notice (English)",
+ "askHeading": "Who to ask",
+ "ask": [
+  "Your child's school office, or your district office. Ask for this year's Annual Notification of Parent Rights in {language}.",
+  "Each district page has a short request letter in {language} that you can copy and send. The letter also asks for a version that a screen reader can read.",
+  "If no one answers, ask again in writing and keep a copy. The California Department of Education (CDE) is the state office that checks whether districts follow this rule."
+ ],
+ "numbersHeading": "The numbers for {language}",
+ "numbers": "In the 2025-26 school year, {schools} California schools in {districts} school districts had 15 percent or more students whose main language is {language}. I looked at those districts' websites between {from} and {to}. A {language} notice was Found for {found} of those districts, Not found online for {notFound}, and I could not tell for {cantTell}.",
+ "numbersNote": "Here “Chinese” means the written language districts post notices in. A school counts when one Chinese language, such as Mandarin or Cantonese, reaches 15 percent by itself.",
+ "sourcesHeading": "Where this comes from",
+ "sources": "California Education Code sections 48985 and 48980. California Department of Education files on English learners, fluent students and enrollment by school, 2025-26. My check of each district's website. Details are on the English “How it works” page.",
+ "methodLink": "How it works",
+ "notTheWholeStory": "Posting a notice online is not the only way a district can send it.",
+ "skipLink": "Skip to main content",
+ "englishGuide": "English guide"
+}

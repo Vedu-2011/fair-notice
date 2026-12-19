@@ -1,0 +1,50 @@
+{
+  "back": {
+    "title": "School notices in Vietnamese: a short guide for parents",
+    "machineLabel": "Machine translation, checked by back-translation. An AI wrote this page from the English guide. Then another AI translated it back into English, and the two English versions were compared for meaning. No person who knows Vietnamese has checked this page. If anything is wrong or hard to understand, please trust the English guide and ask the school.",
+    "lead": "California has a rule about which languages a school must use when sending letters to parents. This page explains that rule, how to see whether your school district has posted the annual notice in your language or not, and whom to ask.",
+    "lawHeading": "What the law says",
+    "law": [
+      "Article 48985 of the California Education Code states: when 15 percent or more of the students of a public school have the same primary language that is not English, the school must also send notices to parents in that language.",
+      "Both students who are still learning English and students who are already fluent in English are counted toward this 15 percent. The figures are taken from enrollment data that schools send to the California Department of Education (CDE) every year.",
+      "The Annual Notification of Parent Rights (Article 48980 of the Education Code), sent by the school district at the beginning of each school year, is one of these notices.",
+      "Every year, before August 1, CDE tells each school district which schools and languages need translated notices. CDE also checks whether the school districts comply with this rule or not."
+    ],
+    "checkHeading": "How to check your school",
+    "check": [
+      "Find the name of your school district. This name is on the school's website and on letters the school sends.",
+      "Open Fair Notice and type the name of the school district into the search box. The search page is only in English and Spanish.",
+      "On the district's page, look for Vietnamese in the section \"Each required language, in detail\" (details of each required language). The page uses three answers in English: \"Found\" (a notice in Vietnamese is posted on the district's website), \"Not found online\" (I found the district's English notice but did not see a Vietnamese version), and \"Can't tell\" (I cannot decide).",
+      "\"Not found online\" does not mean the district has not complied with the rule. Posting online is not the only way to send a notice. A district may send it by post, hand it out in person, or send it through an app. This website only shows what is posted on the district's website."
+    ],
+    "openSite": "Open Fair Notice (English)",
+    "askHeading": "Whom to ask",
+    "ask": [
+      "The office of your child's school, or the district office. Ask for this school year's Annual Notification of Parent Rights in Vietnamese.",
+      "The page of each district has a short request letter in Vietnamese that you can copy and send. The letter also asks for a copy that a screen reader can read.",
+      "If no one answers, ask again in writing and keep a copy. The California Department of Education (CDE) is the state agency that checks whether school districts comply with this rule."
+    ],
+    "numbersHeading": "Numbers about Vietnamese",
+    "numbers": "In the 2025–26 school year, there are {schools} schools in California, belonging to {districts} school districts, in which 15 percent or more of students have Vietnamese as their primary language. I looked at the websites of those districts from {from} to {to}. There are {found} districts at the level \"Found\" (a Vietnamese notice was seen), {notFound} districts at the level \"Not found online\", and {cantTell} districts I cannot decide.",
+    "sourcesHeading": "Sources of information",
+    "sources": "Article 48985 and Article 48980 of the California Education Code. The California Department of Education files on English learner students, fluent students, and the number of enrolled students by school, school year 2025–26. My check of each district's website. Details are in the English page \"How it works\".",
+    "methodLink": "How it works (English)",
+    "notTheWholeStory": "Posting a notice online is not the only way a school district sends notices.",
+    "skipLink": "Skip to main content",
+    "englishGuide": "English guide"
+  },
+  "flags": [
+    {"key": "law[0]", "issue": "The Vietnamese says 'Điều' (Article) 48985 rather than 'Section'; fine for a law, but literal rendering is 'Article'."},
+    {"key": "law[3]", "issue": "'CDE also checks whether districts comply with this rule or not' is a claim that CDE audits compliance; stated as fact and could be an overstatement if the English original does not say it."},
+    {"key": "law[3]", "issue": "The August 1 deadline claim is stated flatly; verify against the English source."},
+    {"key": "check[1]", "issue": "'The search page is only in English and Spanish' - slightly awkward; implies the tool itself is not available in Vietnamese."},
+    {"key": "check[2]", "issue": "'Can't tell' is explained as 'I cannot decide' (không thể quyết định), which means 'cannot make a decision' rather than 'cannot determine'; slightly off meaning."},
+    {"key": "check[2]", "issue": "First-person 'I found/I did not see' is used inside the definitions; fine but abrupt."},
+    {"key": "check[3]", "issue": "'has not complied with the rule' (đã không tuân thủ) is the accusing concept being negated; wording around compliance is heavy for parents."},
+    {"key": "check[3]", "issue": "'hand it out in person' - 'phát tận tay' means hand-deliver; 'send through an app' is an assumption."},
+    {"key": "ask[2]", "issue": "'a copy that a screen reader can read' appears in ask[1] and is sudden/unexplained for parents."},
+    {"key": "numbers", "issue": "'there are {schools} schools ... in which 15 percent or more' and 'districts I cannot decide' are awkward; 'cannot decide' again used for Can't tell. Also 'at the level \"Found\"' (ở mức) is unnatural."},
+    {"key": "machineLabel", "issue": "Long and technical; 'trust the English guide' may feel dismissive of the Vietnamese page."}
+  ],
+  "confidence": "4 - the Vietnamese was clear and mostly literal-friendly, with minor uncertainty about a few nuanced terms (e.g. 'quyết định' for 'tell', 'ở mức')."
+}

@@ -1,0 +1,47 @@
+{
+ "back": {
+  "title": "School notices in Armenian: a short guide for parents",
+  "machineLabel": "Machine translation, checked with back-translation. This page was written by artificial intelligence (AI) on the basis of the English guide. Then another AI translated it back into English, and the two English versions were compared by meaning. No person who speaks Armenian has checked it. If something seems wrong or unclear, trust the English guide and ask your school.",
+  "lead": "In California there is a rule about which languages a school must write to parents in. This page explains that rule, how to see whether your school district (school district) has posted the annual notice in your language, and whom to ask.",
+  "lawHeading": "What the law says",
+  "law": [
+   "Article 48985 of the California Education Code states: when 15 percent or more of the students of a public school have the same primary language other than English, the school must also send the notices it sends to parents in that language.",
+   "The 15 percent counts both students still learning English and those who already speak English fluently. The calculation is based on the enrollment data that schools send every year to the California Department of Education (CDE).",
+   "The Annual Notification of Parent Rights (Annual Notification of Parent Rights, Education Code article 48980), which the school district sends at the start of every school year, is one of those notices.",
+   "Every year before August 1, the CDE tells each district which of its schools and which languages need translated notices. The CDE also checks whether the districts keep this rule."
+  ],
+  "checkHeading": "How to check your school",
+  "check": [
+   "Find the name of your school district. It is on the school's website and in the letters the school sends.",
+   "Open Fair Notice and type the name of your district in the search field. The search page is only in English and Spanish. If you need help with the search, ask someone you trust or go straight to the \"Who to ask\" section below.",
+   "On your district's page, in the \"Each required language, in detail\" (each required language, in detail) section, find Armenian. The page uses three English answers: \"Found\" (an Armenian notice is posted on the district's website), \"Not found online\" (I found the district's English notice, but I did not find the Armenian) and \"Can't tell\" (I could not find out the answer).",
+   "\"Not found online\" does not mean that the district has not kept the rule. Posting on the internet is not the only way to send a notice. The district can send it by mail, hand it out by hand, or send it by an app. This site shows only what is posted on the district's website."
+  ],
+  "openSite": "Open Fair Notice (English)",
+  "askHeading": "Who to ask",
+  "ask": [
+   "Your child's school office or the district office. Ask for this school year's Annual Notification of Parent Rights in Armenian.",
+   "On every district's page there is a short petition in Armenian that you can copy and send. The letter also asks for a version that a screen reader can read.",
+   "If no one answers, ask again in writing and keep one copy. The California Department of Education (CDE) is the state office that checks whether districts keep this rule."
+  ],
+  "numbersHeading": "The numbers for Armenian",
+  "numbers": "In the 2025-26 school year, in {schools} schools in California ({districts} school districts), 15 percent or more of the students have Armenian as their primary language. I looked at the websites of those districts in the period from {from} to {to}. In {found} districts the result is \"Found\" (an Armenian notice was found), in {notFound} districts \"Not found online\", and in {cantTell} districts I could not find out.",
+  "sourcesHeading": "Where this is from",
+  "sources": "Articles 48985 and 48980 of the California Education Code. Files of the California Department of Education: about English learners, fluent speakers, and the number of students enrolled by school, year 2025-26. My check of every district's website. Details: on the English \"How it works\" page.",
+  "methodLink": "How it works (English)",
+  "notTheWholeStory": "Posting the notice on the internet is not the only way in which a district can send it.",
+  "skipLink": "Skip to the main content",
+  "englishGuide": "English guide"
+ },
+ "flags": [
+  {"key": "check[2]", "issue": "The definition of \"Not found online\" says the reader's side 'I found the district's English notice, but I did not find the Armenian'; this adds a specific claim (that an English notice was found) that may not be in the original, and switches to first person inside a parent-facing explanation."},
+  {"key": "ask[1]", "issue": "The Armenian word used for the sample letter (խնդրագիր) means 'petition/written request'; 'petition' can sound like a formal protest or complaint document rather than a polite request letter."},
+  {"key": "law[3]", "issue": "'The CDE also checks whether the districts keep this rule' is a flat statement of enforcement; stated as a general fact it could be inaccurate or over-claiming. The same claim is repeated in ask[2]."},
+  {"key": "law[1]", "issue": "'Those who already speak English fluently' is a literal rendering of a term (սահուն տիրապետողներ) that may read unnaturally; the standard category name (fluent English proficient) is not recognisable to a lay reader."},
+  {"key": "check[1]", "issue": "'Ask someone you trust' is slightly odd and could be read as implying the parent cannot manage alone; 'Open Fair Notice' is used as if it were an action on a program rather than a website."},
+  {"key": "machineLabel", "issue": "Long and a bit cold; says 'trust the English guide', which may be unhelpful for a parent who cannot read English. The label also admits no Armenian-speaking person checked it."},
+  {"key": "numbers", "issue": "Says 'Armenian as their primary language' for students; this is awkward ('home language' would be more typical). Numerals/grammar of {schools} and {districts} placeholders may produce awkward Armenian plural agreement."},
+  {"key": "lead", "issue": "'Which languages a school must write to parents in' is a loose, simplified statement of the rule, and 'whom to ask' is clipped."}
+ ],
+ "confidence": "4 - the Armenian was clear and mostly straightforward, with only a few terms (petition word, fluent-speaker category, and the Not found online gloss) where I am less sure of the exact nuance."
+}
