@@ -34,6 +34,9 @@ function loadItems(locale: Locale): Promise<SearchItem[]> {
   return load;
 }
 
+const findMatches = (list: SearchItem[], q: string) =>
+  q ? list.filter((i) => [i.name, i.districtName, i.place].some((t) => normalize(t).includes(q))) : [];
+
 /** `example` is a short district name for the placeholder, picked on the server so the page does not carry the list. */
 export function DistrictSearch({ example, locale = "en" }: { example?: string; locale?: Locale }) {
   const m = SEARCH_WORDS[locale];
@@ -46,19 +49,21 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
     if (typed) setQuery(typed);
   }, []);
   // Start fetching as soon as the box is used (or already holds text), so the list is usually there by the second letter.
+  // While the list has not arrived (or the first try failed), each keystroke asks again; the finished request is remembered, so this is cheap.
   const wanted = query !== "";
+  const loaded = items.length > 0;
   const warm = () => {
     loadItems(locale).then(setItems, () => {});
   };
   useEffect(() => {
-    if (wanted) warm();
+    if (wanted && !loaded) warm();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wanted, locale]);
+  }, [query, loaded, locale]);
   const router = useRouter();
   const inputId = useId();
   const hintId = useId();
   const q = normalize(query);
-  const matches = q ? items.filter((i) => [i.name, i.districtName, i.place].some((t) => normalize(t).includes(q))) : [];
+  const matches = findMatches(items, q);
   const shown = matches.slice(0, MAX_RESULTS);
 
   return (
@@ -78,9 +83,18 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
         onPointerEnter={warm}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.nativeEvent.isComposing && shown[0]) {
+          if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+          if (shown[0]) {
             e.preventDefault();
             router.push(shown[0].href);
+          } else if (q && !loaded) {
+            // Enter before the list arrived: wait for it, then open the first match for what is typed by then.
+            e.preventDefault();
+            const input = e.currentTarget;
+            loadItems(locale).then((list) => {
+              const first = findMatches(list, normalize(input.value))[0];
+              if (first) router.push(first.href);
+            }, () => {});
           }
         }}
         className="w-full rounded-md border-2 border-input bg-card px-4 py-3 text-xl"
