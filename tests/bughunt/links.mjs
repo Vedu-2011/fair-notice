@@ -113,7 +113,12 @@ async function checkExternal(url) {
 
 let externalResults = [];
 if (doExternal) {
-  externalResults = await pool([...external.keys()], 24, async (u) => {
+  // The "report a problem" form differs per district only in its pre-filled text. Ask github.com for ONE of them, never ~1,900 (that got this Mac blocked on Dec 19).
+  const ISSUE_FORM = "https://github.com/Vedu-2011/fair-notice/issues/new";
+  const urls = [...external.keys()];
+  const firstIssue = urls.find((u) => u.startsWith(ISSUE_FORM));
+  const toCheck = urls.filter((u) => !u.startsWith(ISSUE_FORM) || u === firstIssue);
+  externalResults = await pool(toCheck, 24, async (u) => {
     const r = await checkExternal(u);
     r.from = [...external.get(u)].slice(0, 3);
     return r;

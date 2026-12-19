@@ -5,7 +5,11 @@ import { chromium } from "@playwright/test";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const [inFile, outFile] = [process.argv[2], process.argv[3]];
-const todo = JSON.parse(readFileSync(inFile, "utf8")).results.filter((r) => r.class !== "OK");
+// RETRY429=1: input is a previous output of this script; open again, slowly, only the ones answered 429 (rate limited).
+const retry429 = !!process.env.RETRY429;
+const pauseMs = Number(process.env.PAUSE_MS ?? 1500);
+const input = JSON.parse(readFileSync(inFile, "utf8")).results;
+const todo = retry429 ? input.filter((r) => r.browser.status === 429).map((r) => ({ url: r.url, from: r.from, code: r.curlCode })) : input.filter((r) => r.class !== "OK");
 const byHost = new Map();
 for (const r of todo) {
   const h = new URL(r.url).host;
@@ -28,7 +32,7 @@ async function check(page, url) {
     if (/drive\.google\.com/.test(url)) {
       const body = (await page.locator("body").innerText({ timeout: 4000 }).catch(() => "")).slice(0, 4000);
       if (/does not exist|can't be found|couldn.t be found/i.test(body)) note = "drive: file does not exist";
-      else if (/need access|Request access|sign in/i.test(body)) note = "drive: needs access or sign-in";
+      else if (/You need access|Request access/i.test(body)) note = "drive: needs access or sign-in";
     }
     return { status, download, note };
   } catch (e) {
@@ -49,12 +53,12 @@ async function worker() {
     for (const r of list) {
       const a = await check(page, r.url);
       results.push({ url: r.url, from: r.from, curlCode: r.code, browser: a });
-      await new Promise((res) => setTimeout(res, 1500));
+      await new Promise((res) => setTimeout(res, pauseMs));
     }
   }
   await ctx.close();
 }
-await Promise.all(Array.from({ length: 6 }, worker));
+await Promise.all(Array.from({ length: retry429 ? 2 : 6 }, worker));
 await browser.close();
 writeFileSync(outFile, JSON.stringify({ checked: results.length, results }, null, 1));
 const tally = {};
