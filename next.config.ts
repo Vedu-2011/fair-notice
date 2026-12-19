@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   partialPrefetching: true,
   turbopack: {
-    root: "/Users/mellamputi_vedhanth/Hackathons",
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
