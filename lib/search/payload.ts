@@ -12,7 +12,7 @@ export type SearchPayload = {
 
 /** The search box shows the place in the page's language: "Fremont, Alameda County" -> "Fremont, condado de Alameda". */
 export const placeIn = (locale: Locale, place: string) =>
-  locale === "es" ? place.replace(/([^,]+) County$/, (_, county: string) => `condado de ${county.trim()}`) : place;
+  locale === "es" ? place.replace(/(^|, )([^,]+) County$/, (_, lead: string, county: string) => `${lead}condado de ${county.trim()}`) : place;
 
 function cdsOf(href: string): string {
   return href.slice(href.lastIndexOf("/") + 1);
