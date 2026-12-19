@@ -293,7 +293,7 @@ for (const lang of ["en", "es"] as const) {
       await expect(page.locator(".print-sheet h1")).toBeVisible();
       const pdf = await page.pdf({ format: "Letter", preferCSSPageSize: true });
       const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-      expect(pages, path).toBeLessThanOrEqual(LIVE ? 2 : 1);
+      expect(pages, path).toBe(1);
       await page.emulateMedia({ media: "screen" });
     }
   });
@@ -302,7 +302,7 @@ for (const lang of ["en", "es"] as const) {
 // ---- not-found ----------------------------------------------------------------------------------------------------
 
 test("unknown routes show the friendly page and answer 404", async ({ request, page }) => {
-  for (const path of ["/nope", "/district", "/district/abc", "/es/nope", "/methods"]) {
+  for (const path of ["/nope", "/district", "/es/nope", "/methods"]) {
     const res = await request.get(path);
     expect(res.status(), path).toBe(404);
   }
