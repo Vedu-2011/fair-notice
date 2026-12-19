@@ -300,7 +300,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
   const aiCheck = manifest.madeUp ? null : getAiCheck();
   const sure = manifest.madeUp ? null : getRigor();
   return (
-    <div className="space-y-12">
+    <div className="measure space-y-12">
       <section className="space-y-3">
         <h1 className="text-4xl sm:text-6xl">{m.title}</h1>
         <p className="max-w-[65ch] text-xl">{m.lead}</p>
