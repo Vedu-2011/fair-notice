@@ -13,10 +13,14 @@ const cell = "px-4 py-3 text-left align-top";
 const num = "px-4 py-3 text-right align-top tabular-nums";
 
 /** A table that may be wider than a phone: it scrolls inside its own box, and a keyboard user can scroll it too. */
-function TableBox({ labelId, children }: { labelId: string; children: React.ReactNode }) {
+function TableBox({ labelId, hint, children }: { labelId: string; hint: string; children: React.ReactNode }) {
   return (
-    <div role="region" aria-labelledby={labelId} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
-      {children}
+    <div className="space-y-2">
+      {/* Both tables are wider than a phone, and nothing on screen says the box scrolls, so say it in words. */}
+      <p id={`${labelId}-hint`} className="text-base text-muted-foreground md:hidden">{hint}</p>
+      <div role="region" aria-labelledby={labelId} aria-describedby={`${labelId}-hint`} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+        {children}
+      </div>
     </div>
   );
 }
@@ -87,7 +91,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
 
       <section className="space-y-4">
         <h2 id="by-language-heading" className="text-3xl sm:text-4xl">{m.eachHeading}</h2>
-        <TableBox labelId="by-language-heading">
+        <TableBox labelId="by-language-heading" hint={common.swipeHint}>
           <table className="w-full min-w-[40rem] text-lg">
             <caption className="sr-only">{m.eachCaption}</caption>
             <thead className="bg-muted">
@@ -135,7 +139,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
       <section className="space-y-4">
         <h2 id="by-county-heading" className="text-3xl sm:text-4xl">{m.countyHeading}</h2>
         <p className="max-w-[65ch]">{m.countyIntro(plural(owingCounties.length, m.countyHas[0], m.countyHas[1], locale))}</p>
-        <TableBox labelId="by-county-heading">
+        <TableBox labelId="by-county-heading" hint={common.swipeHint}>
           <table className="w-full min-w-[36rem] text-lg">
             <caption className="sr-only">{m.countyCaption}</caption>
             <thead className="bg-muted">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { alternatesFor, localePath, type Locale } from "@/lib/i18n/locale";
 import { notFound } from "next/navigation";
 import { VerdictBadge } from "@/components/site/verdict-badge";
@@ -406,7 +407,9 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   const pending = data.manifest.languageData === "pending";
   const pair = hearItPair(data, cds);
   const districtNotices = data.notices.filter((n) => n.districtCds === cds);
-  const rest = [...englishNotices, ...otherNotices];
+  // Files already shown in "What I found" are left out of "Other versions found", so that list does not repeat them.
+  const shown = new Set(districtAnswer(districtNotices).rows.map((r) => r.notice.id));
+  const rest = [...englishNotices, ...otherNotices].filter((n) => !shown.has(n.id));
   // Missing languages first, so the letter box opens on one the parent could not find.
   const letters = lettersFor(pickOrder(required).map((r) => r.language));
   const why = whyMap(required, districtNotices, locale);
@@ -428,7 +431,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
 
       {pending ? (
         <FileList
-          notices={districtNotices}
+          notices={districtNotices.filter((n) => !shown.has(n.id))}
           heading={t.files.foundHeading}
           headingId="docs-heading"
           openLabel={t.files.moreLabel}
@@ -478,9 +481,10 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         <p className="text-muted-foreground">{t.reply.checked(formatDate(data.manifest.checkedTo, locale))}</p>
       </section>
 
-      <details className="space-y-4">
-        <summary className="cursor-pointer">
-          <h2 id="meaning-heading" className="inline text-3xl sm:text-4xl">{t.meaning.heading}</h2>
+      <details className="group space-y-4">
+        <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+          <ChevronRight aria-hidden="true" className="size-7 shrink-0 transition-transform group-open:rotate-90 sm:size-8" strokeWidth={2.5} />
+          <h2 id="meaning-heading" className="text-3xl sm:text-4xl">{t.meaning.heading}</h2>
         </summary>
         <dl className="mt-4 grid max-w-[75ch] gap-x-6 gap-y-4 sm:grid-cols-[auto_1fr]">
           <Term badge={<AccessBadge status="readable" locale={locale} />}>{t.meaning.readable}</Term>
@@ -498,9 +502,8 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         </dl>
       </details>
 
-      <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">
-        {m.common.notTheWholeStory}{t.closing}
-      </p>
+      {/* The footer right below already says "Posting online is not the only way…", so this line only adds what the footer does not. */}
+      <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">{t.closing.trim()}</p>
     </div>
   );
 }

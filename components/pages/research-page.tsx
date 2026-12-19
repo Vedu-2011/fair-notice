@@ -79,7 +79,7 @@ function ResultsTable({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num;
               <th scope="row" className="px-4 py-3 text-left font-semibold">{label}</th>
               <td className="px-4 py-3 text-right tabular-nums">{w.sure.ofText(n(s.right), n(s.of))}</td>
               <td className="px-4 py-3 text-right tabular-nums">{pct(s.percent)}%</td>
-              <td className="px-4 py-3 text-right tabular-nums">{pct(s.low)}% – {pct(s.high)}%</td>
+              <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{pct(s.low)}% – {pct(s.high)}%</td>
             </tr>
           ))}
         </tbody>
@@ -113,7 +113,7 @@ function RigorBlock({ r, w, n }: { r: RigorSummary; w: Words; n: Num }) {
               <tr key={key} className="even:bg-muted/50">
                 <th scope="row" className="px-4 py-3 text-left font-semibold">{s.rigorFields[key]}</th>
                 <td className="px-4 py-3 text-right tabular-nums">{s.rigorCell(n(v.agree), n(v.n), pct(v.agreementPct))}</td>
-                <td className="px-4 py-3 text-right tabular-nums">{pct(v.wilson95[0])}% – {pct(v.wilson95[1])}%</td>
+                <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{pct(v.wilson95[0])}% – {pct(v.wilson95[1])}%</td>
                 <td className="px-4 py-3 text-right tabular-nums">{v.kappa.toFixed(2)}</td>
                 <td className="px-4 py-3 text-right tabular-nums">{s.rigorCell(n(v.bothAgree), n(v.bothAnswered), pct(v.bothAgreementPct))}</td>
               </tr>

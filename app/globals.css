@@ -150,6 +150,14 @@
     text-wrap: pretty;
   }
 }
+/* Long pages (method): running text and lists keep a readable line, about 70 characters, while card grids, tables and
+   charts keep the full width. Before this, some lists on the method page ran 130 characters wide at 1440px. */
+@layer components {
+  .measure > section > :is(p, ol, ul):not(.grid) {
+    max-width: 70ch;
+  }
+}
+
 /* Printing a district page prints only the request letter, in black on white, so a parent can hand it to the school office. */
 @media print {
   body:has(.print-letter) *:not(:has(.print-letter)):not(.print-letter):not(.print-letter *) {
