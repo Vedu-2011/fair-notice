@@ -254,7 +254,7 @@ export const district: Messages["district"] = {
     languageUnclear: "Encontré el aviso de este año, pero no pude saber en qué idioma está.",
     crawlGap: "Mi herramienta de búsqueda no pudo terminar de leer el sitio web de este distrito, o no pudo abrir una página o un archivo que podría tener una copia. Por eso no puedo decir que falta.",
     nothingFound: "No encontré el aviso anual en ninguna parte del sitio web. Puede estar en una página que mi herramienta de búsqueda no pudo abrir.",
-    next: (language) => `Pida en la oficina de la escuela el aviso de este año en ${language}. La carta de abajo está lista para copiar.`,
+    next: (language) => `Pida el aviso de este año en ${language} en la oficina de la escuela. La carta de abajo está lista para copiar.`,
   },
 
   hearIt: {

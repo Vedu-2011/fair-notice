@@ -89,7 +89,7 @@ export const home: Messages["home"] = {
   map: {
     heading: "Condado por condado",
     intro: (pct) =>
-      `Cada condado tiene un tono según el porcentaje de sus idiomas requeridos que encontré publicada en internet. Más oscuro quiere decir que encontré más. Los condados con rayas no tienen ninguna escuela donde el ${pct}% o más de los estudiantes hable un mismo idioma que no sea el inglés, así que allí la ley pide solo inglés.`,
+      `Cada condado tiene un tono según el porcentaje de sus idiomas requeridos que encontré publicados en internet. Más oscuro quiere decir que encontré más. Los condados con rayas no tienen ninguna escuela donde el ${pct}% o más de los estudiantes hable un mismo idioma que no sea el inglés, así que allí la ley pide solo inglés.`,
     label: "Mapa de los 58 condados de California. Cada condado es un enlace a su fila en la lista de abajo.",
     skip: "Saltar el mapa e ir a la lista de condados",
     hint: "Ponga el cursor sobre un condado, o llegue a él con la tecla Tab, y aquí verá sus números. Haga clic o toque un condado para abrir su lista de distritos.",
@@ -100,13 +100,13 @@ export const home: Messages["home"] = {
     linkLabelMissing: (county) => `Condado de ${county}: no hay distritos en estos datos`,
     readoutFound: (found, required, pct) => `Se encontraron en internet ${found} de ${required} idiomas requeridos (${pct}%)`,
     readoutDistricts: (owing, total, one) =>
-      `${owing} de ${total} distritos ${one ? "debe" : "deben"} enviarlo en otro idioma además del inglés`,
+      `${owing} de ${total} distritos ${one ? "debe" : "deben"} enviar el aviso en otro idioma además del inglés`,
     readoutNone: "No se exige ningún idioma además del inglés",
     readoutMissing: "No hay distritos en estos datos",
     legendTitle: "Porcentaje de los idiomas requeridos encontrados en internet",
     legendNone: "Solo se exige inglés",
     smallNote: (n, pairs) =>
-      `A ${n} condados se les exigen menos de ${pairs} idiomas en total, así que un solo aviso puede cambiar su tono. La lista da los números reales.`,
+      `${n === "1" ? "A 1 condado se le exigen" : `A ${n} condados se les exigen`} menos de ${pairs} idiomas en total, así que un solo aviso puede cambiar su tono. La lista da los números reales.`,
     listHeading: "Todos los distritos por condado",
     rowFound: (found, required) => `${found} de ${required} encontrados`,
     rowNone: "solo se exige inglés",

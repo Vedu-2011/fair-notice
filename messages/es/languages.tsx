@@ -7,7 +7,7 @@ export const languages: Messages["languages"] = {
   findDistrict: "Buscar un distrito",
   intro: (pct, year) => (
     <>
-      A un distrito se le exige un idioma cuando por lo menos una de sus escuelas tiene el {pct}% o más de los estudiantes que lo hablan
+      A un distrito se le exige un idioma cuando por lo menos una de sus escuelas tiene el {pct}% o más de estudiantes que hablan ese idioma
       {year ? ` (conteos del estado de ${year})` : ""}. Para cada idioma: a cuántos distritos se les exige, y en cuántos encontré el
       aviso anual de los derechos de los padres en ese idioma en el sitio web del distrito.
     </>

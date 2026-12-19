@@ -296,7 +296,7 @@ export const method: Messages["method"] = {
     plainLimit:
       "Estas pruebas solo miran si el archivo tiene un título y un idioma, no si son correctos. Un título como el nombre de un archivo de Word también cuenta.",
     check1:
-      "También reviso que tenga texto de verdad, no solo imágenes de las páginas. Un PDF pasa las tres pruebas sencillas para lectores de pantalla solo si tiene texto de verdad y también etiquetas.",
+      "También reviso que tenga texto de verdad, no solo imágenes de las páginas. Un PDF pasa las revisiones básicas para lectores de pantalla solo si tiene texto de verdad y también etiquetas.",
     strict: (passed, tested) => (
       <>
         Después viene una prueba mucho más estricta, que aparece más pequeña en la página principal: veraPDF, un revisor gratuito y de código
@@ -384,7 +384,7 @@ export const method: Messages["method"] = {
     },
     crawler: {
       date: "17 de diciembre de 2026",
-      found: "Después de esos arreglos, una revisión del código mostró que la herramienta de búsqueda le prestaba las palabras de un encabezado a enlaces que no tenían que ver, como un folleto bajo «Avisos anuales».",
+      found: "Después de esos arreglos, una revisión del código mostró que la herramienta de búsqueda le prestaba las palabras de un encabezado a enlaces que no tenían nada que ver, como un folleto bajo «Avisos anuales».",
       changed: (now, before) => <>Ahora los encabezados prestan solo su año escolar. Volví a revisar y a publicar. Con las dos rondas de arreglos, del 15 al 17 de diciembre: {now} (antes: {before}).</>,
     },
     fresh: {
@@ -430,7 +430,7 @@ export const method: Messages["method"] = {
     ),
     fourChecks:
       "Pasar las tres pruebas sencillas y la de texto de verdad no demuestra que un archivo sea totalmente accesible. No pasarlas quiere decir que un lector de pantalla probablemente tendrá problemas.",
-    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como el orden de lectura, si las tablas están bien marcadas o si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo. El número de reglas que un archivo no cumple no es una puntuación de accesibilidad.",
+    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como el orden de lectura, si las tablas están bien marcadas o si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo. El número de reglas que un archivo no cumple no es un puntaje de accesibilidad.",
     boundaries:
       "Los límites de cada escuela y los estudiantes que se cambian de escuela hacen difícil un conteo exacto. Los conteos vienen de los archivos del estado, así que una escuela cerca de la línea puede estar en realidad del otro lado.",
     robots:
