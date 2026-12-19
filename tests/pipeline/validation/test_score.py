@@ -27,8 +27,13 @@ def test_sample_is_120_pairs_with_the_quota_and_no_repeat_pair():
 def test_sample_verdicts_match_the_published_findings_they_were_drawn_from():
     findings = {(f["districtCds"], f["language"]): f["verdict"]
                 for f in json.loads((ROOT / "public-data" / "live" / "findings.json").read_text())}
+    # The sample was drawn before the handbook + school-site search (docs/HANDBOOK-SEARCH.md). That search re-read the
+    # "Not found online" pairs and may move one of them; only those pairs are allowed to differ from the drawn verdict.
+    searched = set(json.loads((ROOT / "pipeline" / "handbook" / "results" / "handbook-search.json").read_text()))
     for i in json.loads((ROOT / "bench" / "validation" / "sample-r2.json").read_text())["items"]:
-        assert findings[(i["districtCds"], i["language"])] == i["verdict"]
+        now = findings[(i["districtCds"], i["language"])]
+        if now != i["verdict"]:
+            assert i["verdict"] == "Not found online" and i["districtCds"] in searched, i
 
 
 def test_blind_input_never_holds_a_verdict_or_evidence():

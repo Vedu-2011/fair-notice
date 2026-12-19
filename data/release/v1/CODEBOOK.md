@@ -14,7 +14,7 @@ Never read a verdict as "this district broke the law". Never read "Can't tell" a
 | --- | --- | --- |
 | `verdicts.csv` | 803 | One row per district and language that the 15% rule says needs a translated notice. The main file. |
 | `pairs.csv` | 6,511 | One row per school and language that reaches 15%. This is where the 15% rule is worked out. |
-| `evidence_urls.csv` | 294 | One row per web address that backs a verdict: a document I checked, or a district page I looked at. |
+| `evidence_urls.csv` | 292 | One row per web address that backs a verdict: a document I checked, or a district page I looked at. |
 | `CODEBOOK.md` | | This file. |
 | `DATASHEET.md` | | Why the data was made, how, its limits (the "datasheets for datasets" questions). |
 | `LICENSE` | | CC BY 4.0, with a note about the sources. |
@@ -30,9 +30,9 @@ Never read a verdict as "this district broke the law". Never read "Can't tell" a
 
 ## Verdicts
 
-- **Found**: a notice for that language and school year 2025-26 or 2026-27 is posted. 227 rows. For 140 of them I opened the file and read it (`evidence_basis` = opened). For 87 I did not: the district's own page links to a file for that language and year, but I did not open the file (`evidence_basis` = link-only), because robots.txt asked robots not to, or because it is a web page.
-- **Not found online**: I found a current English notice on the district's site but none in that language. 20 rows.
-- **Can't tell**: not enough to say. My crawler found no current notice in any language, or found a copy in that language that was not clearly for a current school year, or could not read the language of a current notice, or could not open a page or file. 556 rows.
+- **Found**: a notice for that language and school year 2025-26 or 2026-27 is posted. 228 rows. For 141 of them I opened the file and read it (`evidence_basis` = opened). For 87 I did not: the district's own page links to a file for that language and year, but I did not open the file (`evidence_basis` = link-only), because robots.txt asked robots not to, or because it is a web page.
+- **Not found online**: I found a current English notice on the district's site but none in that language. 17 rows.
+- **Can't tell**: not enough to say. My crawler found no current notice in any language, or found a copy in that language that was not clearly for a current school year, or could not read the language of a current notice, or could not open a page or file. 558 rows.
 
 ## File format
 

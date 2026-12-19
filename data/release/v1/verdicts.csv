@@ -174,7 +174,7 @@ district_cds,district_name,county,language,verdict,evidence_basis,reason,ai_depe
 18641390000000,Lassen Union High,Lassen,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,6,,,1
 18641620000000,Ravendale-Termo Elementary,Lassen,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,2,,,1
 19101990000000,Los Angeles County Office of Education,Los Angeles,Hebrew,Not found online,,"A current English notice was found on the district site, but none in Hebrew.",false,1,644,,,1
-19101990000000,Los Angeles County Office of Education,Los Angeles,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,29,8304,,,1
+19101990000000,Los Angeles County Office of Education,Los Angeles,Spanish,Can't tell,,"A file that may be a Spanish copy could not be opened, so it cannot say about this one.",false,29,8304,,,1
 19642120000000,ABC Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,13,6833,,,1
 19642460000000,Antelope Valley Union High,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,13,18518,2026-27,2026-12-18T06:27:31-08:00,1
 19642610000000,Arcadia Unified,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,9079,,,1
@@ -240,7 +240,7 @@ district_cds,district_name,county,language,verdict,evidence_basis,reason,ai_depe
 19649310000000,Rosemead Elementary,Los Angeles,Vietnamese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1052,,,1
 19649640000000,San Marino Unified,Los Angeles,Chinese,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,4,3261,,,1
 19649800000000,Santa Monica-Malibu Unified,Los Angeles,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,1155,2025-26,2026-12-17T18:20:26-08:00,1
-19649980000000,Saugus Union,Los Angeles,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,2,864,,,1
+19649980000000,Saugus Union,Los Angeles,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,864,2025-26,2026-12-19T11:11:41-08:00,1
 19650370000000,South Whittier Elementary,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,2206,,,1
 19650450000000,Sulphur Springs Union,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1911,,,1
 19650520000000,Temple City Unified,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,5231,,,1
@@ -269,7 +269,7 @@ district_cds,district_name,county,language,verdict,evidence_basis,reason,ai_depe
 20102070000000,Madera County Superintendent of Schools,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,630,,,1
 20651770000000,Alview-Dairyland Union Elementary,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,414,,,1
 20651930000000,Chowchilla Elementary,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2062,,,1
-20652010000000,Chowchilla Union High,Madera,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,2,1091,,,1
+20652010000000,Chowchilla Union High,Madera,Spanish,Can't tell,,"A file that may be a Spanish copy could not be opened, so it cannot say about this one.",false,2,1091,,,1
 20652430000000,Madera Unified,Madera,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,27,18832,2026-27,2026-12-17T18:28:18-08:00,3
 20755800000000,Golden Valley Unified,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,69,,,1
 20756060000000,Chawanakee Unified,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,5,,,1
