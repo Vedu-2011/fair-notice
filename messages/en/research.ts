@@ -128,7 +128,7 @@ export const research = {
       },
     ],
     plainChecks:
-      "Why the site leads with three plain PDF checks (tagged, has a title, language set) and shows the full PDF/UA test second: almost no notice passes PDF/UA, so pass or fail alone says little about which files a screen reader can use. A few key checks show more. Background reading:",
+      "Why the site leads with three plain PDF checks (tagged, has a title, language set) and shows the full PDF/UA test second: PDF/UA is a very high bar that few files clear, so pass or fail alone says little about which files a screen reader can use. A few key checks show more. Background reading:",
     thanks: "Thank you to every expert who took the time to answer a high school student.",
   },
 

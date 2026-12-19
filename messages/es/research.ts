@@ -128,7 +128,7 @@ export const research: Messages["research"] = {
       },
     ],
     plainChecks:
-      "Por qué el sitio empieza con tres revisiones sencillas de PDF (tiene etiquetas, tiene título, tiene el idioma marcado) y muestra la prueba completa de PDF/UA en segundo lugar: casi ningún aviso pasa PDF/UA, así que pasar o no pasar dice poco sobre qué archivos puede usar un lector de pantalla. Unas pocas revisiones clave dicen más. Lectura de fondo:",
+      "Por qué el sitio empieza con tres revisiones sencillas de PDF (tiene etiquetas, tiene título, tiene el idioma marcado) y muestra la prueba completa de PDF/UA en segundo lugar: PDF/UA es una exigencia muy alta que pocos archivos cumplen, así que pasar o no pasar dice poco sobre qué archivos puede usar un lector de pantalla. Unas pocas revisiones clave dicen más. Lectura de fondo:",
     thanks: "Gracias a cada especialista que se tomó el tiempo de contestarle a un estudiante de secundaria.",
   },
 
