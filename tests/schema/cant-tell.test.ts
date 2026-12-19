@@ -51,6 +51,10 @@ describe("Can't tell wording", () => {
   it("tidies pipeline text", () => {
     expect(tidyReason("A Arabic copy of the annual parent rights notice is posted.")).toBe("An Arabic copy of the annual parent rights notice is posted.");
     expect(tidyReason("A Spanish copy")).toBe("A Spanish copy");
+    expect(tidyReason("A link on the district's own page names a Armenian copy for the current school year.")).toBe(
+      "A link on the district's own page names an Armenian copy for the current school year.",
+    );
+    expect(tidyReason("names a Spanish copy")).toBe("names a Spanish copy");
     expect(tidyReason("A Urdu copy")).toBe("A Urdu copy");
     expect(tidyReason("A Ukrainian copy")).toBe("A Ukrainian copy");
     expect(tidyReason("District website checked by the crawler")).toBe("District website checked by my search tool");

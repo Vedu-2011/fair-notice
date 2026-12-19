@@ -291,3 +291,47 @@ def test_handbook_link_for_a_program_does_not_count(crawl, raw, tmp_path):
                               "2026-2027 EDEP Parent Handbook (SPANISH).docx", "Spanish Dual Immersion Handbook 26-27"]):
         found, _ = run_link_case(crawl, raw, tmp_path / f"c{i}", link_row("a-prog", D1, "Spanish", "2026-27", text))
         assert found[(D1, "Spanish")]["verdict"] != "Found", text
+
+
+# ---- AI-rigor (job 480): which answers rely on an AI label ----
+
+def set_extra(crawl, i, **fields):
+    extras = [json.loads(x) for x in (crawl / "notices.extra.jsonl").read_text().splitlines()]
+    for e in extras:
+        if e["id"] == i:
+            e.update(fields)
+    (crawl / "notices.extra.jsonl").write_text("\n".join(json.dumps(e) for e in extras) + "\n")
+
+
+def test_found_that_needs_the_ai_school_year_is_ai_dependent(crawl, raw, tmp_path):
+    # Alpha's Spanish notice got its 2026-27 year from the AI; code alone had no year, so it would not count.
+    set_extra(crawl, "a-es", aiUsed=True, aiFields=["schoolYear"],
+              codeOnly={"kind": "annual-parent-rights", "schoolYear": None, "languageDetected": "Spanish"})
+    out = tmp_path / "out"
+    m = p.build(crawl, raw, out)
+    f = {(x["districtCds"], x["language"]): x for x in read(out, "findings")}
+    assert f[(D1, "Spanish")]["verdict"] == "Found" and f[(D1, "Spanish")]["aiDependent"] is True
+    assert f[(D1, "Chinese")]["aiDependent"] is False
+    a_es = next(n for n in read(out, "notices") if n["id"] == "a-es")
+    assert a_es["aiUsed"]["fields"] == ["language", "schoolYear"]
+    s = m["summary"]
+    assert (s["aiDependent"], s["aiDependentFound"], s["aiChangedSchoolYear"], s["aiChangedKind"]) == (1, 1, 1, 0)
+
+
+def test_ai_label_that_changes_nothing_is_not_ai_dependent(crawl, raw, tmp_path):
+    set_extra(crawl, "a-es", aiUsed=True, aiFields=[], codeOnly=None)
+    out = tmp_path / "out"
+    m = p.build(crawl, raw, out)
+    assert all(x["aiDependent"] is False for x in read(out, "findings"))
+    assert next(n for n in read(out, "notices") if n["id"] == "a-es")["aiUsed"]["fields"] == ["language"]
+    assert m["summary"]["aiDependent"] == 0
+
+
+def test_notice_only_the_ai_called_a_notice_drops_out_without_ai(crawl, raw, tmp_path):
+    # codeOnly null: code alone filed it as "other". Without it Alpha has no current Spanish notice.
+    set_extra(crawl, "a-es", aiUsed=True, aiFields=["kind"], codeOnly=None)
+    out = tmp_path / "out"
+    p.build(crawl, raw, out)
+    f = {(x["districtCds"], x["language"]): x for x in read(out, "findings")}
+    assert f[(D1, "Spanish")]["aiDependent"] is True
+    assert next(n for n in read(out, "notices") if n["id"] == "a-es")["aiUsed"]["fields"] == ["kind", "language"]

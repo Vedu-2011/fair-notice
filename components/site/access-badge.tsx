@@ -1,6 +1,9 @@
-import { STATUS_WORD, type AccessStatus } from "@/lib/data/notice-view";
+import type { AccessStatus } from "@/lib/data/notice-view";
+import type { Locale } from "@/lib/i18n/locale";
+import { getMessages } from "@/messages";
 import { cn } from "@/lib/utils";
 import { StatusMark, type MarkShape } from "@/components/site/status-mark";
+import { BADGE_BASE } from "@/components/site/verdict-badge";
 
 const STYLE: Record<AccessStatus, { cls: string; mark: MarkShape }> = {
   readable: { cls: "bg-found-bg text-found", mark: "check" },
@@ -11,12 +14,12 @@ const STYLE: Record<AccessStatus, { cls: string; mark: MarkShape }> = {
 };
 
 /** The status word is always written out; color and shape only repeat it. */
-export function AccessBadge({ status, className }: { status: AccessStatus; className?: string }) {
+export function AccessBadge({ status, className, locale = "en" }: { status: AccessStatus; className?: string; locale?: Locale }) {
   const s = STYLE[status];
   return (
-    <span className={cn("inline-flex items-center gap-2 rounded-sm px-2.5 py-0.5 font-semibold", s.cls, className)}>
+    <span className={cn(BADGE_BASE, s.cls, className)}>
       <StatusMark shape={s.mark} />
-      {STATUS_WORD[status]}
+      {getMessages(locale).words.access[status]}
     </span>
   );
 }

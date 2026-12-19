@@ -10,6 +10,7 @@
 import { mkdirSync, writeFileSync, readFileSync, renameSync, existsSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
 
 const BASE = process.env.CLIP_BASE ?? "http://localhost:3032";
@@ -84,8 +85,7 @@ const SHOTS = [
     await scrollBy(p, 260, 1500); await wait(p, 4000);
   } },
   { id: "03", file: "03-home-search", line: "2 Demo: 'I built Fair Notice. It reads California's own data files'", async run(p) {
-    await p.goto(BASE + "/"); await wait(p, 1800);
-    await scrollBy(p, 520, 2400); await wait(p, 1200);
+    await p.goto(BASE + "/"); await wait(p, 4200); // the Irvine story at the top of the new home page
     const box = p.getByRole("searchbox").first();
     await scrollToEl(p, box, { offset: 260, ms: 1500 });
     await glide(p, box); await box.click(); await box.pressSequentially("Irvine", { delay: 170 }); await wait(p, 2200);
@@ -95,12 +95,12 @@ const SHOTS = [
     await scrollToEl(p, p.locator("#answer-heading"), { offset: 40, ms: 2200 }); await wait(p, 2200);
     await scrollBy(p, 520, 2600); await wait(p, 2600);
   } },
-  { id: "05", file: "05-hear-it", line: "2 Demo: 'A Hear it button explains what a screen reader will do with a file'", async run(p) {
+  { id: "05", file: "05-hear-it", line: "2 Demo: 'Each district page has a section called What a screen reader does with these files'", async run(p) {
     await p.goto(BASE + IRVINE); await wait(p, 1000);
     await scrollToEl(p, p.locator("#hear-heading"), { offset: 40, ms: 2600 }); await wait(p, 2500);
     await scrollBy(p, 360, 3000); await wait(p, 2500);
   } },
-  { id: "06", file: "06-languages-and-request", line: "2 Demo: 'Each language gets one answer: Found, Not found online, or Can't tell' (also shows the request letter; not in the v3 voice-over)", async run(p) {
+  { id: "06", file: "06-languages-and-request", line: "2 Demo: 'Each language gets one answer: Found, Not found online, or Can't tell' (also shows the request letter; not in the v4 voice-over)", async run(p) {
     await p.goto(BASE + IRVINE); await wait(p, 1000);
     await scrollToEl(p, p.locator("#langs-heading"), { offset: 40, ms: 1800 }); await wait(p, 2200);
     await scrollToEl(p, p.locator("#do-heading"), { offset: 40, ms: 2200 }); await wait(p, 800);
@@ -124,12 +124,12 @@ const SHOTS = [
     await p.goto(BASE + "/"); await wait(p, 1200);
     await scrollToEl(p, p.locator("#fact-language"), { offset: 120, ms: 2600 }); await wait(p, 5500);
   } },
-  { id: "09b", file: "09b-method-accuracy", line: "4 Results: 'How sure am I? Two AI checkers ... Found was right 27 of 27'", async run(p) {
+  { id: "09b", file: "09b-method-accuracy", line: "4 Results: 'How sure am I? Two AI checkers ... Found was right 27 of 27 ... not a new blind test'", async run(p) {
     await p.goto(BASE + "/method"); await wait(p, 1000);
     await scrollToEl(p, p.locator("#accuracy-heading"), { offset: 60, ms: 3000 }); await wait(p, 4500);
     await scrollBy(p, 360, 2400); await wait(p, 2200);
   } },
-  { id: "09", file: "09-home-access-numbers", line: "5 Impact: 'Of the 449 notice PDFs I opened, 282 have tags ...'", async run(p) {
+  { id: "09", file: "09-home-access-numbers", line: "5 Impact: 'Of the 455 notice PDFs I opened, 284 have tags ...'", async run(p) {
     await p.goto(BASE + "/"); await wait(p, 1200);
     await scrollToEl(p, p.locator("#fact-reader"), { offset: 120, ms: 2600 }); await wait(p, 6500);
   } },
@@ -167,7 +167,7 @@ for (const shot of todo) {
   const ctx = await browser.newContext({
     viewport: size,
     deviceScaleFactor: shot.scale ?? 1,
-    recordVideo: { dir: tmp, size: shot.scale ? { width: size.width * shot.scale, height: size.height * shot.scale } : size },
+    recordVideo: { dir: tmp, size }, // Playwright pads (grey) if the video is bigger than the viewport, so record at viewport size
   });
   await ctx.addInitScript(CURSOR_JS);
   const page = await ctx.newPage();
@@ -187,6 +187,12 @@ for (const shot of todo) {
   await ctx.close();
   const target = join(OUT, `${shot.file}.webm`);
   if (video) renameSync(await video.path(), target);
+  // Zoom shot: the page is 720x450 CSS px at 2x. Upscale the recording to 1440x900 so it matches the other clips.
+  if (shot.scale && existsSync(target)) {
+    const big = join(OUT, `.big-${shot.id}.webm`);
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", target, "-vf", `scale=${size.width * shot.scale}:${size.height * shot.scale}:flags=lanczos`, "-c:v", "libvpx-vp9", "-b:v", "2M", big]);
+    renameSync(big, target);
+  }
   rmSync(tmp, { recursive: true, force: true });
   const ok = !shotFailed && seconds >= MIN_S && seconds <= MAX_S;
   if (!ok) failed = true;

@@ -1,0 +1,41 @@
+FAIR NOTICE — read this aloud (one sentence per line, Dec 17, 2026)
+Slow and calm. Pause at each blank line. Your own voice, no AI voice.
+Target: under 2 minutes 45 seconds (about 400 words).
+
+California says that when 15 percent of a school's students speak one language, notices to parents must go out in that language too.
+In Irvine Unified, 20 schools are over that line for Chinese.
+I checked its website.
+I found the English notice for 2026-27, 80 pages with no tags.
+I did not find a Chinese one.
+So who checks?
+
+I built Fair Notice.
+It reads California's data files to work out which schools owe which languages, then checks each district's website and opens the PDFs it finds.
+Each language gets one answer: Found, Not found online, or Can't tell.
+I never say a district broke the law, because posting online is not the only way to send a notice.
+Each district page has a section called What a screen reader does with these files.
+
+The rule is plain code.
+The crawler visits 966 district sites and respects robots dot text; 409 notices stayed closed because a site said so.
+AI does one job: when a file name doesn't say its language, Claude Haiku proposes a label, and the page marks it.
+Code decides.
+I built this during the hackathon with Claude Code.
+
+803 district-and-language pairs are required.
+I found a notice for 195: I opened 113 files, and for 82 I only saw a link naming the language and the year.
+I did not find one for 75.
+For 533 I can't tell, mostly because I found no current notice.
+How sure am I?
+Before my fixes, two AI checkers, with no person, looked at 80 pairs blind.
+Of the Found pairs they could settle, 27 of 27 were right, but that test came before link-only finds.
+Not found online was right 28 of 37, so about one in four was wrong.
+I then fixed the gaps it showed and re-scored the same pairs.
+That is not a new blind test, so I give no new accuracy number.
+
+Of the 455 notice PDFs I opened, 284 have tags a screen reader needs, and only 1 of 455 passed the full PDF slash U A test.
+Where the answer is Not found online, 69,128 students are at schools over the line for that language.
+
+A site about access has to be accessible.
+It works with only a keyboard, at 375 pixels wide, and at 200 percent zoom.
+Fair Notice: which notices are posted, and who can read them.
+Thanks for watching.

@@ -2,29 +2,47 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { SearchItem } from "@/lib/data/derive";
 import { normalizeForSearch as normalize } from "@/lib/search/normalize";
+import type { Locale } from "@/lib/i18n/locale";
+// Only the home words, not getMessages: this runs in the browser, so it pulls in as little as it can.
+import { home as homeEn } from "@/messages/en/home";
+import { home as homeEs } from "@/messages/es/home";
 
 const MAX_RESULTS = 8;
 
 
-export function DistrictSearch({ items }: { items: SearchItem[] }) {
+const SEARCH_WORDS: Record<Locale, typeof homeEn.search> = { en: homeEn.search, es: homeEs.search };
+
+/** `items` come with hrefs and places already in the page's language. */
+export function DistrictSearch({ items, locale = "en" }: { items: SearchItem[]; locale?: Locale }) {
+  const m = SEARCH_WORDS[locale];
   const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Someone can start typing before the page's script loads; keep what they typed.
+  useEffect(() => {
+    const typed = inputRef.current?.value;
+    if (typed) setQuery(typed);
+  }, []);
   const router = useRouter();
   const inputId = useId();
   const hintId = useId();
   const q = normalize(query);
   const matches = q ? items.filter((i) => [i.name, i.districtName, i.place].some((t) => normalize(t).includes(q))) : [];
   const shown = matches.slice(0, MAX_RESULTS);
+  // A short "… Unified" district name keeps the example from being cut off on a phone.
+  const unified = items.filter((i) => i.kind === "district" && i.name.endsWith(" Unified")).map((i) => i.name);
+  const example = unified.length > 0 ? unified.reduce((a, b) => (b.length < a.length ? b : a)) : items[0]?.name;
 
   return (
-    <div role="search" aria-label="District search" className="space-y-3">
+    <div role="search" aria-label={m.ariaLabel} className="space-y-3">
       <label htmlFor={inputId} className="block font-serif text-2xl font-semibold">
-        Find your school district
+        {m.label}
       </label>
-      <p id={hintId} className="text-lg text-muted-foreground">Type a district, school, city or county name. Results show below as you type; Enter opens the first one.</p>
+      <p id={hintId} className="text-lg text-muted-foreground">{m.hint}</p>
       <input
+        ref={inputRef}
         id={inputId}
         type="search"
         autoComplete="off"
@@ -38,10 +56,10 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
           }
         }}
         className="w-full rounded-md border-2 border-input bg-card px-4 py-3 text-xl"
-        placeholder={items[0] ? `For example: ${items[0].name}` : undefined}
+        placeholder={example ? m.placeholder(example) : undefined}
       />
       <p aria-live="polite" className="text-lg">
-        {q ? (matches.length === 0 ? "No matches. Try a shorter part of the name." : `${matches.length} ${matches.length === 1 ? "match" : "matches"}${matches.length > MAX_RESULTS ? `, showing the first ${MAX_RESULTS}` : ""}.`) : ""}
+        {q ? (matches.length === 0 ? m.noMatches : m.matches(matches.length, MAX_RESULTS)) : ""}
       </p>
       {shown.length > 0 ? (
         <ul className="space-y-2">
@@ -50,7 +68,7 @@ export function DistrictSearch({ items }: { items: SearchItem[] }) {
               <Link href={i.href} className="block rounded-md bg-card px-4 py-3 text-lg hover:bg-background">
                 <span className="font-semibold underline">{i.name}</span>
                 <span className="block text-muted-foreground">
-                  {i.kind === "district" ? "School district" : `School in ${i.districtName}`}
+                  {i.kind === "district" ? m.schoolDistrict : m.schoolIn(i.districtName)}
                   {i.place ? ` · ${i.place}` : ""}
                 </span>
               </Link>

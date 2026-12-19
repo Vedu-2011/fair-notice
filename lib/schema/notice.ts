@@ -40,7 +40,7 @@ export const Readability = z.object({
 });
 export type Readability = z.infer<typeof Readability>;
 
-/** Which labels on a notice came from an AI model (code still decides every verdict). */
+/** Which labels on a notice came from an AI model (code applies the rules; see aiDependent on findings). */
 export const AI_FIELDS = ["kind", "language", "schoolYear", "containsNotice"] as const;
 export const AiUsed = z.object({
   model: z.string().min(1),
@@ -91,6 +91,15 @@ export function countsAsAnnualNotice(n: Pick<Notice, "kind" | "schoolYear" | "co
 /** A screen reader can read a PDF only if it has real text and tags. */
 export function screenReaderReady(pdf: PdfCheck): boolean {
   return pdf.tagged && pdf.hasText;
+}
+
+/** The three plain checks a parent can follow, in the order the site shows them. */
+export const PLAIN_CHECKS = ["tagged", "titleSet", "langSet"] as const;
+export type PlainCheck = (typeof PLAIN_CHECKS)[number];
+
+/** How many of the three plain checks (tags for reading order, a title, a language set) a PDF passes. */
+export function plainChecksPassed(pdf: Pick<PdfCheck, PlainCheck>): number {
+  return PLAIN_CHECKS.filter((k) => pdf[k]).length;
 }
 
 /** Passed the full PDF/UA-1 check (veraPDF). undefined = that check was not run. */

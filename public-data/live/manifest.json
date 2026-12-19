@@ -2,7 +2,7 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-17T15:52:52-08:00",
+ "publishedAt": "2026-12-17T16:30:45-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:43-08:00",
  "checkedTo": "2026-12-17T13:43:56-08:00",
@@ -38,7 +38,7 @@
  "ai": {
   "model": "claude-haiku (headless, subscription)",
   "labeled": 707,
-  "note": "language labels only"
+  "note": "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 13 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet."
  },
  "summary": {
   "districtsCrawled": 966,
@@ -53,6 +53,8 @@
   "heroPdfsTagged": 284,
   "heroPdfUaTested": 455,
   "heroPdfUaPassed": 1,
+  "aiChangedKind": 62,
+  "aiChangedSchoolYear": 81,
   "heroSkippedRobots": 409,
   "documentsNotOpenedForRobots": 2052,
   "readabilityEnglishMeasured": 256,
@@ -77,6 +79,10 @@
   "foundLinkOnly": 82,
   "notFoundOnline": 75,
   "cantTell": 533,
+  "aiDependent": 13,
+  "aiDependentFound": 4,
+  "aiDependentNotFoundOnline": 8,
+  "aiDependentCantTell": 1,
   "byLanguage.Arabic.Can't tell": 1,
   "byLanguage.Arabic.Found": 2,
   "byLanguage.Arabic.Not found online": 1,
@@ -136,7 +142,10 @@
   "schoolPairsStatewide": 6535,
   "districtsStatewide": 713,
   "schoolPairsInUncrawledDistricts": 24,
-  "districtsNotCrawled": 21
+  "districtsNotCrawled": 21,
+  "heroPdfsTitled": 229,
+  "heroPdfsLangSet": 257,
+  "heroPdfsThreeChecks": 138
  },
  "summarySources": {
   "districtsCrawled": {
@@ -185,6 +194,14 @@
   },
   "heroPdfUaPassed": {
    "value": 1,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiChangedKind": {
+   "value": 62,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiChangedSchoolYear": {
+   "value": 81,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "heroSkippedRobots": {
@@ -281,6 +298,22 @@
   },
   "cantTell": {
    "value": 533,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiDependent": {
+   "value": 13,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiDependentFound": {
+   "value": 4,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiDependentNotFoundOnline": {
+   "value": 8,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "aiDependentCantTell": {
+   "value": 1,
    "source": "out-honor/notices.jsonl (2026-12-17)"
   },
   "byLanguage": {
@@ -440,6 +473,18 @@
   "districtsNotCrawled": {
    "value": 21,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+  },
+  "heroPdfsTitled": {
+   "value": 229,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "heroPdfsLangSet": {
+   "value": 257,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
+  },
+  "heroPdfsThreeChecks": {
+   "value": 138,
+   "source": "out-honor/notices.jsonl (2026-12-17)"
   }
  }
 }

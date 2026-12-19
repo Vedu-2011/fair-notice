@@ -1,0 +1,967 @@
+district_cds,district_name,county,enrollment,enrollment_year,languages_owed_count,languages_owed,found,not_found_online,cant_tell,has_current_annual_notice,documents_found
+01100170000000,Alameda County Office of Education,Alameda,4319,2024-25,2,Chinese;Spanish,0,1,1,true,6
+01316090000000,California School for the Blind (State Special Schl),Alameda,49,2024-25,1,Spanish,0,0,1,false,0
+01611190000000,Alameda Unified,Alameda,10781,2024-25,1,Chinese,0,0,1,false,3
+01611270000000,Albany City Unified,Alameda,3749,2024-25,0,,0,0,0,false,0
+01611430000000,Berkeley Unified,Alameda,9398,2024-25,1,Spanish,1,0,0,true,25
+01611500000000,Castro Valley Unified,Alameda,9713,2024-25,2,Chinese;Spanish,0,0,2,false,10
+01611680000000,Emery Unified,Alameda,610,2024-25,1,Spanish,0,1,0,true,7
+01611760000000,Fremont Unified,Alameda,32883,2024-25,2,Chinese;Spanish,1,1,0,true,16
+01611920000000,Hayward Unified,Alameda,19631,2024-25,1,Spanish,1,0,0,true,5
+01612000000000,Livermore Valley Joint Unified,Alameda,12988,2024-25,1,Spanish,0,0,1,false,3
+01612180000000,Mountain House Elementary,Alameda,20,2024-25,1,Spanish,0,0,1,false,4
+01612340000000,Newark Unified,Alameda,4410,2024-25,1,Spanish,0,1,0,true,12
+01612420000000,New Haven Unified,Alameda,9956,2024-25,1,Spanish,0,0,1,false,11
+01612590000000,Oakland Unified,Alameda,43484,2024-25,4,Arabic;Chinese;Mayan languages;Spanish,0,0,4,false,0
+01612750000000,Piedmont City Unified,Alameda,2476,2024-25,0,,0,0,0,true,7
+01612910000000,San Leandro Unified,Alameda,9020,2024-25,2,Chinese;Spanish,0,0,2,false,0
+01613090000000,San Lorenzo Unified,Alameda,8933,2024-25,2,Chinese;Spanish,0,0,2,false,19
+01750930000000,Dublin Unified,Alameda,12864,2024-25,2,Hindi;Russian,0,0,2,false,4
+01751010000000,Pleasanton Unified,Alameda,13021,2024-25,1,Spanish,0,1,0,true,9
+01751190000000,Sunol Glen Unified,Alameda,234,2024-25,0,,0,0,0,true,1
+02100250000000,Alpine County Office of Education,Alpine,15,2024-25,1,Spanish,0,1,0,true,1
+02613330000000,Alpine County Unified,Alpine,59,2024-25,0,,0,0,0,true,1
+03100330000000,Amador County Office of Education,Amador,20,2024-25,0,,0,0,0,false,7
+03739810000000,Amador County Unified,Amador,4005,2024-25,1,Spanish,1,0,0,false,7
+04100410000000,Butte County Office of Education,Butte,1775,2024-25,0,,0,0,0,false,2
+04613820000000,Bangor Union Elementary,Butte,89,2024-25,0,,0,0,0,false,0
+04614080000000,Biggs Unified,Butte,553,2024-25,1,Spanish,0,1,0,true,2
+04614240000000,Chico Unified,Butte,13974,2024-25,1,Spanish,0,0,1,false,5
+04614320000000,Durham Unified,Butte,1088,2024-25,1,Spanish,0,0,1,false,1
+04614570000000,Golden Feather Union Elementary,Butte,68,2024-25,0,,0,0,0,false,0
+04614990000000,Manzanita Elementary,Butte,312,2024-25,1,Spanish,0,0,1,false,3
+04615070000000,Oroville City Elementary,Butte,2557,2024-25,0,,0,0,0,false,0
+04615150000000,Oroville Union High,Butte,2188,2024-25,1,Hmong,0,0,1,false,6
+04615230000000,Palermo Union Elementary,Butte,1335,2024-25,1,Spanish,0,1,0,true,1
+04615310000000,Paradise Unified,Butte,2327,2024-25,0,,0,0,0,false,0
+04615490000000,Thermalito Union Elementary,Butte,1549,2024-25,1,Hmong,0,0,1,true,6
+04733790000000,Pioneer Union Elementary,Butte,50,2024-25,0,,0,0,0,true,1
+04755070000000,Gridley Unified,Butte,2072,2024-25,1,Spanish,0,0,1,false,1
+05100580000000,Calaveras County Office of Education,Calaveras,473,2024-25,1,Spanish,0,0,1,false,3
+05615560000000,Bret Harte Union High,Calaveras,611,2024-25,0,,0,0,0,false,0
+05615640000000,Calaveras Unified,Calaveras,2848,2024-25,0,,0,0,0,true,1
+05615720000000,Mark Twain Union Elementary,Calaveras,709,2024-25,0,,0,0,0,true,3
+05615800000000,Vallecito Union,Calaveras,632,2024-25,0,,0,0,0,false,3
+06100660000000,Colusa County Office of Education,Colusa,55,2024-25,1,Spanish,0,0,1,false,4
+06615980000000,Colusa Unified,Colusa,1435,2024-25,1,Spanish,0,0,1,false,2
+06616060000000,Maxwell Unified,Colusa,336,2024-25,1,Spanish,0,0,1,false,0
+06616140000000,Pierce Joint Unified,Colusa,1423,2024-25,1,Spanish,1,0,0,false,4
+06616220000000,Williams Unified,Colusa,1294,2024-25,1,Spanish,1,0,0,true,3
+07100740000000,Contra Costa County Office of Education,Contra Costa,5949,2024-25,1,Spanish,0,0,1,false,0
+07616300000000,Acalanes Union High,Contra Costa,5378,2024-25,0,,0,0,0,false,2
+07616480000000,Antioch Unified,Contra Costa,16081,2024-25,1,Spanish,0,0,1,false,0
+07616550000000,Brentwood Union,Contra Costa,10153,2024-25,0,,0,0,0,false,0
+07616630000000,Byron Union Elementary,Contra Costa,2245,2024-25,0,,0,0,0,false,0
+07616710000000,Canyon Elementary,Contra Costa,68,2024-25,0,,0,0,0,false,2
+07616970000000,John Swett Unified,Contra Costa,1203,2024-25,1,Spanish,0,0,1,false,1
+07617050000000,Knightsen Elementary,Contra Costa,640,2024-25,1,Spanish,0,0,1,false,0
+07617130000000,Lafayette Elementary,Contra Costa,3234,2024-25,0,,0,0,0,true,3
+07617210000000,Liberty Union High,Contra Costa,8256,2024-25,1,Spanish,0,0,1,false,7
+07617390000000,Martinez Unified,Contra Costa,3817,2024-25,1,Spanish,1,0,0,false,5
+07617470000000,Moraga Elementary,Contra Costa,1784,2024-25,0,,0,0,0,false,0
+07617540000000,Mt. Diablo Unified,Contra Costa,30330,2024-25,1,Spanish,0,0,1,false,4
+07617620000000,Oakley Union Elementary,Contra Costa,5114,2024-25,1,Spanish,0,1,0,true,2
+07617700000000,Orinda Union,Contra Costa,2706,2024-25,0,,0,0,0,true,1
+07617880000000,Pittsburg Unified,Contra Costa,10716,2024-25,1,Spanish,1,0,0,true,8
+07617960000000,West Contra Costa Unified,Contra Costa,28616,2024-25,1,Spanish,0,0,1,false,15
+07618040000000,San Ramon Valley Unified,Contra Costa,27986,2024-25,0,,0,0,0,true,7
+07618120000000,Walnut Creek Elementary,Contra Costa,3721,2024-25,0,,0,0,0,true,5
+08100820000000,Del Norte County Office of Education,Del Norte,366,2024-25,0,,0,0,0,false,1
+08618200000000,Del Norte County Unified,Del Norte,3594,2024-25,0,,0,0,0,false,11
+09100900000000,El Dorado County Office of Education,El Dorado,2427,2024-25,1,Spanish,0,0,1,false,3
+09618380000000,Buckeye Union Elementary,El Dorado,11074,2024-25,1,Chinese,0,1,0,true,3
+09618460000000,Camino Union Elementary,El Dorado,414,2024-25,1,Spanish,0,0,1,false,1
+09618530000000,El Dorado Union High,El Dorado,6335,2024-25,1,Spanish,1,0,0,true,8
+09618790000000,Gold Oak Union Elementary,El Dorado,391,2024-25,0,,0,0,0,false,0
+09618870000000,Gold Trail Union Elementary,El Dorado,479,2024-25,0,,0,0,0,true,4
+09619030000000,Lake Tahoe Unified,El Dorado,3363,2024-25,1,Spanish,1,0,0,false,2
+09619110000000,Latrobe,El Dorado,129,2024-25,0,,0,0,0,true,3
+09619290000000,Mother Lode Union Elementary,El Dorado,807,2024-25,1,Spanish,0,0,1,false,0
+09619450000000,Pioneer Union,El Dorado,276,2024-25,0,,0,0,0,true,3
+09619520000000,Placerville Union Elementary,El Dorado,1210,2024-25,1,Spanish,0,0,1,false,0
+09619600000000,Pollock Pines Elementary,El Dorado,527,2024-25,0,,0,0,0,false,0
+09619780000000,Rescue Union Elementary,El Dorado,3541,2024-25,0,,0,0,0,false,0
+09737830000000,Black Oak Mine Unified,El Dorado,1217,2024-25,0,,0,0,0,false,1
+10101080000000,Fresno County Office of Education,Fresno,4190,2024-25,2,Punjabi;Spanish,0,0,2,false,3
+10620260000000,Big Creek Elementary,Fresno,19,2024-25,0,,0,0,0,true,1
+10620420000000,Burrel Union Elementary,Fresno,94,2024-25,1,Spanish,0,0,1,false,0
+10621090000000,Clay Joint Elementary,Fresno,251,2024-25,0,,0,0,0,false,19
+10621170000000,Clovis Unified,Fresno,44091,2024-25,1,Spanish,0,0,1,false,12
+10621250000000,Coalinga-Huron Unified,Fresno,4389,2024-25,1,Spanish,0,0,1,false,0
+10621580000000,Fowler Unified,Fresno,2556,2024-25,1,Spanish,0,0,1,false,0
+10621660000000,Fresno Unified,Fresno,70163,2024-25,1,Spanish,1,0,0,true,24
+10622400000000,Kingsburg Elementary Charter,Fresno,2132,2024-25,1,Spanish,0,0,1,false,3
+10622570000000,Kingsburg Joint Union High,Fresno,1225,2024-25,1,Spanish,0,0,1,false,3
+10622650000000,Kings Canyon Joint Unified,Fresno,9647,2024-25,1,Spanish,0,0,1,false,0
+10622810000000,Laton Joint Unified,Fresno,597,2024-25,1,Spanish,0,0,1,false,8
+10623310000000,Orange Center,Fresno,1969,2024-25,1,Spanish,0,0,1,false,6
+10623560000000,Pacific Union Elementary,Fresno,322,2024-25,1,Spanish,0,0,1,false,3
+10623640000000,Parlier Unified,Fresno,3136,2024-25,1,Spanish,0,0,1,false,14
+10623720000000,Pine Ridge Elementary,Fresno,70,2024-25,0,,0,0,0,false,1
+10623800000000,Raisin City Elementary,Fresno,514,2024-25,1,Spanish,0,0,1,false,2
+10624140000000,Sanger Unified,Fresno,13315,2024-25,1,Spanish,0,1,0,true,2
+10624300000000,Selma Unified,Fresno,5772,2024-25,1,Spanish,1,0,0,true,3
+10625130000000,Washington Colony Elementary,Fresno,415,2024-25,1,Spanish,0,0,1,false,9
+10625390000000,West Park Elementary,Fresno,448,2024-25,1,Spanish,0,0,1,false,0
+10625470000000,Westside Elementary,Fresno,4702,2024-25,1,Spanish,0,0,1,false,0
+10738090000000,Firebaugh-Las Deltas Unified,Fresno,2226,2024-25,1,Spanish,0,0,1,false,0
+10739650000000,Central Unified,Fresno,16008,2024-25,2,Punjabi;Spanish,1,1,0,true,24
+10739990000000,Kerman Unified,Fresno,5261,2024-25,1,Spanish,0,0,1,false,1
+10751270000000,Mendota Unified,Fresno,3902,2024-25,1,Spanish,1,0,0,false,6
+10752340000000,Golden Plains Unified,Fresno,1348,2024-25,1,Spanish,1,0,0,true,16
+10752750000000,Sierra Unified,Fresno,1217,2024-25,0,,0,0,0,false,0
+10754080000000,Riverdale Joint Unified,Fresno,1372,2024-25,1,Spanish,0,0,1,false,1
+10755980000000,Caruthers Unified,Fresno,1662,2024-25,1,Spanish,0,0,1,false,2
+10767780000000,Washington Unified,Fresno,2569,2024-25,1,Spanish,0,1,0,true,8
+11101160000000,Glenn County Office of Education,Glenn,511,2024-25,1,Spanish,0,0,1,false,5
+11625540000000,Capay Joint Union Elementary,Glenn,187,2024-25,1,Spanish,0,0,1,false,0
+11625960000000,Lake Elementary,Glenn,1312,2024-25,1,Spanish,0,0,1,false,0
+11626380000000,Plaza Elementary,Glenn,221,2024-25,1,Spanish,0,0,1,false,0
+11626460000000,Princeton Joint Unified,Glenn,128,2024-25,1,Spanish,0,0,1,false,0
+11626530000000,Stony Creek Joint Unified,Glenn,53,2024-25,0,,0,0,0,false,5
+11626610000000,Willows Unified,Glenn,1350,2024-25,1,Spanish,0,0,1,false,7
+11754810000000,Orland Joint Unified,Glenn,2189,2024-25,1,Spanish,0,0,1,false,1
+11765620000000,Hamilton Unified,Glenn,720,2024-25,1,Spanish,0,0,1,false,4
+12101240000000,Humboldt County Office of Education,Humboldt,848,2024-25,0,,0,0,0,true,6
+12626790000000,Arcata Elementary,Humboldt,1163,2024-25,0,,0,0,0,false,5
+12626870000000,Northern Humboldt Union High,Humboldt,1889,2024-25,0,,0,0,0,false,4
+12626950000000,Big Lagoon Union Elementary,Humboldt,14,2024-25,0,,0,0,0,false,0
+12627030000000,Blue Lake Union Elementary,Humboldt,141,2024-25,0,,0,0,0,false,0
+12627290000000,Bridgeville Elementary,Humboldt,40,2024-25,0,,0,0,0,false,2
+12627450000000,Cutten Elementary,Humboldt,575,2024-25,0,,0,0,0,true,1
+12627940000000,Fieldbrook Elementary,Humboldt,73,2024-25,0,,0,0,0,false,0
+12628100000000,Fortuna Union High,Humboldt,1057,2024-25,1,Spanish,0,0,1,false,2
+12628280000000,Freshwater Elementary,Humboldt,335,2024-25,0,,0,0,0,false,1
+12628850000000,Hydesville Elementary,Humboldt,227,2024-25,0,,0,0,0,false,0
+12628930000000,Jacoby Creek Elementary,Humboldt,458,2024-25,0,,0,0,0,false,3
+12629270000000,Loleta Union Elementary,Humboldt,65,2024-25,1,Spanish,0,0,1,false,0
+12629500000000,McKinleyville Union Elementary,Humboldt,838,2024-25,0,,0,0,0,false,5
+12629680000000,Orick Elementary,Humboldt,8,2024-25,0,,0,0,0,false,1
+12629760000000,Pacific Union Elementary,Humboldt,583,2024-25,0,,0,0,0,false,0
+12629840000000,Peninsula Union,Humboldt,75,2024-25,0,,0,0,0,false,0
+12630080000000,Rio Dell Elementary,Humboldt,321,2024-25,0,,0,0,0,false,0
+12630320000000,South Bay Union Elementary,Humboldt,885,2024-25,1,Spanish,0,0,1,false,6
+12630400000000,Southern Humboldt Joint Unified,Humboldt,623,2024-25,0,,0,0,0,false,1
+12630570000000,Trinidad Union Elementary,Humboldt,161,2024-25,0,,0,0,0,false,3
+12753740000000,Ferndale Unified,Humboldt,496,2024-25,0,,0,0,0,false,0
+12753820000000,Mattole Unified,Humboldt,39,2024-25,1,Spanish,0,0,1,false,0
+12755150000000,Eureka City Schools,Humboldt,3502,2024-25,1,Spanish,1,0,0,false,9
+12768020000000,Fortuna Elementary,Humboldt,1224,2024-25,1,Spanish,0,0,1,false,5
+13101320000000,Imperial County Office of Education,Imperial,539,2024-25,1,Spanish,0,0,1,false,6
+13630730000000,Brawley Elementary,Imperial,3748,2024-25,1,Spanish,0,0,1,false,0
+13630810000000,Brawley Union High,Imperial,2052,2024-25,1,Spanish,0,0,1,false,0
+13630990000000,Calexico Unified,Imperial,7792,2024-25,1,Spanish,0,0,1,false,4
+13631070000000,Calipatria Unified,Imperial,1074,2024-25,1,Spanish,0,0,1,false,29
+13631150000000,Central Union High,Imperial,4067,2024-25,1,Spanish,1,0,0,false,5
+13631230000000,El Centro Elementary,Imperial,5251,2024-25,1,Spanish,0,0,1,false,2
+13631310000000,Heber Elementary,Imperial,1117,2024-25,1,Spanish,1,0,0,false,4
+13631490000000,Holtville Unified,Imperial,1563,2024-25,1,Spanish,1,0,0,false,19
+13631640000000,Imperial Unified,Imperial,4862,2024-25,1,Spanish,0,0,1,false,0
+13631720000000,Magnolia Union Elementary,Imperial,132,2024-25,0,,0,0,0,true,1
+13631800000000,McCabe Union Elementary,Imperial,1050,2024-25,1,Spanish,0,0,1,true,2
+13631980000000,Meadows Union,Imperial,308,2024-25,1,Spanish,0,0,1,false,3
+13632060000000,Mulberry Elementary,Imperial,72,2024-25,1,Spanish,0,0,1,false,0
+13632140000000,San Pasqual Valley Unified,Imperial,543,2024-25,1,Spanish,0,0,1,false,0
+13632220000000,Seeley Union Elementary,Imperial,329,2024-25,1,Spanish,0,0,1,false,3
+13632300000000,Westmorland Union Elementary,Imperial,309,2024-25,1,Spanish,0,0,1,false,0
+14101400000000,Inyo County Office of Education,Inyo,1357,2024-25,1,Spanish,0,0,1,false,1
+14632480000000,Big Pine Unified,Inyo,146,2024-25,0,,0,0,0,false,3
+14632890000000,Lone Pine Unified,Inyo,281,2024-25,1,Spanish,0,0,1,false,1
+14632970000000,Owens Valley Unified,Inyo,99,2024-25,0,,0,0,0,false,4
+14633050000000,Round Valley Joint Elementary,Inyo,72,2024-25,0,,0,0,0,false,0
+14766870000000,Bishop Unified,Inyo,1889,2024-25,1,Spanish,0,1,0,true,2
+15101570000000,Kern County Office of Education,Kern,6727,2024-25,1,Spanish,0,0,1,false,9
+15633130000000,Arvin Union,Kern,2665,2024-25,1,Spanish,0,0,1,false,0
+15633210000000,Bakersfield City,Kern,27410,2024-25,1,Spanish,0,0,1,false,3
+15633390000000,Beardsley Elementary,Kern,1922,2024-25,1,Spanish,1,0,0,true,8
+15633540000000,Blake Elementary,Kern,14,2024-25,1,Spanish,0,0,1,false,0
+15633620000000,Panama-Buena Vista Union,Kern,19351,2024-25,2,Punjabi;Spanish,0,0,2,false,13
+15633700000000,Buttonwillow Union Elementary,Kern,266,2024-25,1,Spanish,0,0,1,false,0
+15633880000000,Caliente Union Elementary,Kern,47,2024-25,0,,0,0,0,true,12
+15634040000000,Delano Union Elementary,Kern,6161,2024-25,1,Spanish,1,0,0,true,11
+15634120000000,Delano Joint Union High,Kern,3940,2024-25,1,Spanish,1,0,0,true,6
+15634200000000,Di Giorgio Elementary,Kern,212,2024-25,1,Spanish,0,0,1,false,0
+15634380000000,Edison Elementary,Kern,1090,2024-25,1,Spanish,0,0,1,false,6
+15634460000000,Elk Hills Elementary,Kern,149,2024-25,0,,0,0,0,false,0
+15634610000000,Fairfax Elementary,Kern,2737,2024-25,1,Spanish,0,0,1,false,0
+15634790000000,Fruitvale Elementary,Kern,2952,2024-25,0,,0,0,0,false,0
+15634870000000,General Shafter Elementary,Kern,170,2024-25,1,Spanish,0,0,1,false,0
+15635030000000,Greenfield Union,Kern,8579,2024-25,1,Spanish,1,0,0,false,19
+15635290000000,Kern High,Kern,43356,2024-25,1,Spanish,1,0,0,false,15
+15635450000000,Kernville Union Elementary,Kern,780,2024-25,0,,0,0,0,false,0
+15635520000000,Lakeside Union,Kern,1729,2024-25,1,Spanish,0,0,1,false,1
+15635600000000,Lamont Elementary,Kern,2442,2024-25,1,Spanish,0,0,1,false,4
+15635780000000,Richland Union Elementary,Kern,2402,2024-25,1,Spanish,0,0,1,false,0
+15636100000000,Maple Elementary,Kern,283,2024-25,0,,0,0,0,false,2
+15636280000000,Maricopa Unified,Kern,16739,2024-25,1,Spanish,0,0,1,false,11
+15636510000000,McKittrick Elementary,Kern,69,2024-25,0,,0,0,0,false,0
+15636690000000,Midway Elementary,Kern,63,2024-25,0,,0,0,0,true,3
+15636770000000,Mojave Unified,Kern,2798,2024-25,1,Spanish,0,0,1,false,1
+15636850000000,Muroc Joint Unified,Kern,1795,2024-25,1,Spanish,0,0,1,false,0
+15636930000000,Norris Elementary,Kern,4296,2024-25,0,,0,0,0,false,0
+15637190000000,Pond Union Elementary,Kern,177,2024-25,1,Spanish,1,0,0,true,1
+15637500000000,Rosedale Union Elementary,Kern,6051,2024-25,0,,0,0,0,false,0
+15637680000000,Semitropic Elementary,Kern,141,2024-25,1,Spanish,0,0,1,false,0
+15637760000000,Southern Kern Unified,Kern,3608,2024-25,1,Spanish,0,0,1,false,5
+15637840000000,South Fork Union,Kern,373,2024-25,0,,0,0,0,false,0
+15637920000000,Standard Elementary,Kern,3153,2024-25,1,Spanish,1,0,0,true,23
+15638000000000,Taft City,Kern,2373,2024-25,1,Spanish,0,0,1,false,0
+15638180000000,Taft Union High,Kern,1173,2024-25,1,Spanish,0,0,1,false,0
+15638260000000,Tehachapi Unified,Kern,4130,2024-25,0,,0,0,0,true,16
+15638340000000,Vineland Elementary,Kern,653,2024-25,1,Spanish,0,0,1,false,1
+15638420000000,Wasco Union Elementary,Kern,3433,2024-25,1,Spanish,1,0,0,true,9
+15638590000000,Wasco Union High,Kern,1764,2024-25,1,Spanish,1,0,0,false,7
+15735440000000,Rio Bravo-Greeley Union Elementary,Kern,1020,2024-25,1,Spanish,0,0,1,true,9
+15737420000000,Sierra Sands Unified,Kern,5203,2024-25,0,,0,0,0,false,0
+15739080000000,McFarland Unified,Kern,3254,2024-25,1,Spanish,0,0,1,false,23
+15751680000000,El Tejon Unified,Kern,721,2024-25,1,Spanish,0,1,0,true,2
+16101650000000,Kings County Office of Education,Kings,444,2024-25,1,Spanish,0,0,1,false,5
+16638750000000,Armona Union Elementary,Kings,2050,2024-25,1,Spanish,1,0,0,true,5
+16638830000000,Central Union Elementary,Kings,1500,2024-25,1,Spanish,0,0,1,false,0
+16638910000000,Corcoran Joint Unified,Kings,3156,2024-25,1,Spanish,1,0,0,false,8
+16639170000000,Hanford Elementary,Kings,5446,2024-25,1,Spanish,0,0,1,false,13
+16639250000000,Hanford Joint Union High,Kings,4254,2024-25,1,Spanish,0,0,1,false,1
+16639330000000,Island Union Elementary,Kings,391,2024-25,0,,0,0,0,true,3
+16639410000000,Kings River-Hardwick Union Elementary,Kings,867,2024-25,0,,0,0,0,true,1
+16639580000000,Kit Carson Union Elementary,Kings,1284,2024-25,1,Spanish,0,1,0,true,3
+16639660000000,Lakeside Union Elementary,Kings,232,2024-25,1,Spanish,0,0,1,false,0
+16639740000000,Lemoore Union Elementary,Kings,3150,2024-25,1,Spanish,0,0,1,false,0
+16639820000000,Lemoore Union High,Kings,2333,2024-25,1,Spanish,0,0,1,false,0
+16639900000000,Pioneer Union Elementary,Kings,1669,2024-25,0,,0,0,0,true,9
+16739320000000,Reef-Sunset Unified,Kings,2598,2024-25,1,Spanish,0,0,1,false,0
+17101730000000,Lake County Office of Education,Lake,39,2024-25,1,Spanish,0,0,1,false,0
+17640140000000,Kelseyville Unified,Lake,1892,2024-25,1,Spanish,1,0,0,true,37
+17640220000000,Konocti Unified,Lake,4008,2024-25,1,Spanish,1,0,0,true,10
+17640300000000,Lakeport Unified,Lake,1333,2024-25,1,Spanish,0,0,1,false,0
+17640480000000,Lucerne Elementary,Lake,300,2024-25,0,,0,0,0,false,0
+17640550000000,Middletown Unified,Lake,1723,2024-25,1,Spanish,0,1,0,true,18
+17769760000000,Upper Lake Unified,Lake,923,2024-25,0,,0,0,0,false,5
+18101810000000,Lassen County Office of Education,Lassen,7,2024-25,0,,0,0,0,false,1
+18640890000000,Big Valley Joint Unified,Lassen,119,2024-25,1,Spanish,0,0,1,false,3
+18641050000000,Janesville Union Elementary,Lassen,302,2024-25,0,,0,0,0,false,1
+18641130000000,Johnstonville Elementary,Lassen,213,2024-25,0,,0,0,0,true,3
+18641390000000,Lassen Union High,Lassen,815,2024-25,1,Spanish,0,0,1,false,0
+18641620000000,Ravendale-Termo Elementary,Lassen,2,2024-25,1,Spanish,0,0,1,false,0
+18641700000000,Richmond Elementary,Lassen,188,2024-25,0,,0,0,0,false,1
+18641880000000,Shaffer Union Elementary,Lassen,254,2024-25,0,,0,0,0,false,1
+18641960000000,Susanville Elementary,Lassen,1168,2024-25,0,,0,0,0,false,0
+18642040000000,Westwood Unified,Lassen,163,2024-25,0,,0,0,0,false,0
+18750360000000,Fort Sage Unified,Lassen,488,2024-25,0,,0,0,0,false,0
+19101990000000,Los Angeles County Office of Education,Los Angeles,9166,2024-25,2,Hebrew;Spanish,0,2,0,true,2
+19642120000000,ABC Unified,Los Angeles,17300,2024-25,1,Spanish,0,0,1,false,7
+19642460000000,Antelope Valley Union High,Los Angeles,21578,2024-25,1,Spanish,1,0,0,false,1
+19642610000000,Arcadia Unified,Los Angeles,9095,2024-25,1,Chinese,0,0,1,false,0
+19642790000000,Azusa Unified,Los Angeles,5809,2024-25,1,Spanish,0,1,0,true,6
+19642870000000,Baldwin Park Unified,Los Angeles,9257,2024-25,1,Spanish,0,0,1,false,5
+19642950000000,Bassett Unified,Los Angeles,2691,2024-25,1,Spanish,0,0,1,false,0
+19643030000000,Bellflower Unified,Los Angeles,9316,2024-25,1,Spanish,1,0,0,false,6
+19643110000000,Beverly Hills Unified,Los Angeles,2984,2024-25,0,,0,0,0,true,7
+19643290000000,Bonita Unified,Los Angeles,9885,2024-25,1,Spanish,0,0,1,false,1
+19643370000000,Burbank Unified,Los Angeles,13820,2024-25,2,Armenian;Spanish,2,0,0,true,17
+19643450000000,Castaic Union,Los Angeles,1882,2024-25,1,Spanish,0,0,1,false,3
+19643520000000,Centinela Valley Union High,Los Angeles,6123,2024-25,1,Spanish,0,0,1,false,4
+19643780000000,Charter Oak Unified,Los Angeles,4215,2024-25,1,Spanish,0,0,1,false,4
+19643940000000,Claremont Unified,Los Angeles,6011,2024-25,1,Spanish,0,0,1,false,0
+19644360000000,Covina-Valley Unified,Los Angeles,10929,2024-25,1,Spanish,0,0,1,false,2
+19644440000000,Culver City Unified,Los Angeles,6568,2024-25,2,Japanese;Spanish,1,1,0,true,11
+19644510000000,Downey Unified,Los Angeles,22661,2024-25,1,Spanish,0,0,1,false,7
+19644690000000,Duarte Unified,Los Angeles,7387,2024-25,1,Spanish,1,0,0,false,6
+19644770000000,Eastside Union Elementary,Los Angeles,3023,2024-25,1,Spanish,0,0,1,false,0
+19644850000000,East Whittier City Elementary,Los Angeles,7379,2024-25,1,Spanish,1,0,0,false,2
+19645010000000,El Monte City,Los Angeles,6670,2024-25,1,Spanish,0,0,1,false,11
+19645190000000,El Monte Union High,Los Angeles,7031,2024-25,2,Spanish;Vietnamese,0,0,2,true,12
+19645270000000,El Rancho Unified,Los Angeles,6702,2024-25,1,Spanish,0,0,1,false,3
+19645350000000,El Segundo Unified,Los Angeles,3376,2024-25,0,,0,0,0,false,0
+19645500000000,Garvey Elementary,Los Angeles,4141,2024-25,3,Chinese;Spanish;Vietnamese,3,0,0,false,28
+19645680000000,Glendale Unified,Los Angeles,25281,2024-25,4,Armenian;Korean;Russian;Spanish,4,0,0,false,15
+19645760000000,Glendora Unified,Los Angeles,6277,2024-25,0,,0,0,0,false,0
+19645840000000,Gorman Joint,Los Angeles,1286,2024-25,1,Spanish,0,0,1,false,0
+19645920000000,Hawthorne,Los Angeles,6722,2024-25,1,Spanish,1,0,0,false,7
+19646000000000,Hermosa Beach City Elementary,Los Angeles,1444,2024-25,0,,0,0,0,true,4
+19646260000000,Hughes-Elizabeth Lakes Union Elementary,Los Angeles,187,2024-25,0,,0,0,0,true,2
+19646340000000,Inglewood Unified,Los Angeles,7689,2024-25,1,Spanish,0,0,1,false,12
+19646420000000,Keppel Union Elementary,Los Angeles,3109,2024-25,1,Spanish,0,0,1,false,0
+19646590000000,La Canada Unified,Los Angeles,4006,2024-25,0,,0,0,0,false,7
+19646670000000,Lancaster Elementary,Los Angeles,14325,2024-25,1,Spanish,1,0,0,true,10
+19646830000000,Las Virgenes Unified,Los Angeles,9923,2024-25,1,Spanish,0,1,0,true,1
+19646910000000,Lawndale Elementary,Los Angeles,4774,2024-25,1,Spanish,0,0,1,false,9
+19647090000000,Lennox,Los Angeles,5361,2024-25,1,Spanish,0,1,0,true,14
+19647170000000,Little Lake City Elementary,Los Angeles,3354,2024-25,1,Spanish,1,0,0,false,8
+19647250000000,Long Beach Unified,Los Angeles,61679,2024-25,1,Spanish,0,0,1,false,14
+19647330000000,Los Angeles Unified,Los Angeles,497105,2024-25,5,Armenian;French;Korean;Russian;Spanish,0,0,5,false,12
+19647580000000,Los Nietos,Los Angeles,1179,2024-25,1,Spanish,0,0,1,false,11
+19647740000000,Lynwood Unified,Los Angeles,10373,2024-25,1,Spanish,0,0,1,false,13
+19647900000000,Monrovia Unified,Los Angeles,4699,2024-25,1,Spanish,0,0,1,false,5
+19648080000000,Montebello Unified,Los Angeles,18445,2024-25,1,Spanish,0,0,1,false,17
+19648160000000,Mountain View Elementary,Los Angeles,4138,2024-25,1,Spanish,1,0,0,false,8
+19648320000000,Newhall,Los Angeles,5989,2024-25,1,Spanish,1,0,0,false,6
+19648400000000,Norwalk-La Mirada Unified,Los Angeles,14032,2024-25,1,Spanish,0,0,1,false,3
+19648570000000,Palmdale Elementary,Los Angeles,20875,2024-25,1,Spanish,1,0,0,false,2
+19648650000000,Palos Verdes Peninsula Unified,Los Angeles,10179,2024-25,0,,0,0,0,false,2
+19648730000000,Paramount Unified,Los Angeles,11284,2024-25,1,Spanish,0,0,1,false,2
+19648810000000,Pasadena Unified,Los Angeles,14158,2024-25,2,Chinese;Spanish,1,0,1,false,22
+19649070000000,Pomona Unified,Los Angeles,20058,2024-25,2,Chinese;Spanish,0,0,2,false,3
+19649310000000,Rosemead Elementary,Los Angeles,2251,2024-25,3,Chinese;Spanish;Vietnamese,0,0,3,false,0
+19649640000000,San Marino Unified,Los Angeles,3265,2024-25,1,Chinese,0,0,1,false,4
+19649800000000,Santa Monica-Malibu Unified,Los Angeles,8526,2024-25,1,Spanish,1,0,0,true,10
+19649980000000,Saugus Union,Los Angeles,9113,2024-25,1,Spanish,0,1,0,true,6
+19650290000000,South Pasadena Unified,Los Angeles,4679,2024-25,0,,0,0,0,false,2
+19650370000000,South Whittier Elementary,Los Angeles,2214,2024-25,1,Spanish,0,0,1,false,4
+19650450000000,Sulphur Springs Union,Los Angeles,5170,2024-25,1,Spanish,0,0,1,false,11
+19650520000000,Temple City Unified,Los Angeles,5287,2024-25,2,Chinese;Spanish,0,0,2,false,6
+19650600000000,Torrance Unified,Los Angeles,22014,2024-25,2,Japanese;Spanish,2,0,0,true,9
+19650780000000,Valle Lindo Elementary,Los Angeles,850,2024-25,1,Spanish,0,0,1,false,6
+19650940000000,West Covina Unified,Los Angeles,15063,2024-25,1,Spanish,0,1,0,true,8
+19651020000000,Westside Union Elementary,Los Angeles,8971,2024-25,0,,0,0,0,false,6
+19651100000000,Whittier City,Los Angeles,5256,2024-25,1,Spanish,0,0,1,false,6
+19651280000000,Whittier Union High,Los Angeles,9562,2024-25,1,Spanish,0,0,1,false,0
+19651360000000,William S. Hart Union High,Los Angeles,20995,2024-25,1,Spanish,0,0,1,false,1
+19651510000000,Wilsona Elementary,Los Angeles,1232,2024-25,1,Spanish,0,0,1,false,0
+19734370000000,Compton Unified,Los Angeles,19325,2024-25,1,Spanish,1,0,0,true,13
+19734450000000,Hacienda la Puente Unified,Los Angeles,15148,2024-25,3,Chinese;Khmer;Spanish,1,0,2,false,6
+19734520000000,Rowland Unified,Los Angeles,13514,2024-25,2,Chinese;Spanish,2,0,0,false,24
+19734600000000,Walnut Valley Unified,Los Angeles,14302,2024-25,1,Chinese,0,0,1,false,0
+19752910000000,San Gabriel Unified,Los Angeles,4554,2024-25,2,Chinese;Spanish,0,0,2,false,20
+19753090000000,Acton-Agua Dulce Unified,Los Angeles,13620,2024-25,1,Spanish,0,0,1,false,1
+19753330000000,Manhattan Beach Unified,Los Angeles,5905,2024-25,0,,0,0,0,false,0
+19753410000000,Redondo Beach Unified,Los Angeles,9412,2024-25,0,,0,0,0,false,5
+19757130000000,Alhambra Unified,Los Angeles,14505,2024-25,2,Chinese;Spanish,2,0,0,false,16
+19768690000000,Wiseburn Unified,Los Angeles,5153,2024-25,1,Spanish,0,0,1,false,3
+20102070000000,Madera County Superintendent of Schools,Madera,630,2024-25,1,Spanish,0,0,1,false,4
+20651770000000,Alview-Dairyland Union Elementary,Madera,414,2024-25,1,Spanish,0,0,1,false,2
+20651850000000,Bass Lake Joint Union Elementary,Madera,785,2024-25,0,,0,0,0,false,4
+20651930000000,Chowchilla Elementary,Madera,2062,2024-25,1,Spanish,0,0,1,false,0
+20652010000000,Chowchilla Union High,Madera,1092,2024-25,1,Spanish,0,1,0,true,1
+20652430000000,Madera Unified,Madera,20759,2024-25,1,Spanish,1,0,0,true,20
+20652760000000,Raymond-Knowles Union Elementary,Madera,78,2024-25,0,,0,0,0,false,2
+20755800000000,Golden Valley Unified,Madera,3235,2024-25,1,Spanish,0,0,1,false,2
+20756060000000,Chawanakee Unified,Madera,1399,2024-25,1,Spanish,0,0,1,false,5
+20764140000000,Yosemite Unified,Madera,1684,2024-25,1,Spanish,0,0,1,false,5
+21102150000000,Marin County Office of Education,Marin,493,2024-25,1,Spanish,0,0,1,false,13
+21653000000000,Bolinas-Stinson Union,Marin,119,2024-25,1,Spanish,0,0,1,false,0
+21653180000000,Miller Creek Elementary,Marin,1738,2024-25,1,Spanish,1,0,0,true,4
+21653340000000,Kentfield Elementary,Marin,998,2024-25,0,,0,0,0,false,0
+21653420000000,Laguna Joint Elementary,Marin,7,2024-25,1,Spanish,0,0,1,false,0
+21653590000000,Lagunitas Elementary,Marin,168,2024-25,0,,0,0,0,false,0
+21653670000000,Larkspur-Corte Madera,Marin,1125,2024-25,0,,0,0,0,false,0
+21653910000000,Mill Valley Elementary,Marin,2336,2024-25,0,,0,0,0,false,2
+21654090000000,Nicasio,Marin,35,2024-25,1,Spanish,0,0,1,false,0
+21654170000000,Novato Unified,Marin,7410,2024-25,1,Spanish,0,0,1,false,2
+21654250000000,Reed Union Elementary,Marin,1069,2024-25,0,,0,0,0,false,1
+21654330000000,Ross Elementary,Marin,330,2024-25,0,,0,0,0,false,1
+21654580000000,San Rafael City Elementary,Marin,4349,2024-25,1,Spanish,1,0,0,false,8
+21654660000000,San Rafael City High,Marin,2593,2024-25,1,Spanish,1,0,0,false,8
+21654740000000,Sausalito Marin City,Marin,262,2024-25,0,,0,0,0,false,1
+21654820000000,Tamalpais Union High,Marin,4336,2024-25,1,Spanish,1,0,0,false,6
+21733610000000,Shoreline Unified,Marin,418,2024-25,1,Spanish,0,0,1,false,0
+21750020000000,Ross Valley Elementary,Marin,1734,2024-25,0,,0,0,0,false,1
+22102230000000,Mariposa County Office of Education,Mariposa,42,2024-25,1,Spanish,0,0,1,false,7
+22655320000000,Mariposa County Unified,Mariposa,1831,2024-25,1,Spanish,0,0,1,false,7
+23102310000000,Mendocino County Office of Education,Mendocino,54,2024-25,1,Spanish,0,0,1,false,14
+23655400000000,Anderson Valley Unified,Mendocino,377,2024-25,1,Spanish,0,0,1,false,3
+23655570000000,Arena Union Elementary,Mendocino,305,2024-25,1,Spanish,0,0,1,false,2
+23655650000000,Fort Bragg Unified,Mendocino,1679,2024-25,1,Spanish,0,0,1,false,16
+23655730000000,Manchester Union Elementary,Mendocino,28,2024-25,1,Spanish,0,0,1,false,0
+23655810000000,Mendocino Unified,Mendocino,407,2024-25,0,,0,0,0,false,0
+23655990000000,Point Arena Joint Union High,Mendocino,142,2024-25,1,Spanish,0,0,1,false,2
+23656070000000,Round Valley Unified,Mendocino,466,2024-25,1,Spanish,0,0,1,false,1
+23656150000000,Ukiah Unified,Mendocino,6502,2024-25,1,Spanish,0,0,1,false,3
+23656230000000,Willits Unified,Mendocino,1875,2024-25,1,Spanish,0,0,1,false,6
+23738660000000,Potter Valley Community Unified,Mendocino,260,2024-25,1,Spanish,1,0,0,true,4
+23739160000000,Laytonville Unified,Mendocino,326,2024-25,0,,0,0,0,false,1
+23752180000000,Leggett Valley Unified,Mendocino,110,2024-25,0,,0,0,0,false,4
+24102490000000,Merced County Office of Education,Merced,1702,2024-25,1,Spanish,0,0,1,false,5
+24656310000000,Atwater Elementary,Merced,4830,2024-25,1,Spanish,1,0,0,false,8
+24656490000000,Ballico-Cressey Elementary,Merced,301,2024-25,1,Spanish,0,0,1,false,2
+24656800000000,El Nido Elementary,Merced,158,2024-25,1,Spanish,1,0,0,true,12
+24656980000000,Hilmar Unified,Merced,2281,2024-25,1,Spanish,0,0,1,false,2
+24657220000000,Le Grand Union Elementary,Merced,350,2024-25,1,Spanish,0,0,1,false,1
+24657300000000,Le Grand Union High,Merced,507,2024-25,1,Spanish,0,0,1,false,5
+24657480000000,Livingston Union,Merced,2477,2024-25,2,Punjabi;Spanish,0,0,2,false,0
+24657550000000,Los Banos Unified,Merced,10910,2024-25,1,Spanish,0,0,1,false,0
+24657630000000,McSwain Union Elementary,Merced,910,2024-25,0,,0,0,0,false,5
+24657710000000,Merced City Elementary,Merced,10891,2024-25,1,Spanish,1,0,0,true,13
+24657890000000,Merced Union High,Merced,11114,2024-25,1,Spanish,1,0,0,true,1
+24658130000000,Plainsburg Union Elementary,Merced,114,2024-25,1,Spanish,0,0,1,false,0
+24658210000000,Planada Elementary,Merced,877,2024-25,1,Spanish,0,0,1,false,3
+24658390000000,Snelling-Merced Falls Union Elementary,Merced,62,2024-25,1,Spanish,0,0,1,false,0
+24658620000000,Weaver Union,Merced,3034,2024-25,1,Spanish,0,0,1,false,1
+24658700000000,Winton,Merced,1791,2024-25,1,Spanish,0,0,1,false,10
+24736190000000,Gustine Unified,Merced,1583,2024-25,1,Spanish,0,0,1,false,0
+24737260000000,Merced River Union Elementary,Merced,320,2024-25,1,Spanish,0,0,1,false,3
+24753170000000,Dos Palos Oro Loma Joint Unified,Merced,2228,2024-25,1,Spanish,0,0,1,false,0
+24753660000000,Delhi Unified,Merced,2250,2024-25,1,Spanish,0,0,1,false,0
+25658960000000,Surprise Valley Joint Unified,Modoc,93,2024-25,0,,0,0,0,false,0
+25735850000000,Modoc Joint Unified,Modoc,767,2024-25,0,,0,0,0,false,0
+25735930000000,Tulelake Basin Joint Unified,Modoc,444,2024-25,1,Spanish,0,0,1,false,3
+26102640000000,Mono County Office of Education,Mono,225,2024-25,1,Spanish,0,0,1,false,4
+26736680000000,Eastern Sierra Unified,Mono,341,2024-25,1,Spanish,0,0,1,false,0
+26736920000000,Mammoth Unified,Mono,1079,2024-25,1,Spanish,0,0,1,false,1
+27102720000000,Monterey County Office of Education,Monterey,1835,2024-25,1,Spanish,0,0,1,false,13
+27659610000000,Alisal Union,Monterey,7108,2024-25,1,Spanish,0,0,1,false,6
+27659790000000,Bradley Union Elementary,Monterey,45,2024-25,1,Spanish,0,0,1,false,0
+27659870000000,Carmel Unified,Monterey,2094,2024-25,1,Spanish,0,0,1,false,1
+27660350000000,Greenfield Union Elementary,Monterey,3299,2024-25,1,Spanish,0,0,1,false,7
+27660500000000,King City Union,Monterey,2481,2024-25,1,Spanish,0,0,1,false,0
+27660680000000,South Monterey County Joint Union High,Monterey,2584,2024-25,1,Spanish,1,0,0,false,10
+27660760000000,Lagunita Elementary,Monterey,61,2024-25,0,,0,0,0,false,0
+27660840000000,Mission Union Elementary,Monterey,131,2024-25,1,Spanish,0,0,1,false,0
+27660920000000,Monterey Peninsula Unified,Monterey,9861,2024-25,1,Spanish,0,0,1,false,16
+27661340000000,Pacific Grove Unified,Monterey,1707,2024-25,0,,0,0,0,true,2
+27661420000000,Salinas City Elementary,Monterey,8115,2024-25,1,Spanish,0,1,0,true,5
+27661590000000,Salinas Union High,Monterey,15345,2024-25,1,Spanish,0,0,1,false,14
+27661670000000,San Antonio Union Elementary,Monterey,130,2024-25,1,Spanish,0,0,1,false,1
+27661830000000,San Lucas Union Elementary,Monterey,65,2024-25,1,Spanish,0,0,1,false,0
+27661910000000,Santa Rita Union Elementary,Monterey,3019,2024-25,2,Mixteco;Spanish,0,0,2,false,2
+27662250000000,Spreckels Union Elementary,Monterey,825,2024-25,0,,0,0,0,false,0
+27662330000000,Washington Union Elementary,Monterey,740,2024-25,0,,0,0,0,true,9
+27738250000000,North Monterey County Unified,Monterey,4195,2024-25,1,Spanish,0,0,1,false,3
+27751500000000,Big Sur Unified,Monterey,115,2024-25,1,Spanish,0,0,1,false,0
+27754400000000,Soledad Unified,Monterey,4640,2024-25,1,Spanish,0,0,1,false,23
+27754730000000,Gonzales Unified,Monterey,1889,2024-25,1,Spanish,1,0,0,false,10
+28102800000000,Napa County Office of Education,Napa,200,2024-25,1,Spanish,0,0,1,false,11
+28662410000000,Calistoga Joint Unified,Napa,748,2024-25,1,Spanish,0,0,1,false,0
+28662580000000,Howell Mountain Elementary,Napa,77,2024-25,1,Spanish,0,0,1,false,2
+28662660000000,Napa Valley Unified,Napa,16381,2024-25,1,Spanish,0,0,1,false,6
+28662820000000,Pope Valley Union Elementary,Napa,30,2024-25,1,Spanish,0,0,1,false,0
+28662900000000,Saint Helena Unified,Napa,1152,2024-25,1,Spanish,0,0,1,false,0
+29102980000000,Nevada County Office of Education,Nevada,3157,2024-25,1,Spanish,0,0,1,false,9
+29663320000000,Grass Valley Elementary,Nevada,1582,2024-25,1,Spanish,0,0,1,false,0
+29663400000000,Nevada City Elementary,Nevada,685,2024-25,0,,0,0,0,false,3
+29663570000000,Nevada Joint Union High,Nevada,2790,2024-25,0,,0,0,0,true,3
+29663730000000,Pleasant Ridge Union Elementary,Nevada,1510,2024-25,0,,0,0,0,false,4
+29664070000000,Union Hill Elementary,Nevada,683,2024-25,0,,0,0,0,false,0
+29664150000000,Twin Ridges Elementary,Nevada,86,2024-25,0,,0,0,0,true,3
+29768770000000,Penn Valley Union Elementary,Nevada,530,2024-25,0,,0,0,0,false,0
+30103060000000,Orange County Department of Education,Orange,15675,2024-25,3,Chinese;Korean;Spanish,0,0,3,false,1
+30647660000000,Lowell Joint,Orange,2963,2024-25,1,Spanish,0,0,1,false,0
+30664230000000,Anaheim Elementary,Orange,13754,2024-25,1,Spanish,0,1,0,true,3
+30664310000000,Anaheim Union High,Orange,25177,2024-25,2,Spanish;Vietnamese,2,0,0,true,8
+30664490000000,Brea-Olinda Unified,Orange,5667,2024-25,1,Spanish,0,0,1,false,0
+30664560000000,Buena Park Elementary,Orange,3671,2024-25,2,Korean;Spanish,2,0,0,false,4
+30664640000000,Capistrano Unified,Orange,46429,2024-25,1,Spanish,0,0,1,false,3
+30664720000000,Centralia Elementary,Orange,4022,2024-25,1,Spanish,0,0,1,false,0
+30664800000000,Cypress Elementary,Orange,3167,2024-25,0,,0,0,0,true,4
+30664980000000,Fountain Valley Elementary,Orange,6049,2024-25,1,Vietnamese,0,0,1,false,2
+30665060000000,Fullerton Elementary,Orange,10864,2024-25,2,Korean;Spanish,2,0,0,true,4
+30665140000000,Fullerton Joint Union High,Orange,12392,2024-25,3,Chinese;Korean;Spanish,2,0,1,false,3
+30665220000000,Garden Grove Unified,Orange,35946,2024-25,2,Spanish;Vietnamese,2,0,0,false,17
+30665300000000,Huntington Beach City Elementary,Orange,4849,2024-25,0,,0,0,0,false,4
+30665480000000,Huntington Beach Union High,Orange,13527,2024-25,2,Spanish;Vietnamese,0,0,2,false,2
+30665550000000,Laguna Beach Unified,Orange,2316,2024-25,0,,0,0,0,false,3
+30665630000000,La Habra City Elementary,Orange,4132,2024-25,1,Spanish,0,0,1,false,1
+30665890000000,Magnolia Elementary,Orange,4645,2024-25,1,Spanish,1,0,0,false,8
+30665970000000,Newport-Mesa Unified,Orange,17408,2024-25,2,Russian;Spanish,0,0,2,false,0
+30666130000000,Ocean View,Orange,6522,2024-25,2,Spanish;Vietnamese,2,0,0,true,4
+30666210000000,Orange Unified,Orange,24622,2024-25,1,Spanish,0,0,1,true,20
+30666470000000,Placentia-Yorba Linda Unified,Orange,22295,2024-25,1,Spanish,0,0,1,false,2
+30666700000000,Santa Ana Unified,Orange,36134,2024-25,1,Spanish,1,0,0,true,6
+30666960000000,Savanna Elementary,Orange,1622,2024-25,1,Spanish,0,0,1,false,13
+30667460000000,Westminster,Orange,7648,2024-25,2,Spanish;Vietnamese,0,0,2,false,7
+30736350000000,Saddleback Valley Unified,Orange,22180,2024-25,1,Spanish,1,0,0,true,16
+30736430000000,Tustin Unified,Orange,21021,2024-25,1,Spanish,0,0,1,false,13
+30736500000000,Irvine Unified,Orange,38407,2024-25,2,Chinese;Spanish,0,2,0,true,17
+30739240000000,Los Alamitos Unified,Orange,8661,2024-25,0,,0,0,0,false,2
+30768930000000,SBE - Magnolia Science Academy Santa Ana,Orange,586,2024-25,1,Spanish,0,0,1,false,0
+31103140000000,Placer County Office of Education,Placer,385,2024-25,0,,0,0,0,false,11
+31667610000000,Ackerman Charter,Placer,634,2024-25,0,,0,0,0,false,2
+31667790000000,Alta-Dutch Flat Union Elementary,Placer,99,2024-25,0,,0,0,0,false,0
+31667870000000,Auburn Union Elementary,Placer,1330,2024-25,1,Spanish,0,1,0,true,2
+31667950000000,Colfax Elementary,Placer,324,2024-25,0,,0,0,0,false,1
+31668030000000,Dry Creek Joint Elementary,Placer,6722,2024-25,0,,0,0,0,false,4
+31668290000000,Eureka Union,Placer,3531,2024-25,0,,0,0,0,false,0
+31668370000000,Foresthill Union Elementary,Placer,471,2024-25,0,,0,0,0,false,2
+31668450000000,Loomis Union Elementary,Placer,2848,2024-25,0,,0,0,0,false,0
+31668520000000,Newcastle Elementary,Placer,2255,2024-25,0,,0,0,0,false,0
+31668860000000,Placer Hills Union Elementary,Placer,773,2024-25,0,,0,0,0,false,2
+31668940000000,Placer Union High,Placer,3907,2024-25,1,Spanish,0,0,1,false,7
+31669100000000,Roseville City,Placer,12701,2024-25,1,Spanish,0,0,1,false,12
+31669280000000,Roseville Joint Union High,Placer,13156,2024-25,1,Spanish,0,1,0,true,9
+31669440000000,Tahoe-Truckee Unified,Placer,4183,2024-25,1,Spanish,0,0,1,false,4
+31669510000000,Western Placer Unified,Placer,11413,2024-25,1,Spanish,0,0,1,false,0
+31750850000000,Rocklin Unified,Placer,13157,2024-25,0,,0,0,0,true,4
+32103220000000,Plumas County Office of Education,Plumas,12,2024-25,0,,0,0,0,false,8
+32669690000000,Plumas Unified,Plumas,1902,2024-25,1,Spanish,0,0,1,false,8
+33103300000000,Riverside County Office of Education,Riverside,15336,2024-25,1,Spanish,0,0,1,false,12
+33316250000000,California School for the Deaf-Riverside (State Special Schl),Riverside,358,2024-25,0,,0,0,0,true,1
+33669770000000,Alvord Unified,Riverside,16043,2024-25,1,Spanish,1,0,0,false,3
+33669850000000,Banning Unified,Riverside,4265,2024-25,1,Spanish,0,0,1,false,0
+33669930000000,Beaumont Unified,Riverside,20725,2024-25,1,Spanish,1,0,0,true,2
+33670330000000,Corona-Norco Unified,Riverside,48485,2024-25,2,Chinese;Spanish,2,0,0,true,7
+33670410000000,Desert Center Unified,Riverside,30,2024-25,0,,0,0,0,false,1
+33670580000000,Desert Sands Unified,Riverside,25248,2024-25,1,Spanish,0,0,1,false,3
+33670820000000,Hemet Unified,Riverside,22791,2024-25,1,Spanish,0,0,1,false,0
+33670900000000,Jurupa Unified,Riverside,17486,2024-25,1,Spanish,0,1,0,true,9
+33671160000000,Menifee Union,Riverside,14308,2024-25,1,Spanish,1,0,0,true,7
+33671240000000,Moreno Valley Unified,Riverside,30413,2024-25,1,Spanish,0,0,1,false,3
+33671570000000,Nuview Union,Riverside,2244,2024-25,1,Spanish,0,0,1,false,0
+33671730000000,Palm Springs Unified,Riverside,19621,2024-25,1,Spanish,1,0,0,true,40
+33671810000000,Palo Verde Unified,Riverside,3969,2024-25,1,Spanish,1,0,0,true,5
+33671990000000,Perris Elementary,Riverside,5396,2024-25,1,Spanish,0,0,1,false,1
+33672070000000,Perris Union High,Riverside,11823,2024-25,1,Spanish,0,0,1,false,5
+33672150000000,Riverside Unified,Riverside,38110,2024-25,1,Spanish,1,0,0,true,21
+33672310000000,Romoland Elementary,Riverside,5105,2024-25,1,Spanish,0,0,1,false,7
+33672490000000,San Jacinto Unified,Riverside,11876,2024-25,1,Spanish,1,0,0,false,10
+33736760000000,Coachella Valley Unified,Riverside,15618,2024-25,1,Spanish,0,0,1,false,5
+33751760000000,Lake Elsinore Unified,Riverside,20821,2024-25,1,Spanish,1,0,0,false,11
+33751920000000,Temecula Valley Unified,Riverside,28031,2024-25,1,Spanish,1,0,0,true,3
+33752000000000,Murrieta Valley Unified,Riverside,21603,2024-25,0,,0,0,0,false,2
+33752420000000,Val Verde Unified,Riverside,18717,2024-25,1,Spanish,0,0,1,false,0
+34103480000000,Sacramento County Office of Education,Sacramento,2631,2024-25,1,Spanish,0,0,1,false,0
+34672800000000,Arcohe Union Elementary,Sacramento,586,2024-25,1,Spanish,0,0,1,false,0
+34673140000000,Elk Grove Unified,Sacramento,65483,2024-25,1,Spanish,1,0,0,true,11
+34673220000000,Elverta Joint Elementary,Sacramento,224,2024-25,1,Spanish,1,0,0,false,2
+34673300000000,Folsom-Cordova Unified,Sacramento,22509,2024-25,2,Farsi;Spanish,1,0,1,false,20
+34673480000000,Galt Joint Union Elementary,Sacramento,3481,2024-25,1,Spanish,0,0,1,false,4
+34673550000000,Galt Joint Union High,Sacramento,1991,2024-25,1,Spanish,0,0,1,false,19
+34674130000000,River Delta Joint Unified,Sacramento,1993,2024-25,1,Spanish,0,0,1,false,2
+34674210000000,Robla Elementary,Sacramento,2741,2024-25,1,Spanish,0,0,1,false,0
+34674390000000,Sacramento City Unified,Sacramento,41868,2024-25,4,Farsi;Hmong;Pashto;Spanish,0,0,4,false,8
+34674470000000,San Juan Unified,Sacramento,52069,2024-25,4,Farsi;Pashto;Russian;Spanish,3,0,1,false,11
+34739730000000,Center Joint Unified,Sacramento,4749,2024-25,0,,0,0,0,true,3
+34752830000000,Natomas Unified,Sacramento,16664,2024-25,1,Spanish,0,0,1,false,20
+34765050000000,Twin Rivers Unified,Sacramento,31502,2024-25,3,Russian;Spanish;Ukrainian,0,3,0,true,1
+35103550000000,San Benito County Office of Education,San Benito,66,2024-25,1,Spanish,0,0,1,false,4
+35674700000000,Hollister,San Benito,6561,2024-25,1,Spanish,0,0,1,false,0
+35675040000000,North County Joint Union Elementary,San Benito,757,2024-25,1,Spanish,0,0,1,false,0
+35675380000000,San Benito High,San Benito,3405,2024-25,1,Spanish,0,0,1,false,8
+35675530000000,Southside Elementary,San Benito,247,2024-25,1,Spanish,0,0,1,false,0
+35675610000000,Tres Pinos Union Elementary,San Benito,56,2024-25,1,Spanish,0,0,1,false,0
+35752590000000,Aromas - San Juan Unified,San Benito,1001,2024-25,1,Spanish,0,0,1,false,3
+36103630000000,San Bernardino County Office of Education,San Bernardino,7587,2024-25,1,Spanish,1,0,0,false,11
+36675870000000,Adelanto Elementary,San Bernardino,9320,2024-25,1,Spanish,0,1,0,true,9
+36675950000000,Alta Loma Elementary,San Bernardino,5502,2024-25,0,,0,0,0,false,0
+36676110000000,Barstow Unified,San Bernardino,6188,2024-25,1,Spanish,0,1,0,true,5
+36676370000000,Bear Valley Unified,San Bernardino,2159,2024-25,1,Spanish,1,0,0,false,26
+36676450000000,Central Elementary,San Bernardino,4308,2024-25,1,Spanish,0,0,1,false,0
+36676520000000,Chaffey Joint Union High,San Bernardino,22072,2024-25,1,Spanish,0,0,1,false,9
+36676780000000,Chino Valley Unified,San Bernardino,26562,2024-25,2,Chinese;Spanish,2,0,0,false,15
+36676860000000,Colton Joint Unified,San Bernardino,17830,2024-25,1,Spanish,0,0,1,false,13
+36676940000000,Cucamonga Elementary,San Bernardino,2308,2024-25,1,Spanish,1,0,0,false,7
+36677020000000,Etiwanda Elementary,San Bernardino,13619,2024-25,2,Chinese;Spanish,0,0,2,false,0
+36677100000000,Fontana Unified,San Bernardino,31958,2024-25,1,Spanish,1,0,0,false,8
+36677360000000,Helendale Elementary,San Bernardino,8502,2024-25,1,Spanish,0,0,1,false,4
+36677770000000,Morongo Unified,San Bernardino,7305,2024-25,0,,0,0,0,false,1
+36677850000000,Mountain View Elementary,San Bernardino,3465,2024-25,1,Spanish,1,0,0,false,6
+36677930000000,Mt. Baldy Joint Elementary,San Bernardino,118,2024-25,0,,0,0,0,false,2
+36678010000000,Needles Unified,San Bernardino,919,2024-25,0,,0,0,0,false,0
+36678190000000,Ontario-Montclair,San Bernardino,17135,2024-25,1,Spanish,1,0,0,true,6
+36678270000000,Oro Grande,San Bernardino,6236,2024-25,1,Spanish,0,0,1,false,3
+36678430000000,Redlands Unified,San Bernardino,19268,2024-25,1,Spanish,1,0,0,true,6
+36678500000000,Rialto Unified,San Bernardino,22621,2024-25,1,Spanish,0,0,1,false,4
+36678680000000,Rim of the World Unified,San Bernardino,2893,2024-25,1,Spanish,0,0,1,false,9
+36678760000000,San Bernardino City Unified,San Bernardino,48079,2024-25,1,Spanish,1,0,0,false,6
+36678920000000,Trona Joint Unified,San Bernardino,242,2024-25,0,,0,0,0,false,2
+36679180000000,Victor Elementary,San Bernardino,12137,2024-25,1,Spanish,0,0,1,false,1
+36679340000000,Victor Valley Union High,San Bernardino,12376,2024-25,1,Spanish,0,0,1,false,8
+36679590000000,Yucaipa-Calimesa Joint Unified,San Bernardino,9467,2024-25,1,Spanish,0,0,1,false,0
+36738580000000,Baker Valley Unified,San Bernardino,108,2024-25,1,Spanish,0,0,1,false,0
+36738900000000,Silver Valley Unified,San Bernardino,2242,2024-25,1,Spanish,0,0,1,false,2
+36739570000000,Snowline Joint Unified,San Bernardino,8088,2024-25,1,Spanish,0,0,1,false,3
+36750440000000,Hesperia Unified,San Bernardino,24592,2024-25,1,Spanish,0,0,1,false,0
+36750510000000,Lucerne Valley Unified,San Bernardino,14625,2024-25,1,Spanish,0,0,1,false,10
+36750690000000,Upland Unified,San Bernardino,9332,2024-25,1,Spanish,0,0,1,false,4
+36750770000000,Apple Valley Unified,San Bernardino,15067,2024-25,1,Spanish,0,1,0,true,8
+37103710000000,San Diego County Office of Education,San Diego,12027,2024-25,3,Chaldean Neo-Aramaic (Chaldean);Somali;Spanish,1,0,2,false,10
+37679670000000,Alpine Union Elementary,San Diego,1431,2024-25,1,Spanish,0,0,1,false,0
+37679830000000,Borrego Springs Unified,San Diego,3270,2024-25,1,Spanish,0,0,1,false,0
+37679910000000,Cajon Valley Union,San Diego,18709,2024-25,4,Arabic;Chaldean Neo-Aramaic (Chaldean);Pashto;Spanish,2,2,0,true,10
+37680070000000,Cardiff Elementary,San Diego,610,2024-25,0,,0,0,0,false,6
+37680230000000,Chula Vista Elementary,San Diego,28346,2024-25,1,Spanish,0,0,1,false,7
+37680310000000,Coronado Unified,San Diego,2688,2024-25,0,,0,0,0,true,3
+37680490000000,Dehesa Elementary,San Diego,15904,2024-25,1,Spanish,0,0,1,false,0
+37680560000000,Del Mar Union Elementary,San Diego,3331,2024-25,1,Chinese,0,0,1,false,1
+37680800000000,Encinitas Union Elementary,San Diego,4193,2024-25,1,Spanish,0,0,1,false,8
+37680980000000,Escondido Union,San Diego,16376,2024-25,1,Spanish,0,0,1,false,0
+37681060000000,Escondido Union High,San Diego,8487,2024-25,1,Spanish,0,0,1,false,2
+37681140000000,Fallbrook Union Elementary,San Diego,5056,2024-25,1,Spanish,1,0,0,true,10
+37681220000000,Fallbrook Union High,San Diego,2013,2024-25,1,Spanish,0,0,1,true,6
+37681300000000,Grossmont Union High,San Diego,22002,2024-25,4,Arabic;Chaldean Neo-Aramaic (Chaldean);Pashto;Spanish,1,3,0,true,9
+37681550000000,Jamul-Dulzura Union Elementary,San Diego,808,2024-25,1,Spanish,0,0,1,false,0
+37681630000000,Julian Union Elementary,San Diego,2150,2024-25,1,Spanish,0,0,1,false,1
+37681710000000,Julian Union High,San Diego,133,2024-25,1,Spanish,0,0,1,false,0
+37681890000000,Lakeside Union,San Diego,4847,2024-25,1,Spanish,1,0,0,true,9
+37681970000000,La Mesa-Spring Valley,San Diego,10633,2024-25,1,Spanish,1,0,0,true,3
+37682050000000,Lemon Grove,San Diego,3041,2024-25,1,Spanish,1,0,0,true,2
+37682130000000,Mountain Empire Unified,San Diego,4155,2024-25,1,Spanish,1,0,0,true,5
+37682210000000,National Elementary,San Diego,4217,2024-25,1,Spanish,0,0,1,false,0
+37682960000000,Poway Unified,San Diego,34087,2024-25,2,Chinese;Spanish,1,0,1,false,18
+37683040000000,Ramona City Unified,San Diego,4833,2024-25,1,Spanish,0,0,1,false,0
+37683120000000,Rancho Santa Fe Elementary,San Diego,489,2024-25,0,,0,0,0,false,3
+37683380000000,San Diego Unified,San Diego,112250,2024-25,4,Chinese;Somali;Spanish;Vietnamese,0,0,4,true,26
+37683460000000,San Dieguito Union High,San Diego,11864,2024-25,2,Chinese;Spanish,1,1,0,true,6
+37683530000000,San Pasqual Union Elementary,San Diego,556,2024-25,0,,0,0,0,false,4
+37683610000000,Santee,San Diego,5922,2024-25,1,Spanish,0,1,0,true,6
+37683790000000,San Ysidro Elementary,San Diego,4154,2024-25,1,Spanish,1,0,0,true,7
+37683870000000,Solana Beach Elementary,San Diego,2568,2024-25,1,Chinese,0,0,1,false,10
+37683950000000,South Bay Union,San Diego,5241,2024-25,1,Spanish,1,0,0,true,6
+37684030000000,Spencer Valley Elementary,San Diego,4413,2024-25,1,Spanish,1,0,0,false,17
+37684110000000,Sweetwater Union High,San Diego,34862,2024-25,1,Spanish,0,0,1,true,11
+37684370000000,Vallecitos Elementary,San Diego,180,2024-25,1,Spanish,0,0,1,false,3
+37684520000000,Vista Unified,San Diego,20366,2024-25,1,Spanish,0,0,1,false,5
+37735510000000,Carlsbad Unified,San Diego,10683,2024-25,1,Spanish,0,0,1,true,5
+37735690000000,Oceanside Unified,San Diego,17165,2024-25,1,Spanish,1,0,0,true,7
+37737910000000,San Marcos Unified,San Diego,18588,2024-25,1,Spanish,1,0,0,true,3
+37754160000000,Warner Unified,San Diego,3768,2024-25,1,Spanish,0,0,1,false,0
+37756140000000,Valley Center-Pauma Unified,San Diego,3533,2024-25,1,Spanish,0,0,1,false,0
+37768510000000,Bonsall Unified,San Diego,2189,2024-25,1,Spanish,0,0,1,false,0
+37771640000000,SBE - College Preparatory Middle,San Diego,399,2024-25,0,,0,0,0,false,3
+38103890000000,San Francisco County Office of Education,San Francisco,289,2024-25,1,Spanish,1,0,0,true,31
+38684780000000,San Francisco Unified,San Francisco,55237,2024-25,3,Arabic;Chinese;Spanish,3,0,0,true,31
+38769270000000,SBE - The New School of San Francisco,San Francisco,461,2024-25,1,Spanish,0,0,1,false,1
+39103970000000,San Joaquin County Office of Education,San Joaquin,5390,2024-25,1,Spanish,0,0,1,false,13
+39685020000000,Escalon Unified,San Joaquin,3034,2024-25,1,Spanish,0,0,1,false,7
+39685440000000,Jefferson Elementary,San Joaquin,3255,2024-25,1,Telugu,0,0,1,false,2
+39685690000000,Lincoln Unified,San Joaquin,8759,2024-25,1,Spanish,1,0,0,true,6
+39685770000000,Linden Unified,San Joaquin,2359,2024-25,1,Spanish,0,0,1,false,7
+39685850000000,Lodi Unified,San Joaquin,30040,2024-25,1,Spanish,0,0,1,false,16
+39685930000000,Manteca Unified,San Joaquin,25561,2024-25,2,Punjabi;Spanish,0,0,2,false,7
+39686190000000,New Hope Elementary,San Joaquin,159,2024-25,1,Spanish,0,0,1,false,0
+39686270000000,New Jerusalem Elementary,San Joaquin,7641,2024-25,1,Spanish,0,0,1,false,2
+39686350000000,Oak View Union Elementary,San Joaquin,358,2024-25,1,Spanish,0,0,1,false,0
+39686500000000,Ripon Unified,San Joaquin,4990,2024-25,1,Spanish,1,0,0,true,6
+39686760000000,Stockton Unified,San Joaquin,38043,2024-25,1,Spanish,0,0,1,false,15
+39754990000000,Tracy Joint Unified,San Joaquin,14742,2024-25,1,Spanish,1,0,0,true,36
+39767600000000,Lammersville Joint Unified,San Joaquin,8086,2024-25,2,Spanish;Telugu,0,2,0,true,5
+39773880000000,Banta Unified,San Joaquin,4084,2024-25,2,Spanish;Telugu,0,0,2,false,0
+40104050000000,San Luis Obispo County Office of Education,San Luis Obispo,769,2024-25,1,Spanish,0,0,1,false,14
+40687000000000,Atascadero Unified,San Luis Obispo,4280,2024-25,1,Spanish,0,0,1,false,0
+40687590000000,Lucia Mar Unified,San Luis Obispo,9593,2024-25,1,Spanish,0,0,1,false,1
+40687910000000,Pleasant Valley Joint Union Elementary,San Luis Obispo,63,2024-25,1,Spanish,0,0,1,true,24
+40688090000000,San Luis Coastal Unified,San Luis Obispo,7848,2024-25,1,Spanish,1,0,0,true,9
+40688250000000,San Miguel Joint Union,San Luis Obispo,696,2024-25,1,Spanish,1,0,0,true,2
+40688330000000,Shandon Joint Unified,San Luis Obispo,238,2024-25,1,Spanish,0,0,1,false,1
+40688410000000,Templeton Unified,San Luis Obispo,2210,2024-25,0,,0,0,0,true,10
+40754570000000,Paso Robles Joint Unified,San Luis Obispo,6234,2024-25,1,Spanish,0,0,1,false,8
+40754650000000,Coast Unified,San Luis Obispo,458,2024-25,1,Spanish,0,0,1,false,7
+41104130000000,San Mateo County Office of Education,San Mateo,158,2024-25,3,Philippine languages;Spanish;Turkish,0,0,3,false,11
+41688580000000,Bayshore Elementary,San Mateo,314,2024-25,1,Spanish,0,1,0,true,4
+41688660000000,Belmont-Redwood Shores Elementary,San Mateo,3881,2024-25,2,Chinese;Spanish,1,1,0,true,5
+41688740000000,Brisbane Elementary,San Mateo,482,2024-25,0,,0,0,0,false,2
+41688820000000,Burlingame Elementary,San Mateo,3419,2024-25,1,Spanish,0,0,1,false,3
+41688900000000,Cabrillo Unified,San Mateo,2504,2024-25,1,Spanish,0,0,1,false,1
+41689080000000,Hillsborough City Elementary,San Mateo,1198,2024-25,0,,0,0,0,true,4
+41689160000000,Jefferson Elementary,San Mateo,6020,2024-25,2,Chinese;Spanish,0,0,2,false,0
+41689240000000,Jefferson Union High,San Mateo,4102,2024-25,2,Philippine languages;Spanish,0,0,2,false,3
+41689320000000,Pacifica,San Mateo,2531,2024-25,0,,0,0,0,false,8
+41689400000000,La Honda-Pescadero Unified,San Mateo,264,2024-25,1,Spanish,0,0,1,false,2
+41689570000000,Las Lomitas Elementary,San Mateo,1142,2024-25,0,,0,0,0,false,2
+41689650000000,Menlo Park City Elementary,San Mateo,2622,2024-25,0,,0,0,0,false,7
+41689730000000,Millbrae Elementary,San Mateo,2161,2024-25,2,Chinese;Spanish,0,0,2,false,1
+41689810000000,Portola Valley Elementary,San Mateo,513,2024-25,0,,0,0,0,true,2
+41689990000000,Ravenswood City Elementary,San Mateo,2432,2024-25,1,Spanish,0,1,0,true,4
+41690050000000,Redwood City Elementary,San Mateo,7428,2024-25,1,Spanish,0,0,1,false,0
+41690130000000,San Bruno Park Elementary,San Mateo,1997,2024-25,1,Spanish,0,0,1,false,0
+41690210000000,San Carlos Elementary,San Mateo,3342,2024-25,0,,0,0,0,false,4
+41690390000000,San Mateo-Foster City,San Mateo,9708,2024-25,2,Chinese;Spanish,0,0,2,false,2
+41690470000000,San Mateo Union High,San Mateo,9302,2024-25,2,Chinese;Spanish,2,0,0,true,3
+41690620000000,Sequoia Union High,San Mateo,9321,2024-25,1,Spanish,0,0,1,false,2
+41690700000000,South San Francisco Unified,San Mateo,7624,2024-25,1,Spanish,0,0,1,false,8
+41690880000000,Woodside Elementary,San Mateo,401,2024-25,0,,0,0,0,false,2
+42104210000000,Santa Barbara County Office of Education,Santa Barbara,99,2024-25,2,Mixteco;Spanish,0,0,2,false,2
+42691040000000,Ballard Elementary,Santa Barbara,108,2024-25,0,,0,0,0,false,2
+42691120000000,Blochman Union Elementary,Santa Barbara,1564,2024-25,0,,0,0,0,true,7
+42691200000000,Santa Maria-Bonita,Santa Barbara,17286,2024-25,2,Mixteco;Spanish,0,0,2,true,5
+42691380000000,Buellton Union Elementary,Santa Barbara,540,2024-25,1,Spanish,0,0,1,false,0
+42691460000000,Carpinteria Unified,Santa Barbara,1815,2024-25,1,Spanish,1,0,0,true,4
+42691610000000,Cold Spring Elementary,Santa Barbara,191,2024-25,0,,0,0,0,false,0
+42691790000000,College Elementary,Santa Barbara,393,2024-25,1,Spanish,0,0,1,true,5
+42691950000000,Goleta Union Elementary,Santa Barbara,3335,2024-25,1,Spanish,1,0,0,true,15
+42692030000000,Guadalupe Union Elementary,Santa Barbara,1335,2024-25,1,Spanish,0,0,1,false,0
+42692110000000,Hope Elementary,Santa Barbara,848,2024-25,1,Spanish,1,0,0,true,6
+42692290000000,Lompoc Unified,Santa Barbara,9294,2024-25,1,Spanish,1,0,0,false,6
+42692450000000,Los Olivos Elementary,Santa Barbara,151,2024-25,0,,0,0,0,false,0
+42692520000000,Montecito Union Elementary,Santa Barbara,394,2024-25,0,,0,0,0,false,0
+42692600000000,Orcutt Union Elementary,Santa Barbara,4957,2024-25,1,Spanish,1,0,0,true,32
+42693100000000,Santa Maria Joint Union High,Santa Barbara,8888,2024-25,2,Mixteco;Spanish,1,1,0,true,15
+42693280000000,Santa Ynez Valley Union High,Santa Barbara,737,2024-25,1,Spanish,0,0,1,false,1
+42693360000000,Solvang Elementary,Santa Barbara,607,2024-25,1,Spanish,0,0,1,false,0
+42693440000000,Vista del Mar Union,Santa Barbara,64,2024-25,0,,0,0,0,false,0
+42750100000000,Cuyama Joint Unified,Santa Barbara,338,2024-25,1,Spanish,0,0,1,false,6
+42767860000000,Santa Barbara Unified,Santa Barbara,13065,2024-25,1,Spanish,0,0,1,false,5
+42771980000000,SBE - Olive Grove Charter - Orcutt/Santa Maria,Santa Barbara,168,2024-25,1,Spanish,0,1,0,true,1
+42772060000000,SBE - Olive Grove Charter - Lompoc,Santa Barbara,149,2024-25,1,Spanish,0,1,0,true,1
+42772140000000,SBE - Olive Grove Charter - Buellton,Santa Barbara,37,2024-25,0,,0,0,0,true,1
+42772220000000,SBE - Olive Grove Charter - Santa Barbara,Santa Barbara,83,2024-25,1,Spanish,0,1,0,true,1
+43104390000000,Santa Clara County Office of Education,Santa Clara,10082,2024-25,3,Chinese;Spanish;Vietnamese,1,0,2,true,12
+43693690000000,Alum Rock Union Elementary,Santa Clara,8119,2024-25,2,Spanish;Vietnamese,2,0,0,true,6
+43693770000000,Berryessa Union Elementary,Santa Clara,5698,2024-25,3,Chinese;Spanish;Vietnamese,0,0,3,false,5
+43693850000000,Cambrian,Santa Clara,3116,2024-25,0,,0,0,0,true,2
+43693930000000,Campbell Union,Santa Clara,6051,2024-25,1,Spanish,0,0,1,false,5
+43694010000000,Campbell Union High,Santa Clara,8392,2024-25,1,Spanish,0,0,1,false,3
+43694190000000,Cupertino Union,Santa Clara,13486,2024-25,3,Chinese;Hebrew;Spanish,0,0,3,false,1
+43694270000000,East Side Union High,Santa Clara,22560,2024-25,2,Spanish;Vietnamese,0,0,2,false,7
+43694350000000,Evergreen Elementary,Santa Clara,8344,2024-25,2,Spanish;Vietnamese,2,0,0,false,3
+43694500000000,Franklin-McKinley Elementary,Santa Clara,7575,2024-25,2,Spanish;Vietnamese,2,0,0,false,3
+43694680000000,Fremont Union High,Santa Clara,9289,2024-25,2,Chinese;Spanish,0,0,2,false,12
+43694840000000,Gilroy Unified,Santa Clara,10777,2024-25,1,Spanish,1,0,0,true,10
+43694920000000,Lakeside Joint,Santa Clara,72,2024-25,0,,0,0,0,false,0
+43695000000000,Loma Prieta Joint Union Elementary,Santa Clara,412,2024-25,0,,0,0,0,false,0
+43695180000000,Los Altos Elementary,Santa Clara,3344,2024-25,0,,0,0,0,false,5
+43695260000000,Los Gatos Union Elementary,Santa Clara,2847,2024-25,0,,0,0,0,false,0
+43695340000000,Los Gatos-Saratoga Union High,Santa Clara,3018,2024-25,1,Chinese,0,0,1,false,0
+43695420000000,Luther Burbank,Santa Clara,415,2024-25,1,Spanish,0,0,1,false,0
+43695750000000,Moreland,Santa Clara,3738,2024-25,1,Spanish,0,0,1,false,2
+43695830000000,Morgan Hill Unified,Santa Clara,8416,2024-25,1,Spanish,0,0,1,false,2
+43695910000000,Mountain View Whisman,Santa Clara,4645,2024-25,1,Spanish,0,0,1,false,6
+43696090000000,Mountain View-Los Altos Union High,Santa Clara,4465,2024-25,1,Spanish,1,0,0,true,6
+43696170000000,Mount Pleasant Elementary,Santa Clara,1497,2024-25,1,Spanish,1,0,0,true,6
+43696250000000,Oak Grove Elementary,Santa Clara,8361,2024-25,1,Spanish,0,0,1,false,12
+43696330000000,Orchard Elementary,Santa Clara,719,2024-25,1,Spanish,0,1,0,true,1
+43696410000000,Palo Alto Unified,Santa Clara,10124,2024-25,2,Chinese;Spanish,0,0,2,false,7
+43696660000000,San Jose Unified,Santa Clara,24311,2024-25,1,Spanish,0,0,1,false,2
+43696740000000,Santa Clara Unified,Santa Clara,14200,2024-25,2,Chinese;Spanish,0,0,2,false,25
+43696820000000,Saratoga Union Elementary,Santa Clara,1566,2024-25,1,Chinese,0,0,1,false,2
+43696900000000,Sunnyvale,Santa Clara,5682,2024-25,1,Spanish,0,0,1,false,8
+43697080000000,Union Elementary,Santa Clara,5374,2024-25,1,Spanish,0,1,0,true,4
+43733870000000,Milpitas Unified,Santa Clara,10192,2024-25,1,Spanish,1,0,0,true,5
+43771490000000,SBE - KIPP Navigate College Prep,Santa Clara,300,2024-25,1,Spanish,0,0,1,false,0
+44104470000000,Santa Cruz County Office of Education,Santa Cruz,1623,2024-25,1,Spanish,0,1,0,true,9
+44697320000000,Bonny Doon Union Elementary,Santa Cruz,92,2024-25,0,,0,0,0,false,2
+44697570000000,Happy Valley Elementary,Santa Cruz,111,2024-25,0,,0,0,0,true,2
+44697650000000,Live Oak Elementary,Santa Cruz,1695,2024-25,1,Spanish,0,0,1,false,8
+44697730000000,Mountain Elementary,Santa Cruz,173,2024-25,0,,0,0,0,false,1
+44697810000000,Pacific Elementary,Santa Cruz,163,2024-25,0,,0,0,0,true,9
+44697990000000,Pajaro Valley Unified,Santa Cruz,16452,2024-25,1,Spanish,1,0,0,true,2
+44698070000000,San Lorenzo Valley Unified,Santa Cruz,5865,2024-25,0,,0,0,0,false,6
+44698150000000,Santa Cruz City Elementary,Santa Cruz,1773,2024-25,1,Spanish,1,0,0,true,13
+44698230000000,Santa Cruz City High,Santa Cruz,4420,2024-25,1,Spanish,1,0,0,true,13
+44698490000000,Soquel Union Elementary,Santa Cruz,1450,2024-25,1,Spanish,1,0,0,true,14
+44754320000000,Scotts Valley Unified,Santa Cruz,2626,2024-25,1,Spanish,0,0,1,false,1
+44772480000000,SBE - Watsonville Prep,Santa Cruz,537,2024-25,1,Spanish,0,1,0,true,5
+45104540000000,Shasta County Office of Education,Shasta,817,2024-25,0,,0,0,0,false,3
+45698560000000,Anderson Union High,Shasta,1552,2024-25,1,Spanish,0,1,0,true,1
+45698720000000,Bella Vista Elementary,Shasta,360,2024-25,0,,0,0,0,false,1
+45698800000000,Black Butte Union Elementary,Shasta,242,2024-25,0,,0,0,0,false,0
+45699140000000,Cascade Union Elementary,Shasta,1459,2024-25,1,Spanish,1,0,0,true,15
+45699220000000,Castle Rock Union Elementary,Shasta,39,2024-25,0,,0,0,0,false,0
+45699480000000,Columbia Elementary,Shasta,2222,2024-25,0,,0,0,0,false,1
+45699550000000,Cottonwood Union Elementary,Shasta,1189,2024-25,0,,0,0,0,false,0
+45699710000000,Enterprise Elementary,Shasta,3585,2024-25,1,Spanish,0,0,1,false,8
+45699890000000,Fall River Joint Unified,Shasta,1129,2024-25,1,Spanish,0,0,1,false,2
+45699970000000,French Gulch-Whiskeytown Elementary,Shasta,20,2024-25,0,,0,0,0,false,1
+45700030000000,Grant Elementary,Shasta,610,2024-25,0,,0,0,0,true,6
+45700110000000,Happy Valley Union Elementary,Shasta,458,2024-25,0,,0,0,0,false,13
+45700290000000,"Igo, Ono, Platina Union Elementary",Shasta,36,2024-25,1,Spanish,0,0,1,false,1
+45700450000000,Junction Elementary,Shasta,443,2024-25,0,,0,0,0,false,5
+45700520000000,Millville Elementary,Shasta,207,2024-25,0,,0,0,0,false,0
+45700780000000,North Cow Creek Elementary,Shasta,283,2024-25,0,,0,0,0,false,0
+45700860000000,Oak Run Elementary,Shasta,15,2024-25,0,,0,0,0,false,1
+45700940000000,Pacheco Union Elementary,Shasta,694,2024-25,0,,0,0,0,true,6
+45701100000000,Redding Elementary,Shasta,3070,2024-25,0,,0,0,0,false,0
+45701280000000,Shasta Union Elementary,Shasta,123,2024-25,0,,0,0,0,false,1
+45701360000000,Shasta Union High,Shasta,5585,2024-25,0,,0,0,0,true,4
+45701690000000,Whitmore Union Elementary,Shasta,76,2024-25,0,,0,0,0,false,0
+45737000000000,Mountain Union Elementary,Shasta,82,2024-25,0,,0,0,0,true,4
+45752670000000,Gateway Unified,Shasta,2294,2024-25,0,,0,0,0,true,4
+46701770000000,Sierra-Plumas Joint Unified,Sierra,405,2024-25,1,Spanish,0,0,1,false,12
+47104700000000,Siskiyou County Office of Education,Siskiyou,721,2024-25,0,,0,0,0,false,3
+47701850000000,Big Springs Union Elementary,Siskiyou,144,2024-25,0,,0,0,0,false,0
+47701930000000,Bogus Elementary,Siskiyou,16,2024-25,0,,0,0,0,false,0
+47702010000000,Butteville Union Elementary,Siskiyou,182,2024-25,0,,0,0,0,false,0
+47702430000000,Dunsmuir Elementary,Siskiyou,48,2024-25,0,,0,0,0,false,0
+47703180000000,Gazelle Union Elementary,Siskiyou,38,2024-25,0,,0,0,0,false,0
+47703260000000,Grenada Elementary,Siskiyou,203,2024-25,0,,0,0,0,false,0
+47703340000000,Happy Camp Union Elementary,Siskiyou,69,2024-25,0,,0,0,0,false,0
+47703590000000,Hornbrook Elementary,Siskiyou,26,2024-25,0,,0,0,0,false,0
+47703670000000,Junction Elementary,Siskiyou,29,2024-25,0,,0,0,0,false,0
+47704170000000,Montague Elementary,Siskiyou,173,2024-25,0,,0,0,0,true,1
+47704250000000,Mt. Shasta Union Elementary,Siskiyou,458,2024-25,0,,0,0,0,false,3
+47704580000000,Seiad Elementary,Siskiyou,19,2024-25,0,,0,0,0,false,0
+47704660000000,Siskiyou Union High,Siskiyou,489,2024-25,0,,0,0,0,false,0
+47704820000000,Weed Union Elementary,Siskiyou,287,2024-25,0,,0,0,0,true,3
+47705080000000,Yreka Union Elementary,Siskiyou,824,2024-25,0,,0,0,0,false,4
+47705160000000,Yreka Union High,Siskiyou,629,2024-25,0,,0,0,0,false,0
+47736840000000,Butte Valley Unified,Siskiyou,274,2024-25,1,Spanish,0,0,1,false,4
+47764550000000,Scott Valley Unified,Siskiyou,583,2024-25,0,,0,0,0,true,7
+48104880000000,Solano County Office of Education,Solano,1016,2024-25,1,Spanish,0,0,1,false,4
+48705240000000,Benicia Unified,Solano,4405,2024-25,0,,0,0,0,true,2
+48705320000000,Dixon Unified,Solano,3479,2024-25,1,Spanish,0,0,1,false,1
+48705400000000,Fairfield-Suisun Unified,Solano,20010,2024-25,1,Spanish,0,0,1,false,0
+48705650000000,Travis Unified,Solano,5373,2024-25,0,,0,0,0,false,4
+48705730000000,Vacaville Unified,Solano,13522,2024-25,1,Spanish,1,0,0,true,19
+48705810000000,Vallejo City Unified,Solano,11597,2024-25,1,Spanish,0,0,1,false,0
+49104960000000,Sonoma County Office of Education,Sonoma,203,2024-25,1,Spanish,0,0,1,false,2
+49705990000000,Alexander Valley Union Elementary,Sonoma,116,2024-25,0,,0,0,0,true,3
+49706070000000,West Sonoma County Union High,Sonoma,1554,2024-25,1,Spanish,0,0,1,false,0
+49706150000000,Bellevue Union,Sonoma,1668,2024-25,1,Spanish,0,0,1,false,7
+49706230000000,Bennett Valley Union Elementary,Sonoma,871,2024-25,0,,0,0,0,false,0
+49706490000000,Cinnabar Elementary,Sonoma,169,2024-25,1,Spanish,0,1,0,true,3
+49706560000000,Cloverdale Unified,Sonoma,1248,2024-25,1,Spanish,0,0,1,false,8
+49706720000000,Dunham Elementary,Sonoma,178,2024-25,1,Spanish,0,1,0,true,4
+49706800000000,Forestville Union Elementary,Sonoma,222,2024-25,1,Spanish,0,0,1,false,14
+49706980000000,Fort Ross Elementary,Sonoma,15,2024-25,0,,0,0,0,false,0
+49707060000000,Geyserville Unified,Sonoma,181,2024-25,1,Spanish,1,0,0,true,15
+49707140000000,Gravenstein Union Elementary,Sonoma,829,2024-25,0,,0,0,0,true,17
+49707220000000,Guerneville Elementary,Sonoma,405,2024-25,1,Spanish,0,0,1,false,4
+49707300000000,Harmony Union Elementary,Sonoma,589,2024-25,0,,0,0,0,false,2
+49707630000000,Horicon Elementary,Sonoma,59,2024-25,1,Spanish,0,0,1,false,0
+49707970000000,Liberty Elementary,Sonoma,2020,2024-25,0,,0,0,0,false,1
+49708050000000,Mark West Union Elementary,Sonoma,1417,2024-25,1,Spanish,1,0,0,true,11
+49708130000000,Monte Rio Union Elementary,Sonoma,58,2024-25,0,,0,0,0,false,0
+49708210000000,Montgomery Elementary,Sonoma,40,2024-25,0,,0,0,0,false,0
+49708390000000,Oak Grove Union Elementary,Sonoma,1213,2024-25,1,Spanish,0,1,0,true,1
+49708470000000,Old Adobe Union,Sonoma,1903,2024-25,1,Spanish,0,1,0,true,10
+49708540000000,Petaluma City Elementary,Sonoma,2570,2024-25,1,Spanish,0,0,1,true,5
+49708620000000,Petaluma Joint Union High,Sonoma,4903,2024-25,1,Spanish,0,0,1,true,5
+49708700000000,Piner-Olivet Union Elementary,Sonoma,1298,2024-25,1,Spanish,0,1,0,true,2
+49708880000000,Kashia Elementary,Sonoma,6,2024-25,0,,0,0,0,false,0
+49708960000000,Rincon Valley Union Elementary,Sonoma,3143,2024-25,1,Spanish,0,0,1,false,3
+49709040000000,Roseland,Sonoma,2826,2024-25,1,Spanish,0,0,1,false,3
+49709120000000,Santa Rosa Elementary,Sonoma,4826,2024-25,1,Spanish,0,0,1,false,10
+49709200000000,Santa Rosa High,Sonoma,9263,2024-25,1,Spanish,0,0,1,false,10
+49709380000000,Sebastopol Union Elementary,Sonoma,782,2024-25,1,Spanish,0,0,1,false,0
+49709530000000,Sonoma Valley Unified,Sonoma,3425,2024-25,1,Spanish,0,0,1,false,1
+49709610000000,Twin Hills Union Elementary,Sonoma,1029,2024-25,0,,0,0,0,false,7
+49709790000000,Two Rock Union,Sonoma,149,2024-25,1,Spanish,0,0,1,false,2
+49709950000000,Waugh Elementary,Sonoma,788,2024-25,0,,0,0,0,false,3
+49710010000000,West Side Union Elementary,Sonoma,128,2024-25,0,,0,0,0,false,1
+49710190000000,Wilmar Union Elementary,Sonoma,266,2024-25,0,,0,0,0,false,2
+49710350000000,Wright Elementary,Sonoma,1107,2024-25,1,Spanish,1,0,0,false,4
+49738820000000,Cotati-Rohnert Park Unified,Sonoma,6857,2024-25,1,Spanish,1,0,0,true,9
+49753580000000,Windsor Unified,Sonoma,4985,2024-25,1,Spanish,0,1,0,true,3
+49753900000000,Healdsburg Unified,Sonoma,1227,2024-25,1,Spanish,0,0,1,false,10
+50105040000000,Stanislaus County Office of Education,Stanislaus,2413,2024-25,1,Spanish,0,0,1,false,4
+50710430000000,Ceres Unified,Stanislaus,13761,2024-25,1,Spanish,0,0,1,false,0
+50710500000000,Chatom Union,Stanislaus,590,2024-25,1,Spanish,1,0,0,true,12
+50710680000000,Denair Unified,Stanislaus,1290,2024-25,1,Spanish,0,1,0,true,8
+50710760000000,Empire Union Elementary,Stanislaus,2794,2024-25,1,Spanish,0,0,1,false,0
+50710840000000,Gratton Elementary,Stanislaus,140,2024-25,0,,0,0,0,true,4
+50710920000000,Hart-Ransom Union Elementary,Stanislaus,1250,2024-25,1,Spanish,0,0,1,false,0
+50711000000000,Hickman Community Charter,Stanislaus,1134,2024-25,1,Spanish,0,0,1,false,0
+50711340000000,Keyes Union,Stanislaus,1060,2024-25,1,Spanish,0,0,1,false,1
+50711420000000,Knights Ferry Elementary,Stanislaus,129,2024-25,0,,0,0,0,true,7
+50711670000000,Modesto City Elementary,Stanislaus,15457,2024-25,1,Spanish,0,0,1,false,1
+50711750000000,Modesto City High,Stanislaus,15865,2024-25,1,Spanish,0,0,1,false,1
+50712090000000,Paradise Elementary,Stanislaus,188,2024-25,1,Spanish,0,0,1,false,0
+50712170000000,Patterson Joint Unified,Stanislaus,6165,2024-25,1,Spanish,1,0,0,false,4
+50712330000000,Roberts Ferry Union Elementary,Stanislaus,207,2024-25,1,Spanish,0,0,1,false,0
+50712660000000,Salida Union Elementary,Stanislaus,3004,2024-25,1,Spanish,0,0,1,false,2
+50712740000000,Shiloh Elementary,Stanislaus,184,2024-25,1,Spanish,0,0,1,false,0
+50712820000000,Stanislaus Union Elementary,Stanislaus,3331,2024-25,1,Spanish,0,0,1,false,0
+50712900000000,Sylvan Union Elementary,Stanislaus,7750,2024-25,1,Spanish,0,1,0,true,18
+50713240000000,Valley Home Joint Elementary,Stanislaus,188,2024-25,1,Spanish,0,0,1,false,0
+50736010000000,Newman-Crows Landing Unified,Stanislaus,2998,2024-25,1,Spanish,0,0,1,false,0
+50755490000000,Hughson Unified,Stanislaus,2326,2024-25,1,Spanish,0,0,1,false,0
+50755560000000,Riverbank Unified,Stanislaus,3012,2024-25,1,Spanish,0,0,1,false,0
+50755640000000,Oakdale Joint Unified,Stanislaus,5061,2024-25,1,Spanish,0,0,1,false,8
+50755720000000,Waterford Unified,Stanislaus,2398,2024-25,1,Spanish,0,0,1,false,0
+50757390000000,Turlock Unified,Stanislaus,13769,2024-25,1,Spanish,1,0,0,false,5
+51105120000000,Sutter County Office of Education,Sutter,592,2024-25,1,Spanish,0,0,1,false,8
+51713570000000,Brittan Elementary,Sutter,522,2024-25,0,,0,0,0,false,0
+51713730000000,East Nicolaus Joint Union High,Sutter,307,2024-25,0,,0,0,0,false,1
+51713810000000,Franklin Elementary,Sutter,520,2024-25,0,,0,0,0,true,2
+51713990000000,Live Oak Unified,Sutter,2084,2024-25,1,Spanish,0,0,1,false,0
+51714070000000,Marcum-Illinois Union Elementary,Sutter,3098,2024-25,0,,0,0,0,false,1
+51714150000000,Meridian Elementary,Sutter,1878,2024-25,1,Spanish,0,1,0,true,2
+51714230000000,Nuestro Elementary,Sutter,951,2024-25,0,,0,0,0,false,5
+51714310000000,Pleasant Grove Joint Union,Sutter,155,2024-25,0,,0,0,0,true,3
+51714490000000,Sutter Union High,Sutter,752,2024-25,1,Spanish,0,0,1,true,2
+51714560000000,Winship-Robbins,Sutter,3096,2024-25,1,Spanish,0,0,1,false,2
+51714640000000,Yuba City Unified,Sutter,12127,2024-25,3,Farsi;Punjabi;Spanish,2,1,0,true,19
+52105200000000,Tehama County Department of Education,Tehama,276,2024-25,1,Spanish,0,0,1,false,0
+52714720000000,Antelope Elementary,Tehama,772,2024-25,1,Spanish,0,0,1,false,0
+52714980000000,Corning Union Elementary,Tehama,1918,2024-25,1,Spanish,1,0,0,true,2
+52715060000000,Corning Union High,Tehama,1019,2024-25,1,Spanish,0,0,1,false,0
+52715220000000,Evergreen Union,Tehama,1212,2024-25,1,Spanish,0,0,1,false,5
+52715300000000,Flournoy Union Elementary,Tehama,30,2024-25,0,,0,0,0,false,1
+52715480000000,Gerber Union Elementary,Tehama,387,2024-25,1,Spanish,0,0,1,false,3
+52715550000000,Kirkwood Elementary,Tehama,115,2024-25,0,,0,0,0,false,2
+52715630000000,Lassen View Union Elementary,Tehama,366,2024-25,0,,0,0,0,false,0
+52715710000000,Los Molinos Unified,Tehama,560,2024-25,1,Spanish,0,0,1,false,4
+52716210000000,Red Bluff Union Elementary,Tehama,1742,2024-25,1,Spanish,0,0,1,false,2
+52716390000000,Red Bluff Joint Union High,Tehama,1671,2024-25,1,Spanish,0,0,1,false,0
+52716470000000,Reeds Creek Elementary,Tehama,188,2024-25,0,,0,0,0,false,2
+52716540000000,Richfield Elementary,Tehama,272,2024-25,1,Spanish,0,0,1,false,2
+53105380000000,Trinity County Office of Education,Trinity,160,2024-25,0,,0,0,0,false,2
+53716620000000,Burnt Ranch Elementary,Trinity,84,2024-25,0,,0,0,0,true,1
+53716700000000,Coffee Creek Elementary,Trinity,4,2024-25,0,,0,0,0,false,0
+53716960000000,Douglas City Elementary,Trinity,151,2024-25,0,,0,0,0,false,0
+53717380000000,Junction City Elementary,Trinity,60,2024-25,0,,0,0,0,false,0
+53717460000000,Lewiston Elementary,Trinity,73,2024-25,0,,0,0,0,false,1
+53717610000000,Trinity Center Elementary,Trinity,13,2024-25,0,,0,0,0,false,0
+53738330000000,Southern Trinity Joint Unified,Trinity,77,2024-25,0,,0,0,0,false,1
+53750280000000,Mountain Valley Unified,Trinity,332,2024-25,1,Hmong,0,0,1,true,3
+53765130000000,Trinity Alps Unified,Trinity,616,2024-25,0,,0,0,0,false,0
+54105460000000,Tulare County Office of Education,Tulare,3833,2024-25,1,Spanish,1,0,0,true,8
+54718030000000,Alpaugh Unified,Tulare,1330,2024-25,1,Spanish,0,0,1,false,1
+54718110000000,Alta Vista Elementary,Tulare,1871,2024-25,1,Spanish,0,0,1,false,0
+54718370000000,Burton Elementary,Tulare,4829,2024-25,1,Spanish,1,0,0,true,7
+54718520000000,Columbine Elementary,Tulare,185,2024-25,1,Spanish,0,0,1,false,0
+54718600000000,Cutler-Orosi Joint Unified,Tulare,3791,2024-25,1,Spanish,0,0,1,false,0
+54718940000000,Ducor Union Elementary,Tulare,134,2024-25,1,Spanish,0,0,1,false,0
+54719020000000,Earlimart Elementary,Tulare,1330,2024-25,1,Spanish,0,0,1,false,0
+54719440000000,Hope Elementary,Tulare,231,2024-25,1,Spanish,1,0,0,true,2
+54719690000000,Kings River Union Elementary,Tulare,392,2024-25,1,Spanish,0,0,1,false,0
+54719850000000,Liberty Elementary,Tulare,888,2024-25,0,,0,0,0,false,1
+54719930000000,Lindsay Unified,Tulare,3860,2024-25,1,Spanish,1,0,0,true,2
+54720090000000,Monson-Sultana Joint Union Elementary,Tulare,442,2024-25,1,Spanish,0,0,1,false,1
+54720170000000,Oak Valley Union Elementary,Tulare,563,2024-25,1,Spanish,0,0,1,false,0
+54720330000000,Palo Verde Union Elementary,Tulare,485,2024-25,1,Spanish,0,0,1,false,0
+54720410000000,Pixley Union Elementary,Tulare,806,2024-25,1,Spanish,0,0,1,false,0
+54720580000000,Pleasant View Elementary,Tulare,439,2024-25,1,Spanish,0,0,1,false,0
+54720820000000,Richgrove Elementary,Tulare,494,2024-25,1,Spanish,0,0,1,false,0
+54720900000000,Rockford Elementary,Tulare,319,2024-25,1,Spanish,0,0,1,false,0
+54721160000000,Sequoia Union Elementary,Tulare,359,2024-25,1,Spanish,0,0,1,false,5
+54721320000000,Springville Union Elementary,Tulare,321,2024-25,0,,0,0,0,true,1
+54721400000000,Stone Corral Elementary,Tulare,937,2024-25,1,Spanish,0,0,1,false,1
+54721570000000,Strathmore Union Elementary,Tulare,682,2024-25,1,Spanish,0,0,1,false,22
+54721730000000,Sundale Union Elementary,Tulare,849,2024-25,0,,0,0,0,true,2
+54721810000000,Sunnyside Union Elementary,Tulare,296,2024-25,1,Spanish,0,0,1,false,1
+54721990000000,Terra Bella Union Elementary,Tulare,706,2024-25,1,Spanish,0,0,1,false,1
+54722070000000,Three Rivers Union Elementary,Tulare,101,2024-25,0,,0,0,0,false,0
+54722150000000,Tipton Elementary,Tulare,460,2024-25,1,Spanish,0,0,1,false,2
+54722310000000,Tulare City,Tulare,9221,2024-25,1,Spanish,1,0,0,true,7
+54722490000000,Tulare Joint Union High,Tulare,5652,2024-25,1,Spanish,0,0,1,false,0
+54722560000000,Visalia Unified,Tulare,28448,2024-25,1,Spanish,0,0,1,false,8
+54722640000000,Waukena Joint Union Elementary,Tulare,235,2024-25,1,Spanish,0,0,1,false,1
+54722980000000,Woodville Union Elementary,Tulare,382,2024-25,1,Spanish,0,1,0,true,6
+54753250000000,Farmersville Unified,Tulare,2246,2024-25,1,Spanish,0,0,1,false,9
+54755230000000,Porterville Unified,Tulare,13470,2024-25,1,Spanish,1,0,0,true,13
+54755310000000,Dinuba Unified,Tulare,6175,2024-25,1,Spanish,1,0,0,false,10
+54767940000000,Woodlake Unified,Tulare,2105,2024-25,1,Spanish,1,0,0,true,9
+54768360000000,Exeter Unified,Tulare,2658,2024-25,1,Spanish,0,0,1,false,0
+55105530000000,Tuolumne County Superintendent of Schools,Tuolumne,78,2024-25,0,,0,0,0,false,2
+55723060000000,Belleview Elementary,Tuolumne,160,2024-25,0,,0,0,0,true,6
+55723480000000,Columbia Union,Tuolumne,446,2024-25,0,,0,0,0,false,0
+55723550000000,Curtis Creek Elementary,Tuolumne,444,2024-25,0,,0,0,0,false,2
+55723630000000,Jamestown Elementary,Tuolumne,445,2024-25,0,,0,0,0,true,1
+55723710000000,Sonora Elementary,Tuolumne,599,2024-25,0,,0,0,0,false,0
+55723890000000,Sonora Union High,Tuolumne,953,2024-25,0,,0,0,0,true,7
+55723970000000,Soulsbyville Elementary,Tuolumne,490,2024-25,0,,0,0,0,false,0
+55724050000000,Summerville Elementary,Tuolumne,489,2024-25,0,,0,0,0,true,2
+55724130000000,Summerville Union High,Tuolumne,1117,2024-25,0,,0,0,0,true,8
+55724210000000,Twain Harte,Tuolumne,239,2024-25,0,,0,0,0,false,2
+55751840000000,Big Oak Flat-Groveland Unified,Tuolumne,260,2024-25,1,Spanish,0,1,0,true,2
+56105610000000,Ventura County Office of Education,Ventura,3131,2024-25,1,Spanish,1,0,0,false,7
+56724470000000,Briggs Elementary,Ventura,451,2024-25,1,Spanish,0,0,1,false,0
+56724540000000,Fillmore Unified,Ventura,3663,2024-25,1,Spanish,0,0,1,false,9
+56724620000000,Hueneme Elementary,Ventura,6422,2024-25,1,Spanish,1,0,0,false,11
+56724700000000,Mesa Union Elementary,Ventura,1293,2024-25,1,Spanish,1,0,0,true,21
+56725040000000,Mupu Elementary,Ventura,175,2024-25,1,Spanish,0,0,1,false,0
+56725120000000,Ocean View,Ventura,1955,2024-25,1,Spanish,0,0,1,false,0
+56725200000000,Ojai Unified,Ventura,2136,2024-25,1,Spanish,0,0,1,false,0
+56725380000000,Oxnard,Ventura,12481,2024-25,1,Spanish,1,0,0,true,28
+56725460000000,Oxnard Union High,Ventura,16604,2024-25,1,Spanish,0,0,1,false,4
+56725530000000,Pleasant Valley,Ventura,7703,2024-25,1,Spanish,0,0,1,false,10
+56725610000000,Rio Elementary,Ventura,5208,2024-25,1,Spanish,1,0,0,true,30
+56725790000000,Santa Clara Elementary,Ventura,56,2024-25,0,,0,0,0,false,0
+56726030000000,Simi Valley Unified,Ventura,15081,2024-25,1,Spanish,1,0,0,false,7
+56726110000000,Somis Union,Ventura,267,2024-25,1,Spanish,0,0,1,false,2
+56726520000000,Ventura Unified,Ventura,14035,2024-25,1,Spanish,1,0,0,true,3
+56737590000000,Conejo Valley Unified,Ventura,15442,2024-25,1,Spanish,0,0,1,false,15
+56738740000000,Oak Park Unified,Ventura,4434,2024-25,0,,0,0,0,true,1
+56739400000000,Moorpark Unified,Ventura,5506,2024-25,1,Spanish,0,0,1,false,7
+56768280000000,Santa Paula Unified,Ventura,4422,2024-25,1,Spanish,1,0,0,true,16
+57105790000000,Yolo County Office of Education,Yolo,629,2024-25,2,Russian;Spanish,0,0,2,false,0
+57726780000000,Davis Joint Unified,Yolo,8243,2024-25,1,Spanish,0,0,1,false,1
+57726860000000,Esparto Unified,Yolo,979,2024-25,1,Spanish,0,0,1,false,4
+57726940000000,Washington Unified,Yolo,8223,2024-25,4,Farsi;Pashto;Punjabi;Spanish,1,3,0,true,11
+57727020000000,Winters Joint Unified,Yolo,2091,2024-25,1,Spanish,0,0,1,false,13
+57727100000000,Woodland Joint Unified,Yolo,9299,2024-25,1,Spanish,1,0,0,true,2
+58105870000000,Yuba County Office of Education,Yuba,662,2024-25,0,,0,0,0,true,5
+58727280000000,Camptonville Elementary,Yuba,651,2024-25,0,,0,0,0,false,1
+58727360000000,Marysville Joint Unified,Yuba,10452,2024-25,1,Spanish,0,0,1,false,3
+58727440000000,Plumas Lake Elementary,Yuba,1772,2024-25,0,,0,0,0,false,2
+58727510000000,Wheatland,Yuba,1361,2024-25,0,,0,0,0,false,2
+58727690000000,Wheatland Union High,Yuba,1237,2024-25,1,Spanish,0,0,1,false,1
