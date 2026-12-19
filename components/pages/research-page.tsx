@@ -164,7 +164,7 @@ function ValidationBlock({ v, w, n, locale }: { v: ValidationSummary; w: Words; 
                   <th scope="row" className="px-4 py-3 text-left font-semibold">{label}</th>
                   <td className="px-4 py-3 text-right tabular-nums">{n(agree)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{n(d.disagree)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{n(opened ? d.pairs - settled : d.unsettled)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{opened ? "–" : n(d.unsettled)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{cell(agree, settled, p)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{r ? `${pct(r[0])}% – ${pct(r[1])}%` : "–"}</td>
                 </tr>
