@@ -55,6 +55,7 @@ def run(labels, folder):
     (src / "notices.jsonl").write_text("".join(json.dumps(n, ensure_ascii=False) + "\n" for n in b["notices"]))
     (src / "notices.extra.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in b["extras"]))
     export.write_districts_csv(b["per_district"], src)
+    (src / "health.json").write_text(json.dumps(b["health"], ensure_ascii=False, indent=1))  # without it the "Not found online" gate is off and the base run differs from the published answers
     out = folder / "public"
     publish.build(folder, DATA / "raw", out)
     return {(f["districtCds"], f["language"]): f for f in json.loads((out / "findings.json").read_text())}
