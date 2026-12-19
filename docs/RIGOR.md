@@ -6,12 +6,12 @@ check those labels with a second method before I report them. This file does bot
 - **Code** finds the districts and languages, does all the 15% math, opens every PDF and checks it for screen readers.
 - **An AI model (Claude Haiku)** reads 707 of the published documents. It suggests each one's language. Where code could
   not tell, its answer on the kind of document (62 documents) or the school year (81 documents) is used.
-- **13 of 803 answers** (1.6%) would come out differently with no AI label at all. Each is now marked `aiDependent`.
+- **6 of 803 answers** (0.7%) would come out differently with no AI label at all. Each is now marked `aiDependent`.
 - A **second, separate AI reader** (Claude Sonnet, different prompt, never shown the first answers) re-read a random 900
   of the 1,329 AI-labeled documents, plus every other document whose AI label changed a published value.
   On language and school year the two agree almost always when both give an answer. On the kind of document they agree
-  much less. When I swap the second reader's labels in, **7 of the 13 AI-dependent answers change, and no other answer
-  does.** No "Found" changes.
+  much less. When I swap the second reader's labels in, **7 of the 803 answers change: 3 of the 6 marked AI-dependent
+  answers and 4 unmarked ones.** No "Found" changes. (Re-run on the Dec 18 data; the Dec 17 run moved 7 answers that were all marked.)
 - **No trained person has coded these documents yet.** The second reader is also an AI. Human coding is the next step.
 
 ## 1. What code measures vs what AI decided
@@ -115,29 +115,29 @@ labels (this reproduced **all 803 published answers exactly**), once with the se
 first AI's for all 934 documents it read. Code, crawl and PDF checks stay the same. Result (`bench/rigor/swap.json`):
 
 - **796 of 803 answers stay the same (99.1%; 98.2–99.6%).**
-- **7 change, and all 7 are among the 13 marked AI-dependent.** No answer outside those 13 moves.
-- **No Found answer changes.** All 4 AI-dependent Found answers (Burbank Unified / Armenian, El Nido Elementary,
-  Chatom Union, Corning Union Elementary / Spanish) stay Found.
+- **7 change. 3 are among the 6 marked AI-dependent; 4 are not marked** (Buckeye Union Elementary / Chinese, Lennox / Spanish,
+  Denair Unified / Spanish, Sutter Union High / Spanish). The marks do not catch every answer the second reader would move,
+  and the Dec 17 run (where all 7 were marked) does not hold on the Dec 18 data. Six move from Not found online to Can't tell,
+  one from Can't tell to Not found online.
+- **No Found answer changes.** All 3 AI-dependent Found answers (Burbank Unified / Armenian, Jurupa Unified / Spanish,
+  Corning Union Elementary / Spanish) stay Found.
 
 | District | Language | Published | With the second reader's labels |
 |---|---|---|---|
-| Pleasanton Unified | Spanish | Not found online | same |
-| Oakley Union Elementary | Spanish | Not found online | same |
 | Buckeye Union Elementary | Chinese | Not found online | Can't tell |
 | Lennox | Spanish | Not found online | Can't tell |
-| SBE - Olive Grove Charter - Orcutt/Santa Maria | Spanish | Not found online | Can't tell |
-| SBE - Olive Grove Charter - Lompoc | Spanish | Not found online | Can't tell |
-| SBE - Olive Grove Charter - Santa Barbara | Spanish | Not found online | Can't tell |
+| SBE - Olive Grove Charter - Orcutt/Santa Maria (marked) | Spanish | Not found online | Can't tell |
+| SBE - Olive Grove Charter - Lompoc (marked) | Spanish | Not found online | Can't tell |
+| SBE - Olive Grove Charter - Santa Barbara (marked) | Spanish | Not found online | Can't tell |
 | Denair Unified | Spanish | Not found online | Can't tell |
 | Sutter Union High | Spanish | Can't tell | Not found online |
 | Burbank Unified | Armenian | Found | same |
-| El Nido Elementary | Spanish | Found | same |
-| Chatom Union | Spanish | Found | same |
+| Jurupa Unified | Spanish | Found | same |
 | Corning Union Elementary | Spanish | Found | same |
 
-Six of the 8 AI-dependent "Not found online" answers go to "Can't tell" with the second reader. In each, the second
-reader could not confirm the year or kind of the district's current English notice. The three Olive Grove Charter rows
-share one document. I have **not** changed these published answers; that is a call for the planner (see the handoff).
+Six answers go from "Not found online" to "Can't tell" with the second reader. In the three Olive Grove Charter rows
+(one shared document) the second reader could not confirm the year or kind of the current English notice; I have not
+looked through the other three one by one. I have **not** changed any published answer because of this test.
 
 ### Disagreement list
 

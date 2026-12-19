@@ -40,6 +40,8 @@ def second_labels():
             if not line.strip():
                 continue
             a = json.loads(line)
+            if a["id"] not in url:
+                continue  # an answer for a document of the later 1,000-document check (pipeline/rigor), not this sample
             lang = norm_lang(a.get("language"))
             out[url[a["id"]]] = dict(kind=KIND.get(a.get("doc_type"), "other"), is_annual_notice=bool(a.get("parent_rights_notice")),
                                      language=lang, school_year=a.get("school_year"))

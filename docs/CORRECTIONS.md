@@ -27,7 +27,7 @@ Short intro line above the table (optional): "Checking my own work changed my an
 | Four crawler fixes | docs/ACCURACY.md "After fixing the gaps (Dec 17)", items 1–4; tests/pipeline/crawl/test_gaps.py |
 | Both fix rounds, 158/82/563 → 195/75/533 (the four fixes alone gave 199/74/530) | docs/ACCURACY.md table "Before (Dec 15)" and "Update after a code review"; public-data/live/manifest.json `found`, `notFoundOnline`, `cantTell` (published 2026-12-17T16:30:45-08:00) |
 | Fresh test 10 of 31 | bench/results-dec17.json `groups["Not found online"]` (wrong 10, right 21); docs/ACCURACY.md "Fresh blind test (Dec 17)" |
-| 13 of 803, 7 changed | manifest `aiDependent`, `pairsRequired`; bench/rigor/swap.json `changed`; docs/RIGOR.md "Swap test" |
+| 6 of 803 AI-dependent (was 13 on Dec 17), 7 changed, 4 of them unmarked | manifest `aiDependent`, `pairsRequired`; bench/rigor/swap.json `changed`; docs/RIGOR.md "Swap test" |
 
 ## Notes for owed1
 - Don't add "illegal", "noncompliant" or "violates" (fn-rules 3). Nothing above says a district did anything wrong.
