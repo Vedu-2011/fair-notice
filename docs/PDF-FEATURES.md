@@ -24,6 +24,9 @@ Notes on method:
 
 - The tag tree is walked even when the file is not marked "Marked true". Some of those files still hold Figure tags.
   Custom tag names are turned into the standard ones with the file's `/RoleMap` (up to 10 hops).
+- Some files (40 of the 504 yearly notices) hold a tag tree but are not marked "Marked true", so they count as not tagged
+  in the first four rows and still show headings or lists below. That is why "No tags at all" (141) is lower than the
+  untagged count (181).
 - The walk has a loop guard and stops at 200,000 tags. A cut-off file would be marked `truncated`. None were.
 - The four basic features are re-computed by the same code the crawl used. I compared them with the already
   published checks on all 2,179 PDFs: 0 differences. A record is attached to a notice only if those four agree.
@@ -77,8 +80,10 @@ veraPDF did not fail, 109 that veraPDF failed although I found header cells), so
   I count what is there. I do not judge how good it is. Only a person using a screen reader can do that.
 - "No pictures" means no Figure tag and no image on the first 60 pages. A scanned page is one image, and it shows up
   as real text missing (see Real text).
-- Files I could not open are not counted. 513 yearly notice files were not opened because the district's robots rules
-  asked crawlers to stay out.
+- Files I could not open are not counted. the site's own count is 513 yearly notices (manifest `heroSkippedRobots`) that were not opened
+  because the district's robots.txt asked crawlers to stay out.
+- The feature cache (`crawl/pdf_features.json`) is keyed by notice id. After a re-crawl that replaces files, delete it
+  before running the script again.
 - This looks at the file I downloaded on the day of the check. A district can fix its file the next day.
 
 ## Sources

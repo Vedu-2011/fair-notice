@@ -87,6 +87,13 @@ describe("docs/PDF-FEATURES.md", () => {
     row("Has lists", c.lists);
     row("Has tables", c.tables);
     row("Has links", c.links);
+    row("Tables with header cells \\(of \\d+\\)", c.tablesWithHeaderCells);
+    row("Paragraph tags", live.notices.filter((n) => n.kind === "annual-parent-rights" && (n.pdf?.features?.structure.paragraphs ?? 0) > 0).length);
+    row("No tags at all", c.noTags);
+    const figs = citedNoticePdfs(live.notices).flatMap((n) => (n.pdf?.features ? [n.pdf.features.alt] : []));
+    const figures = figs.reduce((t, a) => t + a.figures, 0);
+    const withAlt = figs.reduce((t, a) => t + a.figuresWithAlt, 0);
+    expect(doc).toContain(`${figures.toLocaleString("en-US")} Figure tags and ${withAlt.toLocaleString("en-US")} of them carry alt text`);
     expect(doc).toContain(`Yearly parent rights notices that are PDFs and were opened: **${c.files}**`);
     expect(doc).toContain(
       `no pictures ${c.alt["no-pictures"]} · all have alt text ${c.alt.all} · some have alt text ${c.alt.some} · none have alt text ${c.alt.none} · pictures without tags ${c.alt["pictures-untagged"]}`,

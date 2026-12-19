@@ -259,7 +259,7 @@ export const district: Messages["district"] = {
       none: "Ninguna imagen tiene texto alternativo",
       "pictures-untagged": "Imágenes sin etiquetar, así que no se encontró texto alternativo",
     },
-    notRead: (n) => `${n === 1 ? "1 archivo" : `${n} archivos`} no se pudo leer para estas líneas.`,
+    notRead: (n) => `${n === 1 ? "1 archivo no se pudo leer" : `${n} archivos no se pudieron leer`} para estas líneas.`,
     more: "Cómo leí estos archivos",
   },
 

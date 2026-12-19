@@ -128,3 +128,15 @@ def test_attach_skips_when_basics_differ():
 def test_attach_ignores_error_records_and_html_notices():
     notices = [_notice(), {"id": "n2", "pdf": None}]
     assert pf.attach_features(notices, {"n1": {"error": "cannot open"}, "n2": RECORD}) == (0, 0)
+
+
+def test_unknown_image_count_is_not_reported_as_no_pictures(tmp_path, monkeypatch):
+    path = _pdf(tmp_path / "a.pdf", struct=[("P", {})], lang="en")
+
+    def boom(_):
+        raise RuntimeError("cannot scan")
+
+    monkeypatch.setattr(pf, "count_images", boom)
+    rec = pf.features(path)
+    assert rec["error"] == "image count"
+    assert pf.publishable(rec) is None

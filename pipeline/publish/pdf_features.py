@@ -138,6 +138,8 @@ def features(path):
         images = count_images(path)
     except Exception:
         images = None
+    if images is None and not (tree and tree["figures"]):
+        return {**out, "error": "image count"}   # cannot tell "no pictures" from "could not look": publish nothing
     figures = tree["figures"] if tree else 0
     with_alt = tree["figuresWithAlt"] if tree else 0
     out["alt"] = {"status": alt_status(tagged, figures, with_alt, images or 0), "figures": figures,

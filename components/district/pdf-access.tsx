@@ -50,7 +50,7 @@ function Group({ heading, rows }: { heading: string; rows: { label: string; valu
         {rows.map((r) => (
           <li key={r.label} className="flex justify-between gap-4 rounded-md bg-muted px-3 py-2">
             <span>{r.label}</span>
-            <span className="whitespace-nowrap font-semibold">{r.value}</span>
+            <span className="whitespace-nowrap font-semibold"><span className="sr-only">: </span>{r.value}</span>
           </li>
         ))}
       </ul>
