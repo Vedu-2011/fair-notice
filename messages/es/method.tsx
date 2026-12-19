@@ -9,8 +9,8 @@ const MODEL_ES: Record<string, string> = {
 const NOTE_ES: Record<string, string> = {
   "language labels only": "solo clasificaciones de idioma",
   "Made-up sample count.": "Conteo de ejemplo inventado.",
-  "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 13 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet.":
-    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 13 de 803 respuestas saldrían distintas sin una clasificación de la IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las clasificaciones; ninguna persona capacitada las ha revisado todavía.",
+  "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 6 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet.":
+    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 6 de 803 respuestas saldrían distintas sin una clasificación de la IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las clasificaciones; ninguna persona capacitada las ha revisado todavía.",
 };
 
 export const method: Messages["method"] = {

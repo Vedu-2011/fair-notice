@@ -8,7 +8,7 @@ Verdicts are only **Found**, **Not found online** and **Can't tell**. "Not found
 ## What is crawled
 
 - Start: the 966 districts that have a website I could verify (43 more are in the list but have no verified site, so they are not in this run).
-- For each district: its home page and its `sitemap.xml`, then links, best-looking first (words like "annual notice", "parent rights", "handbook", a language name, a year). Up to 3 clicks deep and 60 pages per district.
+- For each district: its home page and its `sitemap.xml`, then links, best-looking first (words like "annual notice", "parent rights", "handbook", a language name, a year). Up to 3 clicks deep for ordinary pages, 5 clicks for a page that looks like a notice or translation page, and 60 pages per district (250 in the Dec 17-18 re-crawl; set with `FN_MAX_PAGES`).
 - Documents (PDF, web page, Google Doc/Drive file, Word file) are downloaded only when their link or name looks like a notice or handbook.
 - Google Drive **folder** pages and about 80 district sites that show a blank page until JavaScript runs get a second pass in a headless Chrome (`pipeline/crawl/fncrawl/browser.py`). Same robots.txt rule and the same one-second wait per page load (see the note under "Being polite"). It found 322 more candidate links in 37 of those 81 districts.
 
@@ -127,3 +127,18 @@ The Dec 14-15 blind check found four crawler gaps; all four are fixed in `pipeli
 - Handbook rescan: a handbook counts as holding the notice only with 3 or more notice-heading hits. A single "48980" citation is not enough. Rows flipped by the old rule are flipped back.
 - `ailabel` skips documents robots.txt blocked or that an old run fetched against robots.txt.
 - Known limit: `regap merge` always starts from `candidates_before_gapfix/`, so rerun `classify` after every merge, and do not run `browser.py` between two merges (its additions to `candidates/` would be overwritten).
+
+## "Not found online" precision (Dec 17, night; job 500)
+Causes of the wrong verdicts are in `bench/notfound-causes.md` (A to I). What changed:
+- **Spanish titles** ("Derechos y Responsabilidades de los Padres", "Notificaciones Anuales") count as notice links and as notice headings in a handbook.
+- **Broken hrefs** such as `http://%20https//…` are repaired in `links.repair_href`.
+- **Text after the link**: `<a>Notice</a> (Spanish)` gives the link the language.
+- **Google Docs tabs**: `?tab=` is kept in the URL and the text export asks for that tab.
+- **"First Day Packet with Parent Notifications"** style titles are an annual notice when the file holds the notice (`classify.PACKET_TITLE`).
+- **Two-language files**: an annual notice or handbook with 30% or more of its text in a second language (the language must also be in the file's cleaned language list) also gets a row for that language (`export.extra_language_rows`, `BILINGUAL_MIN_SHARE`).
+- `python -m fncrawl.classify rekind` re-reads saved PDFs with the new phrase lists. It only turns "no notice" into "notice".
+- **Crawl health** (`crawl.py`): each district's candidates file has `health` (hit the 60-page cap, notice pages never read, notice links dropped at depth 3, notice pages that failed, notice pages with under 400 characters of text, front page not readable). `export` writes `out-honor/health.json` with that plus up to 40 notice-looking or language-labeled files it never opened (including ones robots.txt blocked that are not link-only rows).
+- **The gate** (`pipeline/publish/publish.py`, `notfound_blocker`): "Not found online" needs a current English notice, a verified site, and a district whose site was read fully with nothing left unopened that could be a copy in that language. Otherwise the verdict is Can't tell with the reason. Without `health.json` the gate is off. `scripts/recount-full.py` has its own copy of the rule so the recount still checks it independently.
+- **Dec 18 additions** (job 500/510): the crawler follows notice or translation links 5 clicks down (`MAX_NOTICE_DEPTH`; Irvine's annual-parent page is 4 down), health records `dropped_examples` (up to 5 links it dropped), Spanish titles like "Manual Para Los Padres" count as handbook links, and a robots-blocked file whose link text names the language (for example "ENGLISH & Spanish") keeps that language's pair at Can't tell (`could_hold` in `pipeline/publish/publish.py`). A page that draws its list with JavaScript (Los Angeles COE's resource table) is still invisible to the plain crawler.
+- Re-run: `bench/run500.sh` (re-crawl; `FN_REGAP_OUT` and `FN_REGAP_BACKUP` name the output and backup folders) then `bench/run500_after.sh` (merge, classify, rekind, rescan, ailabel, export, publish). robots.txt is honored everywhere; nothing in this job guesses a file name.
+- Known limit: 36 of the 47 turned-to-Can't-tell pairs are from the 60-page cap. Raising it for those districts is the next job if more Not found online verdicts are wanted.
