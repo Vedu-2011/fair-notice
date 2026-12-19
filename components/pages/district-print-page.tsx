@@ -85,9 +85,10 @@ export function DistrictPrintPage({ locale, cds }: { locale: Locale; cds: string
   const m = getMessages(locale);
   const t = m.print;
   const pending = data.manifest.languageData === "pending";
-  const rows = districtAnswer(data.notices.filter((n) => n.districtCds === cds)).rows;
+  const { rows, notOpened } = districtAnswer(data.notices.filter((n) => n.districtCds === cds));
   const plain = plainSummary(rows.map((r) => r.notice));
   const found = required.filter((r) => r.finding?.verdict === "Found").length;
+  const linkOnly = required.filter((r) => r.finding?.verdict === "Found" && r.finding.evidenceBasis === "link-only").length;
   const usesAi = required.some((r) => r.finding?.aiDependent);
   const letter = pickLetter(required, locale);
   const machineNote = letter.machineTranslated ? (letter.check.by === "words" ? t.letter.machineWords : t.letter.machineText) : null;
@@ -133,7 +134,8 @@ export function DistrictPrintPage({ locale, cds }: { locale: Locale; cds: string
             </p>
           ) : null}
           {plain.pdfs > 0 ? <p>{m.district.answer.plainSummary(plain.all, plain.pdfs)}</p> : null}
-          {rows.length === 0 ? <p>{m.district.answer.noneFound(0)}</p> : null}
+          {rows.length === 0 ? <p>{linkOnly > 0 ? m.district.answer.noneOpened : m.district.answer.noneFound(notOpened)}</p> : null}
+          {rows.length > 0 && notOpened > 0 ? <p>{m.district.answer.notOpened(notOpened)}</p> : null}
           {usesAi ? <p>{t.found.aiNote}</p> : null}
         </section>
 

@@ -51,7 +51,7 @@ test("print view fits one sheet of letter paper for the districts tested here (P
   for (const lang of ["en", "es"] as const) {
     for (const cds of DISTRICTS) {
       await page.goto(pathFor(lang, cds));
-      const pdf = await page.pdf({ format: "Letter" });
+      const pdf = await page.pdf({ format: "Letter", preferCSSPageSize: true });
       const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
       expect(pages, pathFor(lang, cds)).toBe(1);
     }
