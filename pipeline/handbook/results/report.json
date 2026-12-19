@@ -1,0 +1,1724 @@
+{
+ "01100170000000|Chinese": {
+  "opened": 25,
+  "listed": 54,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://oag.ca.gov/system/files/media/appendix-g-know-your-educational-rights-chinese.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Chinese but it is a other document",
+    "linkText": "Chinese Schools (Guide for Students and Families) (App. G)"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 74,
+    "newPages": 1,
+    "docsFound": 43,
+    "docsOpenedNow": 42
+   },
+   {
+    "label": "school Yu Ming Charter",
+    "pagesRead": 12,
+    "newPages": 0,
+    "docsFound": 70,
+    "docsOpenedNow": 10
+   }
+  ]
+ },
+ "02100250000000|Spanish": {
+  "opened": 31,
+  "listed": 31,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://www.alpinestudents.org/files/user/6/file/EE-Timesheet-(2020).pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Timesheet Payroll Forms"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 63,
+    "newPages": 0,
+    "docsFound": 31,
+    "docsOpenedNow": 30
+   },
+   {
+    "label": "school Alpine-Tahoe Community",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "15751680000000|Spanish": {
+  "opened": 33,
+  "listed": 34,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/59/Annual-Notice-Spanish.pdf",
+    "where": "district page",
+    "kind": "annual-parent-rights",
+    "schoolYear": "2023-24",
+    "why": "in Spanish but the school year is 2023-24",
+    "linkText": "Annual Notice to Parents/Guardians - Spanish Education Resources"
+   },
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/59/McKinney-Vento-Dispute-Resolution-Form-Spanish.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "McKinney-Vento Dispute Resolution Form – Spanish McKinney-Vento Homeless Assistance Act"
+   },
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/59/Housing-Questionnaire-Spanish.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Housing Questionnaire – Spanish McKinney-Vento Homeless Assistance Act"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 20,
+    "newPages": 2,
+    "docsFound": 34,
+    "docsOpenedNow": 31
+   },
+   {
+    "label": "school Frazier Mountain High",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Frazier Park Elementary",
+    "pagesRead": 4,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 0
+   }
+  ]
+ },
+ "19101990000000|Hebrew": {
+  "opened": 152,
+  "listed": 204,
+  "counts": [],
+  "nearMisses": [],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 121,
+    "newPages": 0,
+    "docsFound": 162,
+    "docsOpenedNow": 45
+   },
+   {
+    "label": "school Lashon Academy",
+    "pagesRead": 11,
+    "newPages": 0,
+    "docsFound": 21,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Jardin de la Infancia",
+    "pagesRead": 3,
+    "newPages": 0,
+    "docsFound": 6,
+    "docsOpenedNow": 3
+   },
+   {
+    "label": "school Aspire Antonio Maria Lugo Academy",
+    "pagesRead": 17,
+    "newPages": 0,
+    "docsFound": 16,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Aspire Ollin University Preparatory Academy",
+    "pagesRead": 17,
+    "newPages": 0,
+    "docsFound": 16,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Magnolia Science Academy 3",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Magnolia Science Academy 2",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Environmental Charter Middle - Gardena",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 29,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school KIPP Sol Academy",
+    "pagesRead": 1,
+    "newPages": 0,
+    "docsFound": 2,
+    "docsOpenedNow": 2
+   },
+   {
+    "label": "school Environmental Charter Middle - Inglewood",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 29,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Intellectual Virtues Academy",
+    "pagesRead": 20,
+    "newPages": 0,
+    "docsFound": 6,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Alma Fuerte Public",
+    "pagesRead": 6,
+    "newPages": 0,
+    "docsFound": 9,
+    "docsOpenedNow": 9
+   },
+   {
+    "label": "school Westbrook Academy",
+    "pagesRead": 17,
+    "newPages": 0,
+    "docsFound": 15,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Animo City of Champions Charter High",
+    "pagesRead": 12,
+    "newPages": 0,
+    "docsFound": 8,
+    "docsOpenedNow": 7
+   },
+   {
+    "label": "school Soleil Academy Charter",
+    "pagesRead": 7,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 1
+   },
+   {
+    "label": "school Magnolia Science Academy 5",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Da Vinci RISE High",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Lashon Academy City",
+    "pagesRead": 11,
+    "newPages": 0,
+    "docsFound": 21,
+    "docsOpenedNow": 7
+   },
+   {
+    "label": "school Environmental Charter High - Gardena",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 29,
+    "docsOpenedNow": 7
+   },
+   {
+    "label": "school Bridges Preparatory Academy",
+    "pagesRead": 7,
+    "newPages": 0,
+    "docsFound": 18,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school The SEED School of Los Angeles County",
+    "pagesRead": 4,
+    "newPages": 0,
+    "docsFound": 4,
+    "docsOpenedNow": 3
+   },
+   {
+    "label": "school Renaissance County Community",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Los Angeles Leadership Academy",
+    "pagesRead": 19,
+    "newPages": 0,
+    "docsFound": 32,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Magnolia Science Academy",
+    "pagesRead": 1,
+    "newPages": 0,
+    "docsFound": 0,
+    "docsOpenedNow": 0
+   }
+  ]
+ },
+ "19101990000000|Spanish": {
+  "opened": 152,
+  "listed": 204,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://www.lacoe.edu/content/dam/lacoeedu/documents/board/miscellaneous/Speaker%20Form%20Spanish.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Speakers Form - Spanish Public Speakers at Board Meetings"
+   },
+   {
+    "url": "https://www.lacoe.edu/content/dam/lacoeedu/documents/wellbeingsupportservices/homeless%20children%20and%20youth/liaisons/LACOE%20Brochure%20-%20Spanish.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "LACOE Brochure - Educational Rights (Spanish) RESOURCES"
+   },
+   {
+    "url": "https://www.lacoe.edu/content/dam/lacoeedu/documents/wellbeingsupportservices/homeless%20children%20and%20youth/liaisons/2023-2024%20LACOE%20Liaison%20Contact%20List.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": "2023-24",
+    "why": "in Spanish but it is a other document",
+    "linkText": "Guides"
+   },
+   {
+    "url": "https://www.cde.ca.gov/ls/pf/c16/documents/homelessposterspa.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "(Spanish) Posters"
+   },
+   {
+    "url": "https://oag.ca.gov/system/files/attachments/press-docs/Immigration-Enforcement%20Actions%20at%20California%20Schools-es.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Spanish The complete Guide for Students and Families spanish Resources"
+   },
+   {
+    "url": "https://9afe1423-8ddf-47af-92a5-babab133a9fa.filesusr.com/ugd/c7690d_4060728cd5b2408990c857ef8ccd4ac1.pdf",
+    "where": "school site",
+    "kind": "handbook",
+    "schoolYear": "2026-27",
+    "why": "a current Spanish handbook, but the text does not show the parent-rights notice",
+    "linkText": "Parent Student Handbook"
+   },
+   {
+    "url": "https://9afe1423-8ddf-47af-92a5-babab133a9fa.filesusr.com/ugd/c7690d_09f3c0f19fd84b42bd8e3b5de5125c0a.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Synthetic Drugs Notification"
+   },
+   {
+    "url": "https://docs.google.com/document/d/1T5xVx7xNT1CjCebnJ8wf_42OLYotlmy8ej9BWgyaAbE/edit?usp=sharing",
+    "where": "school site",
+    "kind": "annual-parent-rights",
+    "schoolYear": null,
+    "why": "in Spanish but the school year is not stated",
+    "linkText": "Aviso sobre fentanilo Fentanyl,"
+   },
+   {
+    "url": "https://docs.google.com/document/d/1C2JUshxUD5F0FJ97mPkSnsVOvlmv1tMNjRWEJpJR3hw/edit?usp=sharing",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "How Families Can Find a Food Pantry on FoodNow.net Visual Guide"
+   },
+   {
+    "url": "https://docs.google.com/document/d/1-I2Pbx9y94RnRGzQrOFMC1DVKT9CtJ6Rk9mI8tC5WS8/edit?usp=sharing",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Homeless, Foster Youth, Bullying & Cyberbullying Resources Family and Community Resources"
+   },
+   {
+    "url": "https://docs.google.com/document/d/1HnfqzjlddEVBlrPH9LDXY-r66XfZ5f6xgrH6ZVp7PL8/edit?usp=sharing",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "FAQs PowerSchool Parent Portal FAQs"
+   },
+   {
+    "url": "https://docs.google.com/document/d/18c-xow6NxlThOhpEVSrufsd9y-BNT-B9LPZxAEPJgpQ/edit?usp=sharing",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Complete a form guide How to Complete a Form in PowerSchool"
+   },
+   {
+    "url": "https://docs.google.com/document/d/1WQB_9Pa1QuPP1P-CbKdFOE_jawXqOythWG-_EoWnPik/edit?usp=sharing",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Document Delivery Guide PowerSchool Document Delivery Guide for Parents"
+   },
+   {
+    "url": "https://aspirepublicschools.org/wp-content/uploads/2026/01/Aspire-Public-Schools-UCP-Policy-Form-English-Spanish.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "could not be opened (RemoteProtocolError: Server disconnected without sending a response.)",
+    "linkText": "Uniform Complaint Procedure Is there a statute of limitations for filing an alleged incident of harassment or discrimination?"
+   },
+   {
+    "url": "https://aspirepublicschools.org/wp-content/uploads/2026/07/Aspire-Wellness-Policy-2026-2027-Spanish.docx.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": "2026-27",
+    "why": "in Spanish but it is a other document",
+    "linkText": "2026-2027 Política de bienestar de las escuelas públicas de Aspire Aspire Nutrition"
+   },
+   {
+    "url": "https://www.cde.ca.gov/ls/pf/c8/documents/dontbesilentspa.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Click to view Child Abuse and Neglect resource in Spanish Child Abuse and Neglect (E.C. 33133.5)"
+   },
+   {
+    "url": "https://epsavealife.org/wp-content/uploads/2020/05/doc_ParentAthleteFactSheetCIFSpanish.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Hoja informativa para padres y estudiantes atletas (epsavealife.org) Child Abuse and Neglect (E.C. 33133.5)"
+   },
+   {
+    "url": "https://ecsonline.org/wp-content/uploads/2025/10/LESD-Charter-School-Complaint-Notice-and-Form-Spanish.pdf",
+    "where": "school site",
+    "kind": "uniform-complaint",
+    "schoolYear": "2027-28",
+    "why": "in Spanish but it is a uniform-complaint document",
+    "linkText": "AVISO DE QUEJAS Y FORMULARIO DE CHARTER SCHOOL (Spanish) APPLICATIONS FOR THE 2027-28 SCHOOL YEAR ARE AVAILABLE NOW!"
+   },
+   {
+    "url": "https://ecsonline.org/wp-content/uploads/2025/10/LACOE-Charter-School-Complaint-Notice-and-Form-Spanish.pdf",
+    "where": "school site",
+    "kind": "uniform-complaint",
+    "schoolYear": "2027-28",
+    "why": "in Spanish but it is a uniform-complaint document",
+    "linkText": "AVISO DE QUEJAS Y FORMULARIO DE CHARTER SCHOOL (Spanish) APPLICATIONS FOR THE 2027-28 SCHOOL YEAR ARE AVAILABLE NOW!"
+   },
+   {
+    "url": "https://ecsonline.org/wp-content/uploads/2025/10/ECS-Title-IX-Policy-Prohibiting-Discrimination-Based-on-Sex-Board-Approved-ES.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "ECS – Política de Título IX que Prohíbe la Discriminación por Sexo (Español) PUBLIC INSPECTION OF AGENDA MATERIALS"
+   },
+   {
+    "url": "https://docs.google.com/document/d/1_IANcOfgRaa_Q9tE42-Hcs7cTOIgt7rCJlZLXtHdICY/edit?usp=sharing",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": "2022-23",
+    "why": "in Spanish but it is a other document",
+    "linkText": "CLICK HERE As part of this program, we are required to obtain lunch applications from each of our families."
+   },
+   {
+    "url": "https://westbrookacademy.org/wp-content/uploads/2025/03/WA-Parent-Involvement-Policy-English-and-Spanish.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Parent Involvement Policy"
+   },
+   {
+    "url": "https://westbrookacademy.org/wp-content/uploads/2025/12/Immigration-Enforcement-Actions-at-California-Schools-es.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Conozca Sus Derechos Educativos"
+   },
+   {
+    "url": "https://westbrookacademy.org/wp-content/uploads/2026/08/Westbrook-Academy-Student-Parent-Handbook-26-27-Spanish.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "could not be opened (RemoteProtocolError: Server disconnected without sending a response.)",
+    "linkText": "Manual para Estudiantes y Padres"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1Wgjv31o8mG-ZztPy_1HznLL6484_iHdh/view?usp=sharing",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Spanish Know Your Rights"
+   },
+   {
+    "url": "https://westbrookacademy.org/wp-content/uploads/2025/01/Uniform-Complaint-Procedure-Google-Docs.pdf",
+    "where": "school site",
+    "kind": "uniform-complaint",
+    "schoolYear": null,
+    "why": "in Spanish but it is a uniform-complaint document",
+    "linkText": "View Our UCP Policy Westbrook Academy Uniform Complaint Policy"
+   },
+   {
+    "url": "https://greendot.org/wp-content/uploads/2026/08/FY27_SPM_SPANISH-FINAL.pdf",
+    "where": "school site",
+    "kind": "handbook",
+    "schoolYear": "2026-27",
+    "why": "a current Spanish handbook, but the text does not show the parent-rights notice",
+    "linkText": "Descargar Manual del Estudiante Student Policy Manual Overview"
+   },
+   {
+    "url": "https://www.soleilacademy.org/s/26-27-Student-Family-Handbook-SPA.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "could not be opened (ConnectTimeout: )",
+    "linkText": "Parent-Student Handbook (Spanish)"
+   },
+   {
+    "url": "https://ecsonline.org/wp-content/uploads/2025/08/Charter-SELPA-Procedural-Safeguards-September-2025-with-Ed-Code-Addition_Spanish.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "El Dorado Charter SELPA Aviso de garantías procesales PUBLIC INSPECTION OF AGENDA MATERIALS"
+   },
+   {
+    "url": "https://ecsonline.org/wp-content/uploads/2026/09/echsl-academic-calendar-26-27-es.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": "2026-27",
+    "why": "in Spanish but it is a other document",
+    "linkText": "Calendario PDF (Español) ECHS – Lawndale"
+   },
+   {
+    "url": "https://ecsonline.org/wp-content/uploads/2026/07/echsg-academic-calendar-26-27-es.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": "2026-27",
+    "why": "in Spanish but it is a other document",
+    "linkText": "Calendario PDF (Español) ECHS – Gardena"
+   },
+   {
+    "url": "https://ecsonline.org/wp-content/uploads/2026/07/ecmsi-academic-calendar-26-27-es.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": "2026-27",
+    "why": "in Spanish but it is a other document",
+    "linkText": "Calendario PDF (Español) ECMS – Inglewood"
+   },
+   {
+    "url": "https://ecsonline.org/wp-content/uploads/2026/08/ECMS-GARDENA-26-27-CALENDAR-ES.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": "2026-27",
+    "why": "in Spanish but it is a other document",
+    "linkText": "Calendario PDF (Español) ECMS – Gardena"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1Ko5m0ao97eRRLfhqRpheUe10hDAwZz5i/view",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Español Diapositivas en español Léalas a su propio ritmo. Se abren en una pestaña nueva. Ver diapositivas → Portada de la sesión informativa para familias 2027-"
+   },
+   {
+    "url": "https://www.bpacompton.org/_files/ugd/db2a16_df40a72557034e99bea131c8c1856b15.pdf",
+    "where": "school site",
+    "kind": "handbook",
+    "schoolYear": "2026-27",
+    "why": "a current Spanish handbook, but the text does not show the parent-rights notice",
+    "linkText": "Español Español Bridges Preparatory Academy Student Family Handbook"
+   },
+   {
+    "url": "https://www.bpacompton.org/_files/ugd/db2a16_153e36c429ce44c08d98008c5c796f6f.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Spanish Spanish Immigration Rights Cards"
+   },
+   {
+    "url": "https://www.bpacompton.org/_files/ugd/db2a16_d1eb0cf5fd614ce5acfe1059c772a23d.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Spanish Spanish Know Your Rights Guide"
+   },
+   {
+    "url": "https://www.bpacompton.org/_files/ugd/db2a16_f761d8503b344e30b69a2f568917a7a1.pdf",
+    "where": "school site",
+    "kind": "uniform-complaint",
+    "schoolYear": null,
+    "why": "in Spanish but it is a uniform-complaint document",
+    "linkText": "DOWNLOAD FORM DOWNLOAD FORM Uniform Complaint Procedures"
+   },
+   {
+    "url": "https://www.bpacompton.org/_files/ugd/db2a16_ebd1d835448547149bcbea7a893f3cd9.pdf",
+    "where": "school site",
+    "kind": "uniform-complaint",
+    "schoolYear": "2025-26",
+    "why": "in Spanish but it is a uniform-complaint document",
+    "linkText": "LEER MAS LEER MAS Uniform Complaint Procedures"
+   },
+   {
+    "url": "https://www.seedschoolla.org/s/SEED-LA-Supply-List_Spanish-Academic-Year-24_25-1.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": "2024-25",
+    "why": "in Spanish but it is a other document",
+    "linkText": "SEED LA STUDENT SEED LA SUPPLY LIST (spanish) (213) 512-0999"
+   },
+   {
+    "url": "https://4.files.edl.io/9916/07/31/24/172038-0ebfab23-e49f-451a-91d0-2b3d13798531.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Asthma Action Plan - Plan de tratamiento contra el asma (ENG and SPANISH) Misc. Files"
+   },
+   {
+    "url": "https://4.files.edl.io/e272/08/01/23/212744-a30ebbff-abfc-4f28-9716-9fc274c9e777.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "AB 104 Notice AB 104 - Spanish"
+   },
+   {
+    "url": "https://4.files.edl.io/a7fb/08/01/23/212744-3000b214-97ba-4738-b37d-52e8fbbebbbf.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Grade Change Application AB 104 - Spanish"
+   },
+   {
+    "url": "https://4.files.edl.io/419a/08/01/23/212744-7944e7ae-719d-40e8-92bd-ec4ea4bd5dc8.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Guidance 1 AB 104 - Spanish"
+   },
+   {
+    "url": "https://4.files.edl.io/7b32/08/01/23/212744-e86a3e03-9713-4513-8dba-e3e9725dd765.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Guidance 2 AB 104 - Spanish"
+   },
+   {
+    "url": "https://4.files.edl.io/13f6/08/01/23/214146-28c974e2-7740-4a6a-af0d-5c8ce8f78070.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "2025-2026 LALA Board Policy Manual (Spanish) Board Policy Manual"
+   },
+   {
+    "url": "https://4.files.edl.io/b40e/08/01/23/214146-130fdf9c-7dbc-4b98-8f6b-1b57ca3d128c.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "2025-2026 LALPA Board Policy Manual (Spanish) Board Policy Manual"
+   },
+   {
+    "url": "https://4.files.edl.io/ed02/08/13/26/065421-57e9fef1-d1b6-4d3e-8c98-2729fd82eb82.pdf",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "LACOE BROCHURE - ED RIGHTS SPANISH FINAL Homeless Children and Youth"
+   },
+   {
+    "url": "https://4.files.edl.io/be1a/10/27/25/210330-a0675fc6-409a-4d9a-adb8-4213070769cc.docx",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "2025-26 LALA Parent-Student Handbook - Spanish Student & Parent Handbook: Grades 6-12"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 121,
+    "newPages": 0,
+    "docsFound": 162,
+    "docsOpenedNow": 45
+   },
+   {
+    "label": "school Lashon Academy",
+    "pagesRead": 11,
+    "newPages": 0,
+    "docsFound": 21,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Jardin de la Infancia",
+    "pagesRead": 3,
+    "newPages": 0,
+    "docsFound": 6,
+    "docsOpenedNow": 3
+   },
+   {
+    "label": "school Aspire Antonio Maria Lugo Academy",
+    "pagesRead": 17,
+    "newPages": 0,
+    "docsFound": 16,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Aspire Ollin University Preparatory Academy",
+    "pagesRead": 17,
+    "newPages": 0,
+    "docsFound": 16,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Magnolia Science Academy 3",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Magnolia Science Academy 2",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Environmental Charter Middle - Gardena",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 29,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school KIPP Sol Academy",
+    "pagesRead": 1,
+    "newPages": 0,
+    "docsFound": 2,
+    "docsOpenedNow": 2
+   },
+   {
+    "label": "school Environmental Charter Middle - Inglewood",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 29,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Intellectual Virtues Academy",
+    "pagesRead": 20,
+    "newPages": 0,
+    "docsFound": 6,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Alma Fuerte Public",
+    "pagesRead": 6,
+    "newPages": 0,
+    "docsFound": 9,
+    "docsOpenedNow": 9
+   },
+   {
+    "label": "school Westbrook Academy",
+    "pagesRead": 17,
+    "newPages": 0,
+    "docsFound": 15,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Animo City of Champions Charter High",
+    "pagesRead": 12,
+    "newPages": 0,
+    "docsFound": 8,
+    "docsOpenedNow": 7
+   },
+   {
+    "label": "school Soleil Academy Charter",
+    "pagesRead": 7,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 1
+   },
+   {
+    "label": "school Magnolia Science Academy 5",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Da Vinci RISE High",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Lashon Academy City",
+    "pagesRead": 11,
+    "newPages": 0,
+    "docsFound": 21,
+    "docsOpenedNow": 7
+   },
+   {
+    "label": "school Environmental Charter High - Gardena",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 29,
+    "docsOpenedNow": 7
+   },
+   {
+    "label": "school Bridges Preparatory Academy",
+    "pagesRead": 7,
+    "newPages": 0,
+    "docsFound": 18,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school The SEED School of Los Angeles County",
+    "pagesRead": 4,
+    "newPages": 0,
+    "docsFound": 4,
+    "docsOpenedNow": 3
+   },
+   {
+    "label": "school Renaissance County Community",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Los Angeles Leadership Academy",
+    "pagesRead": 19,
+    "newPages": 0,
+    "docsFound": 32,
+    "docsOpenedNow": 10
+   },
+   {
+    "label": "school Magnolia Science Academy",
+    "pagesRead": 1,
+    "newPages": 0,
+    "docsFound": 0,
+    "docsOpenedNow": 0
+   }
+  ]
+ },
+ "19649980000000|Spanish": {
+  "opened": 48,
+  "listed": 48,
+  "counts": [
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Annual-Notification-to-Parents-Guardians.pdf",
+    "where": "district page",
+    "kind": "annual-parent-rights",
+    "schoolYear": "2025-26",
+    "why": "Spanish annual parent rights, school year 2025-26",
+    "linkText": ""
+   }
+  ],
+  "nearMisses": [
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Enrollment-Flyer.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": "2026-27",
+    "why": "in Spanish but it is a other document",
+    "linkText": "2026–2027 TK/K New Student Registration Flyer Registration Links"
+   },
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Oral-Health-Assessment-Form.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Oral Health Assessment Form Health Assessment Forms"
+   },
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Oral-Health-Assessment-Parent-Letter.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Oral Health Assessment Parent Letter Health Assessment Forms"
+   },
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/2025-2026-District-Calendar-Spanish.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": "2025-26",
+    "why": "in Spanish but it is a other document",
+    "linkText": "2025–2026 Calendario del Distrito – Spanish Calendars"
+   },
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Bullying-and-Harassment-Complaint-Form-Spanish.pdf",
+    "where": "district page",
+    "kind": "uniform-complaint",
+    "schoolYear": null,
+    "why": "in Spanish but it is a uniform-complaint document",
+    "linkText": "Bullying and Harassment Complaint Form – Spanish Forms:"
+   },
+   {
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/2026-2027-Open-Enrollment-Transfer-Window-Spanish.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": "2026-27",
+    "why": "in Spanish but it is a other document",
+    "linkText": "Saugus Union School District Open Enrollment Transfers flyer in Spanish The 2026–2027 Transfer Window is from February 9 to February 27, 2026. See the flyer bel"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 19,
+    "newPages": 0,
+    "docsFound": 48,
+    "docsOpenedNow": 41
+   },
+   {
+    "label": "school Cedarcreek Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Rio Vista Elementary",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "20652010000000|Spanish": {
+  "opened": 4,
+  "listed": 26,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://1.cdn.edl.io/IBrswv1tru0VfcrdqU1vvju5iMJLF2KkkxmiYNOSgxmI9zMv.pdf",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "AP Expectations Chart of AP Expectations Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://1.cdn.edl.io/XPeXAAeCfc4u50mtQLADDitX3SlHRDFcWtOTgjec5vHNuGDm.pdf",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "AP Presentation PDF presentation for AP Introduction Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1ZIF9hjic5yIMjSADxjSFPZcQm2cs4ovG/view",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Student Withdrawal Form Student Withdrawal Form Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1YJGN2-Vh6PYMfUCYeZnBUeFre4SlLtKF/view?usp=sharing",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Internet Agreement Internet Agreement Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://1.cdn.edl.io/E0aJAQQQfMNR6AWNFBM2fFZ9lBgTrV4xXHNLOCjy0mnb5Cyz.pdf",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Bullying Reporting Form CUHS Bullying Report Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://1.cdn.edl.io/p9IkxdmBG4uxR7DC1Y5uuaNbKYY8T2iGWdzB2HDWy6R9zXFn.pdf",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Tobacco Cessation Resources Tobacco Cessation Resources Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://1.cdn.edl.io/qOrKzraVTp1ATTHyoU8814367SIr2RI5KZt31hKNZ0z3CXcw.pdf",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Tobacco Policy Tobacco Policy Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://drive.google.com/file/d/13F3f9ZyiG4dGQeKJcMDL7ceaEXvTmka0/view?usp=sharing",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Tribe Athletic Packet Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://docs.google.com/document/d/12ZHSt-HiVmQ_lyxiSn7jtU0pyTmo48RcQUfy80K4jHA/edit?usp=sharing",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "could not be opened (http 401)",
+    "linkText": "Google Takeout Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1nk69qSkgtTZqdCwE2lT7xwNcwWnphMPK/view?usp=sharing",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Tribe Student Store Catalog Tribe Student Store Catalog Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1GDVz229Cg2oeLqLDaOwNfyI7j6qe0niR/view?usp=sharing",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Work Work Permit Parent/Student Handbook - SPAN"
+   },
+   {
+    "url": "https://4.files.edl.io/0c1a/01/30/26/185954-b4b7fa7f-2583-423b-8eef-cc9d202c810a.pdf",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "25 SARC Chowchilla UHSD Chowchilla HS (Spanish) School Accountability Report Card (SARC)"
+   },
+   {
+    "url": "https://4.files.edl.io/0798/07/07/22/203950-4b9be77e-c026-44fb-87d9-5e6b0c2a8ad6.pdf",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "CDE Williams Posting -2008 Spanish Williams"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 24,
+    "newPages": 0,
+    "docsFound": 26,
+    "docsOpenedNow": 26
+   },
+   {
+    "label": "school Chowchilla Union High",
+    "pagesRead": 2,
+    "newPages": 0,
+    "docsFound": 3,
+    "docsOpenedNow": 0
+   }
+  ]
+ },
+ "30736500000000|Chinese": {
+  "opened": 66,
+  "listed": 102,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://iusd.org/sites/default/files/documents/Chinese-%20Simplified-%20Uniform%20Complaint%20Procedure%20Form%201312.3.pdf",
+    "where": "district page",
+    "kind": "uniform-complaint",
+    "schoolYear": null,
+    "why": "in Chinese but it is a uniform-complaint document",
+    "linkText": "Chinese (Simplified) Form 1312.3 Policies Search"
+   },
+   {
+    "url": "https://iusd.org/sites/default/files/documents/Chinese-%20Traditional-%20Uniform%20Complaint%20Procedure%20Form%201312.3.pdf",
+    "where": "district page",
+    "kind": "uniform-complaint",
+    "schoolYear": null,
+    "why": "in Chinese but it is a uniform-complaint document",
+    "linkText": "Chinese (Traditional) Form 1312.3 Policies Search"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1BmEP-FNmcLSL94hmABRZxmQCCDp6Zjt_/view",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Parent Resource (Mandarin) PARENT RESOURCES"
+   },
+   {
+    "url": "https://northwoodhigh.iusd.org/sites/northwoodhigh/files/documents/body/attendance_note-mandarin_chinese.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Chinese but it is a other document",
+    "linkText": "Attendance Note in Chinese Special Circumstances"
+   },
+   {
+    "url": "https://northwoodhigh.iusd.org/sites/northwoodhigh/files/documents/body/chinese_traditional-_canvas_create_a_parent_observer_account.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Chinese but it is a other document",
+    "linkText": "Canvas Access Information for Parents (Mandarin) English Language Development & Support"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1WK9zuRD0oc-oGclfrojKR83tr7p50q-b/view?usp=drive_link",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Stonegate Parent PRIDE Letter - Mandarin Student Fee Information"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 86,
+    "newPages": 1,
+    "docsFound": 45,
+    "docsOpenedNow": 29
+   },
+   {
+    "label": "school Jeffrey Trail Middle",
+    "pagesRead": 27,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 5
+   },
+   {
+    "label": "school Beacon Park",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 2
+   },
+   {
+    "label": "school Portola High",
+    "pagesRead": 27,
+    "newPages": 0,
+    "docsFound": 9,
+    "docsOpenedNow": 3
+   },
+   {
+    "label": "school Eastwood Elementary",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 4,
+    "docsOpenedNow": 1
+   },
+   {
+    "label": "school Cadence Park",
+    "pagesRead": 24,
+    "newPages": 0,
+    "docsFound": 7,
+    "docsOpenedNow": 3
+   },
+   {
+    "label": "school Loma Ridge Elementary",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 2
+   },
+   {
+    "label": "school Solis Park",
+    "pagesRead": 17,
+    "newPages": 0,
+    "docsFound": 9,
+    "docsOpenedNow": 2
+   },
+   {
+    "label": "school Irvine Chinese Immersion Academy",
+    "pagesRead": 11,
+    "newPages": 0,
+    "docsFound": 6,
+    "docsOpenedNow": 6
+   },
+   {
+    "label": "school Northwood High",
+    "pagesRead": 24,
+    "newPages": 0,
+    "docsFound": 7,
+    "docsOpenedNow": 7
+   },
+   {
+    "label": "school University High",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Turtle Rock Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Rancho San Joaquin Middle",
+    "pagesRead": 26,
+    "newPages": 0,
+    "docsFound": 8,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Woodbury Elementary",
+    "pagesRead": 24,
+    "newPages": 0,
+    "docsFound": 11,
+    "docsOpenedNow": 8
+   },
+   {
+    "label": "school Vista Verde",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 4,
+    "docsOpenedNow": 0
+   },
+   {
+    "label": "school Stonegate Elementary",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 7,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Bonita Canyon Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Santiago Hills Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Sierra Vista Middle",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Brywood Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Canyon View Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Creekside High",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "30736500000000|Spanish": {
+  "opened": 66,
+  "listed": 102,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://iusd.org/sites/default/files/documents/Spanish%20Uniform%20Complaint%20Procedure%20Form%201312.3.docx.pdf",
+    "where": "district page",
+    "kind": "uniform-complaint",
+    "schoolYear": null,
+    "why": "in Spanish but it is a uniform-complaint document",
+    "linkText": "Spanish Form 1312.3 Policies Search"
+   },
+   {
+    "url": "https://iusd.org/sites/default/files/documents/care_solace_postcard_spanish_0.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Care Solace Postcard - Spanish Care Solace Resources"
+   },
+   {
+    "url": "https://northwoodhigh.iusd.org/sites/northwoodhigh/files/documents/body/attendance_note_-_spanish.pdf",
+    "where": "school site",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Attendance Note in Spanish Special Circumstances"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 86,
+    "newPages": 1,
+    "docsFound": 45,
+    "docsOpenedNow": 29
+   },
+   {
+    "label": "school Jeffrey Trail Middle",
+    "pagesRead": 27,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 5
+   },
+   {
+    "label": "school Beacon Park",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 2
+   },
+   {
+    "label": "school Portola High",
+    "pagesRead": 27,
+    "newPages": 0,
+    "docsFound": 9,
+    "docsOpenedNow": 3
+   },
+   {
+    "label": "school Eastwood Elementary",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 4,
+    "docsOpenedNow": 1
+   },
+   {
+    "label": "school Cadence Park",
+    "pagesRead": 24,
+    "newPages": 0,
+    "docsFound": 7,
+    "docsOpenedNow": 3
+   },
+   {
+    "label": "school Loma Ridge Elementary",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 5,
+    "docsOpenedNow": 2
+   },
+   {
+    "label": "school Solis Park",
+    "pagesRead": 17,
+    "newPages": 0,
+    "docsFound": 9,
+    "docsOpenedNow": 2
+   },
+   {
+    "label": "school Irvine Chinese Immersion Academy",
+    "pagesRead": 11,
+    "newPages": 0,
+    "docsFound": 6,
+    "docsOpenedNow": 6
+   },
+   {
+    "label": "school Northwood High",
+    "pagesRead": 24,
+    "newPages": 0,
+    "docsFound": 7,
+    "docsOpenedNow": 7
+   },
+   {
+    "label": "school University High",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Turtle Rock Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Rancho San Joaquin Middle",
+    "pagesRead": 26,
+    "newPages": 0,
+    "docsFound": 8,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Woodbury Elementary",
+    "pagesRead": 24,
+    "newPages": 0,
+    "docsFound": 11,
+    "docsOpenedNow": 8
+   },
+   {
+    "label": "school Vista Verde",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 4,
+    "docsOpenedNow": 0
+   },
+   {
+    "label": "school Stonegate Elementary",
+    "pagesRead": 21,
+    "newPages": 0,
+    "docsFound": 7,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Bonita Canyon Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Santiago Hills Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Sierra Vista Middle",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Brywood Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Canyon View Elementary",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Creekside High",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "41688660000000|Chinese": {
+  "opened": 6,
+  "listed": 29,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://drive.google.com/file/d/11K_6kTL9WA9cG9lPVpscF9EiFL359fP7/view?usp=drive_link",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Parent Safeguards (Simplified Chinese) Important Resources"
+   },
+   {
+    "url": "https://drive.google.com/file/d/11Kcp9DDc_m_pW3sPynOYD7awWx1Whu94/view?usp=drive_link",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Parent Safeguards (Traditional Chinese) Important Resources"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 30,
+    "newPages": 1,
+    "docsFound": 29,
+    "docsOpenedNow": 27
+   }
+  ]
+ },
+ "42771980000000|Spanish": {
+  "opened": 39,
+  "listed": 39,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://www.olivegrovecharter.org/wp-content/uploads/2025/12/Immigration-Enforcement-Actions-at-California-Schools-es.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Control de Inmigración y Derechos de Los Estudiantes – Conozca Sus Derechos Educativos"
+   },
+   {
+    "url": "https://www.olivegrovecharter.org/wp-content/uploads/2025/06/Probatoria-Academica-Academic-Probation-Spanish-rev-5-2025.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Probatoria Académica Academic Probation"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 27,
+    "newPages": 0,
+    "docsFound": 39,
+    "docsOpenedNow": 38
+   }
+  ]
+ },
+ "42772060000000|Spanish": {
+  "opened": 39,
+  "listed": 39,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://www.olivegrovecharter.org/wp-content/uploads/2025/12/Immigration-Enforcement-Actions-at-California-Schools-es.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Control de Inmigración y Derechos de Los Estudiantes – Conozca Sus Derechos Educativos"
+   },
+   {
+    "url": "https://www.olivegrovecharter.org/wp-content/uploads/2025/06/Probatoria-Academica-Academic-Probation-Spanish-rev-5-2025.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Probatoria Académica Academic Probation"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 26,
+    "newPages": 0,
+    "docsFound": 39,
+    "docsOpenedNow": 0
+   }
+  ]
+ },
+ "42772220000000|Spanish": {
+  "opened": 39,
+  "listed": 39,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://www.olivegrovecharter.org/wp-content/uploads/2025/12/Immigration-Enforcement-Actions-at-California-Schools-es.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Control de Inmigración y Derechos de Los Estudiantes – Conozca Sus Derechos Educativos"
+   },
+   {
+    "url": "https://www.olivegrovecharter.org/wp-content/uploads/2025/06/Probatoria-Academica-Academic-Probation-Spanish-rev-5-2025.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Probatoria Académica Academic Probation"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 26,
+    "newPages": 0,
+    "docsFound": 39,
+    "docsOpenedNow": 0
+   }
+  ]
+ },
+ "43696330000000|Spanish": {
+  "opened": 1,
+  "listed": 1,
+  "counts": [],
+  "nearMisses": [],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 18,
+    "newPages": 0,
+    "docsFound": 1,
+    "docsOpenedNow": 0
+   },
+   {
+    "label": "school Orchard Elementary",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "44104470000000|Spanish": {
+  "opened": 30,
+  "listed": 63,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://santacruzcoe.org/wp-content/uploads/2021/07/parent_handbook_special_education_sp.pdf",
+    "where": "handbook",
+    "kind": "handbook",
+    "schoolYear": null,
+    "why": "in Spanish but the school year is not stated",
+    "linkText": "Spanish Parent Handbook for Special Education"
+   },
+   {
+    "url": "https://drive.google.com/file/d/18xpZ7YZVQcZsu288dxtn5bTmvi3ATeMI/view?usp=sharing",
+    "where": "district page",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "Office of Special Education Programs Spanish Glossary Special Education Spanish Glossary"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1RQAL6uEmD5xQfgub3Ex7UefPJfw7qUfE/view?usp=sharing",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "SARC 2020 ESPAÑOL Reports"
+   },
+   {
+    "url": "https://drive.google.com/file/d/1kMGNKyPaThUek9eZeS9Fsk2hLXbGBYIr/view?usp=sharing",
+    "where": "school site",
+    "kind": null,
+    "schoolYear": null,
+    "why": "blocked by robots.txt, not opened",
+    "linkText": "LCFF BOP 2020 ESPAÑOL Reports"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 61,
+    "newPages": 1,
+    "docsFound": 125,
+    "docsOpenedNow": 45
+   },
+   {
+    "label": "school Santa Cruz County Career Advancement Charter",
+    "pagesRead": 1,
+    "newPages": 0,
+    "docsFound": 4,
+    "docsOpenedNow": 4
+   },
+   {
+    "label": "school Santa Cruz County Court",
+    "skipped": "no pilot pages and no lead"
+   },
+   {
+    "label": "school Santa Cruz County Community",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "44772480000000|Spanish": {
+  "opened": 47,
+  "listed": 48,
+  "counts": [],
+  "nearMisses": [],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 14,
+    "newPages": 1,
+    "docsFound": 48,
+    "docsOpenedNow": 43
+   },
+   {
+    "label": "school Watsonville Prep",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "45698560000000|Spanish": {
+  "opened": 4,
+  "listed": 8,
+  "counts": [],
+  "nearMisses": [],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 12,
+    "newPages": 4,
+    "docsFound": 7,
+    "docsOpenedNow": 6
+   },
+   {
+    "label": "school Anderson High",
+    "pagesRead": 5,
+    "newPages": 0,
+    "docsFound": 1,
+    "docsOpenedNow": 1
+   }
+  ]
+ },
+ "49706720000000|Spanish": {
+  "opened": 17,
+  "listed": 22,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://dunhamsd.org/wp-content/uploads/2024/03/USDA-ComplaintForm-Spa.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "USDA Program Discrimination Complaint Form – Spanish USDA"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 28,
+    "newPages": 0,
+    "docsFound": 22,
+    "docsOpenedNow": 16
+   },
+   {
+    "label": "school Dunham Elementary",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "54722980000000|Spanish": {
+  "opened": 14,
+  "listed": 15,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://home.woodvilleschools.org/uploads/1/1/2/5/11259260/spanish_parent-student_handbook22-23.pdf",
+    "where": "handbook",
+    "kind": "handbook",
+    "schoolYear": "2022-23",
+    "why": "in Spanish but the school year is 2022-23",
+    "linkText": "​Student Handbook - Spanish ​ Parent & Student Handbook"
+   },
+   {
+    "url": "https://home.woodvilleschools.org/uploads/1/1/2/5/11259260/19-20_wes_p_s_handbook_spanish.pdf",
+    "where": "handbook",
+    "kind": "handbook",
+    "schoolYear": "2019-20",
+    "why": "in Spanish but the school year is 2019-20",
+    "linkText": "Student Handbook - Spanish STUDENT INFORMATION"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 20,
+    "newPages": 2,
+    "docsFound": 15,
+    "docsOpenedNow": 0
+   },
+   {
+    "label": "school Woodville Elementary",
+    "skipped": "no pilot pages and no lead"
+   }
+  ]
+ },
+ "55751840000000|Spanish": {
+  "opened": 18,
+  "listed": 19,
+  "counts": [],
+  "nearMisses": [
+   {
+    "url": "https://oag.ca.gov/system/files/attachments/press-docs/Immigration-Enforcement%20Actions%20at%20California%20Schools-es.pdf",
+    "where": "district page",
+    "kind": "other",
+    "schoolYear": null,
+    "why": "in Spanish but it is a other document",
+    "linkText": "Know Your Educational Rights – Guía para Estudiantes y Familias (Español) Immigration Enforcement & Educational Rights (AB 419)"
+   }
+  ],
+  "units": [
+   {
+    "label": "district",
+    "pagesRead": 19,
+    "newPages": 0,
+    "docsFound": 19,
+    "docsOpenedNow": 13
+   }
+  ]
+ }
+}

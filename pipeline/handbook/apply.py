@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -30,6 +31,11 @@ def notice_row(cds14: str, language: str, doc: dict) -> dict:
     }
 
 
+# Only a link that reads like the notice or a parent handbook can stand in for it. A glossary, a SARC, a fee letter or a poster cannot.
+NOTICE_LIKE = re.compile(r"annual|notific|notice|aviso|handbook|manual|parent.{0,3}student|student.{0,3}parent|padres|derechos de los", re.I)
+NOT_NOTICE = re.compile(r"know your rights|homeless|brochure|glossary|board policy|policy manual|asthma|AB ?104|SARC|LCFF|williams|complaint|fee|calendar|menu|safeguard", re.I)
+
+
 def unopened_items(search: dict) -> dict:
     """Files whose link names a required language but that this search could not open (private, 401/403, robots). publish.py reads them
     from health.handbook.json so such a pair says "Can't tell" instead of "Not found online"."""
@@ -38,7 +44,8 @@ def unopened_items(search: dict) -> dict:
         items = []
         for language in v["languages"]:
             for doc in v["docs"]:
-                if doc["fetched"] or not _link_names(doc, language):
+                text = doc.get("linkText") or ""
+                if doc["fetched"] or not _link_names(doc, language) or not NOTICE_LIKE.search(text) or NOT_NOTICE.search(text):
                     continue
                 items.append({"linkText": doc.get("linkText") or "", "url": doc["url"], "languages": [language],
                               "years": [doc["schoolYear"]] if doc.get("schoolYear") else [],
@@ -64,7 +71,7 @@ def run(search: dict):
                     counts.append(item); rows.append(notice_row(cds14, language, doc))
                 elif status == "near-miss":
                     near.append(item)
-            report[f"{cds14}|{language}"] = {"opened": sum(1 for d in v["docs"] if d["fetched"]), "listed": len(seen), "counts": counts, "nearMisses": near,
+            report[f"{cds14}|{language}"] = {"opened": len({d["url"] for d in v["docs"] if d["fetched"]}), "listed": len(seen), "counts": counts, "nearMisses": near,
                                            "units": v["units"]}
     return report, rows
 

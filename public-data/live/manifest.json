@@ -5,7 +5,7 @@
  "publishedAt": "2026-12-18T06:36:39-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:46-08:00",
- "checkedTo": "2026-12-18T06:27:36-08:00",
+ "checkedTo": "2026-12-19T11:11:41-08:00",
  "sources": [
   {
    "name": "NCES district list + crawl districts table",
@@ -74,11 +74,11 @@
   "spotlightPages": 80,
   "spotlightFailedRules": 15,
   "pairsRequired": 803,
-  "found": 227,
-  "foundOpened": 140,
+  "found": 228,
+  "foundOpened": 141,
   "foundLinkOnly": 87,
-  "notFoundOnline": 20,
-  "cantTell": 556,
+  "notFoundOnline": 17,
+  "cantTell": 558,
   "aiDependent": 6,
   "aiDependentFound": 3,
   "aiDependentNotFoundOnline": 3,
@@ -112,24 +112,24 @@
   "byLanguage.Russian.Can't tell": 5,
   "byLanguage.Russian.Found": 2,
   "byLanguage.Somali.Can't tell": 2,
-  "byLanguage.Spanish.Can't tell": 463,
-  "byLanguage.Spanish.Found": 198,
-  "byLanguage.Spanish.Not found online": 16,
+  "byLanguage.Spanish.Can't tell": 465,
+  "byLanguage.Spanish.Found": 199,
+  "byLanguage.Spanish.Not found online": 13,
   "byLanguage.Telugu.Can't tell": 3,
   "byLanguage.Turkish.Can't tell": 1,
   "byLanguage.Ukrainian.Can't tell": 1,
   "byLanguage.Vietnamese.Can't tell": 9,
   "byLanguage.Vietnamese.Found": 7,
   "foundRateNonSpanishPercent": 23.0,
-  "foundRateSpanishPercent": 29.2,
+  "foundRateSpanishPercent": 29.4,
   "schoolLanguageRowsWithSuppressedCounts": 0,
   "districtsOwingALanguage": 692,
   "schoolLanguagePairs": 6511,
   "schoolsAt15Percent": 6346,
   "spotlightChineseSchools": 20,
-  "studentsInFoundPairs": 532036,
-  "studentsInNotFoundPairs": 11236,
-  "studentsInCantTellPairs": 937593,
+  "studentsInFoundPairs": 532267,
+  "studentsInNotFoundPairs": 6473,
+  "studentsInCantTellPairs": 942125,
   "studentsInRequiredPairs": 1480865,
   "schoolPairsStatewide": 6535,
   "districtsStatewide": 713,
@@ -273,11 +273,11 @@
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "found": {
-   "value": 227,
+   "value": 228,
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "foundOpened": {
-   "value": 140,
+   "value": 141,
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "foundLinkOnly": {
@@ -285,11 +285,11 @@
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "notFoundOnline": {
-   "value": 20,
+   "value": 17,
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "cantTell": {
-   "value": 556,
+   "value": 558,
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "aiDependent": {
@@ -378,9 +378,9 @@
      "Can't tell": 2
     },
     "Spanish": {
-     "Can't tell": 463,
-     "Found": 198,
-     "Not found online": 16
+     "Can't tell": 465,
+     "Found": 199,
+     "Not found online": 13
     },
     "Telugu": {
      "Can't tell": 3
@@ -403,7 +403,7 @@
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "foundRateSpanishPercent": {
-   "value": 29.2,
+   "value": 29.4,
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "schoolLanguageRowsWithSuppressedCounts": {
@@ -427,15 +427,15 @@
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInFoundPairs": {
-   "value": 532036,
+   "value": 532267,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInNotFoundPairs": {
-   "value": 11236,
+   "value": 6473,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInCantTellPairs": {
-   "value": 937593,
+   "value": 942125,
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInRequiredPairs": {

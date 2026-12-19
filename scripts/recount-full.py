@@ -71,7 +71,14 @@ def percent(a, b):
 def load_health():
     """health.json from the crawl export: {7-digit cds: how completely the crawler read the site}. None if the export has none."""
     path = DATA / "crawl" / "out-honor" / "health.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    health = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    # Files the handbook and school-site search could not open (health.handbook.json, same folder). Optional.
+    extra = path.parent / "health.handbook.json"
+    if health is not None and extra.is_file():
+        for k, v in json.loads(extra.read_text(encoding="utf-8")).items():
+            if k in health:
+                health[k] = {**health[k], "unopened": [*health[k].get("unopened", []), *v["unopened"]]}
+    return health
 
 
 def recount():
