@@ -10,6 +10,7 @@ export const research = {
   contents: {
     question: "The question",
     measured: "How it was measured",
+    results: "The results in charts",
     sure: "How sure I am",
     pdf: "Key PDF features",
     experts: "What experts told me",
@@ -102,6 +103,50 @@ export const research = {
   },
 
   /** The statewide count of key PDF features, under /research#pdf. */
+  charts: {
+    heading: "The results in charts",
+    intro: "Three charts show the main results. A screen reader hears a text description of each chart, and under every chart is a table with the same numbers. Every number is counted from the published data files.",
+    tableToggle: "Show the numbers as a table",
+    source: (files: string): string => `Source: ${files}`,
+    verdicts: {
+      title: (pairs: string): string => `What I found, by language (${pairs} district-and-language pairs)`,
+      legend: "Each bar is one language. It is split into the three verdicts.",
+      other: (n: string): string => `All other languages (${n})`,
+      pairsUnit: (n: string, one: boolean): string => `${n} ${one ? "pair" : "pairs"}`,
+      caption: "What I found for each language, split into Found, Not found online and Can't tell",
+      alt: (pairs: string, rows: string): string =>
+        `Bar chart of ${pairs} district-and-language pairs. There is one bar per language, and each bar is split into Found, Not found online and Can't tell. ${rows}`,
+      altRow: (name: string, pairs: string, found: string, notFound: string, cantTell: string): string =>
+        `${name}, ${pairs}: ${found} Found, ${notFound} Not found online, ${cantTell} Can't tell.`,
+      cols: { language: "Language", pairs: "Pairs" },
+      note: (cantTell: string, pairs: string): string =>
+        `The biggest group is Can't tell: ${cantTell} of ${pairs}. That means I could not settle the answer, so it is not a finding either way.`,
+      sources: (year: string): string => `findings.csv (one row per district and language); the same counts are in the manifest. Who owes which language comes from the CDE files for ${year}.`,
+    },
+    students: {
+      title: (pairs: string): string => `Students in the ${pairs} "Not found online" pairs, by language`,
+      caption: "Students who speak each language at the schools where its yearly notice was Not found online",
+      alt: (students: string, pairs: string, rows: string): string =>
+        `Bar chart. Each bar is one language whose yearly notice was Not found online, all drawn on the same scale. Together that is ${students} students in ${pairs} district-and-language pairs. ${rows}`,
+      altRow: (name: string, students: string, pairs: string): string => `${name}: ${students} students in ${pairs}.`,
+      rowUnit: (students: string, pairs: string, one: boolean): string => `${students} students in ${pairs} ${one ? "pair" : "pairs"}`,
+      cols: { language: "Language", pairs: "Pairs", students: "Students" },
+      total: "All languages",
+      note: "A student here is an English learner or a fluent former learner who speaks that language, at a school in that district where they are 15% or more of students. I count students, not parents. Not found online means I did not find the notice on the district's website. It does not mean the district did not send one.",
+      compare: (found: string, cantTell: string): string => `For comparison, ${found} students are in Found pairs and ${cantTell} are in Can't tell pairs.`,
+      sources: (year: string): string =>
+        `CDE English learners by school and fluent English proficient students by school, ${year}, with the verdicts in findings.csv. The same totals are on the Languages page and in the manifest.`,
+    },
+    pdf: {
+      title: (files: string): string => `Key features of ${files} yearly notice PDFs`,
+      caption: "The share of the PDF files that have each feature",
+      alt: (files: string, rows: string): string =>
+        `Bar chart of the share of ${files} yearly notice PDFs that have each feature. ${rows}`,
+      altRow: (label: string, x: string, base: string, percent: string): string => `${label}: ${x} of ${base}, ${percent}.`,
+      sources: "Counted from the PDFs themselves: notices.csv in the downloads, columns described in the data dictionary. The same numbers are in the table below.",
+    },
+  },
+
   pdf: {
     heading: "Key PDF features",
     intro: (files: string): string =>
