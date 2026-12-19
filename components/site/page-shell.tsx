@@ -9,9 +9,12 @@ import { getMessages } from "@/messages";
 import "@/app/globals.css";
 
 // Body: Atkinson Hyperlegible Next, made by the Braille Institute so letters like I, l and 1 never look alike (an accessibility choice).
-// Headlines: Source Serif 4, a plain newspaper serif. latin-ext covers Spanish letters like ñ and á.
-const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["latin", "latin-ext"] });
-const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin", "latin-ext"], axes: ["opsz"] });
+// Headlines: Source Serif 4, a plain newspaper serif.
+// Spanish letters like ñ and á are in the "latin" files, so only those are preloaded. next/font still writes a rule for every other
+// alphabet (latin-ext, Vietnamese, Cyrillic, Greek) and the browser fetches one only on a page that uses its letters. Declaring the
+// font a second time to "turn off" preloading made the browser download the same files twice, so there is one declaration.
+const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], axes: ["opsz"] });
 
 export function shellMetadata(locale: Locale): Metadata {
   const m = getMessages(locale).common;

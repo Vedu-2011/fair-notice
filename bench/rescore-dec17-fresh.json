@@ -1,0 +1,756 @@
+{
+ "label": "after fixes, same sample - NOT a new blind test",
+ "sample": 79,
+ "summary": {
+  "Found": {
+   "right": 41,
+   "wrong": 1,
+   "unsettled": 7,
+   "settled": 42,
+   "precisionSettledPct": 97.6,
+   "wilson95": [
+    87.7,
+    99.6
+   ]
+  },
+  "Not found online": {
+   "right": 7,
+   "wrong": 1,
+   "unsettled": 0,
+   "settled": 8,
+   "precisionSettledPct": 87.5,
+   "wilson95": [
+    52.9,
+    97.8
+   ]
+  }
+ },
+ "cantTellNow": 22,
+ "rows": [
+  {
+   "id": "F01",
+   "district": "El Tejon Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Not found online",
+   "checkers": "NO",
+   "outcome": "right"
+  },
+  {
+   "id": "F02",
+   "district": "Goleta Union Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "CANT_CHECK",
+   "outcome": "unsettled"
+  },
+  {
+   "id": "F03",
+   "district": "Sylvan Union Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "CANT_CHECK",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F04",
+   "district": "SBE - Olive Grove Charter - Lompoc",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Not found online",
+   "checkers": "NO",
+   "outcome": "right"
+  },
+  {
+   "id": "F05",
+   "district": "Wasco Union Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "CANT_CHECK",
+   "outcome": "unsettled"
+  },
+  {
+   "id": "F06",
+   "district": "SBE - Olive Grove Charter - Orcutt/Santa Maria",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Not found online",
+   "checkers": "NO",
+   "outcome": "right"
+  },
+  {
+   "id": "F07",
+   "district": "Glendale Unified",
+   "language": "Armenian",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F08",
+   "district": "San Juan Unified",
+   "language": "Russian",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F09",
+   "district": "San Juan Unified",
+   "language": "Farsi",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F10",
+   "district": "Garvey Elementary",
+   "language": "Vietnamese",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F11",
+   "district": "Saddleback Valley Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F12",
+   "district": "Union Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "CANT_CHECK",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F13",
+   "district": "Anaheim Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "YES",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F14",
+   "district": "Santa Paula Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F15",
+   "district": "Mount Pleasant Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F16",
+   "district": "Lennox",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "CANT_CHECK",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F17",
+   "district": "Barstow Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "CANT_CHECK",
+   "outcome": "unsettled"
+  },
+  {
+   "id": "F18",
+   "district": "Anderson Union High",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Not found online",
+   "checkers": "NO",
+   "outcome": "right"
+  },
+  {
+   "id": "F19",
+   "district": "Oceanside Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F20",
+   "district": "Kit Carson Union Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F21",
+   "district": "Newark Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F22",
+   "district": "Santa Ana Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F23",
+   "district": "Dunham Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Not found online",
+   "checkers": "NO",
+   "outcome": "right"
+  },
+  {
+   "id": "F24",
+   "district": "Santee",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F25",
+   "district": "Piner-Olivet Union Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "YES",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F26",
+   "district": "Corning Union Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F27",
+   "district": "Garden Grove Unified",
+   "language": "Vietnamese",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "CANT_CHECK",
+   "outcome": "unsettled"
+  },
+  {
+   "id": "F28",
+   "district": "Palm Springs Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F29",
+   "district": "Ventura County Office of Education",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F30",
+   "district": "Riverside Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F31",
+   "district": "Apple Valley Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F32",
+   "district": "Palermo Union Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F33",
+   "district": "Windsor Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F34",
+   "district": "Big Oak Flat-Groveland Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Not found online",
+   "checkers": "NO",
+   "outcome": "right"
+  },
+  {
+   "id": "F35",
+   "district": "Standard Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "CANT_CHECK",
+   "outcome": "unsettled"
+  },
+  {
+   "id": "F36",
+   "district": "Biggs Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F37",
+   "district": "Lammersville Joint Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F38",
+   "district": "Bishop Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F39",
+   "district": "Lancaster Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F40",
+   "district": "Sanger Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "CANT_CHECK",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F41",
+   "district": "Alhambra Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F42",
+   "district": "Denair Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "YES",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F43",
+   "district": "Hueneme Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F44",
+   "district": "Potter Valley Community Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "NO",
+   "outcome": "wrong"
+  },
+  {
+   "id": "F45",
+   "district": "Beaumont Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F46",
+   "district": "Saugus Union",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Not found online",
+   "checkers": "NO",
+   "outcome": "right"
+  },
+  {
+   "id": "F47",
+   "district": "Chino Valley Unified",
+   "language": "Chinese",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F48",
+   "district": "Lakeside Union",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F49",
+   "district": "Adelanto Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F50",
+   "district": "Ravenswood City Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F51",
+   "district": "Bear Valley Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F52",
+   "district": "Auburn Union Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F53",
+   "district": "Las Virgenes Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F54",
+   "district": "San Bernardino City Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F55",
+   "district": "San Francisco County Office of Education",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F56",
+   "district": "Glendale Unified",
+   "language": "Russian",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F57",
+   "district": "Santa Maria Joint Union High",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F58",
+   "district": "Meridian Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F59",
+   "district": "Emery Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F60",
+   "district": "Mendota Unified",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F61",
+   "district": "Pleasanton Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F62",
+   "district": "Los Angeles County Office of Education",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Not found online",
+   "checkers": "YES",
+   "outcome": "wrong"
+  },
+  {
+   "id": "F63",
+   "district": "Alhambra Unified",
+   "language": "Chinese",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F64",
+   "district": "Franklin-McKinley Elementary",
+   "language": "Vietnamese",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F65",
+   "district": "Buena Park Elementary",
+   "language": "Korean",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F66",
+   "district": "Azusa Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "CANT_CHECK",
+   "outcome": "unsettled"
+  },
+  {
+   "id": "F67",
+   "district": "Glendale Unified",
+   "language": "Korean",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F68",
+   "district": "Bayshore Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F69",
+   "district": "Rowland Unified",
+   "language": "Chinese",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F70",
+   "district": "Cinnabar Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F71",
+   "district": "Armona Union Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F72",
+   "district": "Washington Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F73",
+   "district": "Burton Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F74",
+   "district": "Oakley Union Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "UNRESOLVED",
+   "outcome": "cant-tell"
+  },
+  {
+   "id": "F75",
+   "district": "Evergreen Elementary",
+   "language": "Vietnamese",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F76",
+   "district": "Salinas City Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "CANT_CHECK",
+   "outcome": "unsettled"
+  },
+  {
+   "id": "F77",
+   "district": "Mesa Union Elementary",
+   "language": "Spanish",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F78",
+   "district": "Middletown Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  },
+  {
+   "id": "F79",
+   "district": "Fullerton Joint Union High",
+   "language": "Korean",
+   "was": "Found",
+   "now": "Found",
+   "checkers": "YES",
+   "outcome": "right"
+  }
+ ],
+ "statewide": {
+  "before": {
+   "Not found online": 75,
+   "Can't tell": 533,
+   "Found": 195
+  },
+  "after": {
+   "Not found online": 20,
+   "Can't tell": 556,
+   "Found": 227
+  },
+  "pairsBefore": 803,
+  "pairsAfter": 803
+ }
+}

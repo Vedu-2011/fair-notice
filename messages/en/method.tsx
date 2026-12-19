@@ -190,6 +190,7 @@ export const method = {
       more: "All four labels, with 95% ranges, on the research page",
     },
     expertAttribution: (name: string, org: string) => `${name}, ${org} (email to me, Dec 17 2026, quoted with permission)`,
+    expertsLink: "What experts told me, and what I changed",
     expertTranslationLabel: "",
     expertTranslation: "",
     expertDid:
@@ -354,7 +355,9 @@ export const method = {
     blocked: "Some sites block automated checks. Those show as \"Can't tell\".",
     lastYear: (pct: number): ReactNode => <>The {pct}% list uses last year&apos;s counts. A school near {pct}% can move above or below it.</>,
     fourChecks: "Passing the three plain checks and the real-text check does not prove a file is fully accessible. Failing them means a screen reader will likely struggle.",
-    vera: "Even veraPDF cannot check everything PDF/UA asks for, such as whether alt text is accurate. A person still has to read the file for that.",
+    vera: "Even veraPDF cannot check everything PDF/UA asks for, such as reading order, whether tables are marked up right, or whether alt text is accurate. A person still has to read the file for that. The number of rules a file breaks is not an accessibility score.",
+    boundaries:
+      "School boundaries and students who transfer between schools make exact counts hard. The counts come from the state's files, so a school near the line may really be on the other side of it.",
     robots: "Files covered by a site's robots.txt are not downloaded, so their screen reader checks are missing.",
     older: "A notice older than 2025-26 does not count as Found. A district may have a newer one I did not find.",
   },
