@@ -41,7 +41,7 @@ function SplitStat({ label, found, required, locale }: { label: string; found: n
           {required > 0 ? (
             <>
               <span className="text-2xl font-bold tabular-nums">{pct}%</span>
-              <span className="ml-2 text-base">{m.splitFound(formatNumber(found, locale), formatNumber(required, locale))}</span>
+              <span className="ml-2 inline-block whitespace-nowrap text-base">{m.splitFound(formatNumber(found, locale), formatNumber(required, locale))}</span>
             </>
           ) : (
             <span className="text-base">{m.noneOwed}</span>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { alternatesFor, localePath, type Locale } from "@/lib/i18n/locale";
 import { notFound } from "next/navigation";
 import { VerdictBadge } from "@/components/site/verdict-badge";
@@ -9,13 +10,12 @@ import { AccessBadge } from "@/components/site/access-badge";
 import { getData, getThumbIds } from "@/lib/data/load";
 import { ParentView, pickOrder } from "@/components/district/parent-view";
 import { districtView, type RequiredLanguage } from "@/lib/data/derive";
-import { accessStatus, districtAnswer, fullTestLine, groupNotices, linkText, NO_LANGUAGE, plainSummary, statusSentence } from "@/lib/data/notice-view";
+import { accessStatus, districtAnswer, groupNotices, linkText, NO_LANGUAGE, plainSummary } from "@/lib/data/notice-view";
 import { formatNumber, formatPercent } from "@/lib/content/format";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
 import { RequestBox } from "@/components/district/request-box";
 import { letterLangFor, lettersFor } from "@/lib/content/request-letters";
-import { readingLine } from "@/lib/content/readability";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 import { cantTellCause, cantTellNext, cantTellWhy } from "@/lib/data/cant-tell";
@@ -326,17 +326,8 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale, stat
             {t.rowsIntro(namedLanguages)}
           </p>
           <ul className="space-y-3">
-            {rows.map((r) => (
-              <li key={r.language} className="space-y-1 rounded-md bg-muted p-4">
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-lg">
-                  <a href={r.notice.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(r.notice, locale)}</a>
-                  <AccessBadge status={r.status} locale={locale} />
-                </p>
-                <p>{statusSentence(r.notice, locale)}</p>
-                {fullTestLine(r.notice, locale) ? <p className="text-base text-muted-foreground">{fullTestLine(r.notice, locale)}</p> : null}
-                {readingLine(r.notice, locale) ? <p>{readingLine(r.notice, locale)}</p> : null}
-              </li>
-            ))}
+            {/* The full file card (with the date checked and what an AI helper decided), so the list below need not repeat it. */}
+            {rows.map((r) => <NoticeItem key={r.language} notice={r.notice} locale={locale} />)}
           </ul>
           {notOpened > 0 ? (
             <p>
@@ -406,7 +397,9 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   const pending = data.manifest.languageData === "pending";
   const pair = hearItPair(data, cds);
   const districtNotices = data.notices.filter((n) => n.districtCds === cds);
-  const rest = [...englishNotices, ...otherNotices];
+  // Files already shown in "What I found" are left out of the lists below, so no file shows up twice on the page.
+  const shown = new Set(districtAnswer(districtNotices).rows.map((r) => r.notice.id));
+  const rest = [...englishNotices, ...otherNotices].filter((n) => !shown.has(n.id));
   // Missing languages first, so the letter box opens on one the parent could not find.
   const letters = lettersFor(pickOrder(required).map((r) => r.language));
   const why = whyMap(required, districtNotices, locale);
@@ -428,7 +421,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
 
       {pending ? (
         <FileList
-          notices={districtNotices}
+          notices={districtNotices.filter((n) => !shown.has(n.id))}
           heading={t.files.foundHeading}
           headingId="docs-heading"
           openLabel={t.files.moreLabel}
@@ -478,9 +471,10 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         <p className="text-muted-foreground">{t.reply.checked(formatDate(data.manifest.checkedTo, locale))}</p>
       </section>
 
-      <details className="space-y-4">
-        <summary className="cursor-pointer">
-          <h2 id="meaning-heading" className="inline text-3xl sm:text-4xl">{t.meaning.heading}</h2>
+      <details className="group space-y-4">
+        <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+          <ChevronRight aria-hidden="true" className="size-7 shrink-0 transition-transform group-open:rotate-90 sm:size-8" strokeWidth={2.5} />
+          <h2 id="meaning-heading" className="text-3xl sm:text-4xl">{t.meaning.heading}</h2>
         </summary>
         <dl className="mt-4 grid max-w-[75ch] gap-x-6 gap-y-4 sm:grid-cols-[auto_1fr]">
           <Term badge={<AccessBadge status="readable" locale={locale} />}>{t.meaning.readable}</Term>
@@ -497,10 +491,6 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
           )}
         </dl>
       </details>
-
-      <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">
-        {m.common.notTheWholeStory}{t.closing}
-      </p>
     </div>
   );
 }

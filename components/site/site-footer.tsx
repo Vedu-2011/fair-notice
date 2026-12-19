@@ -14,7 +14,7 @@ export function SiteFooter({ manifest, locale }: { manifest: Manifest; locale: L
   const m = getMessages(locale).common;
   const checked = checkedDates(manifest, locale);
   return (
-    <footer className="mt-20 bg-secondary">
+    <footer className="mt-12 bg-secondary">
       <div className="mx-auto max-w-5xl space-y-3 px-5 py-8 text-lg">
         <p className="max-w-[65ch] font-serif text-xl font-semibold">{m.notTheWholeStory}</p>
         <dl className="grid gap-x-8 gap-y-1 sm:grid-cols-[auto_1fr]">
