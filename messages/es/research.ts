@@ -188,12 +188,12 @@ export const research: Messages["research"] = {
   elsewhere: {
     heading: "¿Podría funcionar en otros lugares?",
     intro:
-      "Quizás, pero no tal como está. California es poco común: la ley nombra un número (el 15% de los estudiantes de una escuela), así que solo con datos públicos puedo saber qué idiomas debe un distrito. Leí las reglas de otros diez estados y las reglas federales. En esos diez no encontré un porcentaje que decida qué avisos se traducen. No busqué en los otros cuarenta estados.",
-    tableCaption: "Reglas sobre traducir avisos a los padres en diez otros estados",
+      "Quizás, pero no tal como está. California es poco común: la ley nombra un número (el 15% de los estudiantes de una escuela), así que solo con datos públicos puedo saber qué idiomas debe un distrito. Leí las reglas de otros diez estados y las reglas federales. En esos diez no encontré un porcentaje que decida qué avisos se traducen. No busqué en el resto de los estados.",
+    tableCaption: "Reglas sobre traducir avisos a los padres en otros diez estados",
     cols: { state: "Estado", rule: "Regla", number: "Número que decide", what: "Qué pide" },
     rows: [
       { id: "ny", state: "Nueva York", rule: "Reglamento 8 NYCRR 154-2.3", number: "No encontré un porcentaje", what: "Los avisos y las reuniones para los padres de estudiantes de inglés se dan en inglés y en el idioma que el padre entiende mejor." },
-      { id: "tx", state: "Texas", rule: "Código de Educación 29.056", number: "No hay porcentaje para los avisos. 20 estudiantes en un grado inician un programa bilingüe.", what: "El aviso escrito de que un niño es estudiante de inglés se da en inglés y en el idioma principal del padre." },
+      { id: "tx", state: "Texas", rule: "Código de Educación 29.056", number: "No hay porcentaje para los avisos. 20 estudiantes de un idioma en un grado inician un programa bilingüe.", what: "El aviso escrito de que un niño es estudiante de inglés se da en inglés y en el idioma principal del padre." },
       { id: "wa", state: "Washington", rule: "Ley RCW 28A.183.040", number: "No hay porcentaje. Los distritos muy pequeños con pocos estudiantes de inglés quedan exentos.", what: "Cada año el distrito publica su plan de ayuda con el idioma, traducido a los idiomas comunes de sus familias. El texto no da un número para \"común.\"" },
       { id: "il", state: "Illinois", rule: "Ley 105 ILCS 5/14C-4", number: "No hay porcentaje para los avisos. 20 estudiantes de un idioma inician un programa bilingüe.", what: "El aviso de que un niño entró al programa bilingüe se da en inglés y en el idioma principal del niño." },
       { id: "ma", state: "Massachusetts (MA)", rule: "M.G.L. c. 71A, sección 12", number: "No encontré un porcentaje", what: "Un aviso anual de los derechos sobre el programa, en un idioma que el padre entienda \"en la medida de lo posible.\" Nuevas reglas sobre intérpretes y traductores empiezan el 1 de septiembre de 2027." },
@@ -204,12 +204,12 @@ export const research: Messages["research"] = {
       { id: "hi", state: "Hawái", rule: "Política 105-14 de la Junta de Educación", number: "No está claro", what: "La política no nombra ningún número. No pude abrir la ley de acceso al idioma del estado." },
     ],
     federal:
-      "Las reglas federales tampoco nombran un número. Una carta federal de 2015 decía que los distritos deben comunicarse con los padres que hablan poco inglés \"en un idioma que puedan entender,\" pero era una carta de orientación, no una ley, y el Departamento de Educación la retiró en agosto de 2025. El Título VI y la Ley de Igualdad de Oportunidades Educativas no han cambiado.",
+      "Las reglas federales tampoco nombran un número. Una carta federal de 2015 decía que los distritos deben comunicarse con los padres que hablan poco inglés \"en un idioma que puedan entender,\" pero era una carta de orientación, no una ley, y según las noticias el Departamento de Educación la retiró en agosto de 2025. En lo que leí, el Título VI y la Ley de Igualdad de Oportunidades Educativas no han cambiado.",
     meaning:
       "Así que una copia de Fair Notice para otro estado necesitaría otra prueba, por ejemplo \"¿el distrito publica el aviso para estudiantes de inglés en los idiomas principales de sus propios estudiantes de inglés?\" Washington parece el mejor estado para probar después, porque ya pide un aviso público anual en los idiomas comunes de las familias.",
     unclear:
       "\"No está claro\" o \"no leí\" significa que no pude abrir o terminar el texto oficial. Esto no es asesoría legal, y ninguna fila dice que un distrito o un estado infrinja la ley. Cada nombre de regla enlaza al texto que leí; algunos son copias públicas, no el sitio del propio estado.",
-    sourceLabel: (state: string, rule: string): string => `${rule} (${state}), texto oficial`,
+    sourceLabel: (state: string, rule: string): string => `${rule} (${state}), texto que leí`,
   },
 
   use: {

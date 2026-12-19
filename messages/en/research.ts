@@ -188,12 +188,12 @@ export const research = {
   elsewhere: {
     heading: "Could this work elsewhere?",
     intro:
-      "Maybe, but not as it is. California is unusual: the law names a number (15% of a school's students), so public data alone can tell me which languages a district owes. I read the rules in ten other states and the federal rules. In those ten I did not find a percent that decides which notices get translated. I did not search the other forty states.",
+      "Maybe, but not as it is. California is unusual: the law names a number (15% of a school's students), so public data alone can tell me which languages a district owes. I read the rules in ten other states and the federal rules. In those ten I did not find a percent that decides which notices get translated. I did not search the rest of the states.",
     tableCaption: "Rules on translating notices to parents in ten other states",
     cols: { state: "State", rule: "Rule", number: "Number that decides", what: "What it asks for" },
     rows: [
       { id: "ny", state: "New York", rule: "8 NYCRR 154-2.3", number: "No percent found", what: "Notices and meetings for English learners' parents go out in English and the language the parent best understands." },
-      { id: "tx", state: "Texas", rule: "Education Code 29.056", number: "No percent for notices. 20 students in a grade start a bilingual program.", what: "The written notice that a child is an English learner goes out in English and the parent's main language." },
+      { id: "tx", state: "Texas", rule: "Education Code 29.056", number: "No percent for notices. 20 students in one language in a grade start a bilingual program.", what: "The written notice that a child is an English learner goes out in English and the parent's main language." },
       { id: "wa", state: "Washington", rule: "RCW 28A.183.040", number: "No percent. Very small districts with few English learners are exempt.", what: "Each year the district posts its language help plan, translated into the common languages of its families. The text gives no number for \"common.\"" },
       { id: "il", state: "Illinois", rule: "105 ILCS 5/14C-4", number: "No percent for notices. 20 students in one language start a bilingual program.", what: "The notice that a child joined the bilingual program is in English and the child's main language." },
       { id: "ma", state: "Massachusetts", rule: "M.G.L. c. 71A, section 12", number: "No percent found", what: "A yearly notice of program rights, in a language the parent understands \"to the extent possible.\" New rules on interpreters and translators start September 1, 2027." },
@@ -204,12 +204,12 @@ export const research = {
       { id: "hi", state: "Hawaii", rule: "Board of Education Policy 105-14", number: "Unclear", what: "The policy names no number. I could not open the state's language access law." },
     ],
     federal:
-      "Federal rules name no number either. A 2015 federal letter said districts must reach parents with limited English \"in a language they can understand,\" but it was a guidance letter, not a law, and the Education Department rescinded it in August 2025. Title VI and the Equal Educational Opportunities Act are unchanged.",
+      "Federal rules name no number either. A 2015 federal letter said districts must reach parents with limited English \"in a language they can understand,\" but it was a guidance letter, not a law, and news reports say the Education Department rescinded it in August 2025. In what I read, Title VI and the Equal Educational Opportunities Act are unchanged.",
     meaning:
       "So a copy of Fair Notice for another state would need a different test, such as \"does the district post its English learner notice in the main languages of its own English learners.\" Washington looks like the best next state, because it already asks for a yearly public notice in common family languages.",
     unclear:
-      "Marked \"unclear\" or \"not read\" means I could not open or finish the official text. This is not legal advice, and no row says any district or state breaks a law. Each rule name links to the text I read; some are public copies, not the state's own site.",
-    sourceLabel: (state: string, rule: string): string => `${rule} (${state}), official text`,
+      "Rows that say \"unclear,\" \"I did not read\" or \"I could not read\" mean I could not open or finish the official text. This is not legal advice, and no row says any district or state breaks a law. Each rule name links to the text I read; some are public copies, not the state's own site.",
+    sourceLabel: (state: string, rule: string): string => `${rule} (${state}), text I read`,
   },
 
   use: {

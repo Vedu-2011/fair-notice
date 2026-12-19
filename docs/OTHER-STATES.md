@@ -94,7 +94,7 @@ Nothing here says any district or state breaks a law.
 - **Texas:** the current official text of 29.056 (the copy I read was made May 26, 2025).
 - **Federal:** the ed.gov rescission notice; what DOJ's April 2025 rescission notice covers (it opened only as unreadable
   data); and a July 2026 note on 34 CFR 100.3 that I could not read.
-- **Other states:** I did not search the other 40. A helper I sent to scan about twenty more states could not finish
+- **Other states:** I did not search the rest of the states. A helper I sent to scan about twenty more states could not finish
   (it had no search tool), so I make no claim about them. Colorado, Connecticut, Nevada, Pennsylvania, Virginia and
   others are worth a later look.
 
