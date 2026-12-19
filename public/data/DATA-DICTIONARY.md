@@ -107,6 +107,15 @@ One row per document my crawler found (annual notice, handbook or complaint poli
 | `pdf_has_text` | true if the PDF has real text, not just a picture of text. |
 | `pdf_language_set` | true if the PDF says what language it is in. |
 | `pdf_title_set` | true if the PDF has a title. |
+| `pdf_text_pages_percent` | Percent of the sampled pages (up to 8) that have real text. Blank when the file's contents were not read. |
+| `pdf_alt_status` | What the pictures look like to a screen reader: no-pictures, all (every picture tag has alt text), some, none, or pictures-untagged (images on the page with no picture tag). Blank when the contents were not read. See docs/PDF-FEATURES.md. |
+| `pdf_figure_tags` | How many picture (Figure) tags are in the PDF's tag tree. Blank when the contents were not read. |
+| `pdf_figures_with_alt` | How many of those picture tags carry alt text (an Alt or ActualText entry). |
+| `pdf_headings` | Heading tags (H, H1 to H6) in the tag tree. |
+| `pdf_lists` | List tags in the tag tree. |
+| `pdf_tables` | Table tags in the tag tree. |
+| `pdf_table_header_cells` | Table header cell (TH) tags in the tag tree. |
+| `pdf_links` | Link tags in the tag tree. |
 | `pdfua_passed` | true if it passed the full PDF/UA-1 check (veraPDF). Blank when that check was not run. |
 | `pdfua_failed_rules` | How many PDF/UA rules it failed. Blank when that check was not run. |
 | `reading_grade` | Flesch-Kincaid US grade level of the English text. Blank when not measured or not English. |

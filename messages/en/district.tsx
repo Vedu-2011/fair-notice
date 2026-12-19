@@ -9,6 +9,8 @@ import { words } from "./words";
 export type TopSchool = { school: string; percent: string } | null;
 export type SchoolCount = { school: string; percent: string; speakers: string; enrollment: string; speaks: string | null };
 export type LinkParts = { language: string | null; kind: string; year: string | null; pages: number | null; format: "pdf" | "html" };
+export type AltKey = "no-pictures" | "all" | "some" | "none" | "pictures-untagged";
+export type StructureParts = { elements: number; headings: number; lists: number; tables: number; tableHeaders: number; links: number };
 export type ReadingParts = { pages: number; grade: number | null; score: number | null; longPct: number | null };
 
 /** Above US grade 12 is college-level text by definition of the grade scale. */
@@ -213,6 +215,46 @@ export const district = {
         Full PDF/UA test (very strict): {passed ? "passed" : `not passed, ${failed} ${failed === 1 ? "rule" : "rules"} broken`}.
       </>
     ),
+    insideHeading: "What is inside the file",
+    /** One sentence on pictures. `figures` = picture tags, `withAlt` = those with alt text, `images` = images drawn on the pages. */
+    alt: (status: AltKey, p: { figures: number; withAlt: number; images: number }): string => {
+      const pictures = (n: number) => plural(n, "picture", "pictures");
+      if (status === "no-pictures") return "Pictures: none, so no alt text is needed.";
+      if (status === "all") return p.figures === 1 ? "Pictures: the 1 picture has alt text." : `Pictures: all ${pictures(p.figures)} have alt text.`;
+      if (status === "some") return `Pictures: ${p.withAlt} of ${pictures(p.figures)} have alt text.`;
+      if (status === "none") return p.figures === 1 ? "Pictures: the 1 picture has no alt text." : `Pictures: no alt text on any of the ${pictures(p.figures)}.`;
+      return `Pictures: ${pictures(p.images)} on the pages that are not tagged as pictures, so I found no alt text for them.`;
+    },
+    /** One sentence on the tags inside (headings, lists, tables, links). */
+    structure: (s: StructureParts): string => {
+      if (s.elements === 0) return "Tags inside: none, so a screen reader gets no headings, lists or tables.";
+      const list = `${plural(s.headings, "heading", "headings")}, ${plural(s.lists, "list", "lists")}, ${plural(s.tables, "table", "tables")}, ${plural(s.links, "link", "links")}`;
+      const note = s.tables > 0 && s.tableHeaders === 0 ? " None of the tables marks a header cell." : "";
+      return `Tags inside: ${list}.${note}`;
+    },
+  },
+
+  /** The small "PDF access" panel near the top of a district page, counted over its yearly notice PDFs. */
+  pdfAccess: {
+    heading: "PDF access",
+    intro: (files: number): string =>
+      `I opened ${files === 1 ? "the yearly notice PDF" : `the ${files} yearly notice PDFs`} on this district's website and read what is inside ${files === 1 ? "it" : "each one"}. This shows what the files contain. It is not a test with a screen reader, and these counts are not a score.`,
+    sectionNote: "Only files I could open are counted.",
+    of: (x: number, n: number): string => `${x} of ${n}`,
+    basics: "Basics",
+    basicRows: { tagged: "Has tags (reading order)", langSet: "Says its language", titleSet: "Has a title", hasText: "Has real text" },
+    structureHeading: "Tags inside the file",
+    structureRows: { headings: "Has headings", lists: "Has lists", tables: "Has tables", tablesWithHeaderCells: "Tables that mark header cells", links: "Has tagged links" },
+    altHeading: "Pictures and alt text",
+    altRows: {
+      "no-pictures": "No pictures",
+      all: "Every picture has alt text",
+      some: "Some pictures have alt text",
+      none: "No picture has alt text",
+      "pictures-untagged": "Pictures that are not tagged, so no alt text was found",
+    },
+    notRead: (n: number): string => `${n === 1 ? "1 file" : `${n} files`} could not be read for these lines.`,
+    more: "How I read these files",
   },
 
   /** One sentence on length and reading level, or null when nothing was measured. */

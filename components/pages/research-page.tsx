@@ -9,6 +9,8 @@ import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import type { RigorSummary } from "@/lib/content/accuracy";
 import type { ValidationSummary, ValidationVerdict } from "@/lib/content/validation";
 import { ExpertsSection } from "@/components/research/experts-section";
+import { hasPdfFeatures, PdfFeaturesSection } from "@/components/research/pdf-features-section";
+import { hasResultCharts, ResultChartsSection } from "@/components/research/charts-section";
 import { buildResearchFacts, citationText, CONTACT_EMAIL, type ResearchFacts } from "@/lib/content/research";
 
 type Words = ReturnType<typeof getMessages>["research"];
@@ -308,7 +310,7 @@ export function ResearchPage({ locale }: { locale: Locale }) {
         {f.madeUp ? <p className="rounded-md bg-sample-bg p-4 font-semibold text-sample-fg">{w.madeUp}</p> : null}
         <nav aria-label={w.contentsLabel}>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-lg">
-            {(["question", "measured", "sure", "experts", "limits", "open", "elsewhere", "use"] as const).map((id) => (
+            {(["question", "measured", "results", "sure", "pdf", "experts", "limits", "open", "elsewhere", "use"] as const).filter((id) => (id !== "pdf" || hasPdfFeatures(data)) && (id !== "results" || hasResultCharts(data))).map((id) => (
               <li key={id}><a href={`#${id}`} className={LINK}>{w.contents[id]}</a></li>
             ))}
           </ul>
@@ -345,7 +347,11 @@ export function ResearchPage({ locale }: { locale: Locale }) {
         <p><Link href={localePath(locale, "/method")} className={LINK}>{m.methodLink}</Link></p>
       </Section>
 
+      <ResultChartsSection data={data} locale={locale} />
+
       <HowSure f={f} w={w} n={n} locale={locale} validation={real ? getValidation() : null} />
+
+      <PdfFeaturesSection data={data} locale={locale} />
 
       <ExpertsSection locale={locale} read={f.rigor ? n(f.rigor.read) : null} />
 

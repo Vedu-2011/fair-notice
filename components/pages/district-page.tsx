@@ -5,6 +5,7 @@ import { alternatesFor, localePath, type Locale } from "@/lib/i18n/locale";
 import { notFound } from "next/navigation";
 import { VerdictBadge } from "@/components/site/verdict-badge";
 import { NoticeItem } from "@/components/district/notice-item";
+import { PdfAccess } from "@/components/district/pdf-access";
 import { StatusMark } from "@/components/site/status-mark";
 import { AccessBadge } from "@/components/site/access-badge";
 import { getData, getThumbIds } from "@/lib/data/load";
@@ -445,6 +446,8 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
           ) : null}
         </>
       )}
+
+      <PdfAccess notices={districtNotices} locale={locale} />
 
       {pair ? <HearIt pair={pair} locale={locale} /> : null}
 

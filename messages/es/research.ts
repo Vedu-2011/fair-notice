@@ -10,7 +10,9 @@ export const research: Messages["research"] = {
   contents: {
     question: "La pregunta",
     measured: "Cómo se midió",
+    results: "Los resultados en gráficas",
     sure: "Qué tan seguro estoy",
+    pdf: "Características clave de los PDF",
     experts: "Lo que me dijeron los expertos",
     limits: "Límites",
     open: "Preguntas abiertas que un estudio podría probar",
@@ -117,6 +119,73 @@ export const research: Messages["research"] = {
       "Ninguna persona capacitada ha codificado todavía ninguna de estas respuestas. Ese es el siguiente paso más útil, y es una de las preguntas abiertas de abajo.",
     notRunYet: "En esta copia del sitio no hay resultados de pruebas cargados.",
     docs: "Cada error y su razón están escritos en docs/ACCURACY.md y docs/RIGOR.md.",
+  },
+
+  charts: {
+    heading: "Los resultados en gráficas",
+    intro: "Estas gráficas muestran los resultados principales. Un lector de pantalla lee una descripción en texto de cada gráfica, y cada gráfica tiene una tabla con los mismos números. Todos los números se cuentan a partir de los archivos de datos publicados.",
+    tableToggle: "Mostrar los números en una tabla",
+    source: (files) => `Fuente: ${files}`,
+    verdicts: {
+      title: (pairs) => `Lo que encontré, por idioma (${pairs} pares de distrito e idioma)`,
+      legend: "Cada barra es un idioma. Está dividida en los tres resultados.",
+      other: (n) => `Todos los demás idiomas (${n})`,
+      pairsUnit: (n, one) => `${n} ${one ? "par" : "pares"}`,
+      caption: "Lo que encontré para cada idioma, dividido en Encontrado, No encontrado en internet y No se sabe",
+      alt: (pairs, rows) =>
+        `Gráfica de barras de ${pairs} pares de distrito e idioma. Hay una barra por idioma, y cada barra está dividida en Encontrado, No encontrado en internet y No se sabe. ${rows}`,
+      altRow: (name, pairs, found, notFound, cantTell) => `${name}, ${pairs}: ${found} Encontrado, ${notFound} No encontrado en internet, ${cantTell} No se sabe.`,
+      cols: { language: "Idioma", pairs: "Pares" },
+      note: (cantTell, pairs) =>
+        `El grupo más grande es No se sabe: ${cantTell} de ${pairs}. Eso quiere decir que no pude llegar a una respuesta, así que no es un hallazgo en ningún sentido.`,
+      sources: (year) => `findings.csv (una fila por distrito e idioma); los mismos conteos están en el manifiesto. Qué idioma debe cada distrito sale de los archivos del CDE${year ? ` de ${year}` : ""}.`,
+    },
+    students: {
+      title: (pairs) => `Estudiantes en los ${pairs} pares "No encontrado en internet", por idioma`,
+      caption: "Estudiantes que hablan cada idioma en las escuelas donde su aviso anual no se encontró en internet",
+      alt: (students, pairs, rows) =>
+        `Gráfica de barras. Cada barra es un idioma cuyo aviso anual no se encontró en internet, todas en la misma escala. En total son ${students} estudiantes en ${pairs} pares de distrito e idioma. ${rows}`,
+      altRow: (name, students, oneStudent, pairs) => `${name}: ${students} ${oneStudent ? "estudiante" : "estudiantes"} en ${pairs}.`,
+      rowUnit: (students, oneStudent, pairs, onePair) => `${students} ${oneStudent ? "estudiante" : "estudiantes"} en ${pairs} ${onePair ? "par" : "pares"}`,
+      cols: { language: "Idioma", pairs: "Pares", students: "Estudiantes" },
+      total: "Todos los idiomas",
+      note: "Aquí un estudiante es un aprendiz de inglés o un exaprendiz con dominio fluido que habla ese idioma, en una escuela de ese distrito donde son el 15% o más del alumnado. Cuento estudiantes, no padres. No encontrado en internet quiere decir que no encontré el aviso en el sitio web del distrito. No quiere decir que el distrito no lo haya enviado.",
+      compare: (found, cantTell) => `Como comparación, ${found} estudiantes están en pares con resultado «Encontrado» y ${cantTell} en pares con resultado «No se sabe».`,
+      sources: (year) =>
+        `Archivos del CDE de aprendices de inglés por escuela y de estudiantes con dominio fluido del inglés por escuela${year ? `, ${year}` : ""}, con los resultados de findings.csv. Los mismos totales están en la página Idiomas y en el manifiesto.`,
+    },
+    pdf: {
+      title: (files) => `Características clave de ${files} PDF del aviso anual`,
+      alt: (files, rows) => `Gráfica de barras de las características clave de ${files} PDF del aviso anual. Cada barra es una parte de los archivos de su fila, y cada fila dice su propio total. ${rows}`,
+      altRow: (label, x, base, percent) => `${label}: ${x} de ${base}, ${percent}.`,
+      sources: "Contado a partir de los propios PDF: notices.csv en las descargas, con las columnas descritas en el diccionario de datos. Los mismos números están en la tabla de abajo.",
+    },
+  },
+
+  pdf: {
+    heading: "Características clave de los PDF",
+    intro: (files) =>
+      `PDF/UA es una vara muy alta, y casi todos los archivos no la alcanzan, así que aprobar o no aprobar dice poco sobre cuáles archivos puede usar un lector de pantalla. Los expertos me dijeron que mejor informara unas pocas características sencillas. Por eso, en cada uno de los ${files} PDF del aviso anual que abrí, leí lo que hay dentro del archivo. Estas cuentas describen lo que contienen los archivos. No son una calificación ni una prueba con un lector de pantalla.`,
+    cols: { feature: "Característica", files: "Archivos", share: "Porcentaje" },
+    caption: (read) => `Características clave de ${read} PDF del aviso anual`,
+    basicsHeading: "Lo que el archivo indica",
+    tagsHeading: "Etiquetas dentro del archivo",
+    altHeading: "Imágenes y texto alternativo",
+    basics: { tagged: "Tiene etiquetas (orden de lectura)", langSet: "Dice en qué idioma está", titleSet: "Tiene un título", hasText: "Tiene texto de verdad (no es un escaneo)" },
+    tags: { headings: "Tiene títulos", lists: "Tiene listas", tables: "Tiene tablas", tablesWithHeaderCells: "De los archivos con tablas, los que marcan celdas de encabezado", links: "Tiene enlaces etiquetados" },
+    alt: {
+      "no-pictures": "No hay imágenes en el archivo",
+      all: "Todas las imágenes tienen texto alternativo",
+      some: "Algunas imágenes tienen texto alternativo",
+      none: "Ninguna imagen tiene texto alternativo",
+      "pictures-untagged": "Tiene imágenes sin etiquetar, así que no se encontró texto alternativo",
+    },
+    ofText: (x, base) => `${x} de ${base}`,
+    how: "Cómo los leí. Las etiquetas, el idioma y el título salen del catálogo y de los metadatos del archivo. Para las imágenes cuento cada etiqueta Figure del árbol de etiquetas, y una imagen tiene texto alternativo si su etiqueta trae una entrada Alt o ActualText. Los títulos, las listas, las tablas y los enlaces son los nombres de etiqueta estándar del mismo árbol. Unos pocos archivos tienen un árbol de etiquetas sin estar marcados como etiquetados, así que la primera línea puede ser menor que las líneas sobre las etiquetas dentro del archivo: cuento lo que hay en el árbol de todos modos. Texto de verdad quiere decir palabras en al menos la mitad de hasta 8 páginas que tomé de muestra. Usé las bibliotecas de código abierto pikepdf y PyMuPDF.",
+    crossCheck: (same, tested, rule) =>
+      `Una comprobación con veraPDF. veraPDF informa el texto alternativo que falta como una sola regla, la regla ${rule} de PDF/UA-1. En los ${tested} archivos donde usé las dos, mi respuesta sobre el texto alternativo y esa regla coincidieron en ${same} de ${tested}. Las demás características no tienen una sola regla de veraPDF, así que no pude comprobarlas de esa manera.`,
+    limits: "Lo que estas cuentas no pueden decir. Una etiqueta puede estar y estar mal: no juzgo si el texto alternativo describe bien la imagen ni si el orden de lectura es correcto. Una imagen que el autor marcó como decoración no tiene etiqueta Figure, así que aparece entre las imágenes sin etiquetar. Una página escaneada que pasó por reconocimiento de texto cuenta como texto de verdad.",
+    docs: "El método completo y cada cuenta están en docs/PDF-FEATURES.md.",
   },
 
   experts: {
