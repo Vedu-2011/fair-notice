@@ -64,7 +64,7 @@ test.describe("Ask the district for this notice", () => {
       const c = await openAsk(page, f!);
       const panel = c.getByRole("region", { name: /A letter asking for the/ });
       await expect(panel).toBeVisible();
-      await expect(panel.getByRole("heading", { level: 3 })).toBeFocused();
+      await expect(panel.getByRole("heading", { level: 4 })).toBeFocused();
       await expect(c.getByRole("button", { name: BUTTON.en })).toHaveCount(0);
       await panel.getByLabel("Your name (optional)").fill("Pat Rivera");
       await panel.getByLabel("Your child's school (optional)").fill("Maple Elementary");
@@ -94,7 +94,8 @@ test.describe("Ask the district for this notice", () => {
     const panel = c.getByRole("region", { name: /A letter asking for the/ });
     await expect(panel.locator(".ask-letter")).toHaveCount(1);
     await expect(panel).toContainText("I do not have a ready-made");
-    await expect(panel).toContainText("Same letter in English");
+    await expect(panel.getByRole("heading", { name: "The letter" })).toBeVisible();
+    await expect(panel).not.toContainText("Same letter in English");
     await expect(panel.getByRole("link", { name: /Other languages are in the request box/ })).toHaveAttribute("href", /#do-heading$/);
     await expect(panel).not.toContainText("Machine translation");
   });
@@ -111,9 +112,12 @@ test.describe("Ask the district for this notice", () => {
     expect(clip).toContain("Annual Notification of Parent Rights");
     expect(clip).toContain("----------");
     expect(clip.match(/Pat Rivera/g)?.length).toBe(2);
+    // The Spanish page names no wrong-language text: the English letter heading is not tagged lang=en.
+    await expect(panel.locator('h5[lang="en"]')).toHaveCount(0);
     const mail = await panel.getByRole("link", { name: "Open in email" }).getAttribute("href");
     expect(mail?.startsWith("mailto:?subject=")).toBe(true);
     expect(decodeURIComponent(mail!)).toContain("48985(a)");
+    expect(mail!.length).toBeLessThan(2300);
     await expect(panel.getByRole("heading", { name: "Find your district office" })).toBeVisible();
     await expect(panel.getByRole("link", { name: /California School Directory/ })).toHaveAttribute("href", "https://www.cde.ca.gov/SchoolDirectory/");
     // Every link in the panel is https, or the mailto above. The page never invents an email address.
@@ -148,7 +152,7 @@ test.describe("Ask the district for this notice", () => {
     await expect(button).toBeFocused();
     await page.keyboard.press("Enter");
     const panel = card(page, f).getByRole("region", { name: /A letter asking for the/ });
-    await expect(panel.getByRole("heading", { level: 3 })).toBeFocused();
+    await expect(panel.getByRole("heading", { level: 4 })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(panel.getByLabel("Your name (optional)")).toBeFocused();
     await page.keyboard.type("Pat");

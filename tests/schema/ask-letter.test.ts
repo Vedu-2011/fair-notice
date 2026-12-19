@@ -125,15 +125,27 @@ describe("ask-for-it letters", () => {
     expect(pairText(q)).toBe(`${q.english.subject}\n\n${q.english.body}`);
   });
 
-  it("'Open in email' has no recipient, an English subject and both letters in the body", () => {
-    const p = buildAskPair("Vietnamese", { district: "Sample Valley Unified", name: "Pat Rivera" });
-    const href = mailtoHref(p);
-    expect(href.startsWith("mailto:?subject=")).toBe(true);
-    const url = new URL(href);
-    expect(url.pathname).toBe("");
-    expect(url.searchParams.get("subject")).toBe(p.english.subject);
-    expect(url.searchParams.get("body")).toBe(pairText(p));
-    expect(url.searchParams.get("body")).toContain("Pat Rivera");
+  it("'Open in email' has no recipient, an English subject, the English letter with CRLF line breaks, and stays short enough for older mail apps", () => {
+    for (const language of ["Spanish", "Chinese", "Vietnamese", "Armenian"]) {
+      const p = buildAskPair(language, { district: "Sample Valley Unified", school: "Maple Elementary", name: "Pat Rivera", dataYear: "2025-26" });
+      const href = mailtoHref(p);
+      expect(href.startsWith("mailto:?subject=")).toBe(true);
+      const url = new URL(href);
+      expect(url.pathname).toBe("");
+      expect(url.searchParams.get("subject")).toBe(p.english.subject);
+      expect(url.searchParams.get("body")).toBe(p.english.body.replace(/\n/g, "\r\n"));
+      expect(url.searchParams.get("body")).toContain("Pat Rivera");
+      expect(href.length).toBeLessThan(2300);
+    }
+  });
+
+  it("every letter says 5 CCR 11316 is the same rule for English learner notices, so it is never shown as a second source of the 48980 duty", () => {
+    const scope = { en: "English learner notices", es: "alumnos que aprenden inglés", "zh-Hans": "英语学习者", vi: "học sinh học tiếng Anh" } as const;
+    for (const lang of ["en", ...ASK_LANGS] as const) {
+      const body = buildAskLetter(lang, INPUT).body;
+      const at = body.indexOf("11316");
+      expect(body.slice(Math.max(0, at - 160), at + 20)).toContain(scope[lang]);
+    }
   });
 
   it("the directory link is the CDE School Directory on cde.ca.gov over https", () => {

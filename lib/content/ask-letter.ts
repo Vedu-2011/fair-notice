@@ -50,7 +50,7 @@ const english = (i: Required<Pick<AskInput, "district" | "languageEnglish">> & {
     "Hello,",
     `${i.school ? `My child goes to ${i.school}, in ${i.district}.` : `My child goes to a school in ${i.district}.`} Please send me this year's Annual Notification of Parent Rights (California Education Code section 48980) in ${i.languageEnglish}.`,
     `I was not able to confirm that a ${i.languageEnglish} copy is posted on the district's website. A district can send notices in other ways, so if you have already sent one, please send me another copy or tell me where to find it.`,
-    `${i.year ? `According to California Department of Education data for ${i.year}, one or more schools in the district have 15 percent or more students who speak ${i.languageEnglish}. ` : ""}California Education Code section 48985(a) says that when 15 percent or more of the pupils enrolled in a public school speak a single primary language other than English, all notices, reports, statements, or records sent to the parent or guardian must, in addition to being written in English, be written in the primary language. California Code of Regulations, title 5, section 11316 says: "${CCR_11316.text}"`,
+    `${i.year ? `According to California Department of Education data for ${i.year}, one or more schools in the district have 15 percent or more students who speak ${i.languageEnglish}. ` : ""}California Education Code section 48985(a) says that when 15 percent or more of the pupils enrolled in a public school speak a single primary language other than English, all notices, reports, statements, or records sent to the parent or guardian must, in addition to being written in English, be written in the primary language. The same rule is written for English learner notices in California Code of Regulations, title 5, section 11316, which says: "${CCR_11316.text}"`,
     "If you have a version that a screen reader can read, such as a tagged PDF or a web page, I would be grateful for that one.",
     "Thank you.",
   ],
@@ -63,7 +63,7 @@ const spanish = (i: { district: string; school: string; year: string | null }): 
     "Buenos días:",
     `${i.school ? `Mi hijo o hija asiste a ${i.school}, en ${i.district}.` : `Mi hijo o hija asiste a una escuela de ${i.district}.`} Por favor, envíenme la Notificación Anual de los Derechos de los Padres de este año (Código de Educación de California, sección 48980) en español.`,
     "No pude confirmar que haya una copia en español publicada en el sitio web del distrito. Un distrito puede enviar los avisos de otras maneras; si ya me enviaron uno, por favor mándenme otra copia o díganme dónde encontrarlo.",
-    `${i.year ? `Según los datos del Departamento de Educación de California de ${i.year}, una o más escuelas del distrito tienen un 15 por ciento o más de alumnos que hablan español. ` : ""}La sección 48985(a) del Código de Educación de California dice que, cuando el 15 por ciento o más de los alumnos inscritos en una escuela pública hablan un solo idioma principal que no es el inglés, todos los avisos, informes, declaraciones o expedientes que se envíen al padre, la madre o el tutor deben estar escritos, además de en inglés, en ese idioma principal. El Código de Reglamentos de California, título 5, sección 11316, dice (traducción): «${LAW_ES.ccr11316.text}»`,
+    `${i.year ? `Según los datos del Departamento de Educación de California de ${i.year}, una o más escuelas del distrito tienen un 15 por ciento o más de alumnos que hablan español. ` : ""}La sección 48985(a) del Código de Educación de California dice que, cuando el 15 por ciento o más de los alumnos inscritos en una escuela pública hablan un solo idioma principal que no es el inglés, todos los avisos, informes, declaraciones o expedientes que se envíen al padre, la madre o el tutor deben estar escritos, además de en inglés, en ese idioma principal. La misma regla aparece para los avisos a las familias de alumnos que aprenden inglés en el Código de Reglamentos de California, título 5, sección 11316, que dice (traducción): «${LAW_ES.ccr11316.text}»`,
     "Si tienen una versión que un lector de pantalla pueda leer, como un PDF etiquetado o una página web, se la agradecería mucho.",
     "Gracias.",
   ],
@@ -76,7 +76,7 @@ const chinese = (i: { district: string; school: string; year: string | null }): 
     "您好：",
     `${i.school ? `我的孩子在${i.district}的${i.school}上学。` : `我的孩子在${i.district}的一所学校上学。`}请把今年的《家长权利年度通知》（加州教育法典第48980条）的中文版发给我。`,
     "我无法确认学区网站上已经发布了中文版。学区也可以用其他方式发送通知，所以如果已经发给我了，请再给我一份，或者告诉我在哪里可以找到。",
-    `${i.year ? `根据加州教育厅${i.year}学年的数据，学区内有一所或多所学校有百分之十五或以上的学生讲中文。` : ""}加州教育法典第48985(a)条规定：当公立学校有百分之十五或以上的在校学生讲同一种英语以外的主要语言时，发给家长或监护人的所有通知、报告、声明或记录，除了用英语书写外，还必须用该主要语言书写。《加州法规汇编》第5编第11316条规定（中文译文）：“本规章要求或允许发给家长的所有通知和其他沟通，必须以英语和家长的主要语言提供，范围以《教育法典》第48985条的要求为限。”`,
+    `${i.year ? `根据加州教育厅${i.year}学年的数据，学区内有一所或多所学校有百分之十五或以上的学生讲中文。` : ""}加州教育法典第48985(a)条规定：当公立学校有百分之十五或以上的在校学生讲同一种英语以外的主要语言时，发给家长或监护人的所有通知、报告、声明或记录，除了用英语书写外，还必须用该主要语言书写。对于英语学习者的通知，《加州法规汇编》第5编第11316条有同样的规定（中文译文）：“本规章要求或允许发给家长的所有通知和其他沟通，必须以英语和家长的主要语言提供，范围以《教育法典》第48985条的要求为限。”`,
     "如果您有屏幕阅读器可以读取的版本，例如带标签的PDF或网页，我会非常感谢。",
     "谢谢。",
   ],
@@ -89,7 +89,7 @@ const vietnamese = (i: { district: string; school: string; year: string | null }
     "Xin chào,",
     `${i.school ? `Con tôi học tại ${i.school}, thuộc ${i.district}.` : `Con tôi học tại một trường thuộc ${i.district}.`} Xin vui lòng gửi cho tôi Thông Báo Hằng Năm về Quyền của Phụ Huynh năm nay (Bộ Luật Giáo Dục California, điều 48980) bằng tiếng Việt.`,
     "Tôi chưa xác nhận được là có bản tiếng Việt được đăng trên trang web của học khu. Học khu có thể gửi thông báo bằng những cách khác, nên nếu học khu đã gửi cho tôi rồi, xin gửi lại một bản hoặc cho tôi biết tìm ở đâu.",
-    `${i.year ? `Theo dữ liệu năm học ${i.year} của Sở Giáo Dục California, một hoặc nhiều trường trong học khu có từ 15 phần trăm học sinh trở lên nói tiếng Việt. ` : ""}Điều 48985(a) của Bộ Luật Giáo Dục California quy định rằng khi từ 15 phần trăm học sinh ghi danh tại một trường công lập trở lên nói cùng một ngôn ngữ chính khác tiếng Anh, thì mọi thông báo, báo cáo, bản tuyên bố hoặc hồ sơ gửi cho phụ huynh hoặc người giám hộ, ngoài việc viết bằng tiếng Anh, còn phải được viết bằng ngôn ngữ chính đó. Bộ Quy Định California, tiêu đề 5, điều 11316 quy định (bản dịch): “Mọi thông báo và thông tin liên lạc khác gửi cho phụ huynh mà các quy định này yêu cầu hoặc cho phép phải được cung cấp bằng tiếng Anh và bằng ngôn ngữ chính của phụ huynh, trong phạm vi mà điều 48985 của Bộ Luật Giáo Dục yêu cầu.”`,
+    `${i.year ? `Theo dữ liệu năm học ${i.year} của Sở Giáo Dục California, một hoặc nhiều trường trong học khu có từ 15 phần trăm học sinh trở lên nói tiếng Việt. ` : ""}Điều 48985(a) của Bộ Luật Giáo Dục California quy định rằng khi từ 15 phần trăm học sinh ghi danh tại một trường công lập trở lên nói cùng một ngôn ngữ chính khác tiếng Anh, thì mọi thông báo, báo cáo, bản tuyên bố hoặc hồ sơ gửi cho phụ huynh hoặc người giám hộ, ngoài việc viết bằng tiếng Anh, còn phải được viết bằng ngôn ngữ chính đó. Đối với thông báo dành cho học sinh học tiếng Anh, Bộ Quy Định California, tiêu đề 5, điều 11316 có quy định tương tự (bản dịch): “Mọi thông báo và thông tin liên lạc khác gửi cho phụ huynh mà các quy định này yêu cầu hoặc cho phép phải được cung cấp bằng tiếng Anh và bằng ngôn ngữ chính của phụ huynh, trong phạm vi mà điều 48985 của Bộ Luật Giáo Dục yêu cầu.”`,
     "Nếu có bản mà phần mềm đọc màn hình có thể đọc được, ví dụ như tệp PDF có gắn thẻ hoặc trang web, xin vui lòng gửi cho tôi bản đó.",
     "Xin cảm ơn.",
   ],
@@ -154,11 +154,13 @@ export function pairText(pair: { parent: AskLetter | null; english: AskLetter })
 
 /**
  * "Open in email". No recipient: the data holds no district email address with a source, so none is guessed. The parent
- * picks the address (from the district's website or the CDE directory). The subject is the English one, so the district's
- * staff can sort it; the body has both letters.
+ * picks the address (from the district's website or the CDE directory). Subject and body are the ENGLISH letter only: with
+ * both letters the link is 4 to 6 KB, and some mail apps (older Outlook) cut a mailto link off near 2,000 characters.
+ * The letter in the parent's language goes out through "Copy". Line breaks are CRLF, which every mail app accepts.
  */
 export function mailtoHref(pair: { parent: AskLetter | null; english: AskLetter }): string {
-  return `mailto:?subject=${encodeURIComponent(pair.english.subject)}&body=${encodeURIComponent(pairText(pair))}`;
+  const body = `${pair.english.body}`.replace(/\n/g, "\r\n");
+  return `mailto:?subject=${encodeURIComponent(pair.english.subject)}&body=${encodeURIComponent(body)}`;
 }
 
 /** California School Directory (CDE): where a parent looks up a district office's phone, address and website. Not script-checked (bot check); see docs/SOURCES.md. */

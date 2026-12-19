@@ -30,7 +30,7 @@ const COPIED_MS = 4000;
 function Letter({ letter, heading, lang }: { letter: AskLetter; heading: string; lang: string }) {
   return (
     <div className="ask-letter space-y-2">
-      <h4 className="text-xl font-semibold" lang={lang === "en" ? "en" : undefined}>{heading}</h4>
+      <h5 className="text-xl font-semibold">{heading}</h5>
       <div lang={letter.lang} dir="ltr" className="whitespace-pre-wrap rounded-md bg-card p-4 text-lg [overflow-wrap:anywhere]">
         <p className="font-semibold">{letter.subject}</p>
         <p className="mt-3">{letter.body}</p>
@@ -109,9 +109,9 @@ export function AskForIt({ districtName, language, languageShown, dataYear, site
 
   return (
     <div id={panelId} role="region" aria-labelledby={`${panelId}-h`} className="space-y-5 rounded-md bg-accent p-4 sm:p-6">
-      <h3 id={`${panelId}-h`} ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none focus-visible:outline-3">
+      <h4 id={`${panelId}-h`} ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none focus-visible:outline-3">
         {t.heading(languageShown)}
-      </h3>
+      </h4>
       <p className="max-w-[65ch]">{t.intro}</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1">
@@ -152,7 +152,7 @@ export function AskForIt({ districtName, language, languageShown, dataYear, site
 
       <div ref={lettersRef} className="print-ask grid gap-6 lg:grid-cols-2">
         {pair.parent ? <Letter letter={pair.parent} heading={t.yourLanguage} lang={pair.parent.lang} /> : null}
-        <Letter letter={pair.english} heading={t.english} lang="en" />
+        <Letter letter={pair.english} heading={pair.parent ? t.english : t.onlyLetter} lang="en" />
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
@@ -173,7 +173,7 @@ export function AskForIt({ districtName, language, languageShown, dataYear, site
       <p className="max-w-[65ch] text-base">{t.emailNote}</p>
 
       <div className="space-y-2 rounded-md bg-card p-4">
-        <h4 className="text-xl font-semibold">{t.findHeading}</h4>
+        <h5 className="text-xl font-semibold">{t.findHeading}</h5>
         <p>{t.findIntro}</p>
         <ul className="list-disc space-y-1 pl-6">
           {siteUrl ? (
