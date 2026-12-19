@@ -327,4 +327,6 @@ export const district = {
       "I could not check for sure. The website blocked downloads, a file showed no school year, only an older notice was posted, or I could not find the notice at all. Each language says which.",
   },
 
+  /** The last line on a district page. The footer under it says "Posting online is not the only way…" (shown trimmed). */
+  closing: " A district may hand out or mail notices, or send them by app. This page only shows what is posted on its website.",
 };

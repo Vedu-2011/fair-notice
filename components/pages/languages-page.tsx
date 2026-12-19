@@ -17,8 +17,8 @@ function TableBox({ labelId, hint, children }: { labelId: string; hint: string; 
   return (
     <div className="space-y-2">
       {/* Both tables are wider than a phone, and nothing on screen says the box scrolls, so say it in words. */}
-      <p className="text-base text-muted-foreground sm:hidden">{hint}</p>
-      <div role="region" aria-labelledby={labelId} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+      <p id={`${labelId}-hint`} className="text-base text-muted-foreground md:hidden">{hint}</p>
+      <div role="region" aria-labelledby={labelId} aria-describedby={`${labelId}-hint`} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
         {children}
       </div>
     </div>

@@ -10,12 +10,13 @@ import { AccessBadge } from "@/components/site/access-badge";
 import { getData, getThumbIds } from "@/lib/data/load";
 import { ParentView, pickOrder } from "@/components/district/parent-view";
 import { districtView, type RequiredLanguage } from "@/lib/data/derive";
-import { accessStatus, districtAnswer, groupNotices, linkText, NO_LANGUAGE, plainSummary } from "@/lib/data/notice-view";
+import { accessStatus, districtAnswer, fullTestLine, groupNotices, linkText, NO_LANGUAGE, plainSummary, statusSentence } from "@/lib/data/notice-view";
 import { formatNumber, formatPercent } from "@/lib/content/format";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
 import { RequestBox } from "@/components/district/request-box";
 import { letterLangFor, lettersFor } from "@/lib/content/request-letters";
+import { readingLine } from "@/lib/content/readability";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 import { cantTellCause, cantTellNext, cantTellWhy } from "@/lib/data/cant-tell";
@@ -326,8 +327,17 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale, stat
             {t.rowsIntro(namedLanguages)}
           </p>
           <ul className="space-y-3">
-            {/* The full file card (with the date checked and what an AI helper decided), so the list below need not repeat it. */}
-            {rows.map((r) => <NoticeItem key={r.language} notice={r.notice} locale={locale} />)}
+            {rows.map((r) => (
+              <li key={r.language} className="space-y-1 rounded-md bg-muted p-4">
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-lg">
+                  <a href={r.notice.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(r.notice, locale)}</a>
+                  <AccessBadge status={r.status} locale={locale} />
+                </p>
+                <p>{statusSentence(r.notice, locale)}</p>
+                {fullTestLine(r.notice, locale) ? <p className="text-base text-muted-foreground">{fullTestLine(r.notice, locale)}</p> : null}
+                {readingLine(r.notice, locale) ? <p>{readingLine(r.notice, locale)}</p> : null}
+              </li>
+            ))}
           </ul>
           {notOpened > 0 ? (
             <p>
@@ -397,7 +407,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   const pending = data.manifest.languageData === "pending";
   const pair = hearItPair(data, cds);
   const districtNotices = data.notices.filter((n) => n.districtCds === cds);
-  // Files already shown in "What I found" are left out of the lists below, so no file shows up twice on the page.
+  // Files already shown in "What I found" are left out of "Other versions found", so that list does not repeat them.
   const shown = new Set(districtAnswer(districtNotices).rows.map((r) => r.notice.id));
   const rest = [...englishNotices, ...otherNotices].filter((n) => !shown.has(n.id));
   // Missing languages first, so the letter box opens on one the parent could not find.
@@ -491,6 +501,9 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
           )}
         </dl>
       </details>
+
+      {/* The footer right below already says "Posting online is not the only way…", so this line only adds what the footer does not. */}
+      <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">{t.closing.trim()}</p>
     </div>
   );
 }
