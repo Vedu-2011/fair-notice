@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FONT_CLASSES } from "@/components/site/page-shell";
 import { GUIDES, GUIDE_CODES, GUIDE_EN, type GuideCode } from "@/lib/content/parent-guides";
 import "@/app/globals.css";
@@ -19,9 +20,9 @@ export function GuideShell({ code, children }: { code: GuideCode; children: Reac
         </a>
         <header className="bg-background">
           <div className="mx-auto flex max-w-5xl flex-wrap items-end gap-x-8 gap-y-3 px-5 pb-4 pt-5">
-            <a href="/" lang="en" className="block font-serif text-[1.625rem] font-bold leading-none tracking-tight no-underline hover:underline sm:text-3xl">
+            <Link href="/" lang="en" className="block font-serif text-[1.625rem] font-bold leading-none tracking-tight no-underline hover:underline sm:text-3xl">
               Fair Notice
-            </a>
+            </Link>
             <nav aria-label="Languages" className="sm:ml-auto">
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {CHOICES.map((c) =>

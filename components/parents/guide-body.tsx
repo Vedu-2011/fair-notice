@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { fillGuide, GUIDES, GUIDE_CODES, GUIDE_EN, type GuideMeta, type GuideText } from "@/lib/content/parent-guides";
 import { guideStats, type GuideStats } from "@/lib/data/guide-stats";
 
@@ -70,9 +71,9 @@ export function GuideBody({ guide }: { guide: GuideMeta | "en" }) {
         <h2 id="check" className="font-serif text-3xl font-bold">{raw.checkHeading}</h2>
         <Steps items={raw.check.map(f)} ordered />
         <p className="mt-5">
-          <a href="/" lang="en" className="inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:underline">
+          <Link href="/" lang="en" className="inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:underline">
             <span lang={htmlLang}>{raw.openSite}</span>
-          </a>
+          </Link>
         </p>
       </section>
 
