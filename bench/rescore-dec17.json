@@ -2,18 +2,18 @@
  "sample": 80,
  "table": {
   "Not found online": {
-   "NO": 28,
-   "YES": 5,
-   "CANT_CHECK": 3
+   "NO": 11,
+   "CANT_CHECK": 1
   },
   "Can't tell": {
-   "YES": 4,
-   "NO": 3,
-   "CANT_CHECK": 2
+   "YES": 7,
+   "NO": 19,
+   "CANT_CHECK": 4
   },
   "Found": {
-   "YES": 32,
-   "CANT_CHECK": 3
+   "YES": 34,
+   "CANT_CHECK": 3,
+   "NO": 1
   }
  },
  "changed": [
@@ -26,6 +26,70 @@
    "checkers": "YES"
   },
   {
+   "id": "P06",
+   "district": "Grossmont Union High",
+   "language": "Pushto; Pashto",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P07",
+   "district": "Grossmont Union High",
+   "language": "Chaldean Neo-Aramaic (Chaldean)",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P16",
+   "district": "Roseville Joint Union High",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P17",
+   "district": "Yuba City Unified",
+   "language": "Farsi",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "YES"
+  },
+  {
+   "id": "P19",
+   "district": "Santa Maria Joint Union High",
+   "language": "Otomian languages (Mixteco)",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P21",
+   "district": "Twin Rivers Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P22",
+   "district": "Washington Unified",
+   "language": "Punjabi",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P24",
+   "district": "Grossmont Union High",
+   "language": "Arabic",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "YES"
+  },
+  {
    "id": "P28",
    "district": "Torrance Unified",
    "language": "Japanese",
@@ -34,8 +98,64 @@
    "checkers": "YES"
   },
   {
+   "id": "P30",
+   "district": "Washington Unified",
+   "language": "Farsi",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "CANT_CHECK"
+  },
+  {
+   "id": "P34",
+   "district": "Lammersville Joint Unified",
+   "language": "Telugu",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P36",
+   "district": "Washington Unified",
+   "language": "Pushto; Pashto",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P38",
+   "district": "Cajon Valley Union",
+   "language": "Chaldean Neo-Aramaic (Chaldean)",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P39",
+   "district": "Old Adobe Union",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P40",
+   "district": "West Covina Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "CANT_CHECK"
+  },
+  {
    "id": "P45",
    "district": "Rio Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P48",
+   "district": "Jurupa Unified",
    "language": "Spanish",
    "was": "Not found online",
    "now": "Found",
@@ -50,34 +170,102 @@
    "checkers": "YES"
   },
   {
+   "id": "P56",
+   "district": "San Dieguito Union High",
+   "language": "Chinese",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P60",
+   "district": "Central Unified",
+   "language": "Punjabi",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "NO"
+  },
+  {
    "id": "P62",
    "district": "Torrance Unified",
    "language": "Spanish",
    "was": "Not found online",
    "now": "Found",
    "checkers": "YES"
+  },
+  {
+   "id": "P63",
+   "district": "Twin Rivers Unified",
+   "language": "Ukrainian",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P65",
+   "district": "Twin Rivers Unified",
+   "language": "Russian",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P70",
+   "district": "Oak Grove Union Elementary",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Found",
+   "checkers": "YES"
+  },
+  {
+   "id": "P71",
+   "district": "Fremont Unified",
+   "language": "Spanish",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "YES"
+  },
+  {
+   "id": "P72",
+   "district": "Buckeye Union Elementary",
+   "language": "Chinese",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P76",
+   "district": "Cajon Valley Union",
+   "language": "Pushto; Pashto",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
+  },
+  {
+   "id": "P80",
+   "district": "Culver City Unified",
+   "language": "Japanese",
+   "was": "Not found online",
+   "now": "Can't tell",
+   "checkers": "NO"
   }
  ],
  "statewide": {
   "before": {
-   "Not found online": 74,
-   "Can't tell": 530,
-   "Found": 199
-  },
-  "after": {
    "Not found online": 75,
    "Can't tell": 533,
    "Found": 195
   },
+  "after": {
+   "Not found online": 20,
+   "Can't tell": 556,
+   "Found": 227
+  },
   "pairsBefore": 803,
   "pairsAfter": 803
  },
- "wrongNotFound": [
-  "P17",
-  "P24",
-  "P48",
-  "P70",
-  "P71"
- ],
- "wrongFound": []
+ "wrongNotFound": [],
+ "wrongFound": [
+  "P60"
+ ]
 }

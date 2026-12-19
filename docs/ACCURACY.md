@@ -258,3 +258,67 @@ Could not settle (12 pairs; counted above as unsettled):
 - The checkers are AI. Link-only Found is a link the crawler saw, not a file it opened. Posting online is not the only way a district can send notices, and nothing here says
   any district broke a rule.
 - The published verdicts were not changed after this test.
+
+## After the "Not found online" fixes and the new gate (Dec 17 night to Dec 18 morning)
+
+**This is not a new blind test.** I re-scored the same two samples (the 80 old pairs and the 79 fresh pairs) against the checkers'
+saved answers. I ran no new checkers. The fixes were written from these same misses, so the numbers below are an upper bound.
+Code: `bench/rescore.py` (old sample, output `bench/rescore-dec17.json`) and `bench/rescore_fresh.py` (fresh sample, output
+`bench/rescore-dec17-fresh.json`). The causes of each miss are in `bench/notfound-causes.md`.
+
+What changed since the first re-score (Dec 17 night, 215 / 15 / 573): the crawler reads up to 250 pages per district (was 60),
+follows a notice or translation page up to 5 clicks down (was 3; Irvine's annual-parent page sits 4 down), and counts Spanish
+titles like "Manual Para Los Padres" as notice links (Sanger). A blocked handbook whose link says "(ENGLISH & Spanish)" now keeps the
+Spanish pair at Can't tell.
+
+### Statewide (803 school-language pairs, same pairs before and after)
+
+| Verdict | Before | After |
+|---|---|---|
+| Found | 195 (82 link only) | 227 (87 link only) |
+| Not found online | 75 | 20 |
+| Can't tell | 533 | 556 |
+
+Of the 75 old "Not found online" pairs: 12 became Found (the crawler now finds the notice), 43 became Can't tell, 20 stayed.
+Of the 43: 18 because the crawler hit its page limit on that district's site, 7 because a notice or translation page could not be
+opened, 5 because a notice page had almost no text, 10 because a file that may be that language's copy could not be opened or is
+blocked by robots.txt, and 3 because an older copy exists. 20 old Can't tell pairs became Found. No old Found was lost.
+
+### Old sample (80 pairs)
+| Crawler said | Before (Dec 17 re-score) | After |
+|---|---|---|
+| Not found online | 28 right, 5 wrong, 3 unsettled (84.8% of settled) | 11 right, 0 wrong, 1 unsettled (wrong 0 of 11 settled) |
+| Found | 32 right, 0 wrong, 3 unsettled | 34 right, 1 wrong, 3 unsettled |
+
+### Fresh sample (79 pairs, the one the fixes were written from)
+| Crawler said | Before | After |
+|---|---|---|
+| Not found online | 21 right, 10 wrong, 8 unsettled (67.7% of settled) | 7 right, 1 wrong, 0 unsettled (87.5% of 8 settled; 95% range 52.9%-97.8%) |
+| Found | 35 right, 1 wrong (97.2% of settled) | 41 right, 1 wrong, 7 unsettled (97.6% of settled; 95% range 87.7%-99.6%) |
+
+- Not found online went from 31 settled pairs to 8 on the fresh sample. Most of the old wrong ones became Found (F33, F50, F52,
+  F58, F70, F78: the checkers agree) or Can't tell. The price is coverage: Can't tell is now 556 pairs, 69% of 803.
+- 11 of 11 and 7 of 8 are small numbers. Do not say "100% precise". Say that in these two samples 1 of the 19 settled Not found
+  online pairs was wrong after the fixes, and that the samples were used to write the fixes.
+- **One wrong Not found online on the fresh sample:** F62 Los Angeles County Office of Education, Spanish. The checkers opened a
+  Spanish 2025-26 Annual Notification PDF on `lacoe.edu/education/lacoe-schools`. That page draws its list of reports with JavaScript,
+  so the plain-HTTP crawler sees no links in it. I did not fix this; it is the same kind of gap as the JavaScript sites in CRAWL.md.
+  The 2026-27 English file my crawler counted for LACOE is a template for districts, not LACOE's own notice.
+- **Two wrong Found on the samples:** F44 Potter Valley (an insurance letter read as the notice; not fixed here) and P60 Central
+  Unified, Punjabi (a link on the district's page named "Punjabi Eagle Shield Annual Notification Form 2025-26"; the file is behind a
+  bot check, I could not open it, and the checkers found no Punjabi notice). Both are why Found is "right when the checkers could tell",
+  not "always right". P60 is a link-only Found, which the site already labels as resting on the link.
+- **A near miss I tightened.** F31 Apple Valley is one 215-page "Annual Notification" PDF with English and Spanish together
+  (29% Spanish, Spanish pages scattered through it). My first version of the two-language rule (25% or more) counted it as a Spanish
+  copy and made a wrong Found; both checkers said no Spanish notice is posted. I raised the line to 30%, the same line the
+  language filter already used. That was chosen after seeing this case, so the fresh-sample Found number is not independent of it.
+  The real two-language files I found are 31% to 46% Spanish. A person should look at the F31 file.
+- Unchanged: Found pairs where the checkers could not check (7 on the fresh sample) stay unsettled.
+- Not checked by anyone: the 20 published Not found online pairs were not all reviewed. I looked at the ones that were new in the
+  last crawl (Alameda COE, Sanger, Kings COE, Los Angeles COE, Irvine). Sanger and Kings turned out to be Can't tell after the fixes.
+  Los Angeles COE Spanish is the known wrong one above. A person should look at the 20.
+
+### What to say
+"After the fixes, on the same two samples, 1 of the 19 settled Not found online pairs I checked was wrong (a page that draws its list
+with JavaScript), and Not found online is now 20 pairs instead of 75, because the rest are Can't tell with a reason or Found."
+Do not call this a new test. The statewide 227 / 20 / 556 are the published counts.

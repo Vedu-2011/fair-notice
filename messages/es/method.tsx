@@ -9,8 +9,8 @@ const MODEL_ES: Record<string, string> = {
 const NOTE_ES: Record<string, string> = {
   "language labels only": "solo clasificaciones de idioma",
   "Made-up sample count.": "Conteo de ejemplo inventado.",
-  "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 13 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet.":
-    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 13 de 803 respuestas saldrían distintas sin una clasificación de la IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las clasificaciones; ninguna persona capacitada las ha revisado todavía.",
+  "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 6 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet.":
+    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 6 de 803 respuestas saldrían distintas sin una clasificación de la IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las clasificaciones; ninguna persona capacitada las ha revisado todavía.",
 };
 
 export const method: Messages["method"] = {
@@ -242,6 +242,7 @@ export const method: Messages["method"] = {
       more: "Las cuatro clasificaciones, con intervalos de confianza del 95%, en la página de investigación",
     },
     expertAttribution: (name, org) => `${name}, ${org} (correo electrónico que me envió el 17 de diciembre de 2026, citado con su permiso)`,
+    expertsLink: "Lo que me dijeron los expertos, y lo que cambié",
     expertTranslationLabel: "En español (traducción mía, no del autor):",
     expertTranslation:
       "Algunas revisiones se pueden hacer con mucha confianza (como el nivel de lectura Flesch-Kincaid, o si una imagen tiene texto alternativo), mientras que otras son más subjetivas.",
@@ -429,7 +430,9 @@ export const method: Messages["method"] = {
     ),
     fourChecks:
       "Pasar las tres pruebas sencillas y la de texto de verdad no demuestra que un archivo sea totalmente accesible. No pasarlas quiere decir que un lector de pantalla probablemente tendrá problemas.",
-    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo.",
+    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como el orden de lectura, si las tablas están bien marcadas o si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo. El número de reglas que un archivo no cumple no es una puntuación de accesibilidad.",
+    boundaries:
+      "Los límites de cada escuela y los estudiantes que se cambian de escuela hacen difícil un conteo exacto. Los conteos vienen de los archivos del estado, así que una escuela cerca de la línea puede estar en realidad del otro lado.",
     robots:
       "Los archivos cubiertos por el robots.txt de un sitio no se descargan, así que les faltan las revisiones para lectores de pantalla.",
     older:

@@ -236,7 +236,68 @@ def link_text(link, limit=110):
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
-def make_finding(cds, language, district, notices, links=None):
+# --- "Not found online" gate (Dec 17) ---------------------------------------------------------------------------------
+# "Not found online" is the claim most likely to hurt a district, so it needs more than "no match in the files I read".
+# It is said only when the crawler read the district's site completely and nothing that could be a copy in this language was
+# left unread. Otherwise the verdict is "Can't tell", with the reason. The crawler writes health.json (one entry per district).
+ARABIC_SCRIPT = ("Arabic", "Farsi", "Urdu", "Pashto")  # the language detector mixes these up, so a mix-up is never a verdict
+
+
+def load_health(source_dir):
+    """health.json from the crawl export: {7-digit cds: crawl completeness}. None when the source has none (older exports and
+    test fixtures); then no gate is applied, and the manifest says so."""
+    path = Path(source_dir) / "health.json"
+    if not path.is_file():
+        return None
+    return {cds14(k): v for k, v in json.loads(path.read_text(encoding="utf-8")).items()}
+
+
+def _a(word):
+    """"a Spanish" / "an Arabic"."""
+    return ("an " if word[:1].upper() in "AEIOU" else "a ") + word
+
+
+def could_hold(language, text, languages, years):
+    """Could a file with this link text / language labels / school years be the current copy in `language`?"""
+    if NOT_PARENT_HANDBOOK.search(text or "") or re.search(r"uniform complaint|williams|\bUCP\b", text or "", re.I):
+        return False
+    if years and not any(y in CURRENT_YEARS for y in years):
+        return False  # labeled with an older year only
+    names = [written(language)] + (["Español", "Espanol"] if written(language) == "Spanish" else [])
+    if any(re.search(rf"\b{re.escape(w)}\b", text or "", re.I) for w in names):
+        return True  # the link words name this language ("... (ENGLISH & Spanish)"), whatever single language the file was labeled with
+    if languages and written(language) not in {written(x) for x in languages}:
+        return False  # labeled with a different language
+    return True
+
+
+def notfound_blocker(language, notices, links, health):
+    """None when "Not found online" may stand; else a short plain reason why the verdict has to be "Can't tell"."""
+    if health is None:
+        return None
+    if not health.get("recorded"):
+        return "I have no record of how completely the crawler read this district's site, so it cannot say about this one."
+    if health.get("site_unreadable"):
+        return "The district's home page could not be opened by my crawler, so it cannot say about this one."
+    if health.get("hit_cap"):
+        return "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one."
+    if health.get("unread_notice_pages") or health.get("dropped_at_depth") or health.get("failed_notice_pages"):
+        return "A page about notices or translations was seen but could not be opened, so it cannot say about this one."
+    if health.get("thin_notice_pages"):
+        return "A notice page had almost no text I could read, so it cannot say about this one."
+    for u in health.get("unopened", []):
+        if could_hold(language, u["linkText"], u["languages"], u["years"]):
+            return f"A file that may be {_a(written(language))} copy could not be opened, so it cannot say about this one."
+    for n in notices:
+        if n.get("checkSkipped") and n["kind"] in LINK_KINDS and could_hold(language, (links.get(n["id"]) or {}).get("text"), [n["languageClaimed"]] if n["languageClaimed"] else [], [n["schoolYear"]] if n["schoolYear"] else []):
+            return (f"A file that may be {_a(written(language))} copy is blocked by the district's robots.txt, so I did not open it "
+                    "and it cannot say about this one.")
+    if written(language) in ARABIC_SCRIPT and any(written(notice_language(n) or "") in ARABIC_SCRIPT for n in notices if n["kind"] in LINK_KINDS):
+        return "A notice in Arabic, Farsi or Urdu was found, and my reader mixes those three up, so it cannot say about this one."
+    return None
+
+
+def make_finding(cds, language, district, notices, links=None, health=None):
     links = links or {}
     current_annual = [n for n in notices if counts_as_annual(n)]
     # An opened file counts by the language I detected in it. A link alone is handled below (link-only, its own status).
@@ -266,6 +327,10 @@ def make_finding(cds, language, district, notices, links=None):
                "My crawler did not find a current notice in any language, so it cannot say about this one.")
         return {"districtCds": cds, "language": language, "verdict": "Can't tell", "reason": why,
                 "evidence": [{"kind": "note", "text": why}]}
+    blocker = notfound_blocker(language, notices, links, health)
+    if blocker:
+        return {"districtCds": cds, "language": language, "verdict": "Can't tell", "reason": blocker,
+                "evidence": [{"kind": "note", "text": blocker}]}
     return {"districtCds": cds, "language": language, "verdict": "Not found online",
             "reason": f"A current English notice was found on the district site, but none in {written(language)}.",
             "evidence": [{"kind": "page-checked", "url": district["site_url"],
@@ -298,6 +363,7 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
     raw_notices, notices_file, nulled = load_notices(crawl_dir)
     notices = [clean_notice(r) for r in raw_notices if r["districtCds"] in districts]
     links = link_facts(raw_notices)
+    health = load_health(crawl_dir)
     by_district = defaultdict(list)
     for n in notices:
         by_district[n["districtCds"]].append(n)
@@ -334,9 +400,10 @@ def build(crawl_dir, raw_dir, out_dir, now=None):
         for n in code_only_notices(notices, raw_notices):
             by_district_code[n["districtCds"]].append(n)
         for cds, language in sorted({(n["districtCds"], n["language"]) for n in needs}):
-            f = make_finding(cds, language, districts[cds], by_district[cds], links)
+            h = None if health is None else health.get(cds, {})
+            f = make_finding(cds, language, districts[cds], by_district[cds], links, h)
             # The answer relies on an AI label when code alone (no AI labels) would give a different verdict.
-            f["aiDependent"] = make_finding(cds, language, districts[cds], by_district_code[cds], links)["verdict"] != f["verdict"]
+            f["aiDependent"] = make_finding(cds, language, districts[cds], by_district_code[cds], links, h)["verdict"] != f["verdict"]
             findings.append(f)
         engine_totals = {"schoolPairsStatewide": len(merge_pairs(pairs)),
                          "districtsStatewide": len({cds14(p["cds_code"][:7]) for p in pairs}),

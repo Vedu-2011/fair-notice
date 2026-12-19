@@ -1,28 +1,28 @@
 {
  "pairs": 803,
- "baseMatchesPublished": 803,
+ "baseMatchesPublished": 756,
  "publishedPairs": 803,
  "changed": 7,
  "changedMoves": {
   "Not found online -> Can't tell": 6,
   "Can't tell -> Not found online": 1
  },
- "aiDependent": 13,
- "aiDependentKept": 6,
+ "aiDependent": 6,
+ "aiDependentKept": 3,
  "pairsChanged": [
   {
    "districtCds": "09618380000000",
    "language": "Chinese",
    "published": "Not found online",
    "withSecondReader": "Can't tell",
-   "aiDependent": true
+   "aiDependent": false
   },
   {
    "districtCds": "19647090000000",
    "language": "Spanish",
    "published": "Not found online",
    "withSecondReader": "Can't tell",
-   "aiDependent": true
+   "aiDependent": false
   },
   {
    "districtCds": "42771980000000",
@@ -50,14 +50,14 @@
    "language": "Spanish",
    "published": "Not found online",
    "withSecondReader": "Can't tell",
-   "aiDependent": true
+   "aiDependent": false
   },
   {
    "districtCds": "51714490000000",
    "language": "Spanish",
    "published": "Can't tell",
    "withSecondReader": "Not found online",
-   "aiDependent": true
+   "aiDependent": false
   }
  ]
 }
