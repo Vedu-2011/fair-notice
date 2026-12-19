@@ -97,6 +97,8 @@ export function releaseFacts(data, rows) {
   const facts = {
     verdictRows: rows.verdicts.length,
     found: count("Found"),
+    foundOpened: rows.verdicts.filter((r) => r.verdict === "Found" && r.evidence_basis === "opened").length,
+    foundLinkOnly: rows.verdicts.filter((r) => r.verdict === "Found" && r.evidence_basis === "link-only").length,
     notFoundOnline: count("Not found online"),
     cantTell: count("Can't tell"),
     aiDependent: rows.verdicts.filter((r) => r.ai_dependent).length,

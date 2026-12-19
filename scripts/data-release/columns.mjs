@@ -36,7 +36,7 @@ export const EVIDENCE_COLUMNS = [
   ["district_cds", "The district's 14-digit CDS code. Joins to verdicts.csv."],
   ["language", "The language of the verdict this evidence belongs to. Joins to verdicts.csv."],
   ["verdict", "The verdict this evidence belongs to."],
-  ["evidence_kind", "notice = a document I found and checked. page-checked = a district page I looked at that had no copy in the language."],
+  ["evidence_kind", "notice = a document I found. Its text was read only when check_skipped is blank. page-checked = a district page I looked at that had no copy in the language."],
   ["url", "Web address, on the district's own site or a site it links to. This file holds web addresses only. It does not hold the documents."],
   ["notice_kind", "For notice rows: annual-parent-rights (the EC 48980 notice), handbook, or uniform-complaint."],
   ["notice_language_detected", "Language I detected from the file's text. Blank when I could not read it or did not open it."],

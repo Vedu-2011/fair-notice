@@ -30,7 +30,7 @@ Never read a verdict as "this district broke the law". Never read "Can't tell" a
 
 ## Verdicts
 
-- **Found**: a notice for that language and school year 2025-26 or 2026-27 is posted. 227 rows.
+- **Found**: a notice for that language and school year 2025-26 or 2026-27 is posted. 227 rows. For 140 of them I opened the file and read it (`evidence_basis` = opened). For 87 I did not: the district's own page links to a file for that language and year, but I did not open the file (`evidence_basis` = link-only), because robots.txt asked robots not to, or because it is a web page.
 - **Not found online**: I found a current English notice on the district's site but none in that language. 20 rows.
 - **Can't tell**: not enough to say. My crawler found no current notice in any language, or found a copy in that language that was not clearly for a current school year, or could not read the language of a current notice, or could not open a page or file. 556 rows.
 
@@ -84,7 +84,7 @@ Rows with no web address (for example "no current notice in any language" notes)
 | `district_cds` | The district's 14-digit CDS code. Joins to verdicts.csv. |
 | `language` | The language of the verdict this evidence belongs to. Joins to verdicts.csv. |
 | `verdict` | The verdict this evidence belongs to. |
-| `evidence_kind` | notice = a document I found and checked. page-checked = a district page I looked at that had no copy in the language. |
+| `evidence_kind` | notice = a document I found. Its text was read only when check_skipped is blank. page-checked = a district page I looked at that had no copy in the language. |
 | `url` | Web address, on the district's own site or a site it links to. This file holds web addresses only. It does not hold the documents. |
 | `notice_kind` | For notice rows: annual-parent-rights (the EC 48980 notice), handbook, or uniform-complaint. |
 | `notice_language_detected` | Language I detected from the file's text. Blank when I could not read it or did not open it. |
@@ -99,4 +99,4 @@ Rows with no web address (for example "no current notice in any language" notes)
 
 ## Checking the files
 
-`MANIFEST.sha256` is in the format `shasum -a 256 -c` reads. From inside the folder: `shasum -a 256 -c MANIFEST.sha256`.
+`MANIFEST.sha256` is in the format `shasum -a 256 -c` reads. Put all the files from this release in one folder, then run this inside it: `shasum -a 256 -c MANIFEST.sha256`. It lists eight other files, so a missing file shows as FAILED.

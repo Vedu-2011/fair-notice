@@ -44,7 +44,7 @@ Never read a verdict as "this district broke the law". Never read "Can't tell" a
 
 ## Verdicts
 
-- **Found**: a notice for that language and school year 2025-26 or 2026-27 is posted. ${n(f.found)} rows.
+- **Found**: a notice for that language and school year 2025-26 or 2026-27 is posted. ${n(f.found)} rows. For ${n(f.foundOpened)} of them I opened the file and read it (\`evidence_basis\` = opened). For ${n(f.foundLinkOnly)} I did not: the district's own page links to a file for that language and year, but I did not open the file (\`evidence_basis\` = link-only), because robots.txt asked robots not to, or because it is a web page.
 - **Not found online**: I found a current English notice on the district's site but none in that language. ${n(f.notFoundOnline)} rows.
 - **Can't tell**: not enough to say. My crawler found no current notice in any language, or found a copy in that language that was not clearly for a current school year, or could not read the language of a current notice, or could not open a page or file. ${n(f.cantTell)} rows.
 
@@ -70,7 +70,7 @@ ${mdTable(EVIDENCE_COLUMNS)}
 
 ## Checking the files
 
-\`MANIFEST.sha256\` is in the format \`shasum -a 256 -c\` reads. From inside the folder: \`shasum -a 256 -c MANIFEST.sha256\`.
+\`MANIFEST.sha256\` is in the format \`shasum -a 256 -c\` reads. Put all the files from this release in one folder, then run this inside it: \`shasum -a 256 -c MANIFEST.sha256\`. It lists eight other files, so a missing file shows as FAILED.
 `;
 }
 
@@ -94,7 +94,7 @@ This follows the questions in "Datasheets for Datasets" (Gebru and others, 2021,
 - **What is one row?** In verdicts.csv, one district and one language. In pairs.csv, one school and one language. In evidence_urls.csv, one web address that backs a verdict.
 - **How many?** ${n(f.verdictRows)} verdict rows (${n(f.found)} Found, ${n(f.notFoundOnline)} Not found online, ${n(f.cantTell)} Can't tell) across ${n(f.districtsOwing)} districts and ${n(f.languages)} languages. ${n(f.pairRows)} school-and-language rows across ${n(f.schools)} schools. ${n(f.evidenceRows)} evidence web addresses.
 - **Languages in verdicts.csv:** ${languages.join(", ")}. The names are CDE's names.
-- **Is it a sample or everything?** The school counts cover every California school in CDE's ${m.languageDataYear} files (${n(f.schoolPairsStatewide ?? f.pairRows)} school-and-language rows statewide). The verdicts cover the ${n(f.districtsCrawled)} districts my crawler read. ${f.districtsNotCrawled ? `${n(f.districtsNotCrawled)} districts that owe a language were not crawled, so their ${n(f.schoolPairsInUncrawledDistricts)} school-and-language rows are not in pairs.csv or verdicts.csv.` : ""}
+- **Is it a sample or everything?** pairs.csv holds every school-and-language row at 15% or more in CDE's ${m.languageDataYear} files (${n(f.schoolPairsStatewide ?? f.pairRows)} statewide). My crawler read ${n(f.districtsCrawled)} districts; ${n(f.districtsOwing)} of them owe at least one language, and those are the districts in verdicts.csv. ${f.districtsNotCrawled ? `${n(f.districtsNotCrawled)} districts that owe a language were not crawled, so their ${n(f.schoolPairsInUncrawledDistricts)} school-and-language rows are not in pairs.csv or verdicts.csv.` : ""}
 - **Is anything missing?** Yes. ${n(f.cantTell)} of ${n(f.verdictRows)} verdicts are Can't tell. ${s.documentsNotOpenedForRobots ? `${n(s.documentsNotOpenedForRobots)} documents were not opened because a district's robots.txt asked robots not to. ` : ""}A language is counted only through the students CDE lists as English learners or as fluent English proficient.
 - **Is there private information?** The files hold school and district names, public counts and web addresses of public documents. They hold no PDF text, no staff names, no email addresses and no phone numbers, and no student-level records.
 
@@ -108,14 +108,14 @@ ${sources}
 ## Preprocessing, cleaning and labeling
 
 - **Code decides every verdict.** The same rules run on every district. They are written out at ${SITE_URL}/method.
-- **AI labels.** An AI model (${(m.ai?.model ?? "Claude Haiku").replace(/\s*\(headless, subscription\)$/, "")}) proposed the language, school year and kind of notice for ${n(m.ai?.labeled ?? 0)} documents where code could not settle it. Code checks the language against the text; where code could not tell the kind of notice or the school year, the AI's answer is used. ${n(f.aiDependent)} of ${n(f.verdictRows)} verdicts would come out differently with no AI label. They have \`ai_dependent\` set to true. A second, separate AI reader re-checked a random sample of the labels. No trained person has checked them yet.
+- **AI labels.** An AI model (${(m.ai?.model ?? "Claude Haiku").replace(/\s*\(headless, subscription\)$/, "")}) proposed labels for ${n(m.ai?.labeled ?? 0)} documents: the language, the kind of notice and the school year. Code checks the language against the text. Where code could not tell the kind of notice or the school year, the AI's answer is used. ${n(f.aiDependent)} of ${n(f.verdictRows)} verdicts would come out differently with no AI label. They have \`ai_dependent\` set to true. A second, separate AI reader re-checked a random sample of the labels. No trained person has checked them yet.
 - **Raw data.** The raw CDE files and the downloaded documents are not in this release. Downloaded PDFs are other people's documents and are not redistributed.
 
 ## Uses
 
 - **Good uses.** Counting how many languages a district's schools reach 15% in. Comparing how many districts post a notice in Spanish with other languages. Finding districts whose posted PDFs are hard to read with a screen reader (from the site's notices.csv). Planning a hand check of a district's site.
 - **Do not use it for.** Saying a district broke the law. Naming a district for a failure on the strength of one row. A Can't tell row is not a missing notice.
-- **Known gaps.** Only the notice posted online is checked, not what a district mails or sends home. A handbook counts as holding the notice unless my crawler could tell it does not. A school year is read from the document, so a notice with no year printed is Can't tell, not Found.
+- **Known gaps.** ${n(f.foundLinkOnly)} of the ${n(f.found)} Found verdicts rest on a link I did not open (see \`evidence_basis\`). Only the notice posted online is checked, not what a district mails or sends home. A handbook counts as holding the notice unless my crawler could tell it does not. A school year is read from the document, so a notice with no year printed is Can't tell, not Found.
 - **How sure am I?** The accuracy tests, with 95% ranges, are on ${SITE_URL}/research.
 
 ## Distribution

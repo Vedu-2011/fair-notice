@@ -143,10 +143,10 @@ export function DataPage({ locale }: { locale: Locale }) {
         </Section>
 
         <Section id="codebook" heading="Codebook">
-          <p className="max-w-[65ch]">The same text is in CODEBOOK.md. Pick a file to see its columns.</p>
+          <p className="max-w-[65ch]">The same text is in CODEBOOK.md. The columns of each CSV are below.</p>
           <h3 className="text-2xl">The three verdicts</h3>
           <ul className="max-w-[65ch] list-disc space-y-2 pl-6">
-            <li><strong>Found</strong>: a notice for that language and school year 2025-26 or 2026-27 is posted. {s?.found !== undefined ? `${n(s.found)} rows.` : ""}</li>
+            <li><strong>Found</strong>: a notice for that language and school year 2025-26 or 2026-27 is posted. {s?.found !== undefined ? `${n(s.found)} rows.` : ""}{s?.foundOpened !== undefined && s?.foundLinkOnly !== undefined ? ` For ${n(s.foundOpened)} I opened the file and read it. For ${n(s.foundLinkOnly)} the district's own page links to a file for that language and year, but I did not open it (because robots.txt asked robots not to, or because it is a web page).` : ""}</li>
             <li><strong>Not found online</strong>: I found a current English notice on the district&apos;s site but none in that language. {s?.notFoundOnline !== undefined ? `${n(s.notFoundOnline)} rows.` : ""}</li>
             <li><strong>Can&apos;t tell</strong>: not enough to say. My crawler found no current notice in any language, or found a copy in that language that was not clearly for a current school year, or could not read or open it. {s?.cantTell !== undefined ? `${n(s.cantTell)} rows.` : ""}</li>
           </ul>
@@ -156,8 +156,8 @@ export function DataPage({ locale }: { locale: Locale }) {
 
         <Section id="check" heading="Check the files">
           <p className="max-w-[65ch]">
-            Each file has a SHA-256 checksum. Download the folder, then run <code className="font-mono text-base">shasum -a 256 -c MANIFEST.sha256</code> inside it.
-            Every line should say OK.
+            Each file has a SHA-256 checksum. Download all the files into one folder, then run <code className="font-mono text-base">shasum -a 256 -c MANIFEST.sha256</code> inside it.
+            Every line should say OK; a missing file shows as FAILED.
           </p>
           <div role="region" aria-label="Checksums" tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
             <table className="w-full min-w-[34rem] text-lg">
