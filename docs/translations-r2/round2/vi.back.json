@@ -1,0 +1,50 @@
+{
+ "back": {
+  "title": "School notices in Vietnamese: a short guide for parents",
+  "machineLabel": "Machine translation, checked by back-translation. An AI wrote this page from the English guide. Then another AI translated it back into English, and the two English versions were compared for meaning. No person who knows Vietnamese has checked this page. If anything is wrong or hard to understand, please trust the English guide and ask the school.",
+  "lead": "California has a rule about which languages schools must use when sending letters to parents. This page explains that rule, how to see whether your school district has posted the annual notice in your language, and whom to ask.",
+  "lawHeading": "What the law says",
+  "law": [
+    "Section 48985 of the California Education Code states: when 15 percent or more of the students of a public school have the same primary language that is not English, the school must also send notices to parents in that language.",
+    "Both students who are still learning English and students who are fluent in English are counted toward this 15 percent. The figures come from enrollment data that schools send to the California Department of Education (CDE) every year.",
+    "The Annual Notification of Parent Rights (Section 48980 of the Education Code), sent by the school district at the start of each school year, is one of these notices.",
+    "Every year, before August 1, CDE tells each school district which schools and languages need translated notices. CDE also checks whether school districts comply with this rule."
+  ],
+  "checkHeading": "How to check your school",
+  "check": [
+    "Find the name of your school district. This name is on the school's website and on letters the school sends.",
+    "Open Fair Notice and type the district name into the search box. The search page is only in English and Spanish. If you need help searching, ask a person you trust, or go straight to the \"Whom to ask\" section below.",
+    "On the district's page, look for Vietnamese in the section \"Each required language, in detail\" (details of each required language). The page uses three answers in English: \"Found\" (there is a Vietnamese notice posted on the district's website), \"Not found online\" (I found the district's English notice but did not see a Vietnamese version), and \"Can't tell\" (I cannot determine the answer).",
+    "\"Not found online\" does not mean the district did not comply with the rule. Posting online is not the only way to send a notice. The district may send it by mail, hand it out in person, or send it through an app. This website only shows what is posted on the district's website."
+  ],
+  "openSite": "Open Fair Notice (English)",
+  "askHeading": "Whom to ask",
+  "ask": [
+    "Your child's school office, or the district office. Ask for this school year's Annual Notification of Parent Rights in Vietnamese.",
+    "Each district's page has a short request letter in Vietnamese that you can copy and send. The letter also asks for a copy that a screen reader can read.",
+    "If no one answers, ask again in writing and keep a copy. The California Department of Education (CDE) is the state agency that checks whether school districts comply with this rule."
+  ],
+  "numbersHeading": "Numbers about Vietnamese",
+  "numbers": "In the 2025-26 school year, there are {schools} schools in California, belonging to {districts} school districts, where 15 percent or more of students have Vietnamese as their primary language. I looked at those districts' websites from {from} to {to}. In {found} districts the result is \"Found\" (a Vietnamese notice was seen), in {notFound} districts it is \"Not found online\", and in {cantTell} districts I could not determine.",
+  "sourcesHeading": "Sources of information",
+  "sources": "Section 48985 and Section 48980 of the California Education Code. The California Department of Education's files on students learning English, fluent students, and the number of enrolled students by school, 2025-26 school year. My check of each district's website. Details are on the English \"How it works\" page.",
+  "methodLink": "How it works (English)",
+  "notTheWholeStory": "Posting a notice online is not the only way for a district to send notices.",
+  "skipLink": "Skip to main content",
+  "englishGuide": "English guide"
+ },
+ "flags": [
+  {"key": "machineLabel", "issue": "Says no Vietnamese speaker has checked the page; fine but long. 'xin hãy tin vào hướng dẫn tiếng Anh' = 'please trust the English guide' - slightly directive but not accusing."},
+  {"key": "law[0]", "issue": "'quy định: ... trường cũng phải gửi' reads as the law stating a duty; 'ngôn ngữ chính' = 'primary language' (fine). Long, dense sentence."},
+  {"key": "law[1]", "issue": "'thông thạo tiếng Anh' literally 'fluent in English' (could be read as native English speakers rather than reclassified fluent students); ambiguous."},
+  {"key": "law[3]", "issue": "'báo cho từng học khu biết' - 'tells each district' and 'tuân thủ quy định' (comply) could read as CDE policing; neutral but slightly formal."},
+  {"key": "check[1]", "issue": "'Trang tìm kiếm chỉ có tiếng Anh và tiếng Tây Ban Nha' - the search page is only English/Spanish; fine, but 'nhờ một người quý vị tin cậy' is a little unusual wording."},
+  {"key": "check[2]", "issue": "Mixes English quoted labels with Vietnamese explanations; 'tôi' (I) used for the checker, which is a first-person voice that may sound odd on an institutional page. 'Not found online' explanation says 'I found the district's English notice' - an assumption that is stated as fact."},
+  {"key": "check[3]", "issue": "Starts with a negation of 'did not comply' (không tuân thủ quy định); mentioning non-compliance at all may feel accusatory even though it is denied. 'gửi qua ứng dụng' (send through an app) is unusual."},
+  {"key": "ask[0]", "issue": "'Hãy xin' is an imperative ('Ask for'); acceptable but direct."},
+  {"key": "numbers", "issue": "'có {schools} trường ... có từ 15 phần trăm' repeats 'có' awkwardly; 'ở {cantTell} học khu tôi không thể xác định' uses first person. Placeholders kept intact."},
+  {"key": "sources", "issue": "'học sinh đã thông thạo' is a fragment lacking 'tiếng Anh'; it could be misread as 'proficient students' generally."},
+  {"key": "skipLink", "issue": "'Chuyển đến nội dung chính' - standard, no issue; included only for completeness."}
+ ],
+ "confidence": "4 - The Vietnamese is clear and mostly straightforward, with only small ambiguities (the 'fluent students' phrasing, first-person 'tôi', mentions of non-compliance)."
+}

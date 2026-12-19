@@ -1,0 +1,75 @@
+{
+  "back": {
+    "title": "School notices in Armenian: a short guide for parents",
+    "machineLabel": "Machine translation, checked by back-translation. This page was written by artificial intelligence (AI) on the basis of the English guide. Then another AI translated it back into English, and the two English versions were compared by meaning. No Armenian-speaking person has checked it. If something seems wrong or unclear, trust the English guide and ask your school.",
+    "lead": "In California there is a rule about in which languages the school must write to parents. This page explains that rule, how to see whether your school district (school district) has posted the annual notice in your language, and whom to ask.",
+    "lawHeading": "What the law says",
+    "law": [
+      "Article 48985 of the California Education Code establishes: when 15 percent or more of the students of a public school have the same primary language other than English, the school must also send the notices sent to parents in that language.",
+      "The 15 percent counts both students who are still learning English and those who already speak English fluently. The calculation is based on the enrollment data that schools send every year to the California Department of Education (CDE).",
+      "The Annual Notification of Parent Rights (Annual Notification of Parent Rights, Education Code article 48980), which the school district sends at the start of every school year, is one of those notices.",
+      "Every year before August 1, the CDE informs each district for which of its schools and which languages translated notices are needed. The CDE also checks whether the districts comply with this rule."
+    ],
+    "checkHeading": "How to check your school",
+    "check": [
+      "Find the name of your school district. It is on the school's website and in the letters the school sends.",
+      "Open Fair Notice and type your district's name in the search field. The search page is only in English and Spanish.",
+      "On your district's page, in the \"Each required language, in detail\" (each required language: in detail) section, find Armenian. The page uses three English answers: \"Found\" (an Armenian notice is posted on the district's website), \"Not found online\" (I found the district's English notice, but did not find the Armenian) and \"Can't tell\" (I could not determine).",
+      "\"Not found online\" does not mean that the district has not complied with the rule. Posting on the internet is not the only way to send a notice. The district can send it by mail, hand it out by hand, or send it by app. This site shows only what is posted on the district's website."
+    ],
+    "openSite": "Open Fair Notice (English)",
+    "askHeading": "Whom to ask",
+    "ask": [
+      "The office of your child's school or the district office. Ask for this school year's Annual Notification of Parent Rights in Armenian.",
+      "On each district's page there is a short Armenian request that you can copy and send. The letter also asks for a version that a screen reader can read.",
+      "If no one answers, ask again in writing and keep one copy. The California Department of Education (CDE) is the state office that checks whether districts comply with this rule."
+    ],
+    "numbersHeading": "The numbers for Armenian",
+    "numbers": "In the 2025–26 school year, in {schools} schools in California ({districts} school districts), 15 percent or more of the students have Armenian as their primary language. I looked at the websites of those districts in the period {from}–{to}. In {found} districts the result is \"Found\" (an Armenian notice was found), in {notFound} districts \"Not found online\", and in {cantTell} districts I could not determine.",
+    "sourcesHeading": "Where this is from",
+    "sources": "Articles 48985 and 48980 of the California Education Code. The California Department of Education's files: on English learners, fluent speakers and school enrollment, year 2025–26. My checking of each district's website. Details: on the English \"How it works\" page.",
+    "methodLink": "How it works (English)",
+    "notTheWholeStory": "Posting the notice on the internet is not the only way by which a district can send it.",
+    "skipLink": "Skip to the main content",
+    "englishGuide": "English guide"
+  },
+  "flags": [
+    {
+      "key": "law[0]",
+      "issue": "\"the same primary language other than English\" is slightly awkward Armenian but the meaning (one shared non-English language) is intact. \"establishes\" is a stiff verb."
+    },
+    {
+      "key": "law[1]",
+      "issue": "\"speak English fluently\" renders the Armenian for 'fluent English proficient' students; wording is clumsy (\"those who already have fluent command of English\") but understandable."
+    },
+    {
+      "key": "check[2]",
+      "issue": "\"The page uses three English answers\" is unnatural phrasing; \"Each required language, in detail\" is given in English with a gloss. \"I found the district's English notice\" uses first person, which is a bit odd for a site page."
+    },
+    {
+      "key": "check[3]",
+      "issue": "\"Not found online does not mean that the district has not complied with the rule\" is clear and non-accusing, but 'complied/keep the rule' is a literal phrase (\"keeps this rule\") that reads slightly odd."
+    },
+    {
+      "key": "check[1]",
+      "issue": "\"The search page is only in English and Spanish\" is blunt; a reader might wonder how an Armenian speaker is supposed to use it, but it is not wrong."
+    },
+    {
+      "key": "ask[1]",
+      "issue": "\"a version that a screen reader can read\" is slightly odd (\"such a version that the screen reader can read\"); meaning intact."
+    },
+    {
+      "key": "numbers",
+      "issue": "Sentence structure is heavy; \"I looked at the websites of those districts in the period {from}-{to}\" is clumsy. First person singular (\"I\") is used for the site author, which may seem unusual in an official guide."
+    },
+    {
+      "key": "sources",
+      "issue": "\"My checking of each district's website\" is a fragment and unusually personal; \"enrollment\" is literally 'admission/acceptance', which could be read as admission of students rather than enrollment counts."
+    },
+    {
+      "key": "lead",
+      "issue": "\"to write to parents\" - the Armenian uses 'write to parents' which is narrower than 'communicate with'; also school district is given in English in parentheses, which is fine."
+    }
+  ],
+  "confidence": "4 - I read Armenian well enough to follow every sentence and placeholders and quoted English terms are intact, but a few phrasings (statute verbs, 'enrollment', first-person voice) I could only judge approximately."
+}

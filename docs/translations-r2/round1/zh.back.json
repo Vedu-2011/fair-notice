@@ -1,0 +1,50 @@
+{
+ "back": {
+  "title": "Receiving school notices in Chinese: a simple guide for parents",
+  "machineLabel": "Machine translation, checked by back-translation. This page was written by an AI from the English guide, then translated back into English by another AI, and the two English versions were compared for meaning. No person who understands Chinese has reviewed it. If there is any error or anything unclear, please go by the English guide and ask the school.",
+  "lead": "California has a rule that states which languages schools must use when writing letters to parents. This page explains this rule, how to check whether your school district has published the annual notice in your language, and whom you can ask.",
+  "lawHeading": "What the law says",
+  "law": [
+    "California Education Code section 48985 provides: if 15% or more of the students in a public school have the same primary language other than English, the notices the school sends to parents must also be in that language.",
+    "Students who are still learning English, and students who can already use English fluently, are both counted in this 15%. The calculation is based on the student enrollment data the school reports to the California Department of Education (CDE) each year.",
+    "The Annual Notification of Parent Rights (Education Code section 48980) is sent out by the school district at the start of each school year, and is one of this kind of notice.",
+    "Before August 1 each year, the CDE tells each district which schools and which languages need to provide translated notices. The CDE also checks whether each district complies with this rule."
+  ],
+  "checkHeading": "How to check your school",
+  "check": [
+    "Find the name of your school district. It is on the school website and on letters the school mails.",
+    "Open Fair Notice and type the district name in the search box. The search page is only in English and Spanish.",
+    "On the district page, under \"Each required language, in detail\" (details of each required language), find Chinese. The page uses three English answers: \"Found\" (a Chinese notice was published on the district website), \"Not found online\" (I found the district's English notice but did not find a Chinese notice), \"Can't tell\" (I cannot judge).",
+    "\"Not found online\" does not mean the district has not complied with the rule. Publishing online is not the only way to send a notice. A district can also mail them, hand them out in person, or send them through an app. This website only shows what is published on the district website."
+  ],
+  "openSite": "Open Fair Notice (English)",
+  "askHeading": "Whom you can ask",
+  "ask": [
+    "Your child's school office, or the district office. Please request the Chinese version of this school year's Annual Notification of Parent Rights.",
+    "Every district page has a short request letter in Chinese that you can copy and send. The letter also asks the district to provide a version that a screen reader can read.",
+    "If nobody replies, please ask again in writing and keep a copy. The California Department of Education (CDE) is the state government department that checks whether districts comply with this rule."
+  ],
+  "numbersHeading": "The numbers for Chinese",
+  "numbers": "In the 2025–26 school year, in California there are {schools} schools (belonging to {districts} districts) where the proportion of students whose primary language is Chinese reaches 15% or more. I looked at these districts' websites between {from} and {to}. Of them, {found} districts are \"Found\" (found a Chinese notice), {notFound} are \"Not found online\", and for {cantTell} I could not judge.",
+  "numbersNote": "\"Chinese\" here refers to the written language the district uses when publishing notices. As long as one Chinese language, such as Mandarin or Cantonese, reaches 15% by itself, that school is counted.",
+  "sourcesHeading": "Sources",
+  "sources": "California Education Code sections 48985 and 48980. The CDE's 2025–26 school-year files, by school, of English learners, fluent students and enrollment counts. My checks of each district's website. For details see the English \"How it works\" page.",
+  "methodLink": "How it works (English)",
+  "notTheWholeStory": "Publishing notices online is not the only way a district sends notices.",
+  "skipLink": "Skip to main content",
+  "englishGuide": "English guide"
+ },
+ "flags": [
+  {"key": "machineLabel", "issue": "Says the English versions were compared and that no one who understands Chinese reviewed it; slightly clinical but clear. 'go by the English guide' is fine."},
+  {"key": "law[1]", "issue": "'fluent English students' phrase is fine, but 'the 15%' wording assumes a combined count; reads slightly ambiguous about how the 15% is formed."},
+  {"key": "law[3]", "issue": "'CDE tells districts which schools and languages' by August 1 and 'also checks' compliance: a sentence of fact about the state, fine but a regulator claim a parent might take as guaranteed."},
+  {"key": "check[1]", "issue": "'The search page is only in English and Spanish' could confuse a Chinese reader who cannot use the search page; no guidance on how to proceed."},
+  {"key": "check[2]", "issue": "First-person 'I found' / 'I cannot judge' in definitions of verdicts, while the rest of the guide is impersonal; mixing voices."},
+  {"key": "check[3]", "issue": "Possible mild ambiguity: 'does not mean the district has not complied' is a double negative, though it is the intended careful wording."},
+  {"key": "ask[2]", "issue": "'If nobody replies' then CDE sentence just states what CDE is and does not say to contact it; unclear whether parent should go to CDE."},
+  {"key": "numbers", "issue": "'in California there are {schools} schools ... reaches 15%' is slightly clumsy; 'I looked at ... websites' first person. Counts of found/notFound/cantTell refer to districts while schools count is separate."},
+  {"key": "numbersNote", "issue": "Claims 'as long as one Chinese language such as Mandarin or Cantonese reaches 15% by itself, the school is counted' but also says 'Chinese' means the written language; the two statements seem slightly in tension and may confuse."},
+  {"key": "sources", "issue": "Sentence fragments with no verbs; terse and list-like."}
+ ],
+ "confidence": "4 - the text is clear, standard written Simplified Chinese with no obscure wording, so my literal reading is reliable, though a few phrases (numbersNote, check[1]) are logically subtle."
+}

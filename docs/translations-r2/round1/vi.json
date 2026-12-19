@@ -1,0 +1,34 @@
+{
+ "title": "Thông báo của trường bằng tiếng Việt: hướng dẫn ngắn cho phụ huynh",
+ "machineLabel": "Bản dịch máy, được kiểm tra bằng cách dịch ngược. Một AI đã viết trang này từ hướng dẫn tiếng Anh. Sau đó một AI khác dịch ngược lại sang tiếng Anh, rồi hai bản tiếng Anh được so sánh về ý nghĩa. Chưa có người nào biết tiếng Việt kiểm tra trang này. Nếu có chỗ nào sai hoặc khó hiểu, xin hãy tin vào hướng dẫn tiếng Anh và hỏi nhà trường.",
+ "lead": "California có một quy định về những ngôn ngữ mà trường phải dùng khi gửi thư cho phụ huynh. Trang này giải thích quy định đó, cách xem học khu của quý vị đã đăng thông báo hằng năm bằng ngôn ngữ của quý vị hay chưa, và nên hỏi ai.",
+ "lawHeading": "Luật nói gì",
+ "law": [
+  "Điều 48985 của Bộ luật Giáo dục California (California Education Code) quy định: khi từ 15 phần trăm trở lên số học sinh của một trường công lập có cùng một ngôn ngữ chính không phải là tiếng Anh, trường cũng phải gửi các thông báo cho phụ huynh bằng ngôn ngữ đó.",
+  "Cả học sinh còn đang học tiếng Anh lẫn học sinh đã thông thạo tiếng Anh đều được tính vào 15 phần trăm này. Số liệu lấy từ dữ liệu ghi danh mà các trường gửi cho Bộ Giáo dục California (CDE) mỗi năm.",
+  "Thông báo Hằng năm về Quyền của Phụ huynh (Annual Notification of Parent Rights, Điều 48980 của Bộ luật Giáo dục), do học khu gửi vào đầu mỗi năm học, là một trong những thông báo này.",
+  "Mỗi năm, trước ngày 1 tháng 8, CDE báo cho từng học khu biết những trường và ngôn ngữ nào cần có thông báo bản dịch. CDE cũng kiểm tra xem các học khu có tuân thủ quy định này hay không."
+ ],
+ "checkHeading": "Cách kiểm tra trường của quý vị",
+ "check": [
+  "Tìm tên học khu của quý vị. Tên này có trên trang web của trường và trên thư của trường gửi.",
+  "Mở Fair Notice và gõ tên học khu vào ô tìm kiếm. Trang tìm kiếm chỉ có tiếng Anh và tiếng Tây Ban Nha.",
+  "Trên trang của học khu, tìm tiếng Việt trong mục “Each required language, in detail” (chi tiết từng ngôn ngữ bắt buộc). Trang dùng ba câu trả lời bằng tiếng Anh: “Found” (có thông báo bằng tiếng Việt đăng trên trang web của học khu), “Not found online” (tôi tìm thấy thông báo tiếng Anh của học khu nhưng không thấy bản tiếng Việt), và “Can't tell” (tôi không thể quyết định).",
+  "“Not found online” không có nghĩa là học khu đã không tuân thủ quy định. Đăng trên mạng không phải là cách duy nhất để gửi thông báo. Học khu có thể gửi qua đường bưu điện, phát tận tay hoặc gửi qua ứng dụng. Trang web này chỉ cho thấy những gì được đăng trên trang web của học khu."
+ ],
+ "openSite": "Mở Fair Notice (tiếng Anh)",
+ "askHeading": "Nên hỏi ai",
+ "ask": [
+  "Văn phòng trường của con quý vị, hoặc văn phòng học khu. Hãy xin Thông báo Hằng năm về Quyền của Phụ huynh của năm học này bằng tiếng Việt.",
+  "Trang của mỗi học khu có một thư yêu cầu ngắn bằng tiếng Việt mà quý vị có thể sao chép và gửi đi. Thư cũng xin một bản mà trình đọc màn hình có thể đọc được.",
+  "Nếu không ai trả lời, hãy hỏi lại bằng văn bản và giữ một bản sao. Bộ Giáo dục California (CDE) là cơ quan của tiểu bang kiểm tra xem các học khu có tuân thủ quy định này hay không."
+ ],
+ "numbersHeading": "Số liệu về tiếng Việt",
+ "numbers": "Trong năm học 2025–26, có {schools} trường ở California, thuộc {districts} học khu, có từ 15 phần trăm học sinh trở lên có ngôn ngữ chính là tiếng Việt. Tôi đã xem trang web của các học khu đó từ {from} đến {to}. Có {found} học khu ở mức “Found” (thấy thông báo tiếng Việt), {notFound} học khu ở mức “Not found online”, và {cantTell} học khu tôi không thể quyết định.",
+ "sourcesHeading": "Nguồn thông tin",
+ "sources": "Điều 48985 và Điều 48980 của Bộ luật Giáo dục California. Các tệp của Bộ Giáo dục California về học sinh đang học tiếng Anh, học sinh đã thông thạo và số học sinh ghi danh theo từng trường, năm học 2025–26. Phần kiểm tra của tôi trên trang web của từng học khu. Chi tiết có trong trang “How it works” bằng tiếng Anh.",
+ "methodLink": "How it works (tiếng Anh)",
+ "notTheWholeStory": "Đăng thông báo trên mạng không phải là cách duy nhất để học khu gửi thông báo.",
+ "skipLink": "Chuyển đến nội dung chính",
+ "englishGuide": "Hướng dẫn tiếng Anh"
+}

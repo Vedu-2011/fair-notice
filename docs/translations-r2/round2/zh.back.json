@@ -1,0 +1,47 @@
+{
+ "back": {
+  "title": "Receiving school notices in Chinese: a simple guide for parents",
+  "machineLabel": "Machine translation, checked by back-translation. This page was written by an AI based on the English guide, and was then translated back into English by another AI; the two English versions were then compared for meaning. No one who understands Chinese has reviewed it. If there is any error or anything unclear, please go by the English guide, and ask the school.",
+  "lead": "California has a rule that states which languages schools must use when writing letters to parents. This page explains this rule, how to check whether your school district has published the annual notice in your language, and who you can ask.",
+  "lawHeading": "What the law says",
+  "law": [
+   "California Education Code Section 48985 provides: if in a public school 15% or more of the students have the same language other than English as their primary language, the notices the school sends to parents must also be in that language.",
+   "Students who are still learning English, and students who can already use English fluently, are both counted in this 15%. The calculation is based on the student enrollment data the school reports to the California Department of Education (CDE) every year.",
+   "The Annual Notification of Parent Rights (Education Code Section 48980) is issued by the school district at the start of each school year, and is one of these kinds of notices.",
+   "Before August 1 of each year, CDE informs each school district which schools and which languages need to provide translated notices. CDE also checks whether each school district complies with this rule."
+  ],
+  "checkHeading": "How to check your school",
+  "check": [
+   "Find the name of your school district. It is on the school website and on letters the school mails.",
+   "Open Fair Notice and type the district name into the search box. The search page is only in English and Spanish. If you need help while searching, you can ask someone you trust to help, or look directly at \"Who can be asked\" below.",
+   "On the district page, under \"Each required language, in detail\" (details for each required language), find Chinese. The page uses three English answers: \"Found\" (the district website has published a Chinese notice), \"Not found online\" (I found the district's English notice, but did not find a Chinese notice), \"Can't tell\" (I cannot determine).",
+   "\"Not found online\" does not mean the district has not complied with the rule. Posting online is not the only way to send notices. A district can also mail them, hand them out in person, or send them through an application. This website only shows what is published on the district's website."
+  ],
+  "openSite": "Open Fair Notice (English)",
+  "askHeading": "Who can be asked",
+  "ask": [
+   "Your child's school office, or the district office. Ask for the Chinese version of this school year's Annual Notification of Parent Rights.",
+   "On every district page there is a short Chinese request letter that you can copy and send. The letter also asks the district to provide a version that a screen reader can read.",
+   "If no one replies, ask again in writing, and keep a copy. The California Department of Education (CDE) is the state government department that checks whether districts comply with this rule."
+  ],
+  "numbersHeading": "The numbers for Chinese",
+  "numbers": "In the 2025-26 school year, in California there are {schools} schools (belonging to {districts} school districts) where the proportion of students whose primary language is Chinese reaches 15% or more. I looked at the websites of these districts between {from} and {to}. Among them, {found} districts are \"Found\" (Chinese notice found), {notFound} are \"Not found online\", and for {cantTell} I could not determine.",
+  "numbersNote": "\"Chinese\" here refers to the written language the district uses when publishing notices. As long as one Chinese language such as Mandarin or Cantonese on its own reaches 15%, that school is counted.",
+  "sourcesHeading": "Sources",
+  "sources": "California Education Code Sections 48985 and 48980. The California Department of Education's 2025-26 school year files by school of English learners, fluent students and enrollment counts. My checks of the district websites. For details see the English \"How it works\" page.",
+  "methodLink": "How it works (English)",
+  "notTheWholeStory": "Publishing notices online is not the only way a district sends notices.",
+  "skipLink": "Skip to main content",
+  "englishGuide": "English guide"
+ },
+ "flags": [
+  {"key": "numbersNote", "issue": "Says \"Chinese\" refers to the written language used for notices, but then counts schools by spoken languages (Mandarin, Cantonese) reaching 15% on their own; mixing written and spoken language is ambiguous, and it is unclear whether Mandarin and Cantonese are combined or counted separately."},
+  {"key": "check[2]", "issue": "The three answers are given as English words with Chinese explanations in parentheses; the Chinese explanation of \"Can't tell\" (\"I cannot determine\") is vague about what could not be determined."},
+  {"key": "check[1]", "issue": "\"Look directly at 'Who can be asked' below\" is slightly awkward; the heading is rendered as a question-like phrase and the reference reads as telling the parent to just read that section."},
+  {"key": "law[0]", "issue": "\"Primary language\" (主要语言) of students is stated as a bare fact with no hedge; fine, but \"the same language other than English\" is a little stiff."},
+  {"key": "numbers", "issue": "Uses first person \"I\" (我) for checking websites, which is unusual in a formal guide, and \"districts are 'Found'\" is a grammatically odd way to describe a result (the label is applied to districts, not the notices)."},
+  {"key": "check[3]", "issue": "\"Does not mean the district has not complied\" is a double negative; it is a correct, non-accusing hedge but could be misread as ambiguous."},
+  {"key": "machineLabel", "issue": "Long and a little clumsy; \"ask the school\" at the end is ambiguous about whether to ask the school about the error or about the notice."}
+ ],
+ "confidence": "4 - The Chinese is clear and standard, with only a few slightly stiff or ambiguous phrases, so I am fairly sure of the literal meaning."
+}
