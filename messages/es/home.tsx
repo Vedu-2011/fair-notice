@@ -46,14 +46,14 @@ export const home: Messages["home"] = {
       ? `de ${required} idioma requerido: aviso encontrado en internet.`
       : `de ${required} idiomas requeridos: aviso encontrado en internet.`,
   countedPerDistrict: (found) =>
-    `Lo cuento por distrito: un distrito que debe enviar el aviso en español y en vietnamita cuenta como 2. "${found}" quiere decir un aviso de 2026-27 o de 2025-26.`,
+    `Lo cuento por distrito: un distrito que debe enviar el aviso en español y en vietnamita cuenta como 2. «${found}» quiere decir un aviso de 2026-27 o de 2025-26.`,
   notCheckedYet: (n) => <>{n} todavía sin revisar.</>,
   everyOtherLanguage: "Todos los demás idiomas",
   seeEachLanguage: "Ver cada idioma",
   noLanguageDataRest: (districts) =>
     `de ${districts} distritos tienen un aviso anual de los derechos de los padres de 2025-26 o 2026-27 que pude encontrar en internet.`,
   noLanguageData:
-    "Los idiomas que debe usar cada distrito salen del conteo anual que hace el estado de los idiomas que hablan los estudiantes. Esos conteos todavía no están cargados en esta versión, así que esta página no dice qué traducciones faltan.",
+    "Los idiomas que se le exigen a cada distrito salen del conteo anual que hace el estado de los idiomas que hablan los estudiantes. Esos conteos todavía no están cargados en esta versión, así que esta página no dice qué traducciones faltan.",
   splitFound: (found, required) => <>{found} de {required} encontrados</>,
   noneOwed: "Ningún idioma requerido",
   readerOpened: (checked, tested) => `Abrí ${checked} de estos archivos PDF y les hice la prueba completa a ${tested}. `,
@@ -89,7 +89,7 @@ export const home: Messages["home"] = {
   map: {
     heading: "Condado por condado",
     intro: (pct) =>
-      `Cada condado tiene un tono según la parte de sus idiomas requeridos que encontré publicada en internet. Más oscuro quiere decir que encontré más. Los condados con rayas no tienen ninguna escuela donde el ${pct}% o más de los estudiantes hable un mismo idioma que no sea inglés, así que allí la ley pide solo inglés.`,
+      `Cada condado tiene un tono según el porcentaje de sus idiomas requeridos que encontré publicada en internet. Más oscuro quiere decir que encontré más. Los condados con rayas no tienen ninguna escuela donde el ${pct}% o más de los estudiantes hable un mismo idioma que no sea el inglés, así que allí la ley pide solo inglés.`,
     label: "Mapa de los 58 condados de California. Cada condado es un enlace a su fila en la lista de abajo.",
     skip: "Saltar el mapa e ir a la lista de condados",
     hint: "Ponga el cursor sobre un condado, o llegue a él con la tecla Tab, y aquí verá sus números. Haga clic o toque un condado para abrir su lista de distritos.",
@@ -103,10 +103,10 @@ export const home: Messages["home"] = {
       `${owing} de ${total} distritos ${one ? "debe" : "deben"} enviarlo en otro idioma además del inglés`,
     readoutNone: "No se exige ningún idioma además del inglés",
     readoutMissing: "No hay distritos en estos datos",
-    legendTitle: "Parte de los idiomas requeridos encontrada en internet",
+    legendTitle: "Porcentaje de los idiomas requeridos encontrados en internet",
     legendNone: "Solo se exige inglés",
     smallNote: (n, pairs) =>
-      `${n} condados deben menos de ${pairs} idiomas en total, así que un solo aviso puede cambiar su tono. La lista da los números reales.`,
+      `A ${n} condados se les exigen menos de ${pairs} idiomas en total, así que un solo aviso puede cambiar su tono. La lista da los números reales.`,
     listHeading: "Todos los distritos por condado",
     rowFound: (found, required) => `${found} de ${required} encontrados`,
     rowNone: "solo se exige inglés",
@@ -137,7 +137,7 @@ export const home: Messages["home"] = {
     "no-year": "el archivo no dice el año escolar",
     "old-only": "solo había avisos de años anteriores",
     "handbook-without-notice": "un manual que no trae el aviso",
-    "old-copy": "solo una copia vieja en ese idioma",
+    "old-copy": "solo una copia anterior en ese idioma",
     "language-unclear": "no se sabe el idioma del archivo",
     "nothing-found": "no encontré el aviso en el sitio",
   },

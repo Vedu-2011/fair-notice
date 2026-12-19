@@ -11,9 +11,9 @@ export const common: Messages["common"] = {
   switchLabel: "Idioma",
   notTheWholeStory: "Publicar en internet no es la única forma en que un distrito puede enviar los avisos.",
   share: {
-    alt: "Fair Notice: cuántos de los idiomas requeridos publican en internet los distritos escolares de California",
+    alt: "Fair Notice: cuántos de los idiomas requeridos tienen el aviso publicado en internet en los distritos escolares de California",
     found: (found, required) => `${found} de ${required}`,
-    line: "idiomas requeridos: aviso de derechos encontrado en internet.",
+    line: "idiomas requeridos: aviso encontrado en internet.",
     note: "Publicar en internet no es la única forma en que un distrito puede enviar el aviso.",
   },
   footer: {
