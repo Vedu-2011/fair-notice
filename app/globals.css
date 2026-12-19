@@ -160,16 +160,16 @@
 
 /* Printing a district page prints only the request letter, in black on white, so a parent can hand it to the school office. */
 @media print {
-  body:has(.print-letter) *:not(:has(.print-letter)):not(.print-letter):not(.print-letter *) {
+  body:has(.print-letter):not(:has([data-printing])) *:not(:has(.print-letter)):not(.print-letter):not(.print-letter *) {
     display: none !important;
   }
-  body:has(.print-letter) :has(.print-letter) {
+  body:has(.print-letter):not(:has([data-printing])) :has(.print-letter) {
     margin: 0 !important;
     padding: 0 !important;
     background: none !important;
     box-shadow: none !important;
   }
-  body:has(.print-letter) .print-letter {
+  body:has(.print-letter):not(:has([data-printing])) .print-letter {
     padding: 0;
     background: white;
     color: black;
@@ -178,6 +178,36 @@
   }
   @page {
     margin: 2cm;
+  }
+}
+
+/* "Ask the district for this notice": the Print button marks its letters (data-printing); only they print, one language per page. */
+@media print {
+  body:has([data-printing]) .print-letter {
+    display: none !important;
+  }
+  body:has([data-printing]) *:not(:has([data-printing])):not([data-printing]):not([data-printing] *) {
+    display: none !important;
+  }
+  body:has([data-printing]) :has([data-printing]) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  [data-printing] {
+    display: block !important;
+    color: black;
+    background: white;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+  [data-printing] .ask-letter > div {
+    background: white;
+    padding: 0;
+  }
+  [data-printing] .ask-letter + .ask-letter {
+    break-before: page;
   }
 }
 

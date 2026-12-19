@@ -314,6 +314,33 @@ export const district = {
     },
   },
 
+  /** "Ask the district for this notice": the button on a card, and the form and letters it opens (components/district/ask-for-it.tsx). */
+  ask: {
+    button: "Ask the district for this notice",
+    heading: (language: string): string => `A letter asking for the ${language} notice`,
+    intro: "The letter asks. It does not say the district did anything wrong: a district may have sent the notice some other way. Nothing is sent from this site and nothing is saved. I make the letter here in your browser, and you send it yourself.",
+    nameLabel: "Your name (optional)",
+    schoolLabel: "Your child's school (optional)",
+    hint: "Leave a box empty and the letter leaves it out.",
+    yourLanguage: "Letter in your language",
+    english: "Same letter in English",
+    machine: "Machine translation. I wrote the English. An AI model translated it, and a second AI read it back in English to check the meaning. No person who speaks this language has read it. If something looks wrong, send the English one.",
+    noParent: (language: string): string => `I do not have a ready-made ${language} version of this letter yet. The English letter is below.`,
+    otherLanguages: "Other languages are in the request box lower on this page.",
+    copy: "Copy the letters",
+    print: "Print the letters",
+    email: "Open in email",
+    emailNote: "Your email app opens with both letters filled in. The To line is empty: I have no district email address with a source I can show, so I do not guess one.",
+    copied: "Copied. Paste the letters into an email or a note to the school office.",
+    copyFailed: "Copying did not work here. Select the text below and copy it yourself.",
+    close: "Close",
+    findHeading: "Find your district office",
+    findIntro: "To send the letter, you need an address. These two places have it:",
+    siteLink: (district: string): string => `${district}'s website (the site I checked)`,
+    directoryLink: "California School Directory, from the California Department of Education (look up the district office)",
+    directoryNote: "I could not open the directory page with my tools, so check that the link works.",
+  },
+
   reply: {
     heading: "Is something here wrong? Tell me",
     intro: "If a notice I missed is on this district's website, or a number here looks wrong, tell me. It opens a public GitHub issue with this district already filled in. You will need a free GitHub account.",

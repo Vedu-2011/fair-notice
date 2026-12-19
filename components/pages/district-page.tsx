@@ -16,6 +16,7 @@ import { formatNumber, formatPercent } from "@/lib/content/format";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
 import { RequestBox } from "@/components/district/request-box";
+import { AskForIt } from "@/components/district/ask-for-it";
 import { letterLangFor, lettersFor } from "@/lib/content/request-letters";
 import { readingLine } from "@/lib/content/readability";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
@@ -103,7 +104,35 @@ function AiNote({ r, locale, className = "" }: { r: RequiredLanguage; locale: Lo
   );
 }
 
-function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | undefined; locale: Locale }) {
+/** What the "Ask the district" button needs that is the same on every card of one district. */
+type AskContext = { districtName: string; dataYear: string | null; siteUrl: string | null };
+
+/** The district's own website, when the crawl recorded one in a finding's evidence. The only contact link the data can source. */
+function districtSiteUrl(findings: { districtCds: string; evidence: { kind: string; url?: string }[] }[], cds: string): string | null {
+  for (const f of findings) {
+    if (f.districtCds !== cds) continue;
+    const site = f.evidence.find((e) => e.kind === "page-checked" && e.url);
+    if (site?.url) return site.url;
+  }
+  return null;
+}
+
+/** The button that opens the request letter. Only on "Not found online" and "Can't tell". */
+function AskButton({ r, ask, locale }: { r: RequiredLanguage; ask: AskContext; locale: Locale }) {
+  return (
+    <AskForIt
+      districtName={ask.districtName}
+      language={r.language}
+      languageShown={getMessages(locale).words.languageInSentence(r.language)}
+      dataYear={ask.dataYear}
+      siteUrl={ask.siteUrl}
+      requestHref={requestHref(r.language)}
+      {...(locale === "en" ? {} : { locale })}
+    />
+  );
+}
+
+function LanguageCard({ r, why, locale, ask }: { r: RequiredLanguage; why: string | undefined; locale: Locale; ask: AskContext }) {
   const m = getMessages(locale);
   const t = m.district.card;
   const inSentence = m.words.languageInSentence;
@@ -129,15 +158,14 @@ function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | u
       {why ? (
         <div className="space-y-2 rounded-md bg-muted p-4">
           <p className="text-lg"><strong>{t.whyLabel}</strong> {why}</p>
-          <p><strong>{t.whatToDoLabel}</strong> {cantTellNext(inSentence(r.language), locale)}{" "}<a href={requestHref(r.language)} className="text-primary underline">{t.goToRequest}</a></p>
+          <p><strong>{t.whatToDoLabel}</strong> {cantTellNext(inSentence(r.language), locale)}</p>
+          <AskButton r={r} ask={ask} locale={locale} />
         </div>
       ) : reason ? (
         <>
           <p className="text-lg"><DataText text={reason} locale={locale} /></p>
           {linksOnlyHandbooks(r) ? <p className="rounded-md bg-muted p-4">{t.handbookLink}</p> : null}
-          {r.finding?.verdict === "Not found online" ? (
-            <p><a href={requestHref(r.language)} className="text-primary underline">{t.goToRequest}</a></p>
-          ) : null}
+          {r.finding?.verdict === "Not found online" ? <AskButton r={r} ask={ask} locale={locale} /> : null}
         </>
       ) : (
         <p>{t.notChecked}</p>
@@ -382,11 +410,11 @@ function FileList({ notices, heading, headingId, openLabel, locale }: { notices:
   );
 }
 
-function RequiredSection({ required, why, locale }: { required: RequiredLanguage[]; why: WhyMap; locale: Locale }) {
+function RequiredSection({ required, why, locale, ask }: { required: RequiredLanguage[]; why: WhyMap; locale: Locale; ask: AskContext }) {
   return (
     <section aria-labelledby="langs-heading" className="space-y-4">
       <h2 id="langs-heading" className="text-3xl sm:text-4xl">{getMessages(locale).district.card.sectionHeading}</h2>
-      <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} why={why.get(r.language)} locale={locale} />)}</ul>
+      <ul className="space-y-5">{required.map((r) => <LanguageCard key={r.language} r={r} why={why.get(r.language)} locale={locale} ask={ask} />)}</ul>
     </section>
   );
 }
@@ -414,6 +442,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   // Missing languages first, so the letter box opens on one the parent could not find.
   const letters = lettersFor(pickOrder(required).map((r) => r.language));
   const why = whyMap(required, districtNotices, locale);
+  const askContext: AskContext = { districtName: district.name, dataYear: data.manifest.languageDataYear, siteUrl: districtSiteUrl(data.findings, cds) };
   const m = getMessages(locale);
   const t = m.district;
 
@@ -440,7 +469,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         />
       ) : (
         <>
-          {required.length > 0 ? <RequiredSection required={required} why={why} locale={locale} /> : null}
+          {required.length > 0 ? <RequiredSection required={required} why={why} locale={locale} ask={askContext} /> : null}
           {rest.length > 0 ? (
             <FileList notices={rest} heading={t.files.otherHeading} headingId="other-heading" openLabel={t.files.moreLabel} locale={locale} />
           ) : null}
