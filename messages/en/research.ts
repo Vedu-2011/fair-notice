@@ -14,6 +14,7 @@ export const research = {
     experts: "What experts told me",
     limits: "Limits",
     open: "Open questions a study could test",
+    elsewhere: "Could this work elsewhere?",
     use: "Use the data",
   },
   madeUp: "This is made-up sample data, so the numbers below are not real results. The real numbers are on the live site.",
@@ -182,6 +183,33 @@ export const research = {
         needs: "The same CDE files with the count added up by district. The law's line is by school, so this gap would not show up in my verdicts.",
       },
     ],
+  },
+
+  elsewhere: {
+    heading: "Could this work elsewhere?",
+    intro:
+      "Maybe, but not as it is. California is unusual: the law names a number (15% of a school's students), so public data alone can tell me which languages a district owes. I read the rules in ten other states and the federal rules. In those ten I did not find a percent that decides which notices get translated. I did not search the rest of the states.",
+    tableCaption: "Rules on translating notices to parents in ten other states",
+    cols: { state: "State", rule: "Rule", number: "Number that decides", what: "What it asks for" },
+    rows: [
+      { id: "ny", state: "New York", rule: "8 NYCRR 154-2.3", number: "No percent found", what: "Notices and meetings for English learners' parents go out in English and the language the parent best understands." },
+      { id: "tx", state: "Texas", rule: "Education Code 29.056", number: "No percent for notices. 20 students in one language in a grade start a bilingual program.", what: "The written notice that a child is an English learner goes out in English and the parent's main language." },
+      { id: "wa", state: "Washington", rule: "RCW 28A.183.040", number: "No percent. Very small districts with few English learners are exempt.", what: "Each year the district posts its language help plan, translated into the common languages of its families. The text gives no number for \"common.\"" },
+      { id: "il", state: "Illinois", rule: "105 ILCS 5/14C-4", number: "No percent for notices. 20 students in one language start a bilingual program.", what: "The notice that a child joined the bilingual program is in English and the child's main language." },
+      { id: "ma", state: "Massachusetts", rule: "M.G.L. c. 71A, section 12", number: "No percent found", what: "A yearly notice of program rights, in a language the parent understands \"to the extent possible.\" New rules on interpreters and translators start September 1, 2027." },
+      { id: "fl", state: "Florida", rule: "Rule 6A-6.0902", number: "No percent found", what: "The rule lists what the parent notice must say. I did not find a language rule in the text I read. I did not read a related court order." },
+      { id: "mn", state: "Minnesota", rule: "Minn. Stat. 124D.61", number: "No percent found in the part I read", what: "Almost nothing on language: a written plan is available to parents on request. I did not read the whole chapter." },
+      { id: "or", state: "Oregon", rule: "OAR 581-021-0260", number: "No percent found in the part I read", what: "The yearly notice of student records rights must reach parents whose home language is not English. I could not read the other likely rule." },
+      { id: "nj", state: "New Jersey", rule: "N.J.A.C. 6A:15-1.12 and 1.14", number: "No percent for notices. 20 students in one language start a bilingual program.", what: "The placement notice, and key school information such as report cards and handbooks, go out in the parent's main language and in English." },
+      { id: "hi", state: "Hawaii", rule: "Board of Education Policy 105-14", number: "Unclear", what: "The policy names no number. I could not open the state's language access law." },
+    ],
+    federal:
+      "Federal rules name no number either. A 2015 federal letter said districts must reach parents with limited English \"in a language they can understand,\" but it was a guidance letter, not a law, and news reports say the Education Department rescinded it in August 2025. In what I read, Title VI and the Equal Educational Opportunities Act are unchanged.",
+    meaning:
+      "So a copy of Fair Notice for another state would need a different test, such as \"does the district post its English learner notice in the main languages of its own English learners.\" Washington looks like the best next state, because it already asks for a yearly public notice in common family languages.",
+    unclear:
+      "Rows that say \"unclear,\" \"I did not read\" or \"I could not read\" mean I could not open or finish the official text. This is not legal advice, and no row says any district or state breaks a law. Each rule name links to the text I read; some are public copies, not the state's own site.",
+    sourceLabel: (state: string, rule: string): string => `${rule} (${state}), text I read`,
   },
 
   use: {
