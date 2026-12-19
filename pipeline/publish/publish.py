@@ -90,6 +90,11 @@ def crawl_source(crawl_dir):
 def load_notices(source_dir):
     """Rows whose robots.txt said no keep their link evidence but never carry PDF checks."""
     rows = read_jsonl(Path(source_dir) / "notices.jsonl")
+    # Notices the handbook and school-site search found (pipeline/handbook/apply.py). Optional; same row shape as the crawler's.
+    handbook = Path(source_dir) / "notices.handbook.jsonl"
+    if handbook.is_file():
+        have = {r["id"] for r in rows}
+        rows = rows + [r for r in read_jsonl(handbook) if r["id"] not in have]
     extra = Path(source_dir) / "notices.extra.jsonl"
     extras = {x["id"]: x for x in read_jsonl(extra)} if extra.is_file() else {}
     nulled = 0
@@ -297,6 +302,18 @@ def notfound_blocker(language, notices, links, health):
     return None
 
 
+FOUND_WHERE_ORDER = ("district page", "handbook", "school site")
+
+
+def found_where(kept):
+    """Where a Found answer was found. The district's own notice page wins, then a handbook, then a school's own site."""
+    def place(n):
+        if n.get("foundVia") == "school-page":
+            return "school site"
+        return "handbook" if n.get("kind") == "handbook" else "district page"
+    return min((place(n) for n in kept), key=FOUND_WHERE_ORDER.index)
+
+
 def make_finding(cds, language, district, notices, links=None, health=None):
     links = links or {}
     current_annual = [n for n in notices if counts_as_annual(n)]
@@ -305,6 +322,7 @@ def make_finding(cds, language, district, notices, links=None, health=None):
     if match:
         keep = sorted(match, key=lambda n: (n["schoolYear"] != CURRENT_YEARS[0], n["id"]))[:3]
         return {"districtCds": cds, "language": language, "verdict": "Found", "evidenceBasis": "opened",
+                "foundWhere": found_where(keep),
                 "reason": f"A {written(language)} copy of the annual parent rights notice is posted.",
                 "evidence": [{"kind": "notice", "noticeId": n["id"], "url": n["url"],
                               "text": f"{written(language)} notice, school year {n['schoolYear']}"} for n in keep]}
@@ -312,6 +330,7 @@ def make_finding(cds, language, district, notices, links=None, health=None):
     if via_link:
         keep = sorted(via_link, key=lambda n: (n["schoolYear"] != CURRENT_YEARS[0], n["id"]))[:3]
         return {"districtCds": cds, "language": language, "verdict": "Found", "evidenceBasis": "link-only",
+                "foundWhere": found_where(keep),
                 "reason": (f"A link on the district's own page names a {written(language)} copy for the current school year. "
                            "I did not open the file, so this rests on the link."),
                 "evidence": [{"kind": "notice", "noticeId": n["id"], "url": n["url"],

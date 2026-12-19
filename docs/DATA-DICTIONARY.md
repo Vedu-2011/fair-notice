@@ -46,6 +46,7 @@ One row per district and language that the 15% rule says needs a translated noti
 | `language` | The language the district owes a translated notice in, because 15% or more of students at one of its schools speak it. |
 | `verdict` | Found, Not found online, or Can't tell. This is only about whether a copy is posted on the district's website. It is not a legal finding. |
 | `evidence_basis` | Found rows only. opened = I opened the file and read it. link-only = the district's own page links to it for that language and year, but I did not open the file (robots.txt asked robots not to, or it is a web page). Blank for the other verdicts. |
+| `found_where` | Found rows only. Where the notice was found: district page (the district's own notice page), handbook (a parent or student handbook), or school site (a school's own website). If more than one place has it, the district page is listed first. Blank for the other verdicts, and for older data. |
 | `reason` | One plain sentence saying why this verdict. |
 | `ai_dependent` | true if an AI model's label (which language, which year, which kind of notice) decided this row. Code applied the rules; the AI only proposed the label. |
 | `notice_id` | id of the notice row in notices.csv that backs a Found verdict. Blank when there is none. |

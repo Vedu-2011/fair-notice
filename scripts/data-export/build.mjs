@@ -74,6 +74,7 @@ export function buildRows(data) {
         language: f.language,
         verdict: f.verdict,
         evidence_basis: f.evidenceBasis ?? null,
+        found_where: f.foundWhere ?? null,
         reason: f.reason,
         ai_dependent: Boolean(f.aiDependent),
         notice_id: notice?.id ?? null,
