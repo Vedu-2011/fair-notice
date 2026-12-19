@@ -329,7 +329,7 @@ def make_finding(cds, language, district, notices, links=None, health=None):
     if match:
         keep = sorted(match, key=lambda n: (n["schoolYear"] != CURRENT_YEARS[0], n["id"]))[:3]
         return {"districtCds": cds, "language": language, "verdict": "Found", "evidenceBasis": "opened",
-                "foundWhere": found_where(keep),
+                "foundWhere": found_where(match),
                 "reason": f"A {written(language)} copy of the annual parent rights notice is posted.",
                 "evidence": [{"kind": "notice", "noticeId": n["id"], "url": n["url"],
                               "text": f"{written(language)} notice, school year {n['schoolYear']}"} for n in keep]}
@@ -337,7 +337,7 @@ def make_finding(cds, language, district, notices, links=None, health=None):
     if via_link:
         keep = sorted(via_link, key=lambda n: (n["schoolYear"] != CURRENT_YEARS[0], n["id"]))[:3]
         return {"districtCds": cds, "language": language, "verdict": "Found", "evidenceBasis": "link-only",
-                "foundWhere": found_where(keep),
+                "foundWhere": found_where(via_link),
                 "reason": (f"A link on the district's own page names a {written(language)} copy for the current school year. "
                            "I did not open the file, so this rests on the link."),
                 "evidence": [{"kind": "notice", "noticeId": n["id"], "url": n["url"],

@@ -84,7 +84,7 @@ All opened, all hand-checked by the first lines and school year printed in the f
 
 ## What changed in the pipeline
 - `pipeline/handbook/search.py` — the search. `rules.py` — what counts. `apply.py` — turns results into notice rows and a list of unopened files. `write_report.py` — the URL list and table. Results are saved in `pipeline/handbook/results/`.
-- **New column `found_where`** on every Found row (`foundWhere` in `findings.json`): `district page`, `handbook` or `school site`. If more than one place has it, the district page wins, then a handbook, then a school site. Today, on the 228 Found rows: 131 district page, 97 handbook, 0 school site. (A handbook the main crawler found on a district page counts as `handbook`.)
+- **New column `found_where`** on every Found row (`foundWhere` in `findings.json`): `district page`, `handbook` or `school site`. If more than one place has it, the district page wins, then a handbook, then a school site. Today, on the 228 Found rows: 133 district page, 95 handbook, 0 school site. (A handbook the main crawler found on a district page counts as `handbook`.)
 - `publish.py` also reads two optional files next to `notices.jsonl`: `notices.handbook.jsonl` (the flip) and `health.handbook.json` (files I could not open). Without them, nothing changes.
 - Live data re-published on this branch only: `findings.json`, `notices.json`, `manifest.json` (summary numbers) and the open-data export in `public/data/`. Not merged to `next` or `main`.
 
@@ -98,3 +98,14 @@ python pipeline/publish/publish.py   # with both files next to notices.jsonl
 
 ## Every address
 `docs/HANDBOOK-SEARCH-URLS.csv` has one row per file per pair (1,127 rows): district, language, where found, what I decided and why, kind, school year, languages read, opened yes/no, link text, the page it was found on, and the address.
+
+## Known limits (from my own review of this search)
+
+- A Not found answer here means "I did not see the notice in the files I could open." It does not mean the district never sent it. Posting online is not the only way to send a notice.
+- The search opens at most 45 new files per district and 10 per school site. A file past that limit was not opened and is not listed.
+- If a page I was pointed to could not be read (blocked, timed out), the files behind it were not looked at.
+- A scanned or image-only PDF has no text I can read, so it cannot show the notice even when it is there.
+- Link names for Vietnamese, Korean, Arabic, Tagalog and Russian are matched by the English word only, so an "unopened file" in those languages can be missed. The pairs I searched were Spanish, Chinese and Hebrew, which the link-name matching covers.
+- A file counts for a language when that language is at least 15% of its text. An English handbook with a long Spanish section can count; I read every file that flipped a pair by hand.
+- When a file came from a web search lead, it is labelled by the place the lead pointed to, which can be a school site written as "district page".
+- 0 files in the saved results had been downloaded by an older crawl against robots.txt. The search now treats any such file as blocked anyway (`pipeline/handbook/honor_overrides.py`).

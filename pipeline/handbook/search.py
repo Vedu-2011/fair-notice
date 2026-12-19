@@ -110,10 +110,18 @@ def pilot_visited(school_cds: str):
     return [v[0] for v in json.loads(p.read_text()).get("visited", [])]
 
 
+def honor_robots(row: dict) -> dict:
+    """An older crawl downloaded some files although robots.txt said no (robots_override). The district pipeline never counts them
+    (pick.py); neither does this search. Returns a copy that reads as "blocked by robots.txt, not opened"."""
+    if not (row.get("robots_override") or row.get("robots_blocked")):
+        return row
+    return {**row, "fetched": False, "robots_blocked": True, "kind": None, "contains_notice": False, "languages": [], "strong_hits": 0, "first_text": ""}
+
+
 async def classify(f: Fetcher, cand: dict):
     cached = old_class(cand["url"])
     if cached is not None:
-        return cached, False
+        return honor_robots(cached), False
     try:
         row = await K.classify_one(f, cand)
     except Exception as e:  # noqa: BLE001 - a bad file must not stop the run
