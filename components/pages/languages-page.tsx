@@ -46,7 +46,8 @@ function DistrictList({ row, locale }: { row: LanguageRow; locale: Locale }) {
         <ul className="space-y-2 px-4 pb-4">
           {row.list.map(({ district, verdict, basis }) => (
             <li key={district.cds} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-muted px-4 py-2">
-              <Link href={localePath(locale, `/district/${district.cds}`)} className="text-lg underline">{district.name}</Link>
+              {/* A plain link on purpose: this page lists a district under every language it owes, thousands of rows. Next's <Link> adds a hydrated client component to each. */}
+              <a href={localePath(locale, `/district/${district.cds}`)} className="text-lg underline">{district.name}</a>
               <span className="text-muted-foreground">{m.county(district.county)}</span>
               <VerdictBadge verdict={verdict} basis={basis} locale={locale} />
             </li>
