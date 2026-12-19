@@ -12,6 +12,8 @@ export const common = {
   /** The language switch. Each choice is written in its own language. */
   switchLabel: "Language",
   notTheWholeStory: NOT_THE_WHOLE_STORY,
+  /** Shown on phones above a table that is wider than the screen. */
+  swipeHint: "Swipe the table sideways to see every column.",
   /** The picture a link preview shows (Open Graph). The numbers come from the data. */
   share: {
     alt: "Fair Notice: how many required parent notice languages California school districts post online",
