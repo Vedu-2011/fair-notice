@@ -150,7 +150,7 @@ test("district page: compared-with-the-state line, right-of-reply link and data-
     await expect(page.getByText(compare)).toBeVisible();
     await expect(page.getByRole("heading", { name: reply })).toBeVisible();
     await expect(page.getByText(checked)).toBeVisible();
-    const href = await page.getByRole("link", { name: /Report a problem|Informar de un problema/ }).getAttribute("href");
+    const href = await page.getByRole("link", { name: /Report a problem|Reportar un problema/ }).getAttribute("href");
     expect(href).toContain("https://github.com/Vedu-2011/fair-notice/issues/new?");
     expect(href).toContain("38684780000000");
     expect(href).not.toMatch(/@/);
