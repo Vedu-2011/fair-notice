@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -119,6 +120,43 @@ for (const d of SAMPLE) {
       expect(problems).toEqual([]);
     });
   }
+
+  for (const lang of ["en", "es"] as const) {
+    test(`random district ${lang} ${d.cds}: axe has 0 serious/critical at 375px`, async ({ page }) => {
+      await page.setViewportSize(SIZES[0]);
+      await page.goto(withLang(lang, `/district/${d.cds}`));
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+  }
+
+  test(`random district ${d.cds}: title names the district, canonical and language alternates point at real pages`, async ({ page, request }) => {
+    const named = (name: string) => new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    await page.goto(`/district/${d.cds}`);
+    await expect(page).toHaveTitle(named(d.name));
+    const heads = await page.evaluate(() => ({
+      canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? "",
+      alternates: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => l.getAttribute("href") ?? ""),
+    }));
+    expect(heads.canonical).toContain(`/district/${d.cds}`);
+    expect(heads.alternates.length).toBe(3);
+    for (const href of [heads.canonical, ...heads.alternates]) expect((await request.get(href)).status(), href).toBe(200);
+    await page.goto(`/es/district/${d.cds}`);
+    await expect(page).toHaveTitle(named(d.name));
+  });
+
+  test(`random district ${d.cds}: the Spanish page has none of the English page labels`, async ({ page }) => {
+    await page.goto(`/es/district/${d.cds}`);
+    const text = await page.evaluate(() => {
+      const clone = document.body.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('[lang]:not([lang^="es"]), [data-quote], script, style').forEach((el) => el.remove());
+      return clone.textContent ?? "";
+    });
+    for (const phrase of ["Not found online", "Can't tell", "What I found", "Print a one-page summary", "Posting online is not", "Skip to main content", "Report a problem"]) {
+      expect(text, phrase).not.toContain(phrase);
+    }
+  });
 
   test(`random district ${d.cds}: every internal link on the page answers 200`, async ({ page }) => {
     await page.goto(`/district/${d.cds}`);
