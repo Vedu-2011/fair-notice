@@ -19,7 +19,7 @@ const prose = (s: string) => s.replace(/Sample Valley Unified|Maple Elementary|P
 
 describe("ask-for-it letters", () => {
   it.each(ASK_LANGS)("the %s letter is detected as its own language by code", (lang) => {
-    const iso = { es: "spa", "zh-Hans": "cmn", vi: "vie" }[lang];
+    const iso = ({ es: "spa", "zh-Hans": "cmn", vi: "vie" } as const)[lang];
     const l = buildAskLetter(lang, INPUT);
     expect(franc(prose(l.body), { minLength: 10 })).toBe(iso);
   });

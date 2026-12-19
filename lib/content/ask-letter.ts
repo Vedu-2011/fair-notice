@@ -104,7 +104,7 @@ const LABELS: Record<AskLang, string> = {
 };
 
 /** Ordered by the first language a parent is likely to need; the page shows the letter for the card's language. */
-export const ASK_LANGS: AskLang[] = ["es", "zh-Hans", "vi"];
+export const ASK_LANGS: Exclude<AskLang, "en">[] = ["es", "zh-Hans", "vi"];
 
 /** Which parent-language letter fits a written language ("Chinese" -> "zh-Hans"), or null when there is no translated letter yet. */
 export function askLangFor(language: string): Exclude<AskLang, "en"> | null {
