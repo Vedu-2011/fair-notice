@@ -15,7 +15,7 @@ export const LANGUAGE_ES: Record<string, string> = {
   Cantonese: "Cantonés",
   Arabic: "Árabe",
   Armenian: "Armenio",
-  "Chaldean Neo-Aramaic (Chaldean)": "Arameo caldeo (caldeo)",
+  "Chaldean Neo-Aramaic (Chaldean)": "Neoarameo caldeo (caldeo)",
   Farsi: "Persa (farsi)",
   French: "Francés",
   German: "Alemán",

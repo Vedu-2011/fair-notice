@@ -3,7 +3,8 @@ from __future__ import annotations
 import csv, hashlib, json, re, datetime as dt, collections
 import os, pathlib
 from .paths import ROOT
-from .pick import district_docs, doc_row, best_per_language, RELEVANT, CURRENT, robots_mode
+from .pick import district_docs, doc_row, best_per_language, RELEVANT, CURRENT, robots_mode, link_only_row
+from .classify import select
 from .ailabel import load_labels
 from .names import LANG_NAMES
 from .readability import readability_for, to_contract
@@ -38,6 +39,22 @@ def normalize_found_via(found_via, page_url):
     """"sitemap" means the FILE is listed in sitemap.xml. Older candidate files also said "sitemap" when only the PAGE came from the sitemap."""
     if found_via == "sitemap" and not re.search(r"sitemap[^/]*\.xml", page_url or "", re.I): return "district-page"
     return found_via or "district-page"
+
+BILINGUAL_MIN_SHARE = 0.30   # a second language must be about a third of the text (the same 30% pick.RARE_MIN_SHARE uses); a glossary is not a translation
+
+def extra_language_rows(r, n, e):
+    """One file written in two languages ("Annual Notice - English & Spanish") is a posted copy in BOTH. The app's contract
+    holds one language per notice row, so each extra language gets its own row for the same file. Only the first row carries
+    the PDF checks and readability, so no file is counted twice in those numbers. Opened files only: the language was read from the text."""
+    if n["kind"] not in ("annual-parent-rights", "handbook") or r.get("robots_skipped") or n.get("languageDetected") is None: return []
+    out = []
+    for code, share in sorted((r.get("lang_shares") or {}).items(), key=lambda kv: -kv[1]):
+        name = iso_name(code)
+        if code == r.get("lang_primary") or code not in (r.get("languages") or []) or not name or share < BILINGUAL_MIN_SHARE or name == n["languageDetected"]: continue
+        nid = hashlib.sha1((n["id"] + "|" + code).encode()).hexdigest()[:16]
+        row = {k: v for k, v in n.items() if k != "readability"}
+        out.append((dict(row, id=nid, languageDetected=name, pdf=None), dict(e, id=nid, bestFor=[], extraLanguageOf=n["id"])))
+    return out
 
 def ai_change(r, c, mode):
     """Which published fields the AI label changed on this row, and what code alone would have said (None = code alone would not
@@ -79,7 +96,27 @@ def district_rows(cds, labels, mode=None):
                            bestFor=[iso_name(x) for x in best_ids.get(id(r), [])], containsNotice=bool(r.get("contains_notice")),
                            yearSource=r.get("year_source"), linkText=c.get("link_text"), pageUrl=c.get("page_url"), pages=r.get("pages"),
                            aiUsed=bool(r.get("ai")), robotsOverride=bool(r.get("robots_override") or r.get("robots_blocked")), robotsSkipped=bool(r.get("robots_skipped")), localPdf=r.get("local_pdf")))
+        for xn, xe in extra_language_rows(r, n, extras[-1]):
+            notices.append(xn); extras.append(xe)
     return d, notices, extras
+
+def district_health(d, mode):
+    """How completely the crawler read one district, for the "Not found online" gate in publish. Crawl-time counts come from the
+    candidates file (new crawls only). `unopened` lists notice-looking files the crawler knows about but never read."""
+    h = dict(d.get("health") or {})
+    h["recorded"] = bool(d.get("health"))
+    unopened = []
+    for c in select(d["candidates"], cap=10**6):      # every file the crawler would have downloaded, not only the first 40
+        if not ((c.get("notice_score") or 0) > 0 or c.get("lang_hints")): continue
+        cp = ROOT / "docs_cache" / (hashlib.sha1(c["url"].encode()).hexdigest() + ".json")
+        row = json.loads(cp.read_text()) if cp.exists() else None
+        robots_skipped = bool(row) and robots_mode(mode) == "honor" and bool(row.get("robots_override") or row.get("robots_blocked"))
+        if row and row.get("fetched"): continue                           # opened files are read
+        if robots_skipped and link_only_row(row, c).get("kind") in RELEVANT: continue   # robots-skipped files of a kept kind are link-only rows in notices.jsonl
+        unopened.append(dict(linkText=(c.get("link_text") or "")[:120], url=c["url"], languages=[iso_name(x) or x for x in c.get("lang_hints") or []],
+                             years=list(c.get("year_hints") or []), why="robots.txt" if robots_skipped else (row or {}).get("reason") or "never downloaded"))
+    h["unopened"] = unopened[:40]
+    return h
 
 def build(mode, cds_list=None, labels=None):
     """Walk every district once for one robots mode. Returns everything the writers need; writes nothing."""
@@ -88,7 +125,7 @@ def build(mode, cds_list=None, labels=None):
     if cds_list: drows = [x for x in drows if x["cds"] in set(cds_list)]
     n_out, e_out = [], []
     cov = collections.Counter(); by_year = collections.Counter(); by_lang = collections.Counter(); fails = collections.Counter()
-    per_district = {}
+    per_district, health = {}, {}
     for x in drows:
         cds = x["cds"]; d, notices, extras = district_rows(cds, labels, mode)
         if d is None:
@@ -119,8 +156,8 @@ def build(mode, cds_list=None, labels=None):
         per_district[cds] = dict(notice_verdict=verdict, why=why, notices=len(notices), current=len(cur), years=years,
                                  reason=(f"Annual notice or handbook for {' and '.join(years)} found." if cur else why),
                                  langs=sorted({l for e, n in zip(extras, notices) if n["schoolYear"] in CURRENT and n["kind"] in ("annual-parent-rights", "handbook") for l in e["languages"] if l}))
-        n_out += notices; e_out += extras
-    return dict(mode=mode, total=len(drows), notices=n_out, extras=e_out, per_district=per_district, cov=cov, by_year=by_year, by_lang=by_lang, fails=fails)
+        n_out += notices; e_out += extras; health[cds] = district_health(d, mode)
+    return dict(mode=mode, health=health, total=len(drows), notices=n_out, extras=e_out, per_district=per_district, cov=cov, by_year=by_year, by_lang=by_lang, fails=fails)
 
 def stats(b):
     """The numbers shown side by side in coverage.md."""
@@ -139,6 +176,7 @@ def main(cds_list=None, mode=None):
     (OUT_DIR / "notices.jsonl").write_text("".join(json.dumps(n, ensure_ascii=False) + "\n" for n in b["notices"]))
     (OUT_DIR / "notices.extra.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in b["extras"]))
     (OUT_DIR / "per_district.json").write_text(json.dumps(b["per_district"], indent=1))
+    (OUT_DIR / "health.json").write_text(json.dumps(b["health"], ensure_ascii=False, indent=1))
     write_districts_csv(b["per_district"], OUT_DIR)
     write_coverage(b["total"], b["cov"], b["by_year"], b["by_lang"], b["fails"], b["notices"], OUT_DIR, mode, stats(b), stats(other))
     return len(b["notices"])

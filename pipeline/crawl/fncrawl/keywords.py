@@ -7,8 +7,10 @@ NOTICE = [r"annual\s+(?:parent\s+)?(?:notification|notice)s?", r"annual\s+(?:par
           r"student\s+(?:and|&)\s+parent\s+handbook", r"family\s+handbook", r"student\s*(?:and|&)?\s*family\s+handbook", r"district\s+handbook",
           r"parent\s+handbook", r"student\s+handbook", r"48980", r"48982", r"48985", r"uniform\s+complaint", r"notification\s+of\s+(?:parent|student)",
           r"annual\s+notif", r"notice\s+of\s+(?:parent|student)\s+rights", r"rights\s+and\s+responsibilities",
-          r"derechos\s+de\s+(?:los\s+)?padres", r"notificaci[oó]n(?:es)?\s+anual", r"manual\s+(?:para\s+)?(?:padres|familia|estudiante)", r"gu[ií]a\s+para\s+(?:padres|familias)",
-          r"handbook", r"manual\s+del\s+estudiante", r"notificaciones\s+anuales"]
+          r"derechos\s+de\s+(?:los\s+)?padres", r"notificaci[oó]n(?:es)?\s+anual", r"manual\s+(?:(?:para|de)\s+)?(?:los\s+|las\s+)?(?:padres|familia|estudiante)", r"gu[ií]a\s+(?:para|de)\s+(?:los\s+)?(?:padres|familias)",
+          r"handbook", r"manual\s+del\s+estudiante", r"notificaciones\s+anuales",
+          r"derechos\s+y\s+responsabilidades", r"aviso\s+anual", r"parent\s+notifications?", r"notificaciones\s+(?:a|para)\s+(?:los\s+)?padres",
+          r"first[\s-]day\s+packet", r"anual\s+para\s+padres"]
 # navigation pages that likely lead there
 NAV = [r"parents?", r"famil(?:y|ies)", r"families", r"students?\s*(?:&|and)?\s*famil", r"student\s+services", r"departments?", r"forms?", r"resources?",
        r"policies|policy", r"notices?", r"notifications?", r"publications?", r"registration|enrol", r"about", r"programs?", r"translat", r"language",

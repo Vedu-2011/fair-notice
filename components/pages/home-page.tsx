@@ -7,6 +7,7 @@ import { VerdictBars } from "@/components/site/verdict-bars";
 import { CountySection } from "@/components/site/county-section";
 import { getData } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
+import { searchExample } from "@/lib/search/payload";
 import { accessDetail, accessFacts, cantTellCauses, languageFacts, type AccessFacts } from "@/lib/data/facts";
 import { leadStory, type LeadStory } from "@/lib/data/lead-story";
 import { formatNumber, plural } from "@/lib/content/format";
@@ -94,10 +95,6 @@ function Story({ s, m, locale }: { s: LeadStory; m: Messages; locale: Locale }) 
 /** How many Can't tell reasons the home page names under the bars. */
 const TOP_CAUSES = 3;
 
-/** The search box shows the place in the page's language: "Fremont, Alameda County" -> "Fremont, condado de Alameda". */
-const placeIn = (locale: Locale, place: string) =>
-  locale === "es" ? place.replace(/([^,]+) County$/, (_, county: string) => `condado de ${county.trim()}`) : place;
-
 export function HomePage({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
   const h = m.home;
@@ -107,7 +104,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const lang = languageFacts(data);
   const story = leadStory(data);
   const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
-  const items = searchIndex(data).map((i) => ({ ...i, href: localePath(locale, i.href), place: placeIn(locale, i.place) }));
+  const example = searchExample(searchIndex(data));
 
   return (
     <div className="space-y-16">
@@ -120,7 +117,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </h1>
         <p id="site-summary" className="max-w-[60ch] text-xl leading-relaxed sm:text-2xl">{h.summary}</p>
         <div className="rounded-lg bg-accent p-6 sm:p-8">
-          <DistrictSearch items={items} locale={locale} />
+          <DistrictSearch example={example} locale={locale} />
         </div>
         {story ? <Story s={story} m={m} locale={locale} /> : null}
         <p className="max-w-[65ch] text-lg">{h.intro(THRESHOLD_PERCENT)}</p>

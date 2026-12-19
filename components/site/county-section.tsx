@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CountyMap, type MapCounty } from "@/components/site/county-map";
 import { CA_COUNTY_PATHS, CA_MAP_SIZE } from "@/lib/data/ca-county-paths";
 import { countyShares, SHARE_STEPS, SMALL_COUNTY_PAIRS, type CountyShare } from "@/lib/data/county-map";
@@ -136,9 +135,10 @@ export function CountySection({ data, locale }: { data: DataSet; locale: Locale 
                   <ul className="space-y-1 px-3 pt-1">
                     {list.map((d) => (
                       <li key={d.cds}>
-                        <Link href={localePath(locale, `/district/${d.cds}`)} className="text-lg text-primary underline">
+                        {/* Plain <a>: ~970 of these sit in closed lists, and <Link> would hydrate a client component for each. */}
+                        <a href={localePath(locale, `/district/${d.cds}`)} className="text-lg text-primary underline">
                           {d.name}
-                        </Link>
+                        </a>
                       </li>
                     ))}
                   </ul>

@@ -45,6 +45,7 @@ export const district: Messages["district"] = {
   metaTitle: (name, county) => `${name}, condado de ${county}`,
   metaNotFound: "Distrito no encontrado",
   backToSearch: "Volver a la búsqueda",
+  printLink: "Imprimir un resumen de una página",
   placeLine: (city, county, students, year) => (
     <>
       {city ? `${city}, ` : ""}condado de {county} · {students} estudiantes ({year})
@@ -93,12 +94,12 @@ export const district: Messages["district"] = {
     ),
     pending: (
       <>
-        Los idiomas que debe usar este distrito salen del conteo del estado de los idiomas que hablan los estudiantes. Esos conteos todavía
+        Los idiomas que se le exigen a este distrito salen del conteo del estado de los idiomas que hablan los estudiantes. Esos conteos todavía
         no están cargados, así que no puedo decir qué traducciones faltan.
       </>
     ) as ReactNode,
     compare: (pct, found, pairs, notFound, cantTell) =>
-      `En los distritos que revisé, encontré el aviso en internet para el ${pct} de los idiomas exigidos (${found} de ${pairs}). El resto es «No encontrado en internet» (${notFound}) o «No se sabe» (${cantTell}).`,
+      `En los distritos que revisé, encontré el aviso en internet para el ${pct} de los idiomas requeridos (${found} de ${pairs}). El resto es «No encontrado en internet» (${notFound}) o «No se sabe» (${cantTell}).`,
     askLink: "Pida al distrito el aviso en su idioma",
     getLetter: "Obtener una carta para pedir este aviso",
     linkOnlyShare: (linkOnly, found) =>
@@ -125,7 +126,7 @@ export const district: Messages["district"] = {
     otherWays: "Publicarlo en internet no es la única forma de enviar el aviso. Puede llegar a casa en papel o por una aplicación.",
   },
   table: {
-    heading: "Idiomas que este distrito debe usar",
+    heading: "Idiomas que se le exigen a este distrito",
     intro: (threshold, year) => (
       <>
         Cada idioma tiene por lo menos una escuela donde el {threshold}% o más de los estudiantes lo hablan
@@ -182,7 +183,7 @@ export const district: Messages["district"] = {
   files: {
     foundHeading: "Archivos que encontré en el sitio web del distrito",
     otherHeading: "Otras versiones encontradas",
-    moreLabel: "Manuales, otros documentos y archivos más viejos",
+    moreLabel: "Manuales, otros documentos y archivos anteriores",
     checked: (date, note) => (
       <>
         Revisado el {date}.{note ? ` ${note}` : ""}
@@ -198,7 +199,7 @@ export const district: Messages["district"] = {
       plainAll: "Pasa las 3 pruebas sencillas: tiene etiquetas de orden de lectura, un título y dice en qué idioma está.",
       plainSome: (passed, missing) => `Pasa ${passed} de 3 pruebas sencillas. Le falta: ${joinList(missing)}.`,
       plainNone: "No pasa ninguna de las 3 pruebas sencillas: no tiene etiquetas de orden de lectura, ni título, ni dice en qué idioma está.",
-      missing: { tagged: "etiquetas de orden de lectura", titleSet: "un título", langSet: "decir en qué idioma está" },
+      missing: { tagged: "etiquetas de orden de lectura", titleSet: "un título", langSet: "la indicación del idioma" },
       fullTest: (passed, failed) =>
         `Prueba completa PDF/UA (muy estricta): ${passed ? "la pasó" : `no la pasó, falla en ${failed} ${failed === 1 ? "regla" : "reglas"}`}.`,
       fullTestNotRun: "Prueba completa PDF/UA (muy estricta): no la hice con este archivo.",
@@ -252,8 +253,9 @@ export const district: Messages["district"] = {
     handbookWithoutNotice: "Encontré un manual de este año escolar, pero no trae el aviso anual de los derechos de los padres.",
     oldCopy: (language) => `Encontré una copia en ${language}, pero es de un año escolar anterior o no dice el año, así que no cuenta.`,
     languageUnclear: "Encontré el aviso de este año, pero no pude saber en qué idioma está.",
+    crawlGap: "Mi herramienta de búsqueda no pudo terminar de leer el sitio web de este distrito, o no pudo abrir una página o un archivo que podría tener una copia. Por eso no puedo decir que falta.",
     nothingFound: "No encontré el aviso anual en ninguna parte del sitio web. Puede estar en una página que mi herramienta de búsqueda no pudo abrir.",
-    next: (language) => `Pida en la oficina de la escuela el aviso de este año en ${language}. La carta de abajo está lista para copiar.`,
+    next: (language) => `Pida el aviso de este año en ${language} en la oficina de la escuela. La carta de abajo está lista para copiar.`,
   },
 
   hearIt: {
@@ -263,10 +265,10 @@ export const district: Messages["district"] = {
     easier: "Más fácil de escuchar",
     elsewhere: "Es de otro distrito: este distrito no tiene un ejemplo de este tipo.",
     notYearly: "Este no es el aviso anual de los derechos de los padres. Es el archivo más parecido de este tipo que pude revisar.",
-    reading: "Largo y nivel de lectura: ",
+    reading: "Extensión y nivel de lectura: ",
     title: { lead: "Tiene un título.", heard: "El lector dice el título cuando se abre." },
     noTitle: { lead: "No tiene título.", heard: "El lector dice el nombre del archivo, que muchas veces es una serie de letras y números." },
-    pictures: { lead: "Las páginas son imágenes.", heard: "El lector no dice nada, o dice \"en blanco\", en cada página. No hay palabras que leer." },
+    pictures: { lead: "Las páginas son imágenes.", heard: "El lector no dice nada, o dice «en blanco», en cada página. No hay palabras que leer." },
     tags: { lead: "Tiene etiquetas.", heard: "El lector sigue el orden que puso el autor." },
     noTags: {
       lead: "No tiene etiquetas de orden de lectura.",
@@ -282,7 +284,7 @@ export const district: Messages["district"] = {
   reply: {
     heading: "¿Hay algo equivocado aquí? Dígamelo",
     intro: "Si un aviso que no encontré está en el sitio web de este distrito, o un número de aquí parece estar mal, dígamelo. Se abre un reporte público en GitHub con este distrito ya escrito. Necesita una cuenta gratuita de GitHub.",
-    link: "Informar de un problema en esta página",
+    link: "Reportar un problema en esta página",
     checked: (date) => `Datos revisados el ${date}.`,
     issueTitle: (name) => `Problema en la página de ${name}`,
     issueBody: (name, cds) =>
@@ -301,7 +303,7 @@ export const district: Messages["district"] = {
     ecCite: "Código de Educación de California, § 48985",
     ccrCite: "Código de Reglamentos de California, título 5, § 11316",
     pickerLabel: "Idioma de la carta",
-    mustUse: "Idiomas que este distrito debe usar",
+    mustUse: "Idiomas que se le exigen a este distrito",
     other: "Otros idiomas",
     all: "Idiomas",
     missingLead: "Todavía no hay una versión lista en ",
@@ -328,10 +330,10 @@ export const district: Messages["district"] = {
     notChecked: "No abrí el archivo, o no pude abrirlo.",
     found: "Hay un aviso de 2026-27 o 2025-26 en ese idioma publicado en el sitio web del distrito. El año aparece al lado.",
     foundLinkOnly:
-      "No pude abrir el archivo, pero un enlace en la propia página del distrito dice el idioma y el año 2026-27 o 2025-26. Esta prueba es más débil que un archivo que abrí.",
+      "No pude abrir el archivo, pero un enlace en la propia página del distrito dice el idioma y el año 2026-27 o 2025-26. Esta evidencia es más débil que la de un archivo que abrí.",
     notFound: "Busqué en las páginas que revisé y no encontré el aviso. Es posible que lo envíen a casa en papel o por una aplicación.",
     cantTell:
-      "No pude revisarlo con seguridad. El sitio web bloqueó las descargas, un archivo no decía el año escolar, solo había un aviso viejo, o no encontré el aviso. Cada idioma dice cuál fue el caso.",
+      "No pude revisarlo con seguridad. El sitio web bloqueó las descargas, un archivo no decía el año escolar, solo había un aviso anterior, o no encontré el aviso. Cada idioma dice cuál fue el caso.",
   },
 
   closing: " Un distrito puede entregar los avisos en mano, enviarlos por correo o por una aplicación. Esta página solo muestra lo que está publicado en su sitio web.",

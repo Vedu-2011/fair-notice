@@ -9,8 +9,8 @@ const MODEL_ES: Record<string, string> = {
 const NOTE_ES: Record<string, string> = {
   "language labels only": "solo clasificaciones de idioma",
   "Made-up sample count.": "Conteo de ejemplo inventado.",
-  "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 13 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet.":
-    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 13 de 803 respuestas saldrían distintas sin una clasificación de la IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las clasificaciones; ninguna persona capacitada las ha revisado todavía.",
+  "It suggests each document's language, which code checks against the text. Where code could not tell, its answer on the kind of document or the school year is used. Code applies the same rules to every pair, but 6 of 803 answers would come out differently without an AI label, and each of those is marked. A second, separate AI reader re-checked a random sample of the labels; no trained person has checked them yet.":
+    "Sugiere el idioma de cada documento, y el código lo compara con el texto. Cuando el código no pudo saberlo, se usa su respuesta sobre el tipo de documento o el año escolar. El código aplica las mismas reglas a cada combinación, pero 6 de 803 respuestas saldrían distintas sin una clasificación de la IA, y cada una está marcada. Un segundo lector de IA, separado, volvió a revisar una muestra al azar de las clasificaciones; ninguna persona capacitada las ha revisado todavía.",
 };
 
 export const method: Messages["method"] = {
@@ -24,7 +24,7 @@ export const method: Messages["method"] = {
   ],
   stepsLabel: "Los tres pasos",
   showRuleText: "Mostrar el texto exacto de las reglas",
-  lead: "El código aplica las mismas reglas a cada respuesta. Un modelo de IA ayuda a ordenar archivos, y esta página dice dónde sus clasificaciones pueden cambiar una respuesta. Aquí están la ley, las cuentas, cómo busco los avisos y lo que esta revisión no puede ver.",
+  lead: "El código aplica las mismas reglas a cada respuesta. Un modelo de IA ayuda a ordenar archivos, y esta página dice dónde sus clasificaciones pueden cambiar una respuesta. Aquí están la ley, los cálculos, cómo busco los avisos y lo que esta revisión no puede ver.",
   aiField: {
     kind: "qué tipo de documento es",
     language: "su idioma",
@@ -57,7 +57,7 @@ export const method: Messages["method"] = {
     cantTell: (yes, of) => <>No se sabe: estaba publicado en {yes} de {of}</>,
     cantTellBody: (no, cantCheck) => (
       <>
-        No estaba publicado en {no}; no se pudo revisar {cantCheck}. Así que &quot;No se sabe&quot; de verdad quiere decir
+        No estaba publicado en {no}; no se pudo revisar {cantCheck}. Así que «No se sabe» de verdad quiere decir
         que no lo sé.
       </>
     ),
@@ -75,17 +75,17 @@ export const method: Messages["method"] = {
       </>
     ),
     closing:
-      "Son muestras pequeñas, así que tome estos números como aproximados. \"No encontrado en internet\" es la respuesta más débil: puede pasar por alto un aviso que sí está publicado.",
+      "Son muestras pequeñas, así que tome estos números como aproximados. «No encontrado en internet» es la respuesta más débil: puede pasar por alto un aviso que sí está publicado.",
     chart: {
       heading: "Las tres revisiones, una al lado de la otra",
-      title: (verdict) => `Cuando dije "${verdict}", ¿cuántas veces acerté?`,
+      title: (verdict) => `Cuando dije «${verdict}», ¿cuántas veces acerté?`,
       testCol: "Revisión",
       rightCol: "Aciertos",
       first: "Primera prueba a ciegas",
       rescore: "Las mismas combinaciones, tras los arreglos",
       fresh: "Nueva prueba a ciegas",
       right: (right, of, pct) => `${right} de ${of} (${pct}%)`,
-      note: "Solo cuento las combinaciones que los revisores pudieron decidir. La segunda revisión no fue a ciegas, así que la nueva prueba a ciegas es el número más justo.",
+      note: "Solo cuento las combinaciones que los revisores pudieron decidir. La nueva calificación no fue a ciegas, así que la nueva prueba a ciegas es el número más justo.",
     },
   },
 
@@ -97,7 +97,7 @@ export const method: Messages["method"] = {
     officialLabel: "Traducción no oficial. El texto oficial está en inglés:",
     body: (pct) => (
       <>
-        El aviso que busco es la notificación anual de los derechos de los padres que cada distrito envía al comienzo del año
+        El aviso que busco es el aviso anual de los derechos de los padres que cada distrito envía al comienzo del año
         escolar (Código de Educación, § 48980). La § 48980 no dice nada sobre traducciones. La obligación de traducir viene de la
         § 48985(a): el aviso anual se envía a todas las familias, así que en una escuela que llega al {pct}%, es uno de los avisos
         que también deben estar en ese idioma. (El título 5 del Código de Reglamentos, § 11316, dice lo mismo para los avisos
@@ -111,10 +111,10 @@ export const method: Messages["method"] = {
     step1:
       "Para cada escuela, tomo los conteos del Departamento de Educación de California (CDE) de estudiantes según el idioma que hablan en casa.",
     step2:
-      "Para un idioma, sumo los estudiantes que aprenden inglés y los que antes aprendían inglés o que ya lo dominan (\"fluent English proficient\", con dominio del inglés). El CDE cuenta los dos grupos según el idioma que se habla en casa.",
+      "Para un idioma, sumo los estudiantes que aprenden inglés y los que antes aprendían inglés o que ya lo dominan («fluent English proficient» en inglés, es decir, con dominio del inglés). El CDE cuenta los dos grupos según el idioma que se habla en casa.",
     step3: (pct) => (
       <>
-        La ley dice &quot;un solo idioma principal&quot;, así que la sigo al pie de la letra: cada idioma se cuenta solo. En
+        La ley dice «un solo idioma principal», así que la sigo al pie de la letra: cada idioma se cuenta solo. En
         una escuela, el mandarín y el cantonés se suman como chino solo cuando cada uno ya llega al {pct}% por sí mismo. Los
         archivos del CDE separan el mandarín y el cantonés, y la lista del propio distrito de Fremont coincidió con la mía (20 de
         20).
@@ -184,7 +184,7 @@ export const method: Messages["method"] = {
       <>
         Algunos sitios web tienen un archivo robots.txt que les pide a los programas automáticos que no descarguen ciertos
         archivos. Yo lo respeto. Un archivo cubierto por esa regla sigue en la lista, con el texto del enlace y la página
-        donde estaba, pero aparece marcado como &quot;No revisado: el sitio les pidió a los robots que no lo descargaran.&quot;{" "}
+        donde estaba, pero aparece marcado como «No revisado: el sitio les pidió a los robots que no lo descargaran.»{" "}
         {marked}{" "}
         El rastreador también espera un rato entre una visita y otra al mismo sitio.
       </>
@@ -202,9 +202,9 @@ export const method: Messages["method"] = {
       what: "Qué",
       who: "Quién decide",
       rows: (kindChanged, yearChanged, dependent, pairs) => [
-        ["Qué distritos deben usar qué idiomas (la cuenta del 15%)", "El código, con los archivos del CDE"],
+        ["A qué distritos se les exige qué idiomas (el cálculo del 15%)", "El código, con los archivos del CDE"],
         ["Qué enlaces abrir y qué permite robots.txt", "El código"],
-        ["Las pruebas de lector de pantalla de cada PDF", "El código"],
+        ["Las revisiones para lectores de pantalla de cada PDF", "El código"],
         ["Si el texto trae el aviso de los derechos de los padres", "El código"],
         ["El idioma de un documento", "La IA lo sugiere; el código lo compara con el texto. Si no coinciden, la respuesta es «No se sabe»."],
         ["El tipo de documento (aviso, manual, otro)", `Primero el código. La respuesta de la IA se usa solo cuando el código dijo «otro» (${kindChanged} documentos).`],
@@ -236,17 +236,18 @@ export const method: Messages["method"] = {
       kappa:
         "Kappa quita la coincidencia que dos lectores tendrían por pura suerte. 1 es perfecto y 0 es suerte. Más de 0.80 suele llamarse muy fuerte, de 0.61 a 0.80 fuerte, de 0.41 a 0.60 moderada.",
       swap: (read, marked, dependent, unmarked, found) =>
-        `En una prueba anterior con ${read} documentos, puse las clasificaciones del segundo lector en lugar de las del primero y volví a correr todo. Cambiaron ${marked} de las ${dependent} respuestas marcadas${unmarked === 0 ? " y ninguna otra" : `, y también ${unmarked} sin marcar`}.${found === 0 ? " Ninguna respuesta «Encontrado» cambió." : ""}`,
+        `En una prueba de intercambio anterior con ${read} documentos, puse las clasificaciones del segundo lector en lugar de las del primero y volví a correr todo. Cambiaron ${marked} de las ${dependent} respuestas marcadas${unmarked === 0 ? " y ninguna otra" : `, y también ${unmarked} sin marcar`}.${found === 0 ? " Ninguna respuesta «Encontrado» cambió." : ""}`,
       limit:
         "El segundo lector también es una IA. Que dos IA coincidan muestra que las clasificaciones son estables, no que sean correctas. Ninguna persona capacitada ha revisado todavía estas clasificaciones. Ese es mi próximo paso.",
-      more: "Las cuatro clasificaciones, con rangos del 95%, en la página de investigación",
+      more: "Las cuatro clasificaciones, con intervalos de confianza del 95%, en la página de investigación",
     },
     expertAttribution: (name, org) => `${name}, ${org} (correo electrónico que me envió el 17 de diciembre de 2026, citado con su permiso)`,
+    expertsLink: "Lo que me dijeron los expertos, y lo que cambié",
     expertTranslationLabel: "En español (traducción mía, no del autor):",
     expertTranslation:
       "Algunas revisiones se pueden hacer con mucha confianza (como el nivel de lectura Flesch-Kincaid, o si una imagen tiene texto alternativo), mientras que otras son más subjetivas.",
     expertDid:
-      "Por eso separé los dos tipos de trabajo. El código mide lo que se puede medir, como el nivel de lectura y las revisiones de PDF. Una IA solo sugiere etiquetas, cada respuesta que cambiaría sin una de ellas está marcada, y un segundo lector de IA volvió a revisar una muestra al azar de esas etiquetas.",
+      "Por eso separé los dos tipos de trabajo. El código mide lo que se puede medir, como el nivel de lectura y las revisiones de PDF. Una IA solo sugiere clasificaciones, cada respuesta que cambiaría sin una de ellas está marcada, y un segundo lector de IA volvió a revisar una muestra al azar de esas clasificaciones.",
     body: "Los resultados los calcula el código, pero las clasificaciones de la IA pueden influir en ellos. Cuando el código no puede saber qué es un archivo por su nombre, el texto del enlace y la primera página, un modelo de IA pequeño sugiere una clasificación. La sugerencia queda guardada junto al archivo. Para el idioma, el código compara la sugerencia con el texto mismo; si no coinciden, la respuesta es «No se sabe». Para las otras clasificaciones (qué tipo de archivo es, su año escolar y si un manual incluye el aviso), el código no tiene con qué compararlas, así que usa la respuesta de la IA, y la página del distrito lo dice junto a ese archivo.",
     documentHas: "documento tiene",
     documentsHave: "documentos tienen",
@@ -314,24 +315,24 @@ export const method: Messages["method"] = {
     ruleCount: (failing, tested) => <>{failing} de {tested} archivos:</>,
     veraRule: (rule, description) => (
       <>
-        Regla {rule} de veraPDF: &quot;<span lang="en">{description}</span>&quot;
+        Regla {rule} de veraPDF: «<span lang="en">{description}</span>»
       </>
     ),
   },
 
   reading: {
     heading: "Qué tan difícil es leer el texto",
-    p1: "Para cada PDF que abrí, cuento sus páginas y palabras a partir del texto del propio archivo. Para los archivos en inglés también calculo un grado escolar de Estados Unidos con la fórmula Flesch-Kincaid, que mira el largo de las oraciones y las sílabas por palabra. El grado 13 o más es texto de nivel universitario. Para los archivos en español uso el índice Fernández-Huerta: un número del 0 al 100 donde un número más alto es más fácil. No es un grado, así que no lo muestro como uno. Los otros idiomas solo muestran las páginas.",
-    p2: "Estas fórmulas son aproximadas. Las palabras legales son largas, así que el texto legal sale alto, y el resultado cubre todo el archivo, formularios incluidos. Léalo como \"cómo se compara con una carta corta que se manda a casa\", no como un grado exacto.",
+    p1: "Para cada PDF que abrí, cuento sus páginas y palabras a partir del texto del propio archivo. Para los archivos en inglés también calculo un grado escolar de Estados Unidos con la fórmula Flesch-Kincaid, que mira la longitud de las oraciones y las sílabas por palabra. El grado 13 o más es texto de nivel universitario. Para los archivos en español uso el índice Fernández-Huerta: un número del 0 al 100 donde un número más alto es más fácil. No es un grado, así que no lo muestro como uno. Los otros idiomas solo muestran las páginas.",
+    p2: "Estas fórmulas son aproximadas. Las palabras legales son largas, así que el texto legal sale alto, y el resultado cubre todo el archivo, formularios incluidos. Léalo como «cómo se compara con una carta corta que se manda a casa», no como un grado exacto.",
   },
 
   design: {
     heading: "Cómo está hecho este sitio para que se pueda leer",
     font: "El texto principal usa Atkinson Hyperlegible Next, una fuente gratuita del Braille Institute hecha para personas con baja visión. Las letras que suelen parecerse, como la I mayúscula, la l minúscula y el número 1, se dibujan distintas a propósito. Los títulos usan Source Serif 4.",
     status:
-      "Cada estado está escrito con palabras. Su color y su pequeña forma (una palomita, un cuadro con una x, un círculo de línea punteada con un signo de pregunta) solo repiten la palabra, así que nada depende de ver el color.",
+      "Cada resultado está escrito con palabras. Su color y su pequeña forma (una palomita, un cuadro con una x, un círculo de línea punteada con un signo de pregunta) solo repiten la palabra, así que nada depende de ver el color.",
     tests:
-      "Cada página tiene títulos de verdad para lectores de pantalla. Unas pruebas automáticas revisan las páginas principales en tamaño de teléfono (375 píxeles de ancho) y de computadora: axe no encuentra problemas graves ni críticos, nada se desplaza hacia los lados con zoom al 200%, y se puede buscar y abrir un distrito usando solo el teclado.",
+      "Cada página tiene encabezados de verdad para lectores de pantalla. Unas pruebas automáticas revisan las páginas principales en tamaño de teléfono (375 píxeles de ancho) y de computadora: axe no encuentra problemas graves ni críticos, nada se desplaza hacia los lados con zoom al 200%, y se puede buscar y abrir un distrito usando solo el teclado.",
   },
 
   faq: {
@@ -339,7 +340,7 @@ export const method: Messages["method"] = {
     items: (c) => [
       {
         q: "¿«No encontrado en internet» quiere decir que el distrito hizo algo mal?",
-        a: <><strong>No.</strong> Publicarlo en internet no es la única forma de enviar un aviso. Un distrito puede mandarlo por correo, entregarlo en mano o enviarlo por una aplicación. «No encontrado en internet» solo quiere decir que no encontré el aviso en las páginas que revisé.</>,
+        a: <><strong>No.</strong> Publicarlo en internet no es la única forma de enviar un aviso. Un distrito puede enviarlo por correo, entregarlo en mano o enviarlo por una aplicación. «No encontrado en internet» solo quiere decir que no encontré el aviso en las páginas que revisé.</>,
       },
       {
         q: "¿Una persona revisó cada respuesta?",
@@ -356,7 +357,7 @@ export const method: Messages["method"] = {
       ...(c.notCrawled === null
         ? []
         : [{
-            q: "¿Aparecen todos los distritos que deben usar otro idioma?",
+            q: "¿Aparecen todos los distritos a los que se les exige otro idioma?",
             a: <><strong>No.</strong> {c.owing} distritos de California tienen una escuela donde el 15% o más de los estudiantes hablan un mismo idioma que no es el inglés. No revisé {c.notCrawled} de ellos, así que no aparecen aquí.</>,
           }]),
       {
@@ -383,13 +384,13 @@ export const method: Messages["method"] = {
     },
     crawler: {
       date: "17 de diciembre de 2026",
-      found: "Después de esos arreglos, una revisión del código mostró que la herramienta de búsqueda le prestaba las palabras de un encabezado a enlaces que no tenían que ver, como un folleto bajo «Avisos anuales».",
+      found: "Después de esos arreglos, una revisión del código mostró que la herramienta de búsqueda le prestaba las palabras de un encabezado a enlaces que no tenían nada que ver, como un folleto bajo «Avisos anuales».",
       changed: (now, before) => <>Ahora los encabezados prestan solo su año escolar. Volví a revisar y a publicar. Con las dos rondas de arreglos, del 15 al 17 de diciembre: {now} (antes: {before}).</>,
     },
     fresh: {
       date: "17 de diciembre de 2026",
       found: (wrong, settled, pct) => <>Una prueba nueva a ciegas, con combinaciones que los arreglos nunca vieron: «No encontrado en internet» seguía equivocado {wrong} de {settled} veces que quienes revisaron pudieron decidir ({pct}).</>,
-      changed: "Publico el número de la prueba nueva, no el mejor de la muestra vieja. «No encontrado en internet» solo quiere decir que mi herramienta de búsqueda no lo encontró.",
+      changed: "Publico el número de la prueba nueva, no el mejor de la muestra anterior. «No encontrado en internet» solo quiere decir que mi herramienta de búsqueda no lo encontró.",
     },
     ai: {
       date: "17 de diciembre de 2026",
@@ -402,10 +403,10 @@ export const method: Messages["method"] = {
 
   data: {
     heading: "Descargar los datos",
-    intro: "Todo lo que encontré se puede reutilizar gratis. Viene de los archivos de CDE y de los sitios web de los distritos. El diccionario de datos explica cada columna.",
+    intro: "Todo lo que encontré se puede reutilizar gratis. Viene de los archivos del CDE y de los sitios web de los distritos. El diccionario de datos explica cada columna.",
     notes: [
       "una fila por distrito e idioma",
-      "las mismas filas, con la lista de pruebas",
+      "las mismas filas, con la lista de evidencias",
       "una fila por distrito",
       "una fila por cada documento que encontré",
       "qué significa cada columna (en inglés)",
@@ -422,14 +423,16 @@ export const method: Messages["method"] = {
       </>
     ),
     notFound:
-      "\"No encontrado en internet\" quiere decir que no lo encontré en las páginas que revisé. No quiere decir que el distrito haya hecho algo mal.",
-    blocked: "Algunos sitios bloquean las revisiones automáticas. Esos aparecen como \"No se sabe\".",
+      "«No encontrado en internet» quiere decir que no lo encontré en las páginas que revisé. No quiere decir que el distrito haya hecho algo mal.",
+    blocked: "Algunos sitios bloquean las revisiones automáticas. Esos aparecen como «No se sabe».",
     lastYear: (pct) => (
       <>La lista del {pct}% usa los conteos del año pasado. Una escuela cerca del {pct}% puede quedar por encima o por debajo.</>
     ),
     fourChecks:
-      "Pasar las tres pruebas sencillas y la de texto de verdad no prueba que un archivo sea totalmente accesible. No pasarlas quiere decir que un lector de pantalla probablemente tendrá problemas.",
-    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo.",
+      "Pasar las tres pruebas sencillas y la de texto de verdad no demuestra que un archivo sea totalmente accesible. No pasarlas quiere decir que un lector de pantalla probablemente tendrá problemas.",
+    vera: "Ni siquiera veraPDF puede revisar todo lo que pide PDF/UA, como el orden de lectura, si las tablas están bien marcadas o si el texto alternativo de las imágenes es correcto. Para eso, una persona todavía tiene que leer el archivo. El número de reglas que un archivo no cumple no es un puntaje de accesibilidad.",
+    boundaries:
+      "Los límites de cada escuela y los estudiantes que se cambian de escuela hacen difícil un conteo exacto. Los conteos vienen de los archivos del estado, así que una escuela cerca de la línea puede estar en realidad del otro lado.",
     robots:
       "Los archivos cubiertos por el robots.txt de un sitio no se descargan, así que les faltan las revisiones para lectores de pantalla.",
     older:

@@ -144,13 +144,13 @@ test("live home names the most common Can't tell reasons, with counts", async ({
 test("district page: compared-with-the-state line, right-of-reply link and data-checked date (en + es)", async ({ page }) => {
   for (const [prefix, compare, reply, checked] of [
     ["", /Across the districts I checked, I found the notice online for \d+% of required languages \([\d,]+ of [\d,]+\)/, "Is something here wrong? Tell me", /Data checked /],
-    ["/es", /En los distritos que revisé, encontré el aviso en internet para el \d+% de los idiomas exigidos/, "¿Hay algo equivocado aquí? Dígamelo", /Datos revisados el /],
+    ["/es", /En los distritos que revisé, encontré el aviso en internet para el \d+% de los idiomas requeridos/, "¿Hay algo equivocado aquí? Dígamelo", /Datos revisados el /],
   ] as const) {
     await page.goto(`${prefix}${SF}`);
     await expect(page.getByText(compare)).toBeVisible();
     await expect(page.getByRole("heading", { name: reply })).toBeVisible();
     await expect(page.getByText(checked)).toBeVisible();
-    const href = await page.getByRole("link", { name: /Report a problem|Informar de un problema/ }).getAttribute("href");
+    const href = await page.getByRole("link", { name: /Report a problem|Reportar un problema/ }).getAttribute("href");
     expect(href).toContain("https://github.com/Vedu-2011/fair-notice/issues/new?");
     expect(href).toContain("38684780000000");
     expect(href).not.toMatch(/@/);
