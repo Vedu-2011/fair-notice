@@ -117,6 +117,8 @@ def compute_district_languages(pairs):
     """
     groups = defaultdict(list)
     for p in pairs:
+        if len(p["cds_code"]) != 14 or not p["cds_code"].isdigit():
+            raise ValueError(f"Bad CDS code {p['cds_code']!r}: expected 14 digits")
         groups[(p["cds_code"][:7], p["lc"], p["language"])].append(p)
     rows = []
     for (district_code, lc, language), items in sorted(groups.items()):

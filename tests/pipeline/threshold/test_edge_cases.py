@@ -380,6 +380,30 @@ def test_two_districts_with_one_name_stay_separate(tmp_path):
         ("Washington Unified", "0100001" + "0000000", 1), ("Washington Unified", "0100002" + "0000000", 1)]
 
 
+def test_same_district_number_in_two_counties_stays_separate(tmp_path):
+    a, b = "01" + "00001" + "1000001", "02" + "00001" + "1000001"
+    s = [(a, "A", 100, "Union ESD"), (b, "B", 100, "Union ESD")]
+    el = [L(x[0], "01", "Spanish", 20) for x in s]
+    rows = t.compute_district_languages(build(tmp_path, s, el, []))
+    assert [r["district_cds"] for r in rows] == ["0100001" + "0000000", "0200001" + "0000000"]
+
+
+def test_rollup_refuses_a_bad_cds_code():
+    bad = {"cds_code": "123", "district": "D", "lc": "01", "language": "Spanish", "school": "S", "percent": "20.0000"}
+    with pytest.raises(ValueError, match="CDS"):
+        t.compute_district_languages([bad])
+
+
+def test_rollup_does_not_depend_on_pair_order(tmp_path):
+    schools = [(cds(d, i), f"S{d}{i}", 100, f"D{d}") for d in (1, 2) for i in (1, 2, 3)]
+    pairs = build(tmp_path, schools, [L(x[0], "01", "Spanish", 20 + n) for n, x in enumerate(schools)], [])
+    expected = t.compute_district_languages(pairs)
+    for seed in range(5):
+        shuffled = list(pairs)
+        random.Random(seed).shuffle(shuffled)
+        assert t.compute_district_languages(shuffled) == expected
+
+
 def test_two_schools_of_one_district_share_one_row(tmp_path):
     s = [(cds(1, 1), "A", 100, "Union ESD"), (cds(1, 2), "B", 100, "Union ESD")]
     el = [L(x[0], "01", "Spanish", 20) for x in s]
