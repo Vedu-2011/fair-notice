@@ -45,6 +45,7 @@ export const district: Messages["district"] = {
   metaTitle: (name, county) => `${name}, condado de ${county}`,
   metaNotFound: "Distrito no encontrado",
   backToSearch: "Volver a la búsqueda",
+  printLink: "Imprimir un resumen de una página",
   placeLine: (city, county, students, year) => (
     <>
       {city ? `${city}, ` : ""}condado de {county} · {students} estudiantes ({year})

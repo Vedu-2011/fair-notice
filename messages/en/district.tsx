@@ -34,6 +34,7 @@ export const district = {
   metaTitle: (name: string, county: string): string => `${name}, ${county} County`,
   metaNotFound: "District not found",
   backToSearch: "Back to search",
+  printLink: "Print a one-page summary",
   /** "Fremont, Alameda County · 34,000 students (2025-26)" */
   placeLine: (city: string | null | undefined, county: string, students: string, year: string): ReactNode => (
     <>
