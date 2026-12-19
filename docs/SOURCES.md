@@ -130,6 +130,12 @@ turn "Can't tell" into "Not found online": that answer still needs an English no
    Flesch Reading Ease Formula specifically for spanish. The results can be interpreted similarly".
 12. **CDE pages** — still behind a bot check on Dec 17 (curl and headless browser). Not worked around. CDE page text stays NOT VERIFIED; the
    CDE files are checked by recount (docs/THRESHOLD-CHECK.md, docs/FACTCHECK.md §2 and §8).
+13. **CDE School Directory** — https://www.cde.ca.gov/SchoolDirectory/ . NOT VERIFIED by script (fn7, job 620, Sat Dec 19, 2026): curl got a 302 to
+    the Radware bot check, so I could not read the page. The URL is the School Directory address I know of from memory, not one I confirmed; it is used only as a
+    "find your district office" link in the "Ask the district for this notice" form (docs/ASK-FOR-IT.md), and the page says plainly that the
+    link could not be opened with my tools. Open it in a browser once before relying on it.
+    District website links in the same form come only from our own crawl (a `page-checked` evidence URL); no district email address is
+    used anywhere, because none in our data has a source.
 
 ## Story sources (fn4, job 520, Thu Dec 17, 2026, ~7:30 PM PT)
 Every outside fact in DEVPOST / README "why it matters", "why now" and "PDF numbers in context". I opened each page or file myself on
