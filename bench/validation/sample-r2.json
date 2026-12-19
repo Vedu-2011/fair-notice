@@ -1,0 +1,1725 @@
+{
+ "seed": 20261219,
+ "drawnAt": "2026-12-19T10:26:14-08:00",
+ "quota": {
+  "Found": 50,
+  "Not found online": 20,
+  "Can't tell": 50
+ },
+ "population": {
+  "Not found online": 20,
+  "Can't tell": 556,
+  "Found": 227
+ },
+ "items": [
+  {
+   "id": "V001",
+   "districtCds": "30666210000000",
+   "district": "Orange Unified",
+   "county": "Orange",
+   "siteUrl": "https://www.orangeusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V002",
+   "districtCds": "19645190000000",
+   "district": "El Monte Union High",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.emuhsd.org",
+   "language": "Vietnamese",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "A current notice was found whose language could not be read, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V003",
+   "districtCds": "33669930000000",
+   "district": "Beaumont Unified",
+   "county": "Riverside",
+   "siteUrl": "https://www.beaumontusd.us",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1TzVJlq0rHzRRJafaSmWSBetryx8NtBJt/view"
+   ]
+  },
+  {
+   "id": "V004",
+   "districtCds": "54719440000000",
+   "district": "Hope Elementary",
+   "county": "Tulare",
+   "siteUrl": "https://www.hope-esd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://ecs-cluster-bucket-wsos-prod-two.s3.us-west-2.amazonaws.com/uploads/sites/81/Student-Parent-Handbook-Spanish.pdf"
+   ]
+  },
+  {
+   "id": "V005",
+   "districtCds": "19648730000000",
+   "district": "Paramount Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.paramountusd.com",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V006",
+   "districtCds": "43696330000000",
+   "district": "Orchard Elementary",
+   "county": "Santa Clara",
+   "siteUrl": "https://www.orchardsd.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.orchardsd.org"
+   ]
+  },
+  {
+   "id": "V007",
+   "districtCds": "30665630000000",
+   "district": "La Habra City Elementary",
+   "county": "Orange",
+   "siteUrl": "https://www.lahabraschools.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V008",
+   "districtCds": "49706720000000",
+   "district": "Dunham Elementary",
+   "county": "Sonoma",
+   "siteUrl": "https://dunhamsd.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://dunhamsd.org"
+   ]
+  },
+  {
+   "id": "V009",
+   "districtCds": "44104470000000",
+   "district": "Santa Cruz County Office of Education",
+   "county": "Santa Cruz",
+   "siteUrl": "https://santacruzcoe.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://santacruzcoe.org"
+   ]
+  },
+  {
+   "id": "V010",
+   "districtCds": "50712090000000",
+   "district": "Paradise Elementary",
+   "county": "Stanislaus",
+   "siteUrl": "https://www.paradiseesd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V011",
+   "districtCds": "19644690000000",
+   "district": "Duarte Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.duarteusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://4.files.edl.io/4c15/07/20/26/165554-f287026b-ad1d-436d-91a3-da6bfaa33a24.pdf"
+   ]
+  },
+  {
+   "id": "V012",
+   "districtCds": "04615150000000",
+   "district": "Oroville Union High",
+   "county": "Butte",
+   "siteUrl": "https://www.ouhsd.org",
+   "language": "Hmong",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V013",
+   "districtCds": "15635290000000",
+   "district": "Kern High",
+   "county": "Kern",
+   "siteUrl": "https://www.kernhigh.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://4.files.edl.io/09cb/08/10/26/185154-ba4f9151-23e9-4046-aadf-1f0f308d6dd2.pdf"
+   ]
+  },
+  {
+   "id": "V014",
+   "districtCds": "54755310000000",
+   "district": "Dinuba Unified",
+   "county": "Tulare",
+   "siteUrl": "https://www.dinuba.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.dinuba.k12.ca.us/fs/resource-manager/view/0384ce76-7f47-42fc-91de-2d7ce3a83456"
+   ]
+  },
+  {
+   "id": "V015",
+   "districtCds": "33752420000000",
+   "district": "Val Verde Unified",
+   "county": "Riverside",
+   "siteUrl": "https://www.valverde.edu",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V016",
+   "districtCds": "41689990000000",
+   "district": "Ravenswood City Elementary",
+   "county": "San Mateo",
+   "siteUrl": "https://www.ravenswoodschools.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/4a03f96b-0446-4d37-924a-124b6fe33fe3/2026-27%20Info%20Handbook%20and%20Annual%20Notifications.pdf"
+   ]
+  },
+  {
+   "id": "V017",
+   "districtCds": "36677100000000",
+   "district": "Fontana Unified",
+   "county": "San Bernardino",
+   "siteUrl": "https://www.fusd.net",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.fusd.net/fs/resource-manager/view/89d02f46-f017-4d1a-b1f7-fcd3a61af3a4"
+   ]
+  },
+  {
+   "id": "V018",
+   "districtCds": "40688250000000",
+   "district": "San Miguel Joint Union",
+   "county": "San Luis Obispo",
+   "siteUrl": "https://www.sanmiguelschools.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1kVHxYJHJmhls-2vWxfWNY75EyZoHIzAm/view"
+   ]
+  },
+  {
+   "id": "V019",
+   "districtCds": "07617620000000",
+   "district": "Oakley Union Elementary",
+   "county": "Contra Costa",
+   "siteUrl": "https://www.ouesd.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "A notice page had almost no text I could read, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V020",
+   "districtCds": "36679340000000",
+   "district": "Victor Valley Union High",
+   "county": "San Bernardino",
+   "siteUrl": "https://www.vvuhsd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V021",
+   "districtCds": "35675040000000",
+   "district": "North County Joint Union Elementary",
+   "county": "San Benito",
+   "siteUrl": "https://www.northschools.com",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V022",
+   "districtCds": "10101080000000",
+   "district": "Fresno County Office of Education",
+   "county": "Fresno",
+   "siteUrl": "https://www.fcoe.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V023",
+   "districtCds": "15751680000000",
+   "district": "El Tejon Unified",
+   "county": "Kern",
+   "siteUrl": "https://www.el-tejon.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.el-tejon.k12.ca.us"
+   ]
+  },
+  {
+   "id": "V024",
+   "districtCds": "57726860000000",
+   "district": "Esparto Unified",
+   "county": "Yolo",
+   "siteUrl": "https://www.eusdk12.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V025",
+   "districtCds": "37679910000000",
+   "district": "Cajon Valley Union",
+   "county": "San Diego",
+   "siteUrl": "https://www.cajonvalley.net",
+   "language": "Arabic",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Arabic copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://resources.finalsite.net/images/v1774907275/cajonvalleynet/rnw1kzyyo7utjhflxlzr/AnnualNotificationAddendum2526arabic1.pdf"
+   ]
+  },
+  {
+   "id": "V026",
+   "districtCds": "10739650000000",
+   "district": "Central Unified",
+   "county": "Fresno",
+   "siteUrl": "https://www.centralunified.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://resources.finalsite.net/images/v1784052427/centralunifiedorg/lmsrn5g7q1n5qsgfca5d/UPDATED_Spanish_Student-ParentHandbook2026-2027docx111.pdf"
+   ]
+  },
+  {
+   "id": "V027",
+   "districtCds": "19642790000000",
+   "district": "Azusa Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.azusa.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1NO8VwwN9ftKCxxHP-oEmx53hMmS51h1y/view"
+   ]
+  },
+  {
+   "id": "V028",
+   "districtCds": "37683610000000",
+   "district": "Santee",
+   "county": "San Diego",
+   "siteUrl": "https://www.santeesd.net",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V029",
+   "districtCds": "11626460000000",
+   "district": "Princeton Joint Unified",
+   "county": "Glenn",
+   "siteUrl": "https://www.pjusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V030",
+   "districtCds": "43694010000000",
+   "district": "Campbell Union High",
+   "county": "Santa Clara",
+   "siteUrl": "https://www.cuhsd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V031",
+   "districtCds": "41688660000000",
+   "district": "Belmont-Redwood Shores Elementary",
+   "county": "San Mateo",
+   "siteUrl": "https://www.brssd.org",
+   "language": "Chinese",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Chinese.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.brssd.org"
+   ]
+  },
+  {
+   "id": "V032",
+   "districtCds": "20651770000000",
+   "district": "Alview-Dairyland Union Elementary",
+   "county": "Madera",
+   "siteUrl": "https://www.adusd.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V033",
+   "districtCds": "19643030000000",
+   "district": "Bellflower Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.busd.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.busd.k12.ca.us/fs/resource-manager/view/bfe010c9-b3f0-4123-8071-dde2597ba34b"
+   ]
+  },
+  {
+   "id": "V034",
+   "districtCds": "07617880000000",
+   "district": "Pittsburg Unified",
+   "county": "Contra Costa",
+   "siteUrl": "https://pittsburgusd.net",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/ee1a2197-5958-4afb-bf1c-ad343ec2c773/Student%20Handbook%2026-27%20SPAN-V%207-26.docx%20-3.pdf"
+   ]
+  },
+  {
+   "id": "V035",
+   "districtCds": "19648160000000",
+   "district": "Mountain View Elementary",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.mtviewschools.com",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://files.smartsites.parentsquare.com/5230/2025-2026_mvsd_annual_notifications_-spanish.pdf"
+   ]
+  },
+  {
+   "id": "V036",
+   "districtCds": "40687590000000",
+   "district": "Lucia Mar Unified",
+   "county": "San Luis Obispo",
+   "siteUrl": "https://www.luciamarschools.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V037",
+   "districtCds": "41688660000000",
+   "district": "Belmont-Redwood Shores Elementary",
+   "county": "San Mateo",
+   "siteUrl": "https://www.brssd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.brssd.org/s/BRSSD-Annual-Notification-2026-27-Spanish.pdf"
+   ]
+  },
+  {
+   "id": "V038",
+   "districtCds": "33672150000000",
+   "district": "Riverside Unified",
+   "county": "Riverside",
+   "siteUrl": "https://www.riversideunified.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://resources.finalsite.net/images/v1785433004/riversideunifiedorg/stdbocqly9wrsjz0w1pp/26-27RUSDAnnualNotificationSPANISH.pdf"
+   ]
+  },
+  {
+   "id": "V039",
+   "districtCds": "43693690000000",
+   "district": "Alum Rock Union Elementary",
+   "county": "Santa Clara",
+   "siteUrl": "https://www.arusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://resources.finalsite.net/images/v1786743902/arusdorg/wh7hnau35sce6qwmcpnp/2026-2027ParentStudentHandbookSpanish-Reviseddocx1.pdf"
+   ]
+  },
+  {
+   "id": "V040",
+   "districtCds": "30666130000000",
+   "district": "Ocean View",
+   "county": "Orange",
+   "siteUrl": "https://www.ovsd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1zYVV0wTty_1OzfGiUafc8jp5tN0OgwA_/view"
+   ]
+  },
+  {
+   "id": "V041",
+   "districtCds": "30664560000000",
+   "district": "Buena Park Elementary",
+   "county": "Orange",
+   "siteUrl": "https://www.bpsd.us",
+   "language": "Korean",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Korean copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.bpsd.us/fs/resource-manager/view/84d2ce4a-bb00-4274-ad58-99e1bfa638a0"
+   ]
+  },
+  {
+   "id": "V042",
+   "districtCds": "43694190000000",
+   "district": "Cupertino Union",
+   "county": "Santa Clara",
+   "siteUrl": "https://www.cusdk8.org",
+   "language": "Chinese",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V043",
+   "districtCds": "27659790000000",
+   "district": "Bradley Union Elementary",
+   "county": "Monterey",
+   "siteUrl": "https://www.bradleyusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V044",
+   "districtCds": "20652430000000",
+   "district": "Madera Unified",
+   "county": "Madera",
+   "siteUrl": "https://www.maderausd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/160TxDQktx3gwNuCU1lk5YReFkGkBR6XN/view",
+    "https://drive.google.com/file/d/1RW08ziBLmBH4cPlwMP1_JkbB7ZVnx35Z/view",
+    "https://drive.google.com/file/d/1EaMFWnznRhlWMPcLzFJgOKDEfd7Dpbuw/view"
+   ]
+  },
+  {
+   "id": "V045",
+   "districtCds": "19643290000000",
+   "district": "Bonita Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://do.bonita.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V046",
+   "districtCds": "54722980000000",
+   "district": "Woodville Union Elementary",
+   "county": "Tulare",
+   "siteUrl": "https://home.woodvilleschools.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://home.woodvilleschools.org"
+   ]
+  },
+  {
+   "id": "V047",
+   "districtCds": "40688090000000",
+   "district": "San Luis Coastal Unified",
+   "county": "San Luis Obispo",
+   "siteUrl": "https://www.slcusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://docs.google.com/document/d/1YFR4a52zTMaqt4Qd5PJkbx_0s4S4HZKmwftRxS-RS38/edit"
+   ]
+  },
+  {
+   "id": "V048",
+   "districtCds": "19101990000000",
+   "district": "Los Angeles County Office of Education",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.lacoe.edu",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.lacoe.edu"
+   ]
+  },
+  {
+   "id": "V049",
+   "districtCds": "01100170000000",
+   "district": "Alameda County Office of Education",
+   "county": "Alameda",
+   "siteUrl": "https://www.acoe.org",
+   "language": "Chinese",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Chinese.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.acoe.org"
+   ]
+  },
+  {
+   "id": "V050",
+   "districtCds": "10622570000000",
+   "district": "Kingsburg Joint Union High",
+   "county": "Fresno",
+   "siteUrl": "https://kingsburghigh.com",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V051",
+   "districtCds": "17640300000000",
+   "district": "Lakeport Unified",
+   "county": "Lake",
+   "siteUrl": "https://www.lakeportusd.com",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V052",
+   "districtCds": "49708050000000",
+   "district": "Mark West Union Elementary",
+   "county": "Sonoma",
+   "siteUrl": "https://mwusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://mwusd.org/wp-content/uploads/2026/11/26-27-Parent-Annual-Notice-Spanish.pdf"
+   ]
+  },
+  {
+   "id": "V053",
+   "districtCds": "39103970000000",
+   "district": "San Joaquin County Office of Education",
+   "county": "San Joaquin",
+   "siteUrl": "https://www.sjcoe.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V054",
+   "districtCds": "02100250000000",
+   "district": "Alpine County Office of Education",
+   "county": "Alpine",
+   "siteUrl": "https://www.alpinestudents.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.alpinestudents.org"
+   ]
+  },
+  {
+   "id": "V055",
+   "districtCds": "42772220000000",
+   "district": "SBE - Olive Grove Charter - Santa Barbara",
+   "county": "Santa Barbara",
+   "siteUrl": "https://www.olivegrovecharter.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": true,
+   "evidenceUrls": [
+    "https://www.olivegrovecharter.org"
+   ]
+  },
+  {
+   "id": "V056",
+   "districtCds": "19643370000000",
+   "district": "Burbank Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.burbankusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1YkuSj0YbEGTZAyPonbh-AGp2EzqIKBrn/view",
+    "https://drive.google.com/file/d/1HpQfnw-jD73oaaBUNouESGuuXNNvLQYS/view"
+   ]
+  },
+  {
+   "id": "V057",
+   "districtCds": "45698560000000",
+   "district": "Anderson Union High",
+   "county": "Shasta",
+   "siteUrl": "https://www.auhsd.net",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.auhsd.net"
+   ]
+  },
+  {
+   "id": "V058",
+   "districtCds": "19101990000000",
+   "district": "Los Angeles County Office of Education",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.lacoe.edu",
+   "language": "Hebrew",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Hebrew.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.lacoe.edu"
+   ]
+  },
+  {
+   "id": "V059",
+   "districtCds": "24656490000000",
+   "district": "Ballico-Cressey Elementary",
+   "county": "Merced",
+   "siteUrl": "https://www.ballicocressey.com",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V060",
+   "districtCds": "17640140000000",
+   "district": "Kelseyville Unified",
+   "county": "Lake",
+   "siteUrl": "https://www.kvusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.kvusd.org/family-resources/files/documents/Annual%20Notice%20to%20Parents%202025-2026%20SPAN%20(PANS)%20FINAL.pdf"
+   ]
+  },
+  {
+   "id": "V061",
+   "districtCds": "44772480000000",
+   "district": "SBE - Watsonville Prep",
+   "county": "Santa Cruz",
+   "siteUrl": "https://www.navigatorschools.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.navigatorschools.org"
+   ]
+  },
+  {
+   "id": "V062",
+   "districtCds": "06616060000000",
+   "district": "Maxwell Unified",
+   "county": "Colusa",
+   "siteUrl": "https://www.maxwellusd.net",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V063",
+   "districtCds": "21653000000000",
+   "district": "Bolinas-Stinson Union",
+   "county": "Marin",
+   "siteUrl": "https://www.bolinas-stinson.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V064",
+   "districtCds": "37754160000000",
+   "district": "Warner Unified",
+   "county": "San Diego",
+   "siteUrl": "https://www.warnerusd.net",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V065",
+   "districtCds": "28662660000000",
+   "district": "Napa Valley Unified",
+   "county": "Napa",
+   "siteUrl": "https://www.nvusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V066",
+   "districtCds": "36678760000000",
+   "district": "San Bernardino City Unified",
+   "county": "San Bernardino",
+   "siteUrl": "https://www.sbcusd.com",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.sbcusd.com/fs/resource-manager/view/f7924dd8-b719-46ff-a9f2-68abc1580ef9"
+   ]
+  },
+  {
+   "id": "V067",
+   "districtCds": "24657710000000",
+   "district": "Merced City Elementary",
+   "county": "Merced",
+   "siteUrl": "https://www.mercedcsd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://resources.finalsite.net/images/v1790092396/mcsdk12caus/gggdlpykcikfecztuuwy/SPANISH26-27MCSDParentStudentHandbook-compressed.pdf"
+   ]
+  },
+  {
+   "id": "V068",
+   "districtCds": "54720410000000",
+   "district": "Pixley Union Elementary",
+   "county": "Tulare",
+   "siteUrl": "https://www.pixley.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V069",
+   "districtCds": "19647740000000",
+   "district": "Lynwood Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.mylusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V070",
+   "districtCds": "01612180000000",
+   "district": "Mountain House Elementary",
+   "county": "Alameda",
+   "siteUrl": "https://www.mtnhouse.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V071",
+   "districtCds": "52715220000000",
+   "district": "Evergreen Union",
+   "county": "Tehama",
+   "siteUrl": "https://www.evergreenusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://d16k74nzx9emoe.cloudfront.net/c4450a5f-3c66-42b4-8070-2cc87cb68ef5/Transportation%20Parent%20Handbook%2025-26%20SPANISH.pdf"
+   ]
+  },
+  {
+   "id": "V072",
+   "districtCds": "37682960000000",
+   "district": "Poway Unified",
+   "county": "San Diego",
+   "siteUrl": "https://www.powayusd.com",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://4.files.edl.io/04a5/10/15/26/184200-0d6e725b-a43d-470b-b78a-76ea3930fe7d.pdf"
+   ]
+  },
+  {
+   "id": "V073",
+   "districtCds": "50710760000000",
+   "district": "Empire Union Elementary",
+   "county": "Stanislaus",
+   "siteUrl": "https://www.empire.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V074",
+   "districtCds": "56726110000000",
+   "district": "Somis Union",
+   "county": "Ventura",
+   "siteUrl": "https://www.somisusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.somisusd.org/uploaded/Somis-Student-and-Parent-Handbook-Spanish-2026-2027-Corrected-Verified-2026-10-09.pdf"
+   ]
+  },
+  {
+   "id": "V075",
+   "districtCds": "27660680000000",
+   "district": "South Monterey County Joint Union High",
+   "county": "Monterey",
+   "siteUrl": "https://www.smcjuhsd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://files.smartsites.parentsquare.com/13597/2026-2027_smchsd_student-_parent_handbook_spanish.pdf",
+    "https://files.smartsites.parentsquare.com/13597/2026-2027_smchsd_student-_parent_handbook_spanish_1.pdf"
+   ]
+  },
+  {
+   "id": "V076",
+   "districtCds": "42691200000000",
+   "district": "Santa Maria-Bonita",
+   "county": "Santa Barbara",
+   "siteUrl": "https://www.smbsd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "A current notice was found whose language could not be read, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V077",
+   "districtCds": "38684780000000",
+   "district": "San Francisco Unified",
+   "county": "San Francisco",
+   "siteUrl": "https://www.sfusd.edu",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1kwMg8w1c1CEnKOMSt7B3KcY4CgkYPQNC/view"
+   ]
+  },
+  {
+   "id": "V078",
+   "districtCds": "43104390000000",
+   "district": "Santa Clara County Office of Education",
+   "county": "Santa Clara",
+   "siteUrl": "https://www.sccoe.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.sccoe.org/depts/educational-services/Documents/Annual-Notification-Spanish.pdf"
+   ]
+  },
+  {
+   "id": "V079",
+   "districtCds": "09619030000000",
+   "district": "Lake Tahoe Unified",
+   "county": "El Dorado",
+   "siteUrl": "https://www.ltusd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.ltusd.org/fs/resource-manager/view/2e70b62d-68d4-49b1-8c71-f80c71ff892c"
+   ]
+  },
+  {
+   "id": "V080",
+   "districtCds": "49706560000000",
+   "district": "Cloverdale Unified",
+   "county": "Sonoma",
+   "siteUrl": "https://www.cusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "A copy in this language was found, but not for the current school year or not clearly labeled.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V081",
+   "districtCds": "36679180000000",
+   "district": "Victor Elementary",
+   "county": "San Bernardino",
+   "siteUrl": "https://www.vesd.net",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V082",
+   "districtCds": "42691380000000",
+   "district": "Buellton Union Elementary",
+   "county": "Santa Barbara",
+   "siteUrl": "https://www.buelltonusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V083",
+   "districtCds": "50755720000000",
+   "district": "Waterford Unified",
+   "county": "Stanislaus",
+   "siteUrl": "https://www.waterford.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V084",
+   "districtCds": "15634040000000",
+   "district": "Delano Union Elementary",
+   "county": "Kern",
+   "siteUrl": "https://www.duesd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://resources.finalsite.net/images/v1784920846/duesdorg/cbdgn05sqbvrgiaipg3s/SPANISHHANDBOOK26-27.pdf"
+   ]
+  },
+  {
+   "id": "V085",
+   "districtCds": "27659870000000",
+   "district": "Carmel Unified",
+   "county": "Monterey",
+   "siteUrl": "https://www.carmelunified.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V086",
+   "districtCds": "27661420000000",
+   "district": "Salinas City Elementary",
+   "county": "Monterey",
+   "siteUrl": "https://www.salinascityesd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://heyzine.com/flip-book/76993d50cc.html"
+   ]
+  },
+  {
+   "id": "V087",
+   "districtCds": "20652010000000",
+   "district": "Chowchilla Union High",
+   "county": "Madera",
+   "siteUrl": "https://www.chowchillahigh.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.chowchillahigh.org"
+   ]
+  },
+  {
+   "id": "V088",
+   "districtCds": "24656800000000",
+   "district": "El Nido Elementary",
+   "county": "Merced",
+   "siteUrl": "http://www.elnidoschool.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.elnidoschool.org/tenancy/assets/uploads/page/109/ki6RzO9dgrdQoDieid0AZkAWg8CUhCaxaWpdo3iW.pdf",
+    "https://www.elnidoschool.org/tenancy/assets/uploads/page/109/tEZEUy8hw1EfkntCh1bI9Qti5Mxnf0cegTZTSDsk.pdf",
+    "http://www.elnidoschool.org/tenancy/assets/uploads/page/109/tEZEUy8hw1EfkntCh1bI9Qti5Mxnf0cegTZTSDsk.pdf"
+   ]
+  },
+  {
+   "id": "V089",
+   "districtCds": "30736500000000",
+   "district": "Irvine Unified",
+   "county": "Orange",
+   "siteUrl": "https://iusd.org",
+   "language": "Chinese",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Chinese.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://iusd.org"
+   ]
+  },
+  {
+   "id": "V090",
+   "districtCds": "56725120000000",
+   "district": "Ocean View",
+   "county": "Ventura",
+   "siteUrl": "https://www.oceanviewsd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V091",
+   "districtCds": "56724470000000",
+   "district": "Briggs Elementary",
+   "county": "Ventura",
+   "siteUrl": "https://www.briggsesd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V092",
+   "districtCds": "30736500000000",
+   "district": "Irvine Unified",
+   "county": "Orange",
+   "siteUrl": "https://iusd.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://iusd.org"
+   ]
+  },
+  {
+   "id": "V093",
+   "districtCds": "42693100000000",
+   "district": "Santa Maria Joint Union High",
+   "county": "Santa Barbara",
+   "siteUrl": "https://www.smjuhsd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1voFfx3A7KQp8cs4Al5Dd6S2No_kim8pQ/view"
+   ]
+  },
+  {
+   "id": "V094",
+   "districtCds": "16639660000000",
+   "district": "Lakeside Union Elementary",
+   "county": "Kings",
+   "siteUrl": "https://www.lakeside.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V095",
+   "districtCds": "54755230000000",
+   "district": "Porterville Unified",
+   "county": "Tulare",
+   "siteUrl": "https://www.portervilleschools.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/12o2lQNgTOztR6zCUoEIU5wKYcIimGaRC/view"
+   ]
+  },
+  {
+   "id": "V096",
+   "districtCds": "44698150000000",
+   "district": "Santa Cruz City Elementary",
+   "county": "Santa Cruz",
+   "siteUrl": "https://www.sccs.net",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.sccs.net/_files/ugd/de4cb1_0ea984c8080943729b3bf41fcd9e971f.pdf"
+   ]
+  },
+  {
+   "id": "V097",
+   "districtCds": "01612910000000",
+   "district": "San Leandro Unified",
+   "county": "Alameda",
+   "siteUrl": "https://www.sanleandro.k12.ca.us",
+   "language": "Chinese",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V098",
+   "districtCds": "03739810000000",
+   "district": "Amador County Unified",
+   "county": "Amador",
+   "siteUrl": "https://www.amadorcoe.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://files.smartsites.parentsquare.com/4612/2026-27_family_handbook-_spanish_final.pdf"
+   ]
+  },
+  {
+   "id": "V099",
+   "districtCds": "36676780000000",
+   "district": "Chino Valley Unified",
+   "county": "San Bernardino",
+   "siteUrl": "https://www.chino.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://files.smartsites.parentsquare.com/7144/00_-_2026-2027_-_parent_and_student_handbook_-_spanish_-_final_062326_1.pdf",
+    "https://files.smartsites.parentsquare.com/7144/2025-2026_-_final_-_parent_and_student_handbook-spanish_-_071525.pdf"
+   ]
+  },
+  {
+   "id": "V100",
+   "districtCds": "42771980000000",
+   "district": "SBE - Olive Grove Charter - Orcutt/Santa Maria",
+   "county": "Santa Barbara",
+   "siteUrl": "https://www.olivegrovecharter.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": true,
+   "evidenceUrls": [
+    "https://www.olivegrovecharter.org"
+   ]
+  },
+  {
+   "id": "V101",
+   "districtCds": "37679910000000",
+   "district": "Cajon Valley Union",
+   "county": "San Diego",
+   "siteUrl": "https://www.cajonvalley.net",
+   "language": "Chaldean Neo-Aramaic (Chaldean)",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V102",
+   "districtCds": "21653420000000",
+   "district": "Laguna Joint Elementary",
+   "county": "Marin",
+   "siteUrl": "https://sites.google.com",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V103",
+   "districtCds": "21654580000000",
+   "district": "San Rafael City Elementary",
+   "county": "Marin",
+   "siteUrl": "https://www.srcs.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1oaNNmZPPTabbWcVxEgAMYmaWpSbj6w3-/view"
+   ]
+  },
+  {
+   "id": "V104",
+   "districtCds": "55751840000000",
+   "district": "Big Oak Flat-Groveland Unified",
+   "county": "Tuolumne",
+   "siteUrl": "https://www.bofg.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.bofg.org"
+   ]
+  },
+  {
+   "id": "V105",
+   "districtCds": "37735690000000",
+   "district": "Oceanside Unified",
+   "county": "San Diego",
+   "siteUrl": "https://www.oside.us",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/10-i3NHnWCdEb3k2RvVCyZuXFSS3PlFNu/view"
+   ]
+  },
+  {
+   "id": "V106",
+   "districtCds": "33672490000000",
+   "district": "San Jacinto Unified",
+   "county": "Riverside",
+   "siteUrl": "https://www.sanjacinto.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://4.files.edl.io/9825/09/04/26/204554-a4137084-42ba-489a-aef3-806a01b10320.pdf"
+   ]
+  },
+  {
+   "id": "V107",
+   "districtCds": "19649980000000",
+   "district": "Saugus Union",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.saugususd.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.saugususd.org"
+   ]
+  },
+  {
+   "id": "V108",
+   "districtCds": "30666700000000",
+   "district": "Santa Ana Unified",
+   "county": "Orange",
+   "siteUrl": "https://www.sausd.us",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1__rXt9Bz2AoXE3HvMgXKrYlzvkt2CQIT/view"
+   ]
+  },
+  {
+   "id": "V109",
+   "districtCds": "11626610000000",
+   "district": "Willows Unified",
+   "county": "Glenn",
+   "siteUrl": "https://www.willowsunified.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V110",
+   "districtCds": "24656980000000",
+   "district": "Hilmar Unified",
+   "county": "Merced",
+   "siteUrl": "https://www.hilmarusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V111",
+   "districtCds": "19647330000000",
+   "district": "Los Angeles Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.lausd.org",
+   "language": "Russian",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V112",
+   "districtCds": "42772060000000",
+   "district": "SBE - Olive Grove Charter - Lompoc",
+   "county": "Santa Barbara",
+   "siteUrl": "https://www.olivegrovecharter.org",
+   "language": "Spanish",
+   "verdict": "Not found online",
+   "evidenceBasis": null,
+   "reason": "A current English notice was found on the district site, but none in Spanish.",
+   "aiDependent": true,
+   "evidenceUrls": [
+    "https://www.olivegrovecharter.org"
+   ]
+  },
+  {
+   "id": "V113",
+   "districtCds": "15637920000000",
+   "district": "Standard Elementary",
+   "county": "Kern",
+   "siteUrl": "https://www.standardschools.net",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://drive.google.com/file/d/1T3UDFkkPTE8bvHg-oSp7Jug-2e0yqS-h/view"
+   ]
+  },
+  {
+   "id": "V114",
+   "districtCds": "15634200000000",
+   "district": "Di Giorgio Elementary",
+   "county": "Kern",
+   "siteUrl": "https://www.digiorgio.k12.ca.us",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V115",
+   "districtCds": "54719690000000",
+   "district": "Kings River Union Elementary",
+   "county": "Tulare",
+   "siteUrl": "https://www.kingsriverelementary.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V116",
+   "districtCds": "19734520000000",
+   "district": "Rowland Unified",
+   "county": "Los Angeles",
+   "siteUrl": "https://www.rowlandschools.org",
+   "language": "Chinese",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Chinese copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://4.files.edl.io/4c81/12/01/26/171910-3e0b20a0-2d69-4c46-ab1b-6b6eb5c64e80.pdf"
+   ]
+  },
+  {
+   "id": "V117",
+   "districtCds": "43694500000000",
+   "district": "Franklin-McKinley Elementary",
+   "county": "Santa Clara",
+   "siteUrl": "https://www.fmsd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://www.fmsd.org/fs/resource-manager/view/2739f060-2c5e-4ed6-8eda-1d546a2aa2b0"
+   ]
+  },
+  {
+   "id": "V118",
+   "districtCds": "48705400000000",
+   "district": "Fairfield-Suisun Unified",
+   "county": "Solano",
+   "siteUrl": "https://www.fsusd.org",
+   "language": "Spanish",
+   "verdict": "Can't tell",
+   "evidenceBasis": null,
+   "reason": "My crawler did not find a current notice in any language, so it cannot say about this one.",
+   "aiDependent": false,
+   "evidenceUrls": []
+  },
+  {
+   "id": "V119",
+   "districtCds": "30647660000000",
+   "district": "Lowell Joint",
+   "county": "Orange",
+   "siteUrl": "https://www.ljsd.org",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "link-only",
+   "reason": "A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://files.smartsites.parentsquare.com/5713/antpprint_2025_spanish.pdf"
+   ]
+  },
+  {
+   "id": "V120",
+   "districtCds": "42691950000000",
+   "district": "Goleta Union Elementary",
+   "county": "Santa Barbara",
+   "siteUrl": "https://www.gusd.us",
+   "language": "Spanish",
+   "verdict": "Found",
+   "evidenceBasis": "opened",
+   "reason": "A Spanish copy of the annual parent rights notice is posted.",
+   "aiDependent": false,
+   "evidenceUrls": [
+    "https://docs.google.com/document/d/1dsZaJfTlFlTr54uWlIG01r8Qx_IlgnAQiX52ndQgaLM/edit",
+    "https://www.gusd.us/ellwood/files/documents/Ellwood%202025-2026%20GUSD%20Universal%20School%20Handbook%20(Bilingual)%20v.7.23.2025.pdf",
+    "https://docs.google.com/document/d/1PVSSGJknkRA3F7-AY0EZsR7CaeQfSuO8DJxfYWFGhXg/edit"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 // /research and /es/research. Runs on a sample server by default (banner, no test numbers) or a live server with FN_LIVE=1.
 const LIVE = !!process.env.FN_LIVE;
@@ -100,7 +102,11 @@ test("the made-up sample banner and the real numbers never show together", async
     await expect(main).toContainText("85.8% – 99.5%");
     await expect(main).toContainText("50.1% – 81.4%");
     await expect(main).toContainText("The larger random re-check");
-    await expect(main.locator("section#sure table")).toHaveCount(2);
+    await expect(main.locator("section#sure table")).toHaveCount(3);
+    await expect(main).toContainText("A fresh check of 120 answers");
+    const v = JSON.parse(readFileSync(join(process.cwd(), "data", "validation", "r2-summary.json"), "utf8"));
+    await expect(main).toContainText(`${v.found.agree} of ${v.found.settled} (${v.found.precisionPct}%)`);
+    await expect(main).toContainText(`${v.notFound.agree} of ${v.notFound.settled} (${v.notFound.precisionPct}%)`);
     await expect(main).toContainText("1,000 documents");
   } else {
     await expect(main).toContainText("This is made-up sample data");

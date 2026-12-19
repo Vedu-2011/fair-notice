@@ -1,0 +1,102 @@
+{
+ "study": "R2 validation",
+ "seed": 20261219,
+ "drawnAt": "2026-12-19T10:26:14-08:00",
+ "sample": 120,
+ "quota": {
+  "Found": 50,
+  "Not found online": 20,
+  "Can't tell": 50
+ },
+ "population": {
+  "Not found online": 20,
+  "Can't tell": 556,
+  "Found": 227
+ },
+ "reader": "claude haiku, one fresh headless session per pair, browses with bench/blind_browse.py only",
+ "found": {
+  "pairs": 50,
+  "agreeOpenedOrNone": 9,
+  "agreeListedOnly": 26,
+  "agree": 35,
+  "disagree": 4,
+  "unsettled": 11,
+  "settled": 39,
+  "precisionPct": 89.7,
+  "wilson95": [
+   76.4,
+   95.9
+  ],
+  "precisionOpenedOnlyPct": 69.2,
+  "wilson95OpenedOnly": [
+   42.4,
+   87.3
+  ],
+  "precisionIfUnsettledCountedWrongPct": 70.0
+ },
+ "notFound": {
+  "pairs": 20,
+  "agreeOpenedOrNone": 18,
+  "agreeListedOnly": 0,
+  "agree": 18,
+  "disagree": 1,
+  "unsettled": 1,
+  "settled": 19,
+  "precisionPct": 94.7,
+  "wilson95": [
+   75.4,
+   99.1
+  ],
+  "precisionOpenedOnlyPct": 94.7,
+  "wilson95OpenedOnly": [
+   75.4,
+   99.1
+  ],
+  "precisionIfUnsettledCountedWrongPct": 90.0
+ },
+ "cantTell": {
+  "pairs": 50,
+  "readerYes": 7,
+  "readerYesOpened": 2,
+  "readerNo": 22,
+  "readerCantCheck": 21,
+  "readerSettled": 29,
+  "hidPostedPct": 24.1,
+  "hidPostedWilson95": [
+   12.2,
+   42.1
+  ]
+ },
+ "foundCitedRefetch": {
+  "opened-but-not-confirmed": 16,
+  "confirmed": 16,
+  "blocked-by-robots": 18
+ },
+ "foundByEvidence": {
+  "link-only": {
+   "agree": 17,
+   "unsettled": 1
+  },
+  "opened": {
+   "agree": 18,
+   "unsettled": 10,
+   "disagree": 4
+  }
+ },
+ "notFoundSpanish": {
+  "agree": 14,
+  "disagree": 1,
+  "unsettled": 1
+ },
+ "disagreementReview": {
+  "reader-missed": 2,
+  "published-missed": 1,
+  "published-wrong": 1,
+  "unsettled": 1
+ },
+ "readerAnswers": {
+  "CANT_CHECK": 33,
+  "YES": 43,
+  "NO": 44
+ }
+}

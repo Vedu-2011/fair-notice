@@ -95,6 +95,24 @@ export const research = {
       `A plain code check. On ${langN} documents where the text itself names the language, the first reader matched the text ${langFirst}% of the time and the second ${langSecond}%. On ${yearN} documents where the text names a school year, they matched ${yearFirst}% and ${yearSecond}%.`,
     swap: (changed: string, pairs: string, marked: string, dependent: string, foundChanged: string): string =>
       `Swap test. When I put the second reader's labels in place of the first one's and ran everything again, ${changed} of ${pairs} answers changed. ${marked} of those ${changed} were among the ${dependent} that I had already marked as depending on an AI label. ${foundChanged} of the changes involved a Found answer.`,
+    validation: {
+      heading: "A fresh check of 120 answers",
+      intro: (n: string, found: string, nf: string, ct: string): string =>
+        `On December 19 I drew ${n} answers at random from the published findings, split by verdict: ${found} Found, ${nf} Not found online (that is every one there is) and ${ct} Can't tell. For each one, a new AI reader (Claude Haiku) that never saw my answer went to the district's site and looked for a 2025-26 or 2026-27 notice in that language. It could only browse through a tool that follows robots.txt and stops after 15 page loads. A script also opened again every file my Found answers point to.`,
+      caption: (n: string): string => `Reader against my published answer, ${n} pairs`,
+      cols: { verdict: "My answer", agree: "Reader agrees", disagree: "Reader disagrees", unsettled: "Reader could not settle", precision: "Reader agrees, out of those settled", range: "95% range" },
+      rowFoundOpened: "Found, counting only files the reader opened",
+      cell: (right: string, of: string, pct: string): string => `${right} of ${of} (${pct}%)`,
+      foundNote: (listed: string, agree: string): string =>
+        `Of the ${agree} Found answers the reader agreed with, ${listed} rest on a district page that lists the file with the language and year in its title, while robots.txt kept the reader from opening it. The last row counts only files the reader opened and my script opened again.`,
+      notFoundNote: (nf: string): string =>
+        `All ${nf} Not found online answers were checked, so this range is only a rough guide to how sure the reader's check is. It does not come from sampling.`,
+      cantTell: (yes: string, opened: string, settled: string, pct: string, low: string, high: string, unsure: string): string =>
+        `Can't tell: of ${settled} the reader could settle, it found a current notice posted for ${yes} (${pct}%, range ${low}% to ${high}%). For ${opened} of those it opened the file and my script opened it again. The rest are files a district page lists, but robots.txt kept the reader from opening them. It could not settle ${unsure}. A Can't tell answer can hide a posted notice.`,
+      disagreements: (missed: string, wrong: string, missedNf: string, open: string): string =>
+        `I looked at every disagreement on Found and Not found online. ${missed} were the reader missing a file that my script could open again, ${wrong} looks like my mistake (a Spanish transportation handbook that my phrase rules marked as the notice), ${missedNf} is a Spanish notice for one county office's own schools that my answer did not count (a judgment call), and ${open} could not be settled. I did not change any published answer. They are listed in docs/VALIDATION-R2.md.`,
+      limits: "The reader is an AI, not a person, and it gets only 15 page loads. A No from it means it did not find a notice, not that none exists. No trained person has checked these answers yet.",
+    },
     noHuman:
       "No trained person has coded any of these answers yet. That is the most useful next step, and it is one of the open questions below.",
     notRunYet: "No test results are loaded in this copy of the site.",

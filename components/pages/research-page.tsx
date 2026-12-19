@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 import { localePath, type Locale } from "@/lib/i18n/locale";
 import { getMessages } from "@/messages";
 import { getData } from "@/lib/data/load";
-import { getAccuracy, getAiCheck, getFollowUp, getRigor } from "@/lib/data/accuracy-load";
+import { getAccuracy, getAiCheck, getFollowUp, getRigor, getValidation } from "@/lib/data/accuracy-load";
 import { formatDate, formatNumber } from "@/lib/content/format";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import type { RigorSummary } from "@/lib/content/accuracy";
+import type { ValidationSummary, ValidationVerdict } from "@/lib/content/validation";
 import { ExpertsSection } from "@/components/research/experts-section";
 import { buildResearchFacts, citationText, CONTACT_EMAIL, type ResearchFacts } from "@/lib/content/research";
 
@@ -136,7 +137,72 @@ function RigorBlock({ r, w, n }: { r: RigorSummary; w: Words; n: Num }) {
   );
 }
 
-function HowSure({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num; locale: Locale }) {
+/** The 120-answer fresh check: a new blind AI reader against each published verdict, with a 95% Wilson range. */
+function ValidationBlock({ v, w, n, locale }: { v: ValidationSummary; w: Words; n: Num; locale: Locale }) {
+  const t = w.sure.validation;
+  const verdicts = getMessages(locale).words.verdict;
+  const quota = (key: string): string => n(v.quota[key] ?? 0);
+  const cell = (right: number, of: number, p: number | null): string => (p === null ? "–" : t.cell(n(right), n(of), pct(p)));
+  const rows: { label: string; d: ValidationVerdict; opened: boolean }[] = [
+    { label: verdicts.Found, d: v.found, opened: false },
+    { label: t.rowFoundOpened, d: v.found, opened: true },
+    { label: verdicts["Not found online"], d: v.notFound, opened: false },
+  ];
+  const review = v.disagreementReview;
+  const ct = v.cantTell;
+  return (
+    <div className="space-y-3">
+      <h3 className="pt-2 text-2xl">{t.heading}</h3>
+      <p className="max-w-[65ch]">{t.intro(n(v.sample), quota("Found"), quota("Not found online"), n(ct.pairs))}</p>
+      <div role="region" aria-label={t.caption(n(v.sample))} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+        <table className="w-full min-w-[52rem] text-lg">
+          <caption className="sr-only">{t.caption(n(v.sample))}</caption>
+          <thead className="bg-muted">
+            <tr>
+              <th scope="col" className="px-4 py-3 text-left">{t.cols.verdict}</th>
+              <th scope="col" className="px-4 py-3 text-right">{t.cols.agree}</th>
+              <th scope="col" className="px-4 py-3 text-right">{t.cols.disagree}</th>
+              <th scope="col" className="px-4 py-3 text-right">{t.cols.unsettled}</th>
+              <th scope="col" className="px-4 py-3 text-right">{t.cols.precision}</th>
+              <th scope="col" className="px-4 py-3 text-right">{t.cols.range}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ label, d, opened }) => {
+              const agree = opened ? d.agreeOpenedOrNone : d.agree;
+              const settled = agree + d.disagree;
+              const p = opened ? d.precisionOpenedOnlyPct : d.precisionPct;
+              const r = opened ? d.wilson95OpenedOnly : d.wilson95;
+              return (
+                <tr key={label} className="even:bg-muted/50">
+                  <th scope="row" className="px-4 py-3 text-left font-semibold">{label}</th>
+                  <td className="px-4 py-3 text-right tabular-nums">{n(agree)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{n(d.disagree)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{opened ? "–" : n(d.unsettled)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{cell(agree, settled, p)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{r ? `${pct(r[0])}% – ${pct(r[1])}%` : "–"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="max-w-[65ch]">{t.foundNote(n(v.found.agreeListedOnly), n(v.found.agree))}</p>
+      <p className="max-w-[65ch]">{t.notFoundNote(n(v.notFound.pairs))}</p>
+      {ct.hidPostedPct !== null && ct.hidPostedWilson95 ? (
+        <p className="max-w-[65ch]">
+          {t.cantTell(n(ct.readerYes), n(ct.readerYesOpened), n(ct.readerSettled), pct(ct.hidPostedPct), pct(ct.hidPostedWilson95[0]), pct(ct.hidPostedWilson95[1]), n(ct.readerCantCheck))}
+        </p>
+      ) : null}
+      <p className="max-w-[65ch]">
+        {t.disagreements(n(review["reader-missed"] ?? 0), n(review["published-wrong"] ?? 0), n(review["published-missed"] ?? 0), n(review.unsettled ?? 0))}
+      </p>
+      <p className="max-w-[65ch] text-muted-foreground">{t.limits}</p>
+    </div>
+  );
+}
+
+function HowSure({ f, w, n, locale, validation }: { f: ResearchFacts; w: Words; n: Num; locale: Locale; validation: ValidationSummary | null }) {
   const s = w.sure;
   const fresh = f.freshTest;
   const first = f.firstTest;
@@ -144,7 +210,7 @@ function HowSure({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num; loca
   const firstFound = first ? first.found : null;
   const firstNotFound = first ? first.notFound : null;
   const rigor = f.rigor;
-  const nothingYet = !fresh && !first && !ai && !rigor;
+  const nothingYet = !fresh && !first && !ai && !rigor && !validation;
   const changed = ai ? ai.changedMarked + ai.changedUnmarked : 0;
   const nf = fresh?.notFound ?? null;
   return (
@@ -164,6 +230,7 @@ function HowSure({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num; loca
         <p className="max-w-[65ch]">{s.first(n(first.pairs), n(firstFound.right), n(firstFound.settled), n(firstNotFound.right), n(firstNotFound.settled))}</p>
       ) : null}
       {rigor ? <RigorBlock r={rigor} w={w} n={n} /> : null}
+      {validation ? <ValidationBlock v={validation} w={w} n={n} locale={locale} /> : null}
       {ai ? (
         <>
           {rigor ? null : (
@@ -278,7 +345,7 @@ export function ResearchPage({ locale }: { locale: Locale }) {
         <p><Link href={localePath(locale, "/method")} className={LINK}>{m.methodLink}</Link></p>
       </Section>
 
-      <HowSure f={f} w={w} n={n} locale={locale} />
+      <HowSure f={f} w={w} n={n} locale={locale} validation={real ? getValidation() : null} />
 
       <ExpertsSection locale={locale} read={f.rigor ? n(f.rigor.read) : null} />
 
