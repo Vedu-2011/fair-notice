@@ -9,7 +9,7 @@ export const print: Messages["print"] = {
   eyebrow: "Fair Notice · resumen de una página",
   screen: {
     back: "Volver a la página completa",
-    hint: "Esta página está hecha para imprimirse en una sola hoja. Si prefieres un archivo, elige Guardar como PDF en la ventana de impresión.",
+    hint: "Esta página está hecha para imprimirse en una sola hoja. Si prefiere un archivo, elija Guardar como PDF en la ventana de impresión.",
     printButton: "Imprimir esta página",
   },
   owed: {
@@ -40,8 +40,8 @@ export const print: Messages["print"] = {
     ],
   },
   letter: {
-    heading: "Una solicitud que puedes entregar",
-    intro: "Entrégala en la oficina de la escuela o mándala por correo electrónico. Primero llena los espacios en blanco.",
+    heading: "Una solicitud que puede entregar",
+    intro: "Entréguela en la oficina de la escuela o mándela por correo electrónico. Primero llene los espacios en blanco.",
     machineWords: "Traducción automática. El código revisó que use palabras comunes de este idioma. Ninguna persona ha revisado la redacción.",
     machineText: "Traducción automática. El código revisó que esté escrita en este idioma. Ninguna persona ha revisado la redacción.",
     others: "La misma solicitud en otros idiomas está en la página completa.",
