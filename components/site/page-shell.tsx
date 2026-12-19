@@ -16,6 +16,9 @@ import "@/app/globals.css";
 const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["latin"] });
 const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], axes: ["opsz"] });
 
+/** The font classes every <html> frame uses (also the parent guides' frame). */
+export const FONT_CLASSES = `${sans.variable} ${serif.variable} h-full antialiased`;
+
 export function shellMetadata(locale: Locale): Metadata {
   const m = getMessages(locale).common;
   return { title: { default: m.siteName, template: `%s · ${m.siteName}` }, description: m.description };
@@ -26,7 +29,7 @@ export function PageShell({ locale, children }: { locale: Locale; children: Reac
   const { manifest } = getData();
   const m = getMessages(locale).common;
   return (
-    <html lang={locale} className={`${sans.variable} ${serif.variable} h-full antialiased`}>
+    <html lang={locale} className={FONT_CLASSES}>
       <body className="flex min-h-full flex-col text-lg leading-relaxed">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-2 focus:text-lg focus:font-semibold">
           {m.skipLink}
