@@ -172,3 +172,48 @@
     margin: 2cm;
   }
 }
+
+/* The one-page summary (/district/[cds]/print): print only the sheet, black on white, small enough for one page. */
+@media print {
+  body:has(.print-sheet) > :not(main) {
+    display: none !important;
+  }
+  body:has(.print-sheet) main {
+    max-width: none;
+    padding: 0 !important;
+  }
+  body:has(.print-sheet) .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    font-size: 10pt;
+    line-height: 1.35;
+    border-radius: 0;
+  }
+  .print-sheet > * + * {
+    margin-top: 0.7rem !important;
+  }
+  .print-sheet h1 {
+    font-size: 20pt;
+    line-height: 1.1;
+  }
+  .print-sheet h2 {
+    font-size: 12pt;
+    line-height: 1.2;
+  }
+  .print-sheet .text-muted-foreground,
+  .print-sheet a {
+    color: black !important;
+  }
+  .print-sheet .bg-muted {
+    background: none !important;
+    padding: 0 !important;
+  }
+  .print-sheet section,
+  .print-sheet tr {
+    break-inside: avoid;
+  }
+}

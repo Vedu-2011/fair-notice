@@ -421,6 +421,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
         <p className="text-xl text-muted-foreground">
           {t.placeLine(district.city, district.county, formatNumber(district.enrollment, locale), district.source.year)}
         </p>
+        <p><Link href={localePath(locale, `/district/${cds}/print`)} className="text-primary underline">{t.printLink}</Link></p>
       </section>
 
       <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} thumbs={getThumbIds()} locale={locale} state={pending ? null : stateShare(data.manifest, locale)} />
