@@ -8,6 +8,7 @@ import { formatDate, formatNumber } from "@/lib/content/format";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import type { RigorSummary } from "@/lib/content/accuracy";
 import { ExpertsSection } from "@/components/research/experts-section";
+import { hasPdfFeatures, PdfFeaturesSection } from "@/components/research/pdf-features-section";
 import { buildResearchFacts, citationText, CONTACT_EMAIL, type ResearchFacts } from "@/lib/content/research";
 
 type Words = ReturnType<typeof getMessages>["research"];
@@ -189,7 +190,7 @@ export function ResearchPage({ locale }: { locale: Locale }) {
         {f.madeUp ? <p className="rounded-md bg-sample-bg p-4 font-semibold text-sample-fg">{w.madeUp}</p> : null}
         <nav aria-label={w.contentsLabel}>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-lg">
-            {(["question", "measured", "sure", "experts", "limits", "open", "use"] as const).map((id) => (
+            {(["question", "measured", "sure", "pdf", "experts", "limits", "open", "use"] as const).filter((id) => id !== "pdf" || hasPdfFeatures(data)).map((id) => (
               <li key={id}><a href={`#${id}`} className={LINK}>{w.contents[id]}</a></li>
             ))}
           </ul>
@@ -227,6 +228,8 @@ export function ResearchPage({ locale }: { locale: Locale }) {
       </Section>
 
       <HowSure f={f} w={w} n={n} locale={locale} />
+
+      <PdfFeaturesSection data={data} locale={locale} />
 
       <ExpertsSection locale={locale} read={f.rigor ? n(f.rigor.read) : null} />
 

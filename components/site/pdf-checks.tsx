@@ -27,6 +27,15 @@ export function PdfChecks({ pdf, locale = "en" }: { pdf: PdfCheck; locale?: Loca
       <ul className="space-y-1">{PLAIN_CHECKS.map(row)}</ul>
       <p className="font-semibold">{t.alsoHeading}</p>
       <ul className="space-y-1">{row("hasText")}</ul>
+      {pdf.features ? (
+        <>
+          <p className="font-semibold">{t.insideHeading}</p>
+          <ul className="space-y-1">
+            <li>{t.alt(pdf.features.alt.status, { figures: pdf.features.alt.figures, withAlt: pdf.features.alt.figuresWithAlt, images: pdf.features.alt.images ?? 0 })}</li>
+            <li>{t.structure(pdf.features.structure)}</li>
+          </ul>
+        </>
+      ) : null}
       {pdf.verapdf ? <p className="text-base text-muted-foreground">{t.strict(pdf.verapdf.passed, pdf.verapdf.failedRules)}</p> : null}
     </div>
   );

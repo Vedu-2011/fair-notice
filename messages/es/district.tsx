@@ -224,6 +224,43 @@ export const district: Messages["district"] = {
         Prueba completa PDF/UA (muy estricta): {passed ? "la pasó" : `no la pasó, falla en ${failed} ${failed === 1 ? "regla" : "reglas"}`}.
       </>
     ),
+    insideHeading: "Lo que hay dentro del archivo",
+    alt: (status, p) => {
+      const pictures = (n: number) => plural(n, "imagen", "imágenes", "es");
+      if (status === "no-pictures") return "Imágenes: ninguna, así que no hace falta texto alternativo.";
+      if (status === "all") return p.figures === 1 ? "Imágenes: la única imagen tiene texto alternativo." : `Imágenes: las ${pictures(p.figures)} tienen texto alternativo.`;
+      if (status === "some") return `Imágenes: ${p.withAlt} de ${pictures(p.figures)} tienen texto alternativo.`;
+      if (status === "none") return p.figures === 1 ? "Imágenes: la única imagen no tiene texto alternativo." : `Imágenes: ninguna de las ${pictures(p.figures)} tiene texto alternativo.`;
+      return `Imágenes: ${pictures(p.images)} en las páginas que no están etiquetadas como imágenes, así que no encontré texto alternativo para ellas.`;
+    },
+    structure: (s) => {
+      if (s.elements === 0) return "Etiquetas dentro: ninguna, así que un lector de pantalla no recibe títulos, listas ni tablas.";
+      const list = `${plural(s.headings, "título", "títulos", "es")}, ${plural(s.lists, "lista", "listas", "es")}, ${plural(s.tables, "tabla", "tablas", "es")}, ${plural(s.links, "enlace", "enlaces", "es")}`;
+      const note = s.tables > 0 && s.tableHeaders === 0 ? " Ninguna de las tablas marca una celda de encabezado." : "";
+      return `Etiquetas dentro: ${list}.${note}`;
+    },
+  },
+
+  pdfAccess: {
+    heading: "Acceso a los PDF",
+    intro: (files) =>
+      `Abrí ${files === 1 ? "el PDF del aviso anual" : `los ${files} PDF del aviso anual`} en el sitio web de este distrito y leí lo que trae ${files === 1 ? "el archivo" : "cada uno"}. Esto muestra lo que contienen los archivos. No es una prueba con un lector de pantalla, y estas cuentas no son una calificación.`,
+    sectionNote: "Solo cuento los archivos que pude abrir.",
+    of: (x, n) => `${x} de ${n}`,
+    basics: "Lo básico",
+    basicRows: { tagged: "Tiene etiquetas (orden de lectura)", langSet: "Dice en qué idioma está", titleSet: "Tiene un título", hasText: "Tiene texto de verdad" },
+    structureHeading: "Etiquetas dentro del archivo",
+    structureRows: { headings: "Tiene títulos", lists: "Tiene listas", tables: "Tiene tablas", tablesWithHeaderCells: "Tablas que marcan celdas de encabezado", links: "Tiene enlaces etiquetados" },
+    altHeading: "Imágenes y texto alternativo",
+    altRows: {
+      "no-pictures": "Sin imágenes",
+      all: "Todas las imágenes tienen texto alternativo",
+      some: "Algunas imágenes tienen texto alternativo",
+      none: "Ninguna imagen tiene texto alternativo",
+      "pictures-untagged": "Imágenes sin etiquetar, así que no se encontró texto alternativo",
+    },
+    notRead: (n) => `${n === 1 ? "1 archivo" : `${n} archivos`} no se pudo leer para estas líneas.`,
+    more: "Cómo leí estos archivos",
   },
 
   reading: (r: ReadingParts) => {

@@ -11,6 +11,7 @@ export const research: Messages["research"] = {
     question: "La pregunta",
     measured: "Cómo se midió",
     sure: "Qué tan seguro estoy",
+    pdf: "Características clave de los PDF",
     experts: "Lo que me dijeron los expertos",
     limits: "Límites",
     open: "Preguntas abiertas que un estudio podría probar",
@@ -98,6 +99,32 @@ export const research: Messages["research"] = {
       "Ninguna persona capacitada ha codificado todavía ninguna de estas respuestas. Ese es el siguiente paso más útil, y es una de las preguntas abiertas de abajo.",
     notRunYet: "En esta copia del sitio no hay resultados de pruebas cargados.",
     docs: "Cada error y su razón están escritos en docs/ACCURACY.md y docs/RIGOR.md.",
+  },
+
+  pdf: {
+    heading: "Características clave de los PDF",
+    intro: (files) =>
+      `PDF/UA es una vara muy alta, y casi todos los archivos no la alcanzan, así que aprobar o no aprobar dice poco sobre cuáles archivos puede usar un lector de pantalla. Los expertos me dijeron que mejor informara unas pocas características sencillas. Por eso, en cada uno de los ${files} PDF del aviso anual que abrí, leí lo que hay dentro del archivo. Estas cuentas describen lo que contienen los archivos. No son una calificación ni una prueba con un lector de pantalla.`,
+    cols: { feature: "Característica", files: "Archivos", share: "Porcentaje" },
+    caption: (read) => `Características clave de ${read} PDF del aviso anual`,
+    basicsHeading: "Lo que el archivo indica",
+    tagsHeading: "Etiquetas dentro del archivo",
+    altHeading: "Imágenes y texto alternativo",
+    basics: { tagged: "Tiene etiquetas (orden de lectura)", langSet: "Dice en qué idioma está", titleSet: "Tiene un título", hasText: "Tiene texto de verdad (no es un escaneo)" },
+    tags: { headings: "Tiene títulos", lists: "Tiene listas", tables: "Tiene tablas", tablesWithHeaderCells: "De los archivos con tablas, los que marcan celdas de encabezado", links: "Tiene enlaces etiquetados" },
+    alt: {
+      "no-pictures": "No hay imágenes en el archivo",
+      all: "Todas las imágenes tienen texto alternativo",
+      some: "Algunas imágenes tienen texto alternativo",
+      none: "Ninguna imagen tiene texto alternativo",
+      "pictures-untagged": "Tiene imágenes sin etiquetar, así que no se encontró texto alternativo",
+    },
+    ofText: (x, base) => `${x} de ${base}`,
+    how: "Cómo los leí. Las etiquetas, el idioma y el título salen del catálogo y de los metadatos del archivo. Para las imágenes cuento cada etiqueta Figure del árbol de etiquetas, y una imagen tiene texto alternativo si su etiqueta trae una entrada Alt o ActualText. Los títulos, las listas, las tablas y los enlaces son los nombres de etiqueta estándar del mismo árbol. Texto de verdad quiere decir palabras en al menos la mitad de hasta 8 páginas que tomé de muestra. Usé las bibliotecas de código abierto pikepdf y PyMuPDF.",
+    crossCheck: (same, tested, rule) =>
+      `Una comprobación con veraPDF. veraPDF informa el texto alternativo que falta como una sola regla, la regla ${rule} de PDF/UA-1. En los ${tested} archivos donde usé las dos, mi respuesta sobre el texto alternativo y esa regla coincidieron en ${same} de ${tested}. Las demás características no tienen una sola regla de veraPDF, así que no pude comprobarlas de esa manera.`,
+    limits: "Lo que estas cuentas no pueden decir. Una etiqueta puede estar y estar mal: no juzgo si el texto alternativo describe bien la imagen ni si el orden de lectura es correcto. Una imagen que el autor marcó como decoración no tiene etiqueta Figure, así que aparece entre las imágenes sin etiquetar. Una página escaneada que pasó por reconocimiento de texto cuenta como texto de verdad.",
+    docs: "El método completo y cada cuenta están en docs/PDF-FEATURES.md.",
   },
 
   experts: {

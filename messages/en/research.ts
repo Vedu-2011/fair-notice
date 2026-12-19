@@ -11,6 +11,7 @@ export const research = {
     question: "The question",
     measured: "How it was measured",
     sure: "How sure I am",
+    pdf: "Key PDF features",
     experts: "What experts told me",
     limits: "Limits",
     open: "Open questions a study could test",
@@ -98,6 +99,33 @@ export const research = {
       "No trained person has coded any of these answers yet. That is the most useful next step, and it is one of the open questions below.",
     notRunYet: "No test results are loaded in this copy of the site.",
     docs: "Every miss and its reason is written out in docs/ACCURACY.md and docs/RIGOR.md.",
+  },
+
+  /** The statewide count of key PDF features, under /research#pdf. */
+  pdf: {
+    heading: "Key PDF features",
+    intro: (files: string): string =>
+      `PDF/UA is a very high bar, and almost every file fails it, so pass or fail says little about which files a screen reader can use. Experts told me to report a few plain features instead. So for each of the ${files} yearly parent rights PDFs I opened, I read what is inside the file itself. These counts describe what is in the files. They are not a score, and they are not a test with a screen reader.`,
+    cols: { feature: "Feature", files: "Files", share: "Share" },
+    caption: (read: string): string => `Key features of ${read} yearly notice PDFs`,
+    basicsHeading: "Set in the file",
+    tagsHeading: "Tags inside the file",
+    altHeading: "Pictures and alt text",
+    basics: { tagged: "Has tags (reading order)", langSet: "Says its language", titleSet: "Has a title", hasText: "Has real text (not a scan)" },
+    tags: { headings: "Has headings", lists: "Has lists", tables: "Has tables", tablesWithHeaderCells: "Of the files with tables, those that mark header cells", links: "Has tagged links" },
+    alt: {
+      "no-pictures": "No pictures in the file",
+      all: "Every picture has alt text",
+      some: "Some pictures have alt text",
+      none: "No picture has alt text",
+      "pictures-untagged": "Has pictures that are not tagged, so no alt text was found",
+    },
+    ofText: (x: string, base: string): string => `${x} of ${base}`,
+    how: "How I read them. The tags, language and title come from the file's catalog and metadata. For pictures I count every Figure tag in the tag tree, and a picture has alt text if its tag carries an Alt or ActualText entry. Headings, lists, tables and links are the standard tag names in the same tree. Real text means words on at least half of up to 8 pages I sampled. I used the open-source libraries pikepdf and PyMuPDF.",
+    crossCheck: (same: string, tested: string, rule: string): string =>
+      `One check against veraPDF. veraPDF reports missing alt text as one rule, PDF/UA-1 rule ${rule}. On the ${tested} files where I ran both, my alt-text answer and that rule agreed on ${same} of ${tested}. The other features have no single veraPDF rule, so I could not check them that way.`,
+    limits: "What these counts cannot say. A tag can be there and wrong: I do not judge whether alt text describes the picture well, or whether the reading order is right. A picture the author marked as decoration has no Figure tag, so it shows up under pictures that are not tagged. A scanned page that was run through text recognition counts as real text.",
+    docs: "The full method and every count are in docs/PDF-FEATURES.md.",
   },
 
   experts: {
