@@ -33,3 +33,7 @@ blob-report/
 .DS_Store
 .claude/worktrees/
 .vercel
+# copy of data/release/v1 made by scripts/data-release/run.mjs (prebuild); the committed copy is data/release/v1
+public/data/release/
+# copy of data/release/v1 made by scripts/data-release/run.mjs (prebuild); the committed copy is data/release/v1
+public/data/release/

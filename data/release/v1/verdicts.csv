@@ -1,0 +1,804 @@
+district_cds,district_name,county,language,verdict,evidence_basis,reason,ai_dependent,schools_at_15_percent,enrollment_of_those_schools,notice_school_year,date_checked,evidence_count
+01100170000000,Alameda County Office of Education,Alameda,Chinese,Not found online,,"A current English notice was found on the district site, but none in Chinese.",false,1,1059,,,1
+01100170000000,Alameda County Office of Education,Alameda,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,11,2230,,,1
+01316090000000,California School for the Blind (State Special Schl),Alameda,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,49,,,1
+01611190000000,Alameda Unified,Alameda,Chinese,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,219,,,1
+01611430000000,Berkeley Unified,Alameda,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,878,2026-27,2026-12-12T17:11:44-08:00,1
+01611500000000,Castro Valley Unified,Alameda,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,740,,,1
+01611500000000,Castro Valley Unified,Alameda,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,684,,,1
+01611680000000,Emery Unified,Alameda,Spanish,Can't tell,,"A file that may be a Spanish copy could not be opened, so it cannot say about this one.",false,1,148,,,1
+01611760000000,Fremont Unified,Alameda,Chinese,Found,opened,A Chinese copy of the annual parent rights notice is posted.,false,11,10541,2025-26,2026-12-17T18:22:57-08:00,1
+01611760000000,Fremont Unified,Alameda,Spanish,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,9,6080,,,1
+01611920000000,Hayward Unified,Alameda,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,31,18942,2026-27,2026-12-12T16:50:46-08:00,1
+01612000000000,Livermore Valley Joint Unified,Alameda,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,5929,,,1
+01612180000000,Mountain House Elementary,Alameda,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,20,,,1
+01612340000000,Newark Unified,Alameda,Spanish,Can't tell,,"A file that may be a Spanish copy could not be opened, so it cannot say about this one.",false,8,3630,,,1
+01612420000000,New Haven Unified,Alameda,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,7,6251,2026-27,2026-12-17T18:17:11-08:00,1
+01612590000000,Oakland Unified,Alameda,Arabic,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,453,,,1
+01612590000000,Oakland Unified,Alameda,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,990,,,1
+01612590000000,Oakland Unified,Alameda,Mayan languages,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1004,,,1
+01612590000000,Oakland Unified,Alameda,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,70,28580,,,1
+01612910000000,San Leandro Unified,Alameda,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,730,,,1
+01612910000000,San Leandro Unified,Alameda,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,10,7268,,,1
+01613090000000,San Lorenzo Unified,Alameda,Chinese,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,1434,,,1
+01613090000000,San Lorenzo Unified,Alameda,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,17,8575,,,1
+01750930000000,Dublin Unified,Alameda,Hindi,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,4,,,1
+01750930000000,Dublin Unified,Alameda,Russian,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,4,,,1
+01751010000000,Pleasanton Unified,Alameda,Spanish,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,2,720,,,1
+02100250000000,Alpine County Office of Education,Alpine,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,1,10,,,1
+03739810000000,Amador County Unified,Amador,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,1,190,2026-27,2026-12-18T06:27:33-08:00,1
+04614080000000,Biggs Unified,Butte,Spanish,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,2,494,,,1
+04614240000000,Chico Unified,Butte,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,3132,2026-27,2026-12-17T20:59:30-08:00,1
+04614320000000,Durham Unified,Butte,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,326,,,1
+04614990000000,Manzanita Elementary,Butte,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,312,2025-26,2026-12-17T20:59:41-08:00,1
+04615150000000,Oroville Union High,Butte,Hmong,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,830,,,1
+04615230000000,Palermo Union Elementary,Butte,Spanish,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,4,1330,,,1
+04615490000000,Thermalito Union Elementary,Butte,Hmong,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,504,,,1
+04755070000000,Gridley Unified,Butte,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2071,,,1
+05100580000000,Calaveras County Office of Education,Calaveras,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,10,,,1
+06100660000000,Colusa County Office of Education,Colusa,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,2,48,,,1
+06615980000000,Colusa Unified,Colusa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,1435,,,1
+06616060000000,Maxwell Unified,Colusa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,336,,,1
+06616140000000,Pierce Joint Unified,Colusa,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,5,1423,2026-27,2026-12-18T06:27:34-08:00,1
+06616220000000,Williams Unified,Colusa,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,1294,2026-27,2026-12-12T17:13:05-08:00,1
+07100740000000,Contra Costa County Office of Education,Contra Costa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,5902,,,1
+07616480000000,Antioch Unified,Contra Costa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,24,13893,,,1
+07616970000000,John Swett Unified,Contra Costa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1202,,,1
+07617050000000,Knightsen Elementary,Contra Costa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,282,,,1
+07617210000000,Liberty Union High,Contra Costa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,2583,,,1
+07617390000000,Martinez Unified,Contra Costa,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,2,398,2026-27,2026-12-18T06:27:33-08:00,1
+07617540000000,Mt. Diablo Unified,Contra Costa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,29,16132,,,1
+07617620000000,Oakley Union Elementary,Contra Costa,Spanish,Can't tell,,"A notice page had almost no text I could read, so it cannot say about this one.",false,4,2530,,,1
+07617880000000,Pittsburg Unified,Contra Costa,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,13,10683,2026-27,2026-12-17T18:30:30-08:00,1
+07617960000000,West Contra Costa Unified,Contra Costa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,46,22653,,,1
+09100900000000,El Dorado County Office of Education,El Dorado,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,30,,,1
+09618380000000,Buckeye Union Elementary,El Dorado,Chinese,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,1,225,,,1
+09618460000000,Camino Union Elementary,El Dorado,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,385,,,1
+09618530000000,El Dorado Union High,El Dorado,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,1085,2026-27,2026-12-12T17:13:44-08:00,2
+09619030000000,Lake Tahoe Unified,El Dorado,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,6,2990,2025-26,2026-12-18T06:27:33-08:00,1
+09619290000000,Mother Lode Union Elementary,El Dorado,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,805,,,1
+09619520000000,Placerville Union Elementary,El Dorado,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,788,,,1
+10101080000000,Fresno County Office of Education,Fresno,Punjabi,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,393,,,1
+10101080000000,Fresno County Office of Education,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,3412,,,1
+10620420000000,Burrel Union Elementary,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,94,,,1
+10621170000000,Clovis Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,223,,,1
+10621250000000,Coalinga-Huron Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,10,4258,,,1
+10621580000000,Fowler Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,2554,,,1
+10621660000000,Fresno Unified,Fresno,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,80,52760,2026-27,2026-12-17T18:28:25-08:00,1
+10622400000000,Kingsburg Elementary Charter,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,1679,,,1
+10622570000000,Kingsburg Joint Union High,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1225,,,1
+10622650000000,Kings Canyon Joint Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,20,9204,,,1
+10622810000000,Laton Joint Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,597,,,1
+10623310000000,Orange Center,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1969,,,1
+10623560000000,Pacific Union Elementary,Fresno,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,322,,,1
+10623640000000,Parlier Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,3136,,,1
+10623800000000,Raisin City Elementary,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,514,,,1
+10624140000000,Sanger Unified,Fresno,Spanish,Can't tell,,"A file that may be a Spanish copy could not be opened, so it cannot say about this one.",false,15,9178,,,1
+10624300000000,Selma Unified,Fresno,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,12,5771,2025-26,2026-12-17T18:16:45-08:00,1
+10625130000000,Washington Colony Elementary,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,415,,,1
+10625390000000,West Park Elementary,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,448,,,1
+10625470000000,Westside Elementary,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1462,,,1
+10738090000000,Firebaugh-Las Deltas Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,2226,,,1
+10739650000000,Central Unified,Fresno,Punjabi,Found,link-only,"A link on the district's own page names a Punjabi copy for the current school year. I did not open the file, so this rests on the link.",false,3,2231,2025-26,2026-12-18T06:27:31-08:00,1
+10739650000000,Central Unified,Fresno,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,14,8666,2026-27,2026-12-17T18:30:24-08:00,1
+10739990000000,Kerman Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,5260,,,1
+10751270000000,Mendota Unified,Fresno,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,7,3901,2025-26,2026-12-18T06:27:33-08:00,1
+10752340000000,Golden Plains Unified,Fresno,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,6,1348,2025-26,2026-12-17T18:26:47-08:00,2
+10754080000000,Riverdale Joint Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,1372,,,1
+10755980000000,Caruthers Unified,Fresno,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1660,,,1
+10767780000000,Washington Unified,Fresno,Spanish,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,7,2566,,,1
+11101160000000,Glenn County Office of Education,Glenn,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,511,,,1
+11625540000000,Capay Joint Union Elementary,Glenn,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,187,,,1
+11625960000000,Lake Elementary,Glenn,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,207,,,1
+11626380000000,Plaza Elementary,Glenn,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,221,,,1
+11626460000000,Princeton Joint Unified,Glenn,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,127,,,1
+11626610000000,Willows Unified,Glenn,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1349,,,1
+11754810000000,Orland Joint Unified,Glenn,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,2189,2026-27,2026-12-18T06:26:39-08:00,2
+11765620000000,Hamilton Unified,Glenn,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,720,,,1
+12628100000000,Fortuna Union High,Humboldt,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,906,,,1
+12629270000000,Loleta Union Elementary,Humboldt,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,65,,,1
+12630320000000,South Bay Union Elementary,Humboldt,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,62,,,1
+12753820000000,Mattole Unified,Humboldt,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,9,,,1
+12755150000000,Eureka City Schools,Humboldt,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,3,1046,2026-27,2026-12-18T06:27:33-08:00,1
+12768020000000,Fortuna Elementary,Humboldt,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,686,,,1
+13101320000000,Imperial County Office of Education,Imperial,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,4,539,2025-26,2026-12-18T06:27:35-08:00,1
+13630730000000,Brawley Elementary,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,3748,,,1
+13630810000000,Brawley Union High,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,2050,,,1
+13630990000000,Calexico Unified,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,7792,,,1
+13631070000000,Calipatria Unified,Imperial,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,4,1074,,,1
+13631150000000,Central Union High,Imperial,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,4,4067,2026-27,2026-12-18T06:27:33-08:00,1
+13631230000000,El Centro Elementary,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,13,5251,,,1
+13631310000000,Heber Elementary,Imperial,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,2,1117,2026-27,2026-12-18T06:27:35-08:00,1
+13631490000000,Holtville Unified,Imperial,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,6,1563,2026-27,2026-12-18T06:27:34-08:00,2
+13631640000000,Imperial Unified,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,4861,,,1
+13631800000000,McCabe Union Elementary,Imperial,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,1050,,,1
+13631980000000,Meadows Union,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,308,,,1
+13632060000000,Mulberry Elementary,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,72,,,1
+13632140000000,San Pasqual Valley Unified,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,528,,,1
+13632220000000,Seeley Union Elementary,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,329,,,1
+13632300000000,Westmorland Union Elementary,Imperial,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,309,,,1
+14101400000000,Inyo County Office of Education,Inyo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1357,,,1
+14632890000000,Lone Pine Unified,Inyo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,281,,,1
+14766870000000,Bishop Unified,Inyo,Spanish,Can't tell,,"A notice page had almost no text I could read, so it cannot say about this one.",false,7,1885,,,1
+15101570000000,Kern County Office of Education,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,4921,,,1
+15633130000000,Arvin Union,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2665,,,1
+15633210000000,Bakersfield City,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,38,24358,,,1
+15633390000000,Beardsley Elementary,Kern,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,1515,2026-27,2026-12-12T17:15:40-08:00,2
+15633540000000,Blake Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,14,,,1
+15633620000000,Panama-Buena Vista Union,Kern,Punjabi,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,952,,,1
+15633620000000,Panama-Buena Vista Union,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,13,9861,,,1
+15633700000000,Buttonwillow Union Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,266,,,1
+15634040000000,Delano Union Elementary,Kern,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,12,6161,2026-27,2026-12-17T18:15:47-08:00,1
+15634120000000,Delano Joint Union High,Kern,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,3940,2026-27,2026-12-12T18:02:19-08:00,1
+15634200000000,Di Giorgio Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,212,,,1
+15634380000000,Edison Elementary,Kern,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,2,1090,,,1
+15634610000000,Fairfax Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2737,,,1
+15634870000000,General Shafter Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,170,,,1
+15635030000000,Greenfield Union,Kern,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,13,8579,2026-27,2026-12-18T06:27:32-08:00,1
+15635290000000,Kern High,Kern,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,21,35591,2026-27,2026-12-18T06:27:30-08:00,1
+15635520000000,Lakeside Union,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1729,,,1
+15635600000000,Lamont Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2442,,,1
+15635780000000,Richland Union Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2402,,,1
+15636280000000,Maricopa Unified,Kern,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,5,2163,,,1
+15636770000000,Mojave Unified,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1941,,,1
+15636850000000,Muroc Joint Unified,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,276,,,1
+15637190000000,Pond Union Elementary,Kern,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,177,2026-27,2026-12-13T16:46:31-08:00,1
+15637680000000,Semitropic Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,141,,,1
+15637760000000,Southern Kern Unified,Kern,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,2664,2026-27,2026-12-17T20:59:33-08:00,1
+15637920000000,Standard Elementary,Kern,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,986,2026-27,2026-12-12T17:15:55-08:00,1
+15638000000000,Taft City,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,2373,,,1
+15638180000000,Taft Union High,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1173,,,1
+15638340000000,Vineland Elementary,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,653,,,1
+15638420000000,Wasco Union Elementary,Kern,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,6,3425,2026-27,2026-12-17T18:27:39-08:00,1
+15638590000000,Wasco Union High,Kern,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,2,1764,2025-26,2026-12-18T06:27:34-08:00,1
+15735440000000,Rio Bravo-Greeley Union Elementary,Kern,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,443,,,1
+15739080000000,McFarland Unified,Kern,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,3254,,,1
+15751680000000,El Tejon Unified,Kern,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,3,721,,,1
+16101650000000,Kings County Office of Education,Kings,Spanish,Can't tell,,"A file that may be a Spanish copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",false,2,444,,,1
+16638750000000,Armona Union Elementary,Kings,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,2050,2026-27,2026-12-17T18:29:33-08:00,2
+16638830000000,Central Union Elementary,Kings,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,282,,,1
+16638910000000,Corcoran Joint Unified,Kings,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,7,3150,2025-26,2026-12-18T06:27:33-08:00,1
+16639170000000,Hanford Elementary,Kings,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,4301,,,1
+16639250000000,Hanford Joint Union High,Kings,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,4252,,,1
+16639580000000,Kit Carson Union Elementary,Kings,Spanish,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,2,1218,,,1
+16639660000000,Lakeside Union Elementary,Kings,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,232,,,1
+16639740000000,Lemoore Union Elementary,Kings,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,2992,,,1
+16639820000000,Lemoore Union High,Kings,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2328,,,1
+16739320000000,Reef-Sunset Unified,Kings,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,2598,,,1
+17101730000000,Lake County Office of Education,Lake,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,19,,,1
+17640140000000,Kelseyville Unified,Lake,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,1473,2025-26,2026-12-12T17:16:24-08:00,1
+17640220000000,Konocti Unified,Lake,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,7,3650,2026-27,2026-12-12T17:16:29-08:00,2
+17640300000000,Lakeport Unified,Lake,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,702,,,1
+17640550000000,Middletown Unified,Lake,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,417,2025-26,2026-12-18T06:26:39-08:00,1
+18640890000000,Big Valley Joint Unified,Lassen,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,49,,,1
+18641390000000,Lassen Union High,Lassen,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,6,,,1
+18641620000000,Ravendale-Termo Elementary,Lassen,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,2,,,1
+19101990000000,Los Angeles County Office of Education,Los Angeles,Hebrew,Not found online,,"A current English notice was found on the district site, but none in Hebrew.",false,1,644,,,1
+19101990000000,Los Angeles County Office of Education,Los Angeles,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,29,8304,,,1
+19642120000000,ABC Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,13,6833,,,1
+19642460000000,Antelope Valley Union High,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,13,18518,2026-27,2026-12-18T06:27:31-08:00,1
+19642610000000,Arcadia Unified,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,9079,,,1
+19642790000000,Azusa Unified,Los Angeles,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,10,5792,2026-27,2026-12-12T17:16:47-08:00,1
+19642870000000,Baldwin Park Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,16,9183,,,1
+19642950000000,Bassett Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,2687,,,1
+19643030000000,Bellflower Unified,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,12,7961,2026-27,2026-12-18T06:27:32-08:00,1
+19643290000000,Bonita Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,78,,,1
+19643370000000,Burbank Unified,Los Angeles,Armenian,Found,opened,A Armenian copy of the annual parent rights notice is posted.,true,8,6248,2026-27,2026-12-17T18:21:10-08:00,2
+19643370000000,Burbank Unified,Los Angeles,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,3311,2026-27,2026-12-12T17:16:56-08:00,2
+19643450000000,Castaic Union,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,418,,,1
+19643520000000,Centinela Valley Union High,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,5080,,,1
+19643780000000,Charter Oak Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1301,,,1
+19643940000000,Claremont Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,707,,,1
+19644360000000,Covina-Valley Unified,Los Angeles,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,11,7848,,,1
+19644440000000,Culver City Unified,Los Angeles,Japanese,Can't tell,,"A file that may be a Japanese copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",false,1,803,,,1
+19644440000000,Culver City Unified,Los Angeles,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,4894,2026-27,2026-12-18T06:26:40-08:00,1
+19644510000000,Downey Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,21,22590,,,1
+19644690000000,Duarte Unified,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,7,6023,2026-27,2026-12-18T06:27:32-08:00,1
+19644770000000,Eastside Union Elementary,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,3017,,,1
+19644850000000,East Whittier City Elementary,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,7,3769,2026-27,2026-12-18T06:27:32-08:00,1
+19645010000000,El Monte City,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,15,6660,,,1
+19645190000000,El Monte Union High,Los Angeles,Spanish,Can't tell,,"A current notice was found whose language could not be read, so it cannot say about this one.",false,7,7011,,,1
+19645190000000,El Monte Union High,Los Angeles,Vietnamese,Can't tell,,"A current notice was found whose language could not be read, so it cannot say about this one.",false,1,1648,,,1
+19645270000000,El Rancho Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,12,6183,,,1
+19645500000000,Garvey Elementary,Los Angeles,Chinese,Found,link-only,"A link on the district's own page names a Chinese copy for the current school year. I did not open the file, so this rests on the link.",false,8,3190,2026-27,2026-12-18T06:27:33-08:00,2
+19645500000000,Garvey Elementary,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,6,1885,2026-27,2026-12-18T06:27:33-08:00,2
+19645500000000,Garvey Elementary,Los Angeles,Vietnamese,Found,link-only,"A link on the district's own page names a Vietnamese copy for the current school year. I did not open the file, so this rests on the link.",false,1,277,2026-27,2026-12-18T06:27:33-08:00,2
+19645680000000,Glendale Unified,Los Angeles,Armenian,Found,link-only,"A link on the district's own page names a Armenian copy for the current school year. I did not open the file, so this rests on the link.",false,20,16491,2026-27,2026-12-18T06:27:31-08:00,1
+19645680000000,Glendale Unified,Los Angeles,Korean,Found,link-only,"A link on the district's own page names a Korean copy for the current school year. I did not open the file, so this rests on the link.",false,2,702,2026-27,2026-12-18T06:27:31-08:00,1
+19645680000000,Glendale Unified,Los Angeles,Russian,Found,link-only,"A link on the district's own page names a Russian copy for the current school year. I did not open the file, so this rests on the link.",false,1,4,2026-27,2026-12-18T06:27:31-08:00,1
+19645680000000,Glendale Unified,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,6,3514,2026-27,2026-12-18T06:27:31-08:00,1
+19645840000000,Gorman Joint,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,116,,,1
+19645920000000,Hawthorne,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,11,6717,2026-27,2026-12-18T06:27:32-08:00,1
+19646340000000,Inglewood Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,6184,,,1
+19646420000000,Keppel Union Elementary,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2551,,,1
+19646670000000,Lancaster Elementary,Los Angeles,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,12,8244,2026-27,2026-12-17T18:26:10-08:00,1
+19646830000000,Las Virgenes Unified,Los Angeles,Spanish,Can't tell,,"A notice page had almost no text I could read, so it cannot say about this one.",false,1,362,,,1
+19646910000000,Lawndale Elementary,Los Angeles,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,9,4771,,,1
+19647090000000,Lennox,Los Angeles,Spanish,Can't tell,,"A file that may be a Spanish copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",false,9,5357,,,1
+19647170000000,Little Lake City Elementary,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,6,2404,2026-27,2026-12-18T06:27:33-08:00,1
+19647250000000,Long Beach Unified,Los Angeles,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,56,45552,,,1
+19647330000000,Los Angeles Unified,Los Angeles,Armenian,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,14,8492,,,1
+19647330000000,Los Angeles Unified,Los Angeles,French,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,295,,,1
+19647330000000,Los Angeles Unified,Los Angeles,Korean,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,3512,,,1
+19647330000000,Los Angeles Unified,Los Angeles,Russian,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,423,,,1
+19647330000000,Los Angeles Unified,Los Angeles,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,830,407248,,,1
+19647580000000,Los Nietos,Los Angeles,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,4,1178,,,1
+19647740000000,Lynwood Unified,Los Angeles,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,17,10331,,,1
+19647900000000,Monrovia Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,3498,,,1
+19648080000000,Montebello Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,28,17982,,,1
+19648160000000,Mountain View Elementary,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,8,4127,2025-26,2026-12-18T06:27:33-08:00,1
+19648320000000,Newhall,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,5,2231,2026-27,2026-12-18T06:27:32-08:00,2
+19648400000000,Norwalk-La Mirada Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,18,10745,,,1
+19648570000000,Palmdale Elementary,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,30,20825,2026-27,2026-12-18T06:27:31-08:00,1
+19648730000000,Paramount Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,18,11260,,,1
+19648810000000,Pasadena Unified,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,419,,,1
+19648810000000,Pasadena Unified,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,17,10159,2026-27,2026-12-18T06:27:31-08:00,1
+19649070000000,Pomona Unified,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,502,,,1
+19649070000000,Pomona Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,33,18130,,,1
+19649310000000,Rosemead Elementary,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1372,,,1
+19649310000000,Rosemead Elementary,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1736,,,1
+19649310000000,Rosemead Elementary,Los Angeles,Vietnamese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1052,,,1
+19649640000000,San Marino Unified,Los Angeles,Chinese,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,4,3261,,,1
+19649800000000,Santa Monica-Malibu Unified,Los Angeles,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,1155,2025-26,2026-12-17T18:20:26-08:00,1
+19649980000000,Saugus Union,Los Angeles,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,2,864,,,1
+19650370000000,South Whittier Elementary,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,2206,,,1
+19650450000000,Sulphur Springs Union,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1911,,,1
+19650520000000,Temple City Unified,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,5231,,,1
+19650520000000,Temple City Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,12,,,1
+19650600000000,Torrance Unified,Los Angeles,Japanese,Found,link-only,"A link on the district's own page names a Japanese copy for the current school year. I did not open the file, so this rests on the link.",false,1,845,2026-27,2026-12-18T06:27:31-08:00,1
+19650600000000,Torrance Unified,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,8,6192,2026-27,2026-12-18T06:27:31-08:00,1
+19650780000000,Valle Lindo Elementary,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,849,,,1
+19650940000000,West Covina Unified,Los Angeles,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,9,10798,,,1
+19651100000000,Whittier City,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,10,4873,,,1
+19651280000000,Whittier Union High,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,9520,,,1
+19651360000000,William S. Hart Union High,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,8957,,,1
+19651510000000,Wilsona Elementary,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1232,,,1
+19734370000000,Compton Unified,Los Angeles,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,41,18328,2026-27,2026-12-17T18:15:16-08:00,1
+19734450000000,Hacienda la Puente Unified,Los Angeles,Chinese,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,5,4980,,,1
+19734450000000,Hacienda la Puente Unified,Los Angeles,Khmer,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,6,,,1
+19734450000000,Hacienda la Puente Unified,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,22,9256,2026-27,2026-12-18T06:27:31-08:00,1
+19734520000000,Rowland Unified,Los Angeles,Chinese,Found,link-only,"A link on the district's own page names a Chinese copy for the current school year. I did not open the file, so this rests on the link.",false,5,4235,2026-27,2026-12-18T06:27:31-08:00,1
+19734520000000,Rowland Unified,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,16,10432,2026-27,2026-12-18T06:27:31-08:00,1
+19734600000000,Walnut Valley Unified,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,14,14244,,,1
+19752910000000,San Gabriel Unified,Los Angeles,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2759,,,1
+19752910000000,San Gabriel Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2942,,,1
+19753090000000,Acton-Agua Dulce Unified,Los Angeles,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,7,7015,,,1
+19757130000000,Alhambra Unified,Los Angeles,Chinese,Found,link-only,"A link on the district's own page names a Chinese copy for the current school year. I did not open the file, so this rests on the link.",false,8,8620,2026-27,2026-12-18T06:27:31-08:00,1
+19757130000000,Alhambra Unified,Los Angeles,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,9,7404,2026-27,2026-12-18T06:27:31-08:00,1
+19768690000000,Wiseburn Unified,Los Angeles,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2623,,,1
+20102070000000,Madera County Superintendent of Schools,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,630,,,1
+20651770000000,Alview-Dairyland Union Elementary,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,414,,,1
+20651930000000,Chowchilla Elementary,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2062,,,1
+20652010000000,Chowchilla Union High,Madera,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,2,1091,,,1
+20652430000000,Madera Unified,Madera,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,27,18832,2026-27,2026-12-17T18:28:18-08:00,3
+20755800000000,Golden Valley Unified,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,69,,,1
+20756060000000,Chawanakee Unified,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,5,,,1
+20764140000000,Yosemite Unified,Madera,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,6,,,1
+21102150000000,Marin County Office of Education,Marin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,297,,,1
+21653000000000,Bolinas-Stinson Union,Marin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,119,,,1
+21653180000000,Miller Creek Elementary,Marin,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,1422,2026-27,2026-12-12T17:20:41-08:00,1
+21653420000000,Laguna Joint Elementary,Marin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,7,,,1
+21654090000000,Nicasio,Marin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,35,,,1
+21654170000000,Novato Unified,Marin,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,11,6088,,,1
+21654580000000,San Rafael City Elementary,Marin,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,7,3927,2025-26,2026-12-18T06:27:33-08:00,1
+21654660000000,San Rafael City High,Marin,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,3,2563,2025-26,2026-12-18T06:27:34-08:00,1
+21654820000000,Tamalpais Union High,Marin,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,1,31,2025-26,2026-12-18T06:27:33-08:00,1
+21733610000000,Shoreline Unified,Marin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,410,,,1
+22102230000000,Mariposa County Office of Education,Mariposa,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,5,,,1
+22655320000000,Mariposa County Unified,Mariposa,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,48,,,1
+23102310000000,Mendocino County Office of Education,Mendocino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,52,,,1
+23655400000000,Anderson Valley Unified,Mendocino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,377,,,1
+23655570000000,Arena Union Elementary,Mendocino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,248,,,1
+23655650000000,Fort Bragg Unified,Mendocino,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,7,1601,,,1
+23655730000000,Manchester Union Elementary,Mendocino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,28,,,1
+23655990000000,Point Arena Joint Union High,Mendocino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,142,,,1
+23656070000000,Round Valley Unified,Mendocino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,466,,,1
+23656150000000,Ukiah Unified,Mendocino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,13,6029,,,1
+23656230000000,Willits Unified,Mendocino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1107,,,1
+23738660000000,Potter Valley Community Unified,Mendocino,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,111,2026-27,2026-12-17T13:03:22-08:00,1
+24102490000000,Merced County Office of Education,Merced,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,8,1702,2026-27,2026-12-18T06:27:34-08:00,3
+24656310000000,Atwater Elementary,Merced,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,11,4830,2026-27,2026-12-18T06:27:33-08:00,1
+24656490000000,Ballico-Cressey Elementary,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,301,,,1
+24656800000000,El Nido Elementary,Merced,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,158,2026-27,2026-12-17T18:26:28-08:00,3
+24656980000000,Hilmar Unified,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,1819,,,1
+24657220000000,Le Grand Union Elementary,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,350,,,1
+24657300000000,Le Grand Union High,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,507,,,1
+24657480000000,Livingston Union,Merced,Punjabi,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,585,,,1
+24657480000000,Livingston Union,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2477,,,1
+24657550000000,Los Banos Unified,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,15,10689,,,1
+24657710000000,Merced City Elementary,Merced,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,11,6230,2026-27,2026-12-17T18:21:01-08:00,1
+24657890000000,Merced Union High,Merced,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,9,11111,2026-27,2026-12-17T13:43:40-08:00,1
+24658130000000,Plainsburg Union Elementary,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,114,,,1
+24658210000000,Planada Elementary,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,877,,,1
+24658390000000,Snelling-Merced Falls Union Elementary,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,62,,,1
+24658620000000,Weaver Union,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,3034,,,1
+24658700000000,Winton,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1791,,,1
+24736190000000,Gustine Unified,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,1583,,,1
+24737260000000,Merced River Union Elementary,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,320,,,1
+24753170000000,Dos Palos Oro Loma Joint Unified,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2228,,,1
+24753660000000,Delhi Unified,Merced,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2250,,,1
+25735930000000,Tulelake Basin Joint Unified,Modoc,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,444,,,1
+26102640000000,Mono County Office of Education,Mono,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,225,,,1
+26736680000000,Eastern Sierra Unified,Mono,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,225,,,1
+26736920000000,Mammoth Unified,Mono,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1079,,,1
+27102720000000,Monterey County Office of Education,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,1363,,,1
+27659610000000,Alisal Union,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,12,7108,,,1
+27659790000000,Bradley Union Elementary,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,45,,,1
+27659870000000,Carmel Unified,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,67,,,1
+27660350000000,Greenfield Union Elementary,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,3295,,,1
+27660500000000,King City Union,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2481,,,1
+27660680000000,South Monterey County Joint Union High,Monterey,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,4,2584,2026-27,2026-12-18T06:27:34-08:00,2
+27660840000000,Mission Union Elementary,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,131,,,1
+27660920000000,Monterey Peninsula Unified,Monterey,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,16,7837,2026-27,2026-12-18T06:27:32-08:00,1
+27661420000000,Salinas City Elementary,Monterey,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,15,8115,2026-27,2026-12-17T18:20:46-08:00,1
+27661590000000,Salinas Union High,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,12,15223,,,1
+27661670000000,San Antonio Union Elementary,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,129,,,1
+27661830000000,San Lucas Union Elementary,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,65,,,1
+27661910000000,Santa Rita Union Elementary,Monterey,Mixteco,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,496,,,1
+27661910000000,Santa Rita Union Elementary,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,3019,,,1
+27738250000000,North Monterey County Unified,Monterey,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,8,4193,,,1
+27751500000000,Big Sur Unified,Monterey,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,5,,,1
+27754400000000,Soledad Unified,Monterey,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,9,4637,,,1
+27754730000000,Gonzales Unified,Monterey,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,3,1888,2025-26,2026-12-18T06:27:34-08:00,1
+28102800000000,Napa County Office of Education,Napa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,200,,,1
+28662410000000,Calistoga Joint Unified,Napa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,748,,,1
+28662580000000,Howell Mountain Elementary,Napa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,77,,,1
+28662660000000,Napa Valley Unified,Napa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,25,15719,,,1
+28662820000000,Pope Valley Union Elementary,Napa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,30,,,1
+28662900000000,Saint Helena Unified,Napa,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,1152,,,1
+29102980000000,Nevada County Office of Education,Nevada,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,543,,,1
+29663320000000,Grass Valley Elementary,Nevada,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,244,,,1
+30103060000000,Orange County Department of Education,Orange,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,594,,,1
+30103060000000,Orange County Department of Education,Orange,Korean,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,861,,,1
+30103060000000,Orange County Department of Education,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,16,5480,,,1
+30647660000000,Lowell Joint,Orange,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,1,555,2025-26,2026-12-18T06:27:34-08:00,1
+30664230000000,Anaheim Elementary,Orange,Spanish,Can't tell,,"A notice page had almost no text I could read, so it cannot say about this one.",false,25,13743,,,1
+30664310000000,Anaheim Union High,Orange,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,18,20078,2026-27,2026-12-12T17:21:56-08:00,2
+30664310000000,Anaheim Union High,Orange,Vietnamese,Found,opened,A Vietnamese copy of the annual parent rights notice is posted.,false,1,1353,2026-27,2026-12-12T17:21:57-08:00,1
+30664490000000,Brea-Olinda Unified,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,31,,,1
+30664560000000,Buena Park Elementary,Orange,Korean,Found,link-only,"A link on the district's own page names a Korean copy for the current school year. I did not open the file, so this rests on the link.",false,2,1315,2026-27,2026-12-18T06:27:33-08:00,1
+30664560000000,Buena Park Elementary,Orange,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,5,2647,2026-27,2026-12-18T06:27:33-08:00,1
+30664640000000,Capistrano Unified,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,22,16572,,,1
+30664720000000,Centralia Elementary,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1822,,,1
+30664980000000,Fountain Valley Elementary,Orange,Vietnamese,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,2122,,,1
+30665060000000,Fullerton Elementary,Orange,Korean,Found,opened,A Korean copy of the annual parent rights notice is posted.,false,4,3086,2026-27,2026-12-17T18:21:03-08:00,1
+30665060000000,Fullerton Elementary,Orange,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,10,4530,2026-27,2026-12-17T18:27:21-08:00,1
+30665140000000,Fullerton Joint Union High,Orange,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,2422,,,1
+30665140000000,Fullerton Joint Union High,Orange,Korean,Found,link-only,"A link on the district's own page names a Korean copy for the current school year. I did not open the file, so this rests on the link.",false,1,2344,2026-27,2026-12-18T06:27:32-08:00,2
+30665140000000,Fullerton Joint Union High,Orange,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,6,7592,2026-27,2026-12-18T06:27:32-08:00,2
+30665220000000,Garden Grove Unified,Orange,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,52,26952,2026-27,2026-12-18T06:27:30-08:00,2
+30665220000000,Garden Grove Unified,Orange,Vietnamese,Found,link-only,"A link on the district's own page names a Vietnamese copy for the current school year. I did not open the file, so this rests on the link.",false,42,24336,2026-27,2026-12-18T06:27:30-08:00,2
+30665480000000,Huntington Beach Union High,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,3728,,,1
+30665480000000,Huntington Beach Union High,Orange,Vietnamese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,5495,,,1
+30665630000000,La Habra City Elementary,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,4124,,,1
+30665890000000,Magnolia Elementary,Orange,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,9,4639,2026-27,2026-12-18T06:27:33-08:00,1
+30665970000000,Newport-Mesa Unified,Orange,Russian,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,346,,,1
+30665970000000,Newport-Mesa Unified,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,18,9873,,,1
+30666130000000,Ocean View,Orange,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,2164,2026-27,2026-12-12T17:22:08-08:00,1
+30666130000000,Ocean View,Orange,Vietnamese,Found,opened,A Vietnamese copy of the annual parent rights notice is posted.,false,1,403,2026-27,2026-12-12T17:22:09-08:00,1
+30666210000000,Orange Unified,Orange,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,25,14899,,,1
+30666470000000,Placentia-Yorba Linda Unified,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,16,9719,,,1
+30666700000000,Santa Ana Unified,Orange,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,56,36083,2026-27,2026-12-12T16:51:25-08:00,1
+30666960000000,Savanna Elementary,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1621,,,1
+30667460000000,Westminster,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,12,5684,,,1
+30667460000000,Westminster,Orange,Vietnamese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,5397,,,1
+30736350000000,Saddleback Valley Unified,Orange,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,15,10399,2026-27,2026-12-12T17:22:23-08:00,1
+30736430000000,Tustin Unified,Orange,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,12,8355,2026-27,2026-12-18T06:27:31-08:00,1
+30736500000000,Irvine Unified,Orange,Chinese,Not found online,,"A current English notice was found on the district site, but none in Chinese.",false,20,21777,,,1
+30736500000000,Irvine Unified,Orange,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,1,73,,,1
+30768930000000,SBE - Magnolia Science Academy Santa Ana,Orange,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,586,,,1
+31667870000000,Auburn Union Elementary,Placer,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,460,2025-26,2026-12-12T17:22:40-08:00,1
+31668940000000,Placer Union High,Placer,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,1239,,,1
+31669100000000,Roseville City,Placer,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,670,2026-27,2026-12-17T18:14:16-08:00,1
+31669280000000,Roseville Joint Union High,Placer,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,118,,,1
+31669440000000,Tahoe-Truckee Unified,Placer,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,10,3592,,,1
+31669510000000,Western Placer Unified,Placer,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,6,3064,,,1
+32669690000000,Plumas Unified,Plumas,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,556,,,1
+33103300000000,Riverside County Office of Education,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,13,4707,2026-27,2026-12-17T18:28:54-08:00,1
+33669770000000,Alvord Unified,Riverside,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,21,14876,2026-27,2026-12-18T06:27:31-08:00,1
+33669850000000,Banning Unified,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,3623,,,1
+33669930000000,Beaumont Unified,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,5816,2026-27,2026-12-12T17:23:16-08:00,1
+33670330000000,Corona-Norco Unified,Riverside,Chinese,Found,opened,A Chinese copy of the annual parent rights notice is posted.,false,4,4262,2026-27,2026-12-12T17:23:20-08:00,1
+33670330000000,Corona-Norco Unified,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,27,25776,2026-27,2026-12-12T17:23:18-08:00,1
+33670580000000,Desert Sands Unified,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,28,21548,,,1
+33670820000000,Hemet Unified,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,24,20585,,,1
+33670900000000,Jurupa Unified,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,true,23,16724,2026-27,2026-12-17T18:19:43-08:00,1
+33671160000000,Menifee Union,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,1561,2026-27,2026-12-13T16:47:38-08:00,1
+33671240000000,Moreno Valley Unified,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,29,26063,,,1
+33671570000000,Nuview Union,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2242,,,1
+33671730000000,Palm Springs Unified,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,27,19620,2026-27,2026-12-17T18:16:28-08:00,1
+33671810000000,Palo Verde Unified,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,778,2025-26,2026-12-12T17:23:36-08:00,1
+33671990000000,Perris Elementary,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,5224,,,1
+33672070000000,Perris Union High,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,9318,,,1
+33672150000000,Riverside Unified,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,36,27083,2026-27,2026-12-12T17:23:53-08:00,1
+33672310000000,Romoland Elementary,Riverside,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,4,3439,,,1
+33672490000000,San Jacinto Unified,Riverside,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,17,11870,2026-27,2026-12-18T06:27:32-08:00,1
+33736760000000,Coachella Valley Unified,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,23,15618,,,1
+33751760000000,Lake Elsinore Unified,Riverside,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,18,15515,2025-26,2026-12-18T06:27:31-08:00,1
+33751920000000,Temecula Valley Unified,Riverside,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,1370,2026-27,2026-12-12T17:24:10-08:00,1
+33752420000000,Val Verde Unified,Riverside,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,22,18704,,,1
+34103480000000,Sacramento County Office of Education,Sacramento,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,617,2026-27,2026-12-17T21:00:04-08:00,1
+34672800000000,Arcohe Union Elementary,Sacramento,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,586,,,1
+34673140000000,Elk Grove Unified,Sacramento,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,16,11757,2026-27,2026-12-17T18:23:16-08:00,2
+34673220000000,Elverta Joint Elementary,Sacramento,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,2,224,2026-27,2026-12-18T06:27:36-08:00,1
+34673300000000,Folsom-Cordova Unified,Sacramento,Farsi,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,419,,,1
+34673300000000,Folsom-Cordova Unified,Sacramento,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,10,5919,2026-27,2026-12-18T06:27:31-08:00,2
+34673480000000,Galt Joint Union Elementary,Sacramento,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2867,,,1
+34673550000000,Galt Joint Union High,Sacramento,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1984,,,1
+34674130000000,River Delta Joint Unified,Sacramento,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,1204,,,1
+34674210000000,Robla Elementary,Sacramento,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,2540,,,1
+34674390000000,Sacramento City Unified,Sacramento,Farsi,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,405,,,1
+34674390000000,Sacramento City Unified,Sacramento,Hmong,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,2,795,,,1
+34674390000000,Sacramento City Unified,Sacramento,Pashto,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,500,,,1
+34674390000000,Sacramento City Unified,Sacramento,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,37,22904,,,1
+34674470000000,San Juan Unified,Sacramento,Farsi,Found,link-only,"A link on the district's own page names a Farsi copy for the current school year. I did not open the file, so this rests on the link.",false,12,8284,2026-27,2026-12-18T06:27:30-08:00,1
+34674470000000,San Juan Unified,Sacramento,Pashto,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,4402,,,1
+34674470000000,San Juan Unified,Sacramento,Russian,Found,link-only,"A link on the district's own page names a Russian copy for the current school year. I did not open the file, so this rests on the link.",false,1,660,2026-27,2026-12-18T06:27:30-08:00,1
+34674470000000,San Juan Unified,Sacramento,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,13,7983,2026-27,2026-12-18T06:27:30-08:00,1
+34752830000000,Natomas Unified,Sacramento,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,5,2855,,,1
+34765050000000,Twin Rivers Unified,Sacramento,Russian,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,4,4324,,,1
+34765050000000,Twin Rivers Unified,Sacramento,Spanish,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,40,22354,,,1
+34765050000000,Twin Rivers Unified,Sacramento,Ukrainian,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,2,2288,,,1
+35103550000000,San Benito County Office of Education,San Benito,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,52,,,1
+35674700000000,Hollister,San Benito,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,6561,,,1
+35675040000000,North County Joint Union Elementary,San Benito,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,757,,,1
+35675380000000,San Benito High,San Benito,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,3405,,,1
+35675530000000,Southside Elementary,San Benito,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,247,,,1
+35675610000000,Tres Pinos Union Elementary,San Benito,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,56,,,1
+35752590000000,Aromas - San Juan Unified,San Benito,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1000,,,1
+36103630000000,San Bernardino County Office of Education,San Bernardino,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,7,6786,2026-27,2026-12-18T06:27:32-08:00,1
+36675870000000,Adelanto Elementary,San Bernardino,Spanish,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,11,5680,,,1
+36676110000000,Barstow Unified,San Bernardino,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,2217,2025-26,2026-12-12T17:24:43-08:00,1
+36676370000000,Bear Valley Unified,San Bernardino,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,3,1609,2026-27,2026-12-18T06:27:34-08:00,1
+36676450000000,Central Elementary,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1090,,,1
+36676520000000,Chaffey Joint Union High,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,10095,,,1
+36676780000000,Chino Valley Unified,San Bernardino,Chinese,Found,link-only,"A link on the district's own page names a Chinese copy for the current school year. I did not open the file, so this rests on the link.",false,12,10312,2026-27,2026-12-18T06:27:31-08:00,2
+36676780000000,Chino Valley Unified,San Bernardino,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,16,8465,2026-27,2026-12-18T06:27:31-08:00,2
+36676860000000,Colton Joint Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,26,17205,,,1
+36676940000000,Cucamonga Elementary,San Bernardino,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,2,1302,2025-26,2026-12-18T06:27:34-08:00,1
+36677020000000,Etiwanda Elementary,San Bernardino,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,3085,,,1
+36677020000000,Etiwanda Elementary,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,2,,,1
+36677100000000,Fontana Unified,San Bernardino,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,41,29933,2026-27,2026-12-18T06:27:30-08:00,1
+36677360000000,Helendale Elementary,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,929,,,1
+36677850000000,Mountain View Elementary,San Bernardino,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,1,624,2026-27,2026-12-18T06:27:33-08:00,2
+36678190000000,Ontario-Montclair,San Bernardino,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,34,17076,2026-27,2026-12-17T18:16:22-08:00,1
+36678270000000,Oro Grande,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,5477,,,1
+36678430000000,Redlands Unified,San Bernardino,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,3281,2026-27,2026-12-17T18:30:03-08:00,1
+36678500000000,Rialto Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,27,21415,,,1
+36678680000000,Rim of the World Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1546,,,1
+36678760000000,San Bernardino City Unified,San Bernardino,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,75,44225,2026-27,2026-12-18T06:27:30-08:00,1
+36679180000000,Victor Elementary,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,14,9826,,,1
+36679340000000,Victor Valley Union High,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,12,12348,,,1
+36679590000000,Yucaipa-Calimesa Joint Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,4189,,,1
+36738580000000,Baker Valley Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,108,,,1
+36738900000000,Silver Valley Unified,San Bernardino,Spanish,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,1,39,,,1
+36739570000000,Snowline Joint Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,7163,,,1
+36750440000000,Hesperia Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,26,22227,,,1
+36750510000000,Lucerne Valley Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,4281,,,1
+36750690000000,Upland Unified,San Bernardino,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,5470,,,1
+36750770000000,Apple Valley Unified,San Bernardino,Spanish,Can't tell,,"A file that may be a Spanish copy could not be opened, so it cannot say about this one.",false,8,8428,,,1
+37103710000000,San Diego County Office of Education,San Diego,Chaldean Neo-Aramaic (Chaldean),Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,2110,,,1
+37103710000000,San Diego County Office of Education,San Diego,Somali,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,593,,,1
+37103710000000,San Diego County Office of Education,San Diego,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,19,6228,2026-27,2026-12-18T06:27:32-08:00,1
+37679670000000,Alpine Union Elementary,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,351,,,1
+37679830000000,Borrego Springs Unified,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,3270,,,1
+37679910000000,Cajon Valley Union,San Diego,Arabic,Found,opened,A Arabic copy of the annual parent rights notice is posted.,false,1,523,2025-26,2026-12-12T17:26:09-08:00,1
+37679910000000,Cajon Valley Union,San Diego,Chaldean Neo-Aramaic (Chaldean),Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,523,,,1
+37679910000000,Cajon Valley Union,San Diego,Pashto,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,5,4122,,,1
+37679910000000,Cajon Valley Union,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,11,7830,2025-26,2026-12-12T17:26:04-08:00,2
+37680230000000,Chula Vista Elementary,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,49,27767,,,1
+37680490000000,Dehesa Elementary,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,89,,,1
+37680560000000,Del Mar Union Elementary,San Diego,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,937,,,1
+37680800000000,Encinitas Union Elementary,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1619,,,1
+37680980000000,Escondido Union,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,21,12771,,,1
+37681060000000,Escondido Union High,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,7081,,,1
+37681140000000,Fallbrook Union Elementary,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,8,3741,2026-27,2026-12-12T17:26:16-08:00,1
+37681220000000,Fallbrook Union High,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,2009,2026-27,2026-12-12T17:26:21-08:00,1
+37681300000000,Grossmont Union High,San Diego,Arabic,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,1692,,,1
+37681300000000,Grossmont Union High,San Diego,Chaldean Neo-Aramaic (Chaldean),Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,1692,,,1
+37681300000000,Grossmont Union High,San Diego,Pashto,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,1657,,,1
+37681300000000,Grossmont Union High,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,14,16956,2026-27,2026-12-17T18:21:36-08:00,2
+37681550000000,Jamul-Dulzura Union Elementary,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,808,,,1
+37681630000000,Julian Union Elementary,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,993,,,1
+37681710000000,Julian Union High,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,132,,,1
+37681890000000,Lakeside Union,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,422,2026-27,2026-12-12T17:26:25-08:00,1
+37681970000000,La Mesa-Spring Valley,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,11,4547,2026-27,2026-12-12T17:26:27-08:00,1
+37682050000000,Lemon Grove,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,7,2866,2026-27,2026-12-12T17:26:29-08:00,1
+37682130000000,Mountain Empire Unified,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,10,2751,2026-27,2026-12-12T17:26:31-08:00,2
+37682210000000,National Elementary,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,4214,,,1
+37682960000000,Poway Unified,San Diego,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,610,,,1
+37682960000000,Poway Unified,San Diego,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,2,885,2026-27,2026-12-18T06:27:30-08:00,1
+37683040000000,Ramona City Unified,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,3446,,,1
+37683380000000,San Diego Unified,San Diego,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,456,,,1
+37683380000000,San Diego Unified,San Diego,Somali,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,157,,,1
+37683380000000,San Diego Unified,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,128,63371,,,1
+37683380000000,San Diego Unified,San Diego,Vietnamese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,567,,,1
+37683460000000,San Dieguito Union High,San Diego,Chinese,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,2,2986,,,1
+37683460000000,San Dieguito Union High,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,1723,2026-27,2026-12-12T17:26:54-08:00,1
+37683610000000,Santee,San Diego,Spanish,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,10,,,1
+37683790000000,San Ysidro Elementary,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,7,4148,2026-27,2026-12-17T18:29:00-08:00,2
+37683870000000,Solana Beach Elementary,San Diego,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,481,,,1
+37683950000000,South Bay Union,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,11,5236,2025-26,2026-12-12T17:26:58-08:00,1
+37684030000000,Spencer Valley Elementary,San Diego,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,3,4413,2026-27,2026-12-18T06:27:33-08:00,2
+37684110000000,Sweetwater Union High,San Diego,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,30,34186,,,1
+37684370000000,Vallecitos Elementary,San Diego,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,180,,,1
+37684520000000,Vista Unified,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,27,17662,,,1
+37735510000000,Carlsbad Unified,San Diego,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,2,505,,,1
+37735690000000,Oceanside Unified,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,16,10553,2026-27,2026-12-12T17:27:26-08:00,1
+37737910000000,San Marcos Unified,San Diego,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,11,10811,2025-26,2026-12-12T17:27:32-08:00,1
+37754160000000,Warner Unified,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1239,,,1
+37756140000000,Valley Center-Pauma Unified,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,3526,,,1
+37768510000000,Bonsall Unified,San Diego,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,875,,,1
+38103890000000,San Francisco County Office of Education,San Francisco,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,156,2026-27,2026-12-17T18:20:44-08:00,1
+38684780000000,San Francisco Unified,San Francisco,Arabic,Found,opened,A Arabic copy of the annual parent rights notice is posted.,false,1,264,2026-27,2026-12-17T18:30:15-08:00,1
+38684780000000,San Francisco Unified,San Francisco,Chinese,Found,opened,A Chinese copy of the annual parent rights notice is posted.,false,35,24992,2026-27,2026-12-17T18:30:36-08:00,1
+38684780000000,San Francisco Unified,San Francisco,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,65,30350,2026-27,2026-12-17T18:20:44-08:00,1
+38769270000000,SBE - The New School of San Francisco,San Francisco,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,461,,,1
+39103970000000,San Joaquin County Office of Education,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,4392,,,1
+39685020000000,Escalon Unified,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,2302,,,1
+39685440000000,Jefferson Elementary,San Joaquin,Telugu,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,1,903,,,1
+39685690000000,Lincoln Unified,San Joaquin,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,8,6314,2026-27,2026-12-12T17:27:15-08:00,2
+39685770000000,Linden Unified,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,2359,,,1
+39685850000000,Lodi Unified,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,29,17310,,,1
+39685930000000,Manteca Unified,San Joaquin,Punjabi,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,2466,,,1
+39685930000000,Manteca Unified,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,22,18954,,,1
+39686190000000,New Hope Elementary,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,159,,,1
+39686270000000,New Jerusalem Elementary,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,3198,,,1
+39686350000000,Oak View Union Elementary,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,358,,,1
+39686500000000,Ripon Unified,San Joaquin,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,1485,2025-26,2026-12-17T18:18:52-08:00,1
+39686760000000,Stockton Unified,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,61,34140,,,1
+39754990000000,Tracy Joint Unified,San Joaquin,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,19,11813,2026-27,2026-12-17T18:21:13-08:00,2
+39767600000000,Lammersville Joint Unified,San Joaquin,Spanish,Can't tell,,"A file that may be a Spanish copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",false,1,181,,,1
+39767600000000,Lammersville Joint Unified,San Joaquin,Telugu,Can't tell,,"A file that may be a Telugu copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",false,3,2401,,,1
+39773880000000,Banta Unified,San Joaquin,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,306,,,1
+39773880000000,Banta Unified,San Joaquin,Telugu,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,1062,,,1
+40104050000000,San Luis Obispo County Office of Education,San Luis Obispo,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,329,,,1
+40687000000000,Atascadero Unified,San Luis Obispo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,409,,,1
+40687590000000,Lucia Mar Unified,San Luis Obispo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,6543,,,1
+40687910000000,Pleasant Valley Joint Union Elementary,San Luis Obispo,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,63,,,1
+40688090000000,San Luis Coastal Unified,San Luis Obispo,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,8,5081,2026-27,2026-12-12T17:27:49-08:00,1
+40688250000000,San Miguel Joint Union,San Luis Obispo,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,472,2026-27,2026-12-12T18:15:33-08:00,1
+40688330000000,Shandon Joint Unified,San Luis Obispo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,238,,,1
+40754570000000,Paso Robles Joint Unified,San Luis Obispo,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,11,6234,,,1
+40754650000000,Coast Unified,San Luis Obispo,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,458,,,1
+41104130000000,San Mateo County Office of Education,San Mateo,Philippine languages,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,5,,,1
+41104130000000,San Mateo County Office of Education,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,156,,,1
+41104130000000,San Mateo County Office of Education,San Mateo,Turkish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,6,,,1
+41688580000000,Bayshore Elementary,San Mateo,Spanish,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,314,,,1
+41688660000000,Belmont-Redwood Shores Elementary,San Mateo,Chinese,Not found online,,"A current English notice was found on the district site, but none in Chinese.",false,1,435,,,1
+41688660000000,Belmont-Redwood Shores Elementary,San Mateo,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,541,2026-27,2026-12-12T17:28:01-08:00,1
+41688820000000,Burlingame Elementary,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,543,,,1
+41688900000000,Cabrillo Unified,San Mateo,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,5,2238,,,1
+41689160000000,Jefferson Elementary,San Mateo,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,274,,,1
+41689160000000,Jefferson Elementary,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,11,4578,,,1
+41689240000000,Jefferson Union High,San Mateo,Philippine languages,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,2314,,,1
+41689240000000,Jefferson Union High,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,2420,,,1
+41689400000000,La Honda-Pescadero Unified,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,198,,,1
+41689730000000,Millbrae Elementary,San Mateo,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,741,,,1
+41689730000000,Millbrae Elementary,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,267,,,1
+41689990000000,Ravenswood City Elementary,San Mateo,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,6,2426,2026-27,2026-12-17T18:29:59-08:00,1
+41690050000000,Redwood City Elementary,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,12,5651,,,1
+41690130000000,San Bruno Park Elementary,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1214,,,1
+41690390000000,San Mateo-Foster City,San Mateo,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1381,,,1
+41690390000000,San Mateo-Foster City,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,13,5911,,,1
+41690470000000,San Mateo Union High,San Mateo,Chinese,Found,opened,A Chinese copy of the annual parent rights notice is posted.,false,1,1120,2026-27,2026-12-12T17:28:08-08:00,1
+41690470000000,San Mateo Union High,San Mateo,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,6,5953,2026-27,2026-12-12T17:28:07-08:00,1
+41690620000000,Sequoia Union High,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,6844,,,1
+41690700000000,South San Francisco Unified,San Mateo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,10,4946,,,1
+42104210000000,Santa Barbara County Office of Education,Santa Barbara,Mixteco,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,18,,,1
+42104210000000,Santa Barbara County Office of Education,Santa Barbara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,99,,,1
+42691200000000,Santa Maria-Bonita,Santa Barbara,Mixteco,Can't tell,,"A current notice was found whose language could not be read, so it cannot say about this one.",false,10,8302,,,1
+42691200000000,Santa Maria-Bonita,Santa Barbara,Spanish,Can't tell,,"A current notice was found whose language could not be read, so it cannot say about this one.",false,21,17286,,,1
+42691380000000,Buellton Union Elementary,Santa Barbara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,540,,,1
+42691460000000,Carpinteria Unified,Santa Barbara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,1727,2026-27,2026-12-17T18:15:13-08:00,1
+42691790000000,College Elementary,Santa Barbara,Spanish,Can't tell,,"A current notice was found whose language could not be read, so it cannot say about this one.",false,1,145,,,1
+42691950000000,Goleta Union Elementary,Santa Barbara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,7,2586,2026-27,2026-12-12T17:28:22-08:00,3
+42692030000000,Guadalupe Union Elementary,Santa Barbara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1335,,,1
+42692110000000,Hope Elementary,Santa Barbara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,277,2026-27,2026-12-13T16:48:46-08:00,1
+42692290000000,Lompoc Unified,Santa Barbara,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,13,7455,2025-26,2026-12-18T06:27:32-08:00,1
+42692600000000,Orcutt Union Elementary,Santa Barbara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,1889,2026-27,2026-12-12T17:28:39-08:00,1
+42693100000000,Santa Maria Joint Union High,Santa Barbara,Mixteco,Can't tell,,"A file that may be a Mixteco copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",false,1,3094,,,1
+42693100000000,Santa Maria Joint Union High,Santa Barbara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,8887,2026-27,2026-12-17T18:20:00-08:00,1
+42693280000000,Santa Ynez Valley Union High,Santa Barbara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,737,,,1
+42693360000000,Solvang Elementary,Santa Barbara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,607,,,1
+42750100000000,Cuyama Joint Unified,Santa Barbara,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,4,162,,,1
+42767860000000,Santa Barbara Unified,Santa Barbara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,20,12802,,,1
+42771980000000,SBE - Olive Grove Charter - Orcutt/Santa Maria,Santa Barbara,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",true,1,168,,,1
+42772060000000,SBE - Olive Grove Charter - Lompoc,Santa Barbara,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",true,1,149,,,1
+42772220000000,SBE - Olive Grove Charter - Santa Barbara,Santa Barbara,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",true,1,83,,,1
+43104390000000,Santa Clara County Office of Education,Santa Clara,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,1090,,,1
+43104390000000,Santa Clara County Office of Education,Santa Clara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,19,7241,2025-26,2026-12-12T17:28:36-08:00,1
+43104390000000,Santa Clara County Office of Education,Santa Clara,Vietnamese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1189,,,1
+43693690000000,Alum Rock Union Elementary,Santa Clara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,18,8113,2026-27,2026-12-17T18:23:47-08:00,1
+43693690000000,Alum Rock Union Elementary,Santa Clara,Vietnamese,Found,opened,A Vietnamese copy of the annual parent rights notice is posted.,false,3,1279,2026-27,2026-12-17T18:20:37-08:00,1
+43693770000000,Berryessa Union Elementary,Santa Clara,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1444,,,1
+43693770000000,Berryessa Union Elementary,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,618,,,1
+43693770000000,Berryessa Union Elementary,Santa Clara,Vietnamese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1902,,,1
+43693930000000,Campbell Union,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,3690,,,1
+43694010000000,Campbell Union High,Santa Clara,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,5,6336,,,1
+43694190000000,Cupertino Union,Santa Clara,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,13,7941,,,1
+43694190000000,Cupertino Union,Santa Clara,Hebrew,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,836,,,1
+43694190000000,Cupertino Union,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,747,,,1
+43694270000000,East Side Union High,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,23,17690,,,1
+43694270000000,East Side Union High,Santa Clara,Vietnamese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,12468,,,1
+43694350000000,Evergreen Elementary,Santa Clara,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,5,2009,2026-27,2026-12-18T06:27:32-08:00,1
+43694350000000,Evergreen Elementary,Santa Clara,Vietnamese,Found,link-only,"A link on the district's own page names a Vietnamese copy for the current school year. I did not open the file, so this rests on the link.",false,10,5357,2026-27,2026-12-18T06:27:32-08:00,1
+43694500000000,Franklin-McKinley Elementary,Santa Clara,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,17,6891,2025-26,2026-12-18T06:27:32-08:00,1
+43694500000000,Franklin-McKinley Elementary,Santa Clara,Vietnamese,Found,link-only,"A link on the district's own page names a Vietnamese copy for the current school year. I did not open the file, so this rests on the link.",false,9,4338,2025-26,2026-12-18T06:27:32-08:00,1
+43694680000000,Fremont Union High,Santa Clara,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,5042,,,1
+43694680000000,Fremont Union High,Santa Clara,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,2,2022,,,1
+43694840000000,Gilroy Unified,Santa Clara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,15,10763,2026-27,2026-12-17T18:29:58-08:00,1
+43695340000000,Los Gatos-Saratoga Union High,Santa Clara,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,1143,,,1
+43695420000000,Luther Burbank,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,415,,,1
+43695750000000,Moreland,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1947,,,1
+43695830000000,Morgan Hill Unified,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,5090,,,1
+43695910000000,Mountain View Whisman,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,3757,,,1
+43696090000000,Mountain View-Los Altos Union High,Santa Clara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,2277,2025-26,2026-12-12T17:28:59-08:00,1
+43696170000000,Mount Pleasant Elementary,Santa Clara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,1495,2026-27,2026-12-17T18:28:38-08:00,1
+43696250000000,Oak Grove Elementary,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,4066,,,1
+43696330000000,Orchard Elementary,Santa Clara,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,1,718,,,1
+43696410000000,Palo Alto Unified,Santa Clara,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,3682,,,1
+43696410000000,Palo Alto Unified,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,719,,,1
+43696660000000,San Jose Unified,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,31,17357,,,1
+43696740000000,Santa Clara Unified,Santa Clara,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,542,,,1
+43696740000000,Santa Clara Unified,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,22,10520,,,1
+43696820000000,Saratoga Union Elementary,Santa Clara,Chinese,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1291,,,1
+43696900000000,Sunnyvale,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,4513,,,1
+43697080000000,Union Elementary,Santa Clara,Spanish,Can't tell,,"A notice page had almost no text I could read, so it cannot say about this one.",false,1,475,,,1
+43733870000000,Milpitas Unified,Santa Clara,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,963,2026-27,2026-12-17T18:24:36-08:00,1
+43771490000000,SBE - KIPP Navigate College Prep,Santa Clara,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,300,,,1
+44104470000000,Santa Cruz County Office of Education,Santa Cruz,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,3,962,,,1
+44697650000000,Live Oak Elementary,Santa Cruz,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1437,,,1
+44697990000000,Pajaro Valley Unified,Santa Cruz,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,28,14728,2026-27,2026-12-12T16:51:34-08:00,1
+44698150000000,Santa Cruz City Elementary,Santa Cruz,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,1194,2025-26,2026-12-12T17:29:15-08:00,1
+44698230000000,Santa Cruz City High,Santa Cruz,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,7,4173,2025-26,2026-12-12T17:29:15-08:00,1
+44698490000000,Soquel Union Elementary,Santa Cruz,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,865,2026-27,2026-12-12T17:29:35-08:00,2
+44754320000000,Scotts Valley Unified,Santa Cruz,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,535,,,1
+44772480000000,SBE - Watsonville Prep,Santa Cruz,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,1,537,,,1
+45698560000000,Anderson Union High,Shasta,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,1,497,,,1
+45699140000000,Cascade Union Elementary,Shasta,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,424,2025-26,2026-12-17T18:23:42-08:00,2
+45699710000000,Enterprise Elementary,Shasta,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,269,,,1
+45699890000000,Fall River Joint Unified,Shasta,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,514,,,1
+45700290000000,"Igo, Ono, Platina Union Elementary",Shasta,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,36,,,1
+46701770000000,Sierra-Plumas Joint Unified,Sierra,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,48,,,1
+47736840000000,Butte Valley Unified,Siskiyou,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,274,,,1
+48104880000000,Solano County Office of Education,Solano,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,1016,2025-26,2026-12-17T21:00:12-08:00,1
+48705320000000,Dixon Unified,Solano,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,3000,,,1
+48705400000000,Fairfield-Suisun Unified,Solano,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,19,12299,,,1
+48705730000000,Vacaville Unified,Solano,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,9,7620,2026-27,2026-12-12T17:30:14-08:00,2
+48705810000000,Vallejo City Unified,Solano,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,23,11569,,,1
+49104960000000,Sonoma County Office of Education,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,184,,,1
+49706070000000,West Sonoma County Union High,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,1427,,,1
+49706150000000,Bellevue Union,Sonoma,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,4,1654,,,1
+49706490000000,Cinnabar Elementary,Sonoma,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,168,2026-27,2026-12-17T18:24:31-08:00,1
+49706560000000,Cloverdale Unified,Sonoma,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,4,1237,,,1
+49706720000000,Dunham Elementary,Sonoma,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,1,11,,,1
+49706800000000,Forestville Union Elementary,Sonoma,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,1,160,,,1
+49707060000000,Geyserville Unified,Sonoma,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,3,180,2026-27,2026-12-12T18:16:55-08:00,3
+49707220000000,Guerneville Elementary,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,153,,,1
+49707630000000,Horicon Elementary,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,59,,,1
+49708050000000,Mark West Union Elementary,Sonoma,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,118,2026-27,2026-12-12T17:30:31-08:00,1
+49708390000000,Oak Grove Union Elementary,Sonoma,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,418,2026-27,2026-12-17T18:22:52-08:00,1
+49708470000000,Old Adobe Union,Sonoma,Spanish,Can't tell,,"A file that may be a Spanish copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",false,3,1041,,,1
+49708540000000,Petaluma City Elementary,Sonoma,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,830,,,1
+49708620000000,Petaluma Joint Union High,Sonoma,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,8,3808,,,1
+49708700000000,Piner-Olivet Union Elementary,Sonoma,Spanish,Can't tell,,"A page about notices or translations was seen but could not be opened, so it cannot say about this one.",false,5,1285,,,1
+49708960000000,Rincon Valley Union Elementary,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,1959,,,1
+49709040000000,Roseland,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2818,,,1
+49709120000000,Santa Rosa Elementary,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,3261,,,1
+49709200000000,Santa Rosa High,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,10,9005,,,1
+49709380000000,Sebastopol Union Elementary,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,494,,,1
+49709530000000,Sonoma Valley Unified,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,3142,,,1
+49709790000000,Two Rock Union,Sonoma,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,149,,,1
+49710350000000,Wright Elementary,Sonoma,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,3,1105,2026-27,2026-12-18T06:27:35-08:00,1
+49738820000000,Cotati-Rohnert Park Unified,Sonoma,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,10,5463,2026-27,2026-12-12T17:30:45-08:00,1
+49753580000000,Windsor Unified,Sonoma,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,8,4844,2026-27,2026-12-17T18:14:58-08:00,1
+49753900000000,Healdsburg Unified,Sonoma,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,4,1214,,,1
+50105040000000,Stanislaus County Office of Education,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,320,,,1
+50710430000000,Ceres Unified,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,24,13737,,,1
+50710500000000,Chatom Union,Stanislaus,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,2,589,2026-27,2026-12-17T18:26:07-08:00,2
+50710680000000,Denair Unified,Stanislaus,Spanish,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,4,1290,,,1
+50710760000000,Empire Union Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2300,,,1
+50710920000000,Hart-Ransom Union Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,681,,,1
+50711000000000,Hickman Community Charter,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,475,,,1
+50711340000000,Keyes Union,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,716,,,1
+50711670000000,Modesto City Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,21,11599,,,1
+50711750000000,Modesto City High,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,9,15762,,,1
+50712090000000,Paradise Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,188,,,1
+50712170000000,Patterson Joint Unified,Stanislaus,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,10,5943,2026-27,2026-12-18T06:27:32-08:00,1
+50712330000000,Roberts Ferry Union Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,169,,,1
+50712660000000,Salida Union Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1734,,,1
+50712740000000,Shiloh Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,184,,,1
+50712820000000,Stanislaus Union Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,2482,,,1
+50712900000000,Sylvan Union Elementary,Stanislaus,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,4,3056,,,1
+50713240000000,Valley Home Joint Elementary,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,188,,,1
+50736010000000,Newman-Crows Landing Unified,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,2998,,,1
+50755490000000,Hughson Unified,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,2318,,,1
+50755560000000,Riverbank Unified,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,3011,,,1
+50755640000000,Oakdale Joint Unified,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,3096,,,1
+50755720000000,Waterford Unified,Stanislaus,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1693,,,1
+50757390000000,Turlock Unified,Stanislaus,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,13,11295,2026-27,2026-12-18T06:27:31-08:00,1
+51105120000000,Sutter County Office of Education,Sutter,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,3,451,,,1
+51713990000000,Live Oak Unified,Sutter,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1917,,,1
+51714150000000,Meridian Elementary,Sutter,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,72,2026-27,2026-12-17T18:17:28-08:00,1
+51714490000000,Sutter Union High,Sutter,Spanish,Can't tell,,"A current notice was found whose language could not be read, so it cannot say about this one.",false,1,19,,,1
+51714560000000,Winship-Robbins,Sutter,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,111,2025-26,2026-12-17T21:00:28-08:00,1
+51714640000000,Yuba City Unified,Sutter,Farsi,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,493,,,1
+51714640000000,Yuba City Unified,Sutter,Punjabi,Found,opened,A Punjabi copy of the annual parent rights notice is posted.,false,5,4889,2026-27,2026-12-17T18:25:39-08:00,1
+51714640000000,Yuba City Unified,Sutter,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,14,9006,2026-27,2026-12-17T18:30:22-08:00,1
+52105200000000,Tehama County Department of Education,Tehama,Spanish,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,2,174,,,1
+52714720000000,Antelope Elementary,Tehama,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,235,,,1
+52714980000000,Corning Union Elementary,Tehama,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,true,6,1918,2026-27,2026-12-17T18:29:19-08:00,1
+52715060000000,Corning Union High,Tehama,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1018,,,1
+52715220000000,Evergreen Union,Tehama,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,6,2025-26,2026-12-17T18:29:53-08:00,1
+52715480000000,Gerber Union Elementary,Tehama,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,387,,,1
+52715710000000,Los Molinos Unified,Tehama,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,560,,,1
+52716210000000,Red Bluff Union Elementary,Tehama,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1379,,,1
+52716390000000,Red Bluff Joint Union High,Tehama,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,1671,,,1
+52716540000000,Richfield Elementary,Tehama,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,272,,,1
+53750280000000,Mountain Valley Unified,Trinity,Hmong,Can't tell,,"A file that may be a Hmong copy is blocked by the district's robots.txt, so I did not open it and it cannot say about this one.",false,1,90,,,1
+54105460000000,Tulare County Office of Education,Tulare,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,1661,2026-27,2026-12-12T17:31:36-08:00,1
+54718030000000,Alpaugh Unified,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,366,,,1
+54718110000000,Alta Vista Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,511,,,1
+54718370000000,Burton Elementary,Tulare,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,5,4335,2026-27,2026-12-13T16:49:02-08:00,1
+54718520000000,Columbine Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,185,,,1
+54718600000000,Cutler-Orosi Joint Unified,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,3791,,,1
+54718940000000,Ducor Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,134,,,1
+54719020000000,Earlimart Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1329,,,1
+54719440000000,Hope Elementary,Tulare,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,231,2026-27,2026-12-17T18:21:52-08:00,1
+54719690000000,Kings River Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,392,,,1
+54719930000000,Lindsay Unified,Tulare,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,10,3860,2026-27,2026-12-17T18:29:31-08:00,1
+54720090000000,Monson-Sultana Joint Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,442,,,1
+54720170000000,Oak Valley Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,563,,,1
+54720330000000,Palo Verde Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,485,,,1
+54720410000000,Pixley Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,806,,,1
+54720580000000,Pleasant View Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,439,,,1
+54720820000000,Richgrove Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,494,,,1
+54720900000000,Rockford Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,319,,,1
+54721160000000,Sequoia Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,39,,,1
+54721400000000,Stone Corral Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,937,,,1
+54721570000000,Strathmore Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,682,,,1
+54721810000000,Sunnyside Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,296,,,1
+54721990000000,Terra Bella Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,706,,,1
+54722150000000,Tipton Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,460,,,1
+54722310000000,Tulare City,Tulare,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,15,7804,2026-27,2026-12-17T18:28:49-08:00,1
+54722490000000,Tulare Joint Union High,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,5652,,,1
+54722560000000,Visalia Unified,Tulare,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,27,20797,2025-26,2026-12-17T21:00:49-08:00,1
+54722640000000,Waukena Joint Union Elementary,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,235,,,1
+54722980000000,Woodville Union Elementary,Tulare,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,1,382,,,1
+54753250000000,Farmersville Unified,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,2246,,,1
+54755230000000,Porterville Unified,Tulare,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,22,13468,2026-27,2026-12-17T18:24:06-08:00,1
+54755310000000,Dinuba Unified,Tulare,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,10,6175,2026-27,2026-12-18T06:27:32-08:00,1
+54767940000000,Woodlake Unified,Tulare,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,7,2105,2026-27,2026-12-13T16:49:13-08:00,1
+54768360000000,Exeter Unified,Tulare,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,7,2658,,,1
+55751840000000,Big Oak Flat-Groveland Unified,Tuolumne,Spanish,Not found online,,"A current English notice was found on the district site, but none in Spanish.",false,1,42,,,1
+56105610000000,Ventura County Office of Education,Ventura,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,6,1504,2026-27,2026-12-18T06:27:33-08:00,1
+56724470000000,Briggs Elementary,Ventura,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,2,451,,,1
+56724540000000,Fillmore Unified,Ventura,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,8,3663,,,1
+56724620000000,Hueneme Elementary,Ventura,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,10,6126,2026-27,2026-12-18T06:27:32-08:00,1
+56724700000000,Mesa Union Elementary,Ventura,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,612,2026-27,2026-12-17T18:26:52-08:00,1
+56725040000000,Mupu Elementary,Ventura,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,175,,,1
+56725120000000,Ocean View,Ventura,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,1954,,,1
+56725200000000,Ojai Unified,Ventura,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,5,1750,,,1
+56725380000000,Oxnard,Ventura,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,20,12481,2026-27,2026-12-12T16:51:39-08:00,1
+56725460000000,Oxnard Union High,Ventura,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,12,15168,,,1
+56725530000000,Pleasant Valley,Ventura,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,1692,,,1
+56725610000000,Rio Elementary,Ventura,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,9,5208,2026-27,2026-12-17T18:26:11-08:00,3
+56726030000000,Simi Valley Unified,Ventura,Spanish,Found,link-only,"A link on the district's own page names a Spanish copy for the current school year. I did not open the file, so this rests on the link.",false,9,7076,2026-27,2026-12-18T06:27:31-08:00,1
+56726110000000,Somis Union,Ventura,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,1,267,2026-27,2026-12-17T18:28:56-08:00,1
+56726520000000,Ventura Unified,Ventura,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,17,10026,2026-27,2026-12-12T17:32:42-08:00,1
+56737590000000,Conejo Valley Unified,Ventura,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,14,8409,,,1
+56739400000000,Moorpark Unified,Ventura,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,6,4008,,,1
+56768280000000,Santa Paula Unified,Ventura,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,10,4417,2026-27,2026-12-12T17:32:48-08:00,1
+57105790000000,Yolo County Office of Education,Yolo,Russian,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,409,,,1
+57105790000000,Yolo County Office of Education,Yolo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,3,220,,,1
+57726780000000,Davis Joint Unified,Yolo,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,4,1541,2026-27,2026-12-17T21:00:25-08:00,1
+57726860000000,Esparto Unified,Yolo,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,4,978,,,1
+57726940000000,Washington Unified,Yolo,Farsi,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,527,,,1
+57726940000000,Washington Unified,Yolo,Pashto,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,33,,,1
+57726940000000,Washington Unified,Yolo,Punjabi,Can't tell,,"My crawler stopped at its page limit before it finished reading this district's site, so it cannot say about this one.",false,1,393,,,1
+57726940000000,Washington Unified,Yolo,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,7,4588,2026-27,2026-12-17T18:29:09-08:00,1
+57727020000000,Winters Joint Unified,Yolo,Spanish,Can't tell,,"A copy in this language was found, but not for the current school year or not clearly labeled.",false,5,1662,,,1
+57727100000000,Woodland Joint Unified,Yolo,Spanish,Found,opened,A Spanish copy of the annual parent rights notice is posted.,false,15,8433,2026-27,2026-12-12T17:32:52-08:00,1
+58727360000000,Marysville Joint Unified,Yuba,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,14,7710,,,1
+58727690000000,Wheatland Union High,Yuba,Spanish,Can't tell,,"My crawler did not find a current notice in any language, so it cannot say about this one.",false,1,45,,,1

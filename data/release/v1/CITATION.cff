@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use these data or this method, please cite it as below."
+title: "Fair Notice open data, release v1: are California school districts posting parent notices in the languages their families speak?"
+type: dataset
+authors:
+  - family-names: Mellamputi
+    given-names: Vedhanth
+    affiliation: "Irvington High School"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: CC-BY-4.0
+url: "https://fair-notice.vercel.app/data"
+abstract: >-
+  803 district-and-language verdicts for California Education Code 48985, with the school counts that
+  set them (6,511 school-and-language rows at 15% or more) and the web addresses that back them. Each verdict
+  says whether the district's Annual Notification of Parent Rights (Education Code 48980) is posted on its own website
+  in that language: Found, Not found online or Can't tell. Posting online is not the only way a district can send notices,
+  so no verdict says a district broke the law.
+keywords:
+  - Education Code 48985
+  - parent notices
+  - language access
+  - California
+references:
+  - type: report
+    title: "California Public Schools: Compliance With Translation Requirements Is High for Spanish but Significantly Lower for Some Other Languages"
+    authors:
+      - name: "California State Auditor"
+    number: "2005-137"
+    year: 2006
+    url: "https://www.auditor.ca.gov/pdfs/reports/2005-137.pdf"

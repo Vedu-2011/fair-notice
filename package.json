@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/data-export/run.mjs",
+    "prebuild": "node scripts/data-export/run.mjs && node scripts/data-release/run.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
