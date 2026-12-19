@@ -5,6 +5,7 @@ import { join } from "node:path";
 vi.mock("server-only", () => ({}));
 const { writtenLanguage } = await import("@/lib/schema");
 const { readDataSet } = await import("@/lib/data/load");
+const { languageTables } = await import("@/lib/data/languages");
 const { languageVerdictChart, studentsNotFoundChart, TOP_LANGUAGES } = await import("@/lib/data/research-charts");
 
 const sample = readDataSet(join(process.cwd(), "public-data", "sample"));
@@ -19,6 +20,13 @@ describe("language verdict chart (sample data)", () => {
     expect(chart.totals.found).toBe(sample.findings.filter((f) => f.verdict === "Found").length);
     expect(chart.totals.notFound).toBe(sample.findings.filter((f) => f.verdict === "Not found online").length);
     expect(chart.totals.cantTell).toBe(sample.findings.filter((f) => f.verdict === "Can't tell").length);
+  });
+
+  it("draws every required pair: no pair is left without a verdict", () => {
+    for (const data of [sample, ...(full ? [live] : [])]) {
+      const all = languageTables(data)!.languages.reduce((n, r) => n + r.counts.Found + r.counts["Not found online"] + r.counts["Can't tell"] + r.counts.notChecked, 0);
+      expect(languageVerdictChart(data)!.totals.pairs).toBe(all);
+    }
   });
 
   it("puts every language past the top few into one 'other' row, last", () => {

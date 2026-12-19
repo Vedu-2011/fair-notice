@@ -91,7 +91,7 @@ function VerdictChart({ data, locale }: { data: DataSet; locale: Locale }) {
           ))}
         </ul>
       </ChartFigure>
-      {chart.totals.cantTell > 0 ? <p className="max-w-[65ch]">{w.verdicts.note(n(chart.totals.cantTell), n(chart.totals.pairs))}</p> : null}
+      {chart.totals.cantTell > 0 && chart.totals.cantTell >= chart.totals.found && chart.totals.cantTell >= chart.totals.notFound ? <p className="max-w-[65ch]">{w.verdicts.note(n(chart.totals.cantTell), n(chart.totals.pairs))}</p> : null}
     </div>
   );
 }
@@ -103,11 +103,11 @@ function StudentsChart({ data, locale }: { data: DataSet; locale: Locale }) {
   const w = research.charts;
   const n = (x: number) => formatNumber(x, locale);
   const biggest = Math.max(...chart.rows.map((r) => r.students));
-  const unit = (r: { students: number; pairs: number }) => w.students.rowUnit(n(r.students), n(r.pairs), r.pairs === 1);
+  const unit = (r: { students: number; pairs: number }) => w.students.rowUnit(n(r.students), r.students === 1, n(r.pairs), r.pairs === 1);
   const alt = w.students.alt(
     n(chart.totalStudents),
     n(chart.totalPairs),
-    chart.rows.map((r) => w.students.altRow(words.language(r.language), n(r.students), w.verdicts.pairsUnit(n(r.pairs), r.pairs === 1))).join(" "),
+    chart.rows.map((r) => w.students.altRow(words.language(r.language), n(r.students), r.students === 1, w.verdicts.pairsUnit(n(r.pairs), r.pairs === 1))).join(" "),
   );
   const table = (
     <DataTable

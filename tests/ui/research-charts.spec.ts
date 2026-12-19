@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 // The charts on /research and /es/research: a text alternative for a screen reader, a real table with the same numbers,
 // keyboard-only, axe 0 with every table open, no sideways scroll. Runs on a sample server, or a live one with FN_LIVE=1.
@@ -65,14 +67,14 @@ for (const p of PAGES) {
   test(`${p.path}: students table adds up, and the picture shows each language's number`, async ({ page }) => {
     await page.goto(p.path);
     const fig = page.locator("figure:has(#chart-students-alt)");
-    if ((await fig.count()) === 0) return; // nothing is "Not found online" in this data set
+    test.skip((await fig.count()) === 0, 'nothing is "Not found online" in this data set');
     await fig.locator("summary").click();
     const rows = await tableRows(fig.locator("table"));
     const body = rows.slice(1, -1);
     const total = rows.at(-1)!;
     expect(body.reduce((s, r) => s + num(r[2]), 0)).toBe(num(total[2]));
     expect(body.reduce((s, r) => s + num(r[1]), 0)).toBe(num(total[1]));
-    for (const r of body) await expect(fig.locator("[role=img]")).toContainText(r[2]);
+    for (const r of body) await expect(fig.locator("[role=img] li", { hasText: r[0] }).first(), r[0]).toContainText(`${r[2]} `);
     const students = body.map((r) => num(r[2]));
     expect(students).toEqual([...students].sort((a, b) => b - a));
   });
@@ -108,25 +110,23 @@ test.describe("live data", () => {
     const table = new Map(tableRowsText.slice(1).filter((r) => r.length === 3).map((r) => [r[0], r[1]]));
     expect(table.size).toBeGreaterThan(8);
     for (const [label, ofText] of table) {
-      const li = fig.locator("li", { hasText: label }).first();
+      const li = fig.locator("li").filter({ has: page.getByText(label, { exact: true }) });
       await expect(li, label).toContainText(`(${ofText})`);
     }
     const alt = (await page.locator("#chart-pdf-alt").textContent()) ?? "";
     for (const label of table.keys()) expect(alt).toContain(label);
   });
 
-  test("Not found online students and the verdict totals equal the manifest", async ({ page }) => {
-    const manifest = await (await page.request.get("/data/findings.csv")).text();
-    expect(manifest.length).toBeGreaterThan(1000);
+  test("verdict totals, Not found online pairs and students equal the manifest", async ({ page }) => {
+    const manifest = JSON.parse(readFileSync(join(process.cwd(), "public-data", "live", "manifest.json"), "utf8")).summary;
     await page.goto("/research");
     const v = page.locator("figure:has(#chart-verdicts-alt)");
     await v.locator("summary").click();
     const total = (await tableRows(v.locator("table"))).at(-1)!;
-    const rowsInCsv = manifest.trim().split("\n").length - 1;
-    expect(num(total[1])).toBe(rowsInCsv);
+    expect([num(total[1]), num(total[2]), num(total[3]), num(total[4])]).toEqual([manifest.pairsRequired, manifest.found, manifest.notFoundOnline, manifest.cantTell]);
     const nf = page.locator("figure:has(#chart-students-alt)");
     await nf.locator("summary").click();
     const nfTotal = (await tableRows(nf.locator("table"))).at(-1)!;
-    expect(num(nfTotal[1])).toBe(num(total[3]));
+    expect([num(nfTotal[1]), num(nfTotal[2])]).toEqual([manifest.notFoundOnline, manifest.studentsInNotFoundPairs]);
   });
 });
