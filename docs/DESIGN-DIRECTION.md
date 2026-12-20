@@ -81,3 +81,50 @@ Run Dec 19, 2026 against the live-data production build on port 3114.
   two short sentences. The guide asks for under 25, so this is still a gap, and it's logged as a question for the planner.
 - [x] **Before/after screenshots: see step 8** (`_coord/design/after/fair-notice-{375,1440}.jpg`).
 - [x] **Tests, typecheck, lint, Playwright + axe: PASS.** typecheck clean; lint 0 errors (9 old warnings in scripts/tests); vitest 274/274; live Playwright 371 passed / 33 skipped (sample-only tests), axe 0 serious/critical at 375 + 1440 in en + es. Sample run: see the handoff.
+
+---
+
+# Round 2 — house style (VEDHANTH-TASTE, juanmora.co feel), job ui4/020, Dec 19–20 2026
+
+Round 1 (above) stays the base: the door, the taped sheets, the empty spaces, the same palette jobs and font pair.
+Round 2 adds the feel and the motion on top. Inspiration only: no juanmora code, images, fonts or text.
+
+## Packages added (step 1)
+| Package | Version | License |
+|---|---|---|
+| gsap (incl. ScrollTrigger, SplitText, CustomEase) | 3.15.1 | GreenSock Standard "no charge" license (gsap.com/standard-license), per the npm README. Free for commercial use since Webflow; all plugins included in the public package. |
+| lenis | 1.3.32 | MIT |
+| three | 0.187.0 | MIT |
+| @react-three/fiber | 9.8.2 | MIT |
+| @react-three/drei | 10.7.9 | MIT |
+| @types/three (dev) | — | MIT |
+
+## Palette for round 2 (one new color, one job)
+| Token | Hex | Job |
+|---|---|---|
+| `--door` | `#16324F` | still the dominant: hero, capsule nav, footer, buttons |
+| `--door-deep` | `#0F2439` | the hero's lower field and the 3D object's shadow side |
+| `--hall-light` (new) | `#F3B562` | LIGHT only: the warm glow around the viewport edges, the 3D rim light, the second tone of the huge headline. Never a status. Picked from the masking-tape family so it belongs to the door, not to juanmora's peach. Contrast on door: 7.9:1 (AAA large). |
+| `--ink` | `#B3261E` | still "Not found online" and nothing else |
+| `--paper` / `--wall` | `#FFFFFF` / `#EEF1F4` | unchanged |
+
+Why not juanmora's cream base: DESIGN-GUIDE bans the cream+serif+big-number template, and round 1 already proved the
+navy door passes the squint test. The house "warm base + glow" is met by warm hallway light falling on the navy door.
+
+## First screen (1440)
+```
+          ( [FN] Find a district  By language  How it works  For researchers | EN/ES )   <- floating capsule
+ .-----------------------------------------------------------------------------------.
+ | 966 districts checked Dec 12–19                                                     |  warm amber glow
+ |  Can every California parent           <- 9–11vw, white, Noto Serif Display 800     |  on the edges
+ |  read the notice of their rights?      <- second line in hall-light amber          |
+ |                                                                                     |
+ |  [ big search box ............ ][Find]          ( 3D: Irvine's real notice, turning  |
+ |  0 of 2  Irvine Unified languages found          to show Chinese / Spanish = empty ) |
+ '-----------------------------------------------------------------------------------'
+   pinned "how it works": 1 find → 2 which languages the law asks → 3 the door → 4 can a reader open it
+```
+## The ONE memorable thing
+The real Irvine Unified notice, as a 3D sheet of paper, slowly turning on the navy door. Its back sides are the
+languages the law asks for, and each is blank with a red "Not found online" sticker. It only makes sense for this app.
+Fallback (phones < 768px, no WebGL, reduced motion): the round-1 taped door, which is the same real data, flat.
