@@ -54,3 +54,40 @@ and bring navy into the body so the page doesn't feel like two sites.
 | 4 | MEDIUM | pinnedSteps | Opacity swaps only, so nothing physical carries between steps | The 3D sheet turns with the scrub. Add a progress rail |
 | 5 | LOW | lower page | No scroll motion after the steps | Scrubbed text fill on the story. Counts and the map reveal on entry |
 Cleared: reduced motion (every system checks it), transform/opacity-only keyframes, no transition-all.
+
+## Loops (production build, `next start` on 3114, Dec 20 2026)
+
+Each loop: a new subagent that saw only that loop's frames (no code, no earlier scores).
+
+| Score | Start | Loop 1 (a1ae21f) | Loop 2 (00f25b5) | Loop 3 (ba54966) |
+|---|---|---|---|---|
+| First-5-seconds motion | 5 | 4 | 5 | 4 |
+| Scroll motion | 4 | 5 | 6 | 4 |
+| Type | 6 | 6 | 6 | 6 |
+| Color / glow | 4 | 4 | 4 | 4 |
+| 3D object | 3 | 4 | 5 | 3 |
+| Looks dated (lower is better) | 6 | 6 | 5 | 5 |
+| Looks AI-made (lower is better) | 6 | 6 | 6 | 6 |
+
+The target (every score 8+, dated and AI-made 3 or lower) was NOT reached in the 3 loops the job allows. The scores move about
+one point between judges looking at nearly the same page, so a single loop's change is within noise.
+
+What each loop fixed:
+- Loop 1 → 2: the search box is focusable during the opening (hero items fade with opacity, not visibility; a keyboard test
+  caught it). No aria-label on the story paragraph (SplitText `aria: "none"`; axe caught it). The curtain slides up as one
+  panel. A lit rim instead of a wide brown haze. Brighter, warm paper. Icon-only PDF badges (the face drew "✕✗"). Steps
+  heading and words grouped beside the sheet.
+- Loop 2 → 3: solid nav capsule, a tighter and dimmer glow behind the sheet, a wider sheet column, a quicker curtain.
+  (A taller hero stage pushed the sheet below the fold, so I reverted it; its frames are in `after/_old/`.)
+- After loop 3: the headline line masks clipped descenders ("g" in "rights" stayed cut). Fixed with padding plus negative
+  margins. Final frames: `after/fair-notice-r3-final/`.
+
+What every judge kept asking for (bigger than one job's polish):
+1. The light "wall" half (facts, map, county list) has no motion and reads like a data report. Count 228 / 160 up on
+   enter, fill the map as it arrives, fold the 66-row county list by default.
+2. The hero sheet is small and its front face is a blurred picture. Make the readable "owed" face the hero face, or
+   make the sheet much bigger.
+3. The opening is "a template" (logo + bar + wipe). An opening about the product (the notice turning through languages)
+   would score higher.
+4. Mid-turn the sheet goes edge-on (a thin sliver) while the old step text blurs out: a weak frame.
+5. Floating pill nav + big-number-beside-small-text + rounded light card = read as AI-made by every judge.
