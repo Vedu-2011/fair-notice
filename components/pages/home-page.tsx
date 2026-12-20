@@ -115,7 +115,13 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section aria-labelledby="page-title" className="door-band -mt-8 bg-door pb-14 pt-8 text-on-door [--ring:var(--on-door)] sm:-mt-12 sm:pb-20 sm:pt-12">
         {/* Phones: line, question, the door, then the summary and search, so the real notices are on the first screen.
             Laptops: question, summary and search on the left, the door on the right across all rows. */}
-        <div className="grid gap-y-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-16 lg:[grid-template-areas:'line_door'_'title_door'_'summary_door'_'search_door']">
+        <div
+          className={
+            door
+              ? "grid gap-y-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-16 lg:[grid-template-areas:'line_door'_'title_door'_'summary_door'_'search_door']"
+              : "grid max-w-3xl gap-y-6"
+          }
+        >
           <p className="reveal text-base text-on-door-soft lg:[grid-area:line]" style={{ "--i": 0 } as React.CSSProperties}>
             {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
           </p>

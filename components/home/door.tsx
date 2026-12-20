@@ -46,7 +46,7 @@ function LanguageSheet({ r, thumbs, tilt, m }: { r: RequiredLanguage; thumbs: Se
     return (
       <>
         <PostedSheet src={pic ? `/thumbs/${file.id}.webp` : undefined} alt={pic ? p.picture(name) : undefined} sticker={pic ? undefined : stickerFor(r, m.words)} tilt={tilt} />
-        <Caption title={name} detail={p.fileLine(file.kind === "handbook" ? "handbook" : "annual", file.schoolYear, file.pdf?.pages ?? null)} />
+        <Caption title={name} detail={`${m.words.verdict.Found}. ${p.fileLine(file.kind === "handbook" ? "handbook" : "annual", file.schoolYear, file.pdf?.pages ?? null)}`} />
       </>
     );
   }
@@ -90,7 +90,7 @@ export function Door({ door, thumbs, locale }: { door: DoorView; thumbs: Set<str
           {english ? (
             <>
               <PostedSheet src={englishPic ? `/thumbs/${english.id}.webp` : undefined} alt={englishPic ? p.picture(p.english) : undefined} sticker={englishPic ? undefined : { text: m.words.verdict.Found, tone: "found" }} tilt={TILTS[0]} />
-              <Caption title={p.english} detail={p.fileLine("annual", english.schoolYear, english.pdf?.pages ?? null)} />
+              <Caption title={p.english} detail={p.fileLine(english.kind === "handbook" ? "handbook" : "annual", english.schoolYear, english.pdf?.pages ?? null)} />
             </>
           ) : (
             <>

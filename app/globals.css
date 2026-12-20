@@ -249,10 +249,10 @@
     font-size: 8.5pt !important;
     line-height: 1.25 !important;
   }
-  .print-sheet .font-serif {
+  .print-sheet .font-display {
     font-size: 11pt !important;
   }
-  .print-sheet .font-serif span {
+  .print-sheet .font-display span {
     font-size: 18pt !important;
   }
   .print-sheet table th,
@@ -264,7 +264,7 @@
   .print-sheet a {
     color: black !important;
   }
-  .print-sheet .bg-muted {
+  .print-sheet .bg-wall {
     background: none !important;
     padding: 0 !important;
   }
@@ -288,13 +288,15 @@
 
 /* One page-load reveal on the home hero: the line, the question, the summary and the search rise in turn, then each sheet is
    pinned to the door one after another. --i on each element sets its place in the order. Off for reduced motion. */
+/* No opacity in either: text and stickers keep full contrast in every frame (axe and low-vision readers see them as
+   they end up). Lines wipe up into place; sheets drop and settle as if just taped. */
 @keyframes fn-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
+  from { clip-path: inset(0 -10% 100% -10%); transform: translateY(14px); }
+  to { clip-path: inset(-10% -10% -10% -10%); transform: none; }
 }
 @keyframes fn-pin {
-  from { opacity: 0; transform: translateY(-16px) rotate(-2.5deg); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(-16px) rotate(-2.5deg); }
+  to { transform: none; }
 }
 .reveal {
   animation: fn-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;

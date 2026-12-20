@@ -147,7 +147,7 @@ export function DistrictPrintPage({ locale, cds }: { locale: Locale; cds: string
           </ul>
         </section>
 
-        <p className="font-display text-xl font-bold">{m.common.notTheWholeStory}</p>
+        <p className="font-display text-lg font-semibold">{m.common.notTheWholeStory}</p>
 
         <section aria-labelledby="letter-heading" className="space-y-2">
           <h2 id="letter-heading" className="text-2xl">{t.letter.heading}</h2>
