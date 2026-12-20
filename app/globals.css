@@ -312,3 +312,37 @@
     animation: none;
   }
 }
+
+/* ---------- Round 2: house style (docs/DESIGN-DIRECTION.md) ---------- */
+:root {
+  /* LIGHT only: edge glow, 3D rim light, the second tone of the hero headline. Never a status color. */
+  --hall-light: #f3b562;
+}
+@theme inline {
+  --color-hall-light: var(--hall-light);
+}
+
+/* Headings that will rise start hidden only when motion is allowed and JS will reveal them; if the script never runs they
+   still appear at 2.5 s, so the page can never get stuck blank. */
+@keyframes fn-show { to { visibility: visible; } }
+.motion-ok [data-split] {
+  visibility: hidden;
+  animation: fn-show 0s 2.5s forwards;
+}
+
+/* Warm light falling on the door from the hallway: a soft inner glow around the viewport. Fixed, under nothing clickable. */
+.edge-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 120px 10px color-mix(in srgb, var(--hall-light) 30%, transparent),
+    inset 0 0 36px 0 color-mix(in srgb, var(--hall-light) 22%, transparent);
+}
+@media (max-width: 767px) {
+  .edge-glow { box-shadow: inset 0 0 48px 0 color-mix(in srgb, var(--hall-light) 26%, transparent); }
+}
+@media (forced-colors: active) {
+  .edge-glow { display: none; }
+}

@@ -84,7 +84,7 @@ Run Dec 19, 2026 against the live-data production build on port 3114.
 
 ---
 
-# Round 2 — house style (VEDHANTH-TASTE, juanmora.co feel), job ui4/020, Dec 19–20 2026
+# Round 2 — house style (VEDHANTH-TASTE, juanmora.co feel), job ui4/020, Dec 19 2026
 
 Round 1 (above) stays the base: the door, the taped sheets, the empty spaces, the same palette jobs and font pair.
 Round 2 adds the feel and the motion on top. Inspiration only: no juanmora code, images, fonts or text.

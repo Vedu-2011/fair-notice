@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible_Next, Noto_Serif_Display } from "next/font/google
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SampleBanner } from "@/components/site/sample-banner";
+import { Motion } from "@/components/motion/motion-provider";
 import { getData } from "@/lib/data/load";
 import type { Locale } from "@/lib/i18n/locale";
 import { getMessages } from "@/messages";
@@ -25,12 +26,19 @@ export function shellMetadata(locale: Locale): Metadata {
   return { title: { default: m.siteName, template: `%s · ${m.siteName}` }, description: m.description };
 }
 
+/** Runs before first paint: marks the page as "motion allowed" so headings that will rise can start hidden (no flash).
+ *  With reduced motion the class is never added and everything shows in its final state. */
+const MOTION_FLAG = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion-ok")`;
+
 /** The <html> frame for one site language: lang attribute, skip link, header, sample banner, main and footer. */
 export function PageShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const { manifest } = getData();
   const m = getMessages(locale).common;
   return (
-    <html lang={locale} className={FONT_CLASSES}>
+    <html lang={locale} className={FONT_CLASSES} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_FLAG }} />
+      </head>
       <body className="flex min-h-full flex-col text-lg leading-relaxed">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-2 focus:text-lg focus:font-semibold">
           {m.skipLink}
@@ -41,6 +49,9 @@ export function PageShell({ locale, children }: { locale: Locale; children: Reac
           {children}
         </main>
         <SiteFooter manifest={manifest} locale={locale} />
+        {/* Warm hallway light around the screen edges (house style). Pure decoration, never over text contrast. */}
+        <div aria-hidden="true" className="edge-glow" />
+        <Motion locale={locale} />
       </body>
     </html>
   );
