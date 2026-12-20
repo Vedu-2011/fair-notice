@@ -30,7 +30,8 @@ function Caption({ title, detail }: { title: string; detail: string }) {
   return (
     <p className="mt-4 leading-tight">
       <span className="block text-lg font-bold">{title}</span>
-      {detail ? <span className="mt-1 block text-base text-on-door-soft">{detail}</span> : null}
+      {/* The file line and the school count stay for screen readers; the district page shows them to everyone. */}
+      {detail ? <span className="sr-only">{detail}</span> : null}
     </p>
   );
 }

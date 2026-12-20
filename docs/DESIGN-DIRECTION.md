@@ -58,4 +58,26 @@ Nothing is deleted from the content: every caveat stays, either right under the 
 to /method) or in the story/facts sections and on /method as before.
 
 ## Slop check (guide section 5) — results
-Filled in after step 6 (see below).
+Run Dec 19, 2026 against the live-data production build on port 3114.
+
+- [x] **Squint test: PASS.** Blurred, the home is a navy door band with white paper sheets taped on it and red stickers on
+  the empty spaces. It reads as "notices on a door", not as "a cream page with a number".
+- [x] **Swap test: PASS.** Put "Owed" or "By the Book" on it and it doesn't fit: the hero is one district's parent-rights
+  notices, with the missing languages shown as empty taped-up spaces.
+- [x] **Zero section-2 items: PASS.** `git diff origin/next...HEAD | grep -E "indigo|violet|purple|Inter|border-gray-200|hairline"`
+  matches only one line, and it's this doc's own sentence "No hairline borders". No ban-list fonts. I removed the
+  cream+serif+big-number template, the left accent stripes on quotes, cards and closing lines, the boxed 3-up card grid
+  in the method accuracy section, and the boxed stat lists on home. Tinted blocks left in place are real groupings
+  (tables, the letter box, details panels), not wrappers around plain text. On the district page, "What a screen reader does" still has
+  white panels with tinted rows inside. I left it because it's a real two-column comparison, but it's the closest
+  thing left to nested cards. Next pass could flatten it.
+- [x] **Hero is real data plus one action: PASS.** It shows Irvine Unified's real English 2026-27 first page (stored thumbnail), its real
+  required languages (Chinese, Spanish) as empty spaces marked Not found online, and the real count "0 of 2". The one action is the
+  district search. The nav has 4 links plus the language switch.
+- [~] **Under 25 words of small text on the first screen: PARTIAL.** I measured it with Playwright: text 18px or smaller inside the
+  first viewport. Leaving out the nav (8 words), it's 44 words at 375 and about 51 at 1440, after I moved the sheet file/school lines to screen-reader-only.
+  12 of those words are the artifact's own labels (3 language names, 3 "Not found online" stickers). Most of the rest are the hero line
+  (district count and check dates) and the caveat. fn-rules says every page must carry the caveat, so I kept it, cut to
+  two short sentences. The guide asks for under 25, so this is still a gap, and it's logged as a question for the planner.
+- [x] **Before/after screenshots: see step 8** (`_coord/design/after/fair-notice-{375,1440}.jpg`).
+- [ ] **Tests, typecheck, lint, Playwright + axe:** see the handoff for the gate result (step 7).
