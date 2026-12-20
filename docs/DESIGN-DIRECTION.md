@@ -80,4 +80,4 @@ Run Dec 19, 2026 against the live-data production build on port 3114.
   (district count and check dates) and the caveat. fn-rules says every page must carry the caveat, so I kept it, cut to
   two short sentences. The guide asks for under 25, so this is still a gap, and it's logged as a question for the planner.
 - [x] **Before/after screenshots: see step 8** (`_coord/design/after/fair-notice-{375,1440}.jpg`).
-- [ ] **Tests, typecheck, lint, Playwright + axe:** see the handoff for the gate result (step 7).
+- [x] **Tests, typecheck, lint, Playwright + axe: PASS.** typecheck clean; lint 0 errors (9 old warnings in scripts/tests); vitest 274/274; live Playwright 371 passed / 33 skipped (sample-only tests), axe 0 serious/critical at 375 + 1440 in en + es. Sample run: see the handoff.
