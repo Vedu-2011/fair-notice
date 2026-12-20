@@ -16,7 +16,7 @@ const LABEL_TONE: Record<SheetLabel["tone"], { cls: string; mark: MarkShape }> =
 };
 
 /** Two strips of masking tape holding the top corners. Pure decoration. */
-function Tape() {
+export function Tape() {
   return (
     <>
       <span aria-hidden="true" className="absolute -top-2.5 left-[8%] z-10 h-5 w-[34%] -rotate-[7deg] bg-tape shadow-[0_1px_1px_rgb(0_0_0/0.12)]" />

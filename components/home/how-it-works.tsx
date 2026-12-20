@@ -1,5 +1,5 @@
 import { stickerFor } from "@/components/home/door";
-import { PostedSheet, SheetSticker } from "@/components/site/posted-sheet";
+import { PostedSheet, SheetSticker, Tape } from "@/components/site/posted-sheet";
 import type { DoorView } from "@/lib/data/lead-story";
 import { plural } from "@/lib/content/format";
 import { type Locale } from "@/lib/i18n/locale";
@@ -8,13 +8,22 @@ import { getMessages } from "@/messages";
 
 type Words = ReturnType<typeof getMessages>;
 
-/** The panel each step's picture sits on: a light card, the same paper and ink as the rest of the site. */
-const PANEL = "rounded-[10px] bg-paper p-6 text-foreground shadow-[0_24px_48px_-24px_rgb(10_20_30/0.45)] sm:p-8";
+/** Each step's picture is a sheet of paper taped to the wall (the site's artifact), not a card. */
+const PANEL = "bg-paper p-6 text-foreground shadow-[0_2px_3px_rgb(10_20_30/0.14),0_24px_40px_-22px_rgb(10_20_30/0.5)] sm:p-8";
+
+function Taped({ tilt, className = "", children }: { tilt: number; className?: string; children: React.ReactNode }) {
+  return (
+    <div className="relative" style={{ transform: `rotate(${tilt}deg)` }}>
+      <Tape />
+      <div className={`${PANEL} ${className}`}>{children}</div>
+    </div>
+  );
+}
 
 /** Step 1: the languages the state's school counts say this district owes. */
 function OwedShot({ door, m }: { door: DoorView; m: Words }) {
   return (
-    <div className={PANEL}>
+    <Taped tilt={-0.8}>
       <p className="font-display text-2xl font-bold">{door.name}</p>
       <ul className="mt-5 space-y-3">
         {door.required.map((r) => (
@@ -24,14 +33,14 @@ function OwedShot({ door, m }: { door: DoorView; m: Words }) {
           </li>
         ))}
       </ul>
-    </div>
+    </Taped>
   );
 }
 
-/** Step 2: what the website search turned up, one label per language, in the same words as everywhere else. */
+/** Step 2: the real English first page taped up, and what the website search turned up for each language (same labels as everywhere). */
 function SearchShot({ door, m, src }: { door: DoorView; m: Words; src?: string }) {
   return (
-    <div className={`${PANEL} grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] items-center gap-6`}>
+    <div className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-center gap-8">
       <PostedSheet src={src} tilt={-1.5} />
       <ul className="space-y-3">
         <li className="flex flex-wrap items-center justify-between gap-2">
@@ -54,7 +63,7 @@ function PdfShot({ door, m, locale }: { door: DoorView; m: Words; locale: Locale
   const pdf = door.english?.pdf;
   if (!pdf) return null;
   return (
-    <div className={PANEL}>
+    <Taped tilt={-0.5}>
       <p className="font-display text-2xl font-bold">
         {m.words.language("English")} PDF{" "}
         <span className="text-lg font-normal">{plural(pdf.pages, m.home.page[0], m.home.page[1], locale)}</span>
@@ -70,7 +79,7 @@ function PdfShot({ door, m, locale }: { door: DoorView; m: Words; locale: Locale
           );
         })}
       </ul>
-    </div>
+    </Taped>
   );
 }
 

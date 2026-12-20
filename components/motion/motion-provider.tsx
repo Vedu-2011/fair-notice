@@ -103,8 +103,8 @@ function pinnedSteps(root: ParentNode) {
     texts.forEach((text, i) => {
       if (i === 0) return;
       const out = i - 0.6;
-      const into = out + STEP_HALF;
-      // The old step leaves before the new one arrives, so two steps never sit on top of each other mid-scroll.
+      const into = out + STEP_HALF * 0.6;
+      // The new step arrives as the old one is almost gone: never two full steps on top of each other, never an empty frame.
       // Step words fade with opacity only, so screen readers still read every step wherever the scroll is.
       tl.to(texts[i - 1], { opacity: 0, yPercent: -30, duration: STEP_HALF }, out)
         .to(shots[i - 1], { autoAlpha: 0, scale: 0.96, yPercent: -6, duration: STEP_HALF }, out)
