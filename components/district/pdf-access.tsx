@@ -26,7 +26,7 @@ export function PdfAccess({ notices, locale = "en" }: { notices: readonly Notice
   ];
   const alt = ALT_STATUSES.filter((k) => c.alt[k] > 0).map((k) => ({ label: t.altRows[k], value: of(c.alt[k], c.read) }));
   return (
-    <section aria-labelledby="pdf-access-heading" className="space-y-4 rounded-lg bg-card p-4 sm:p-6">
+    <section aria-labelledby="pdf-access-heading" className="space-y-4 rounded-[3px] bg-card p-4 sm:p-6">
       <h2 id="pdf-access-heading" className="text-3xl sm:text-4xl">{t.heading}</h2>
       <p className="max-w-[65ch]">{t.intro(c.files)}</p>
       <div className="grid gap-6 sm:grid-cols-3">
@@ -48,7 +48,7 @@ function Group({ heading, rows }: { heading: string; rows: { label: string; valu
       <h3 className="text-xl font-semibold">{heading}</h3>
       <ul className="space-y-1">
         {rows.map((r) => (
-          <li key={r.label} className="flex justify-between gap-4 rounded-md bg-muted px-3 py-2">
+          <li key={r.label} className="flex justify-between gap-4 rounded-[3px] bg-wall px-3 py-2">
             <span>{r.label}</span>
             <span className="whitespace-nowrap font-semibold"><span className="sr-only">: </span>{r.value}</span>
           </li>

@@ -102,7 +102,7 @@ export function DistrictPrintPage({ locale, cds }: { locale: Locale; cds: string
         <p><PrintButton label={t.screen.printButton} /></p>
       </div>
 
-      <article className="print-sheet space-y-5 rounded-lg bg-card p-6 sm:p-8">
+      <article className="print-sheet space-y-5 rounded-[3px] bg-card p-6 sm:p-8">
         <header className="space-y-1">
           <p className="font-semibold uppercase tracking-wide text-muted-foreground">{t.eyebrow}</p>
           <h1 className="text-3xl sm:text-4xl">{district.name}</h1>
@@ -128,7 +128,7 @@ export function DistrictPrintPage({ locale, cds }: { locale: Locale; cds: string
         <section aria-labelledby="found-heading" className="space-y-2">
           <h2 id="found-heading" className="text-2xl">{t.found.heading}</h2>
           {!pending && required.length > 0 ? (
-            <p className="font-serif text-xl font-semibold leading-snug">
+            <p className="font-display text-xl font-semibold leading-snug">
               <span className="mr-2 text-4xl font-bold leading-none">{formatNumber(found, locale)}</span>
               {m.district.answer.foundOf(required.length)}
             </p>
@@ -147,13 +147,13 @@ export function DistrictPrintPage({ locale, cds }: { locale: Locale; cds: string
           </ul>
         </section>
 
-        <p className="border-l-[6px] border-primary pl-4 font-serif text-lg font-semibold">{m.common.notTheWholeStory}</p>
+        <p className="font-display text-xl font-bold">{m.common.notTheWholeStory}</p>
 
         <section aria-labelledby="letter-heading" className="space-y-2">
           <h2 id="letter-heading" className="text-2xl">{t.letter.heading}</h2>
           <p>{t.letter.intro}</p>
           {machineNote ? <p className="font-semibold">{machineNote}</p> : null}
-          <div lang={letter.lang} dir={letter.dir} className="whitespace-pre-wrap rounded-md bg-muted p-4">
+          <div lang={letter.lang} dir={letter.dir} className="whitespace-pre-wrap rounded-[3px] bg-wall p-4">
             <p className="font-semibold">{letter.subject}</p>
             <p className="mt-2">{fillLetter(letter, district.name)}</p>
           </div>

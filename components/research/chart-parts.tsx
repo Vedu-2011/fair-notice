@@ -24,14 +24,14 @@ export function ChartFigure({
   children: ReactNode;
 }) {
   return (
-    <figure className="space-y-4 rounded-lg bg-card p-4 sm:p-6">
+    <figure className="space-y-4 rounded-[3px] bg-card p-4 sm:p-6">
       <figcaption id={`${id}-title`} className="text-xl font-semibold sm:text-2xl">{title}</figcaption>
       <div role="img" aria-labelledby={`${id}-title`} aria-describedby={`${id}-alt`} className="space-y-4">
         {children}
       </div>
       <p id={`${id}-alt`} hidden>{alt}</p>
       {table && tableToggle ? (
-        <details className="rounded-md bg-muted">
+        <details className="rounded-[3px] bg-wall">
           <summary className="cursor-pointer px-4 py-3 text-lg font-semibold">{tableToggle}</summary>
           <div className="px-2 pb-3 sm:px-4">{table}</div>
         </details>
@@ -46,10 +46,10 @@ export function DataTable({ caption, head, rows, minWidth = "28rem", footRow }: 
   const cell = (c: string, i: number, key: string) =>
     i === 0 ? <th key={key} scope="row" className="px-4 py-3 text-left font-semibold">{c}</th> : <td key={key} className="px-4 py-3 text-right tabular-nums">{c}</td>;
   return (
-    <div role="region" aria-label={caption} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+    <div role="region" aria-label={caption} tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
       <table className="w-full text-lg" style={{ minWidth }}>
         <caption className="sr-only">{caption}</caption>
-        <thead className="bg-muted">
+        <thead className="bg-door text-on-door">
           <tr>
             {head.map((h, i) => (
               <th key={h} scope="col" className={i === 0 ? "px-4 py-3 text-left" : "px-4 py-3 text-right"}>{h}</th>
@@ -58,12 +58,12 @@ export function DataTable({ caption, head, rows, minWidth = "28rem", footRow }: 
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r[0]} className="even:bg-muted/50">{r.map((c, i) => cell(c, i, `${r[0]}|${i}`))}</tr>
+            <tr key={r[0]} className="even:bg-wall">{r.map((c, i) => cell(c, i, `${r[0]}|${i}`))}</tr>
           ))}
         </tbody>
         {footRow ? (
           <tfoot>
-            <tr className="bg-muted font-semibold">{footRow.map((c, i) => cell(c, i, `foot|${i}`))}</tr>
+            <tr className="bg-accent font-semibold">{footRow.map((c, i) => cell(c, i, `foot|${i}`))}</tr>
           </tfoot>
         ) : null}
       </table>

@@ -16,7 +16,7 @@ export function PageAddress({ path }: { path: string }) {
 }
 
 const PRINT_BUTTON =
-  "rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-3";
+  "rounded-[3px] bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground shadow-[inset_0_-3px_0_var(--door-deep)] transition-colors hover:bg-door-deep active:translate-y-px focus-visible:outline-3";
 
 export function PrintButton({ label }: { label: string }) {
   return (

@@ -18,7 +18,7 @@ function TableBox({ labelId, hint, children }: { labelId: string; hint: string; 
     <div className="space-y-2">
       {/* Both tables are wider than a phone, and nothing on screen says the box scrolls, so say it in words. */}
       <p id={`${labelId}-hint`} className="text-base text-muted-foreground md:hidden">{hint}</p>
-      <div role="region" aria-labelledby={labelId} aria-describedby={`${labelId}-hint`} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+      <div role="region" aria-labelledby={labelId} aria-describedby={`${labelId}-hint`} tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
         {children}
       </div>
     </div>
@@ -43,13 +43,13 @@ function DistrictList({ row, locale }: { row: LanguageRow; locale: Locale }) {
   const { languages: m, words: w } = getMessages(locale);
   return (
     <li>
-      <details className="rounded-md bg-card">
+      <details className="rounded-[3px] bg-card">
         <summary className="cursor-pointer px-4 py-3 text-lg font-semibold">
           {w.language(row.language)} <span className="font-normal text-muted-foreground">({plural(row.districts, m.district[0], m.district[1], locale)})</span>
         </summary>
         <ul className="space-y-2 px-4 pb-4">
           {row.list.map(({ district, verdict, basis }) => (
-            <li key={district.cds} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-muted px-4 py-2">
+            <li key={district.cds} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[3px] bg-wall px-4 py-2">
               {/* A plain link on purpose: this page lists a district under every language it owes, thousands of rows. Next's <Link> adds a hydrated client component to each. */}
               <a href={localePath(locale, `/district/${district.cds}`)} className="text-lg underline">{district.name}</a>
               <span className="text-muted-foreground">{m.county(district.county)}</span>
@@ -94,7 +94,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
         <TableBox labelId="by-language-heading" hint={common.swipeHint}>
           <table className="w-full min-w-[40rem] text-lg">
             <caption className="sr-only">{m.eachCaption}</caption>
-            <thead className="bg-muted">
+            <thead className="bg-door text-on-door">
               <tr>
                 <th scope="col" className={cell}>{m.colLanguage}</th>
                 <th scope="col" className={num}>{m.colDistrictsOwe}</th>
@@ -106,7 +106,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
             </thead>
             <tbody>
               {languages.map((r) => (
-                <tr key={r.language} className="even:bg-muted/50">
+                <tr key={r.language} className="even:bg-wall">
                   <th scope="row" className={`${cell} font-semibold`}>
                     {w.language(r.language)}
                     <MiniStack found={r.counts.Found} notFound={r.counts["Not found online"]} cantTell={r.counts["Can't tell"]} />
@@ -142,7 +142,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
         <TableBox labelId="by-county-heading" hint={common.swipeHint}>
           <table className="w-full min-w-[36rem] text-lg">
             <caption className="sr-only">{m.countyCaption}</caption>
-            <thead className="bg-muted">
+            <thead className="bg-door text-on-door">
               <tr>
                 <th scope="col" className={cell}>{m.colCounty}</th>
                 <th scope="col" className={num}>{m.colDistrictsOweAny}</th>
@@ -154,7 +154,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
             </thead>
             <tbody>
               {owingCounties.map((c) => (
-                <tr key={c.county} className="even:bg-muted/50">
+                <tr key={c.county} className="even:bg-wall">
                   <th scope="row" className={`${cell} font-semibold`}>{c.county}</th>
                   <td className={num}>{m.ofTotal(formatNumber(c.districtsOwing, locale), formatNumber(c.districts, locale))}</td>
                   <td className={num}>{formatNumber(c.pairs, locale)}</td>
@@ -166,7 +166,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
         </TableBox>
       </section>
 
-      <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">
+      <p className="max-w-[65ch] font-display text-2xl font-bold leading-snug sm:text-3xl">
         {m.closing(common.notTheWholeStory, v["Not found online"])}
       </p>
     </div>

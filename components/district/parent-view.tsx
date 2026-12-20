@@ -1,20 +1,10 @@
-import Image from "next/image";
 import { StatusMark } from "@/components/site/status-mark";
+import { EmptySpace, PostedSheet } from "@/components/site/posted-sheet";
 import type { RequiredLanguage } from "@/lib/data/derive";
 import { letterLangFor } from "@/lib/content/request-letters";
 import type { Locale } from "@/lib/i18n/locale";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 import { getMessages } from "@/messages";
-
-/** Size the thumbnails were drawn at (scripts/thumbs/make-thumbs.py): letter-shaped, 180 px wide. */
-const THUMB = { width: 180, height: 233 } as const;
-
-const SHEET =
-  "relative aspect-[8.5/11] w-full overflow-hidden rounded-sm shadow-[0_1px_2px_rgb(29_27_24/0.08),0_10px_24px_-12px_rgb(29_27_24/0.35)]";
-
-/** A missing page: faint stripes, so it reads as "nothing here" without any border. */
-const EMPTY_STRIPES =
-  "repeating-linear-gradient(135deg, var(--muted) 0 10px, var(--background) 10px 20px)";
 
 const ORDER: Record<string, number> = {
   "Not found online": 0,
@@ -38,24 +28,6 @@ function newest(list: Notice[]): Notice | null {
   );
 }
 
-/** A page with nothing on it but a short faint pattern of lines, for a file I found but have no picture of. */
-function DrawnPage() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-full flex-col gap-2 bg-card p-[12%]"
-    >
-      <span className="mb-2 h-2 w-3/4 rounded-full bg-muted-foreground/40" />
-      {Array.from({ length: 9 }, (_, i) => (
-        <span
-          key={i}
-          className={`h-1 rounded-full bg-muted ${i % 3 === 2 ? "w-2/3" : "w-full"}`}
-        />
-      ))}
-    </div>
-  );
-}
-
 function FilePage({
   notice,
   label,
@@ -69,21 +41,14 @@ function FilePage({
 }) {
   const p = getMessages(locale).district.parent;
   return (
-    <figure className="space-y-3">
-      <div className={SHEET}>
-        {thumbs.has(notice.id) ? (
-          <Image
-            src={`/thumbs/${notice.id}.webp`}
-            width={THUMB.width}
-            height={THUMB.height}
-            alt={p.picture(label)}
-            unoptimized
-            className="h-full w-full bg-white object-cover object-top"
-          />
-        ) : (
-          <DrawnPage />
-        )}
-      </div>
+    <figure className="space-y-4">
+      {/* The real first page, taped up; plain paper with a "Found" label when I have no picture of it. */}
+      <PostedSheet
+        src={thumbs.has(notice.id) ? `/thumbs/${notice.id}.webp` : undefined}
+        alt={thumbs.has(notice.id) ? p.picture(label) : undefined}
+        sticker={thumbs.has(notice.id) ? undefined : { text: getMessages(locale).words.verdict.Found, tone: "found" }}
+        tilt={-1.2}
+      />
       <figcaption>
         <span className="flex items-center gap-2 text-lg font-semibold">
           <span className="text-found">
@@ -106,10 +71,10 @@ function FilePage({
 /** How an empty page reads: a cross for "not found", a question mark for "can't tell" or "not checked", a check for a Found with no file to show. */
 type EmptyTone = "missing" | "unknown" | "found";
 
-const TONE: Record<EmptyTone, { box: string; mark: string; shape: "cross" | "question" | "check" }> = {
-  missing: { box: "bg-card text-ink", mark: "text-ink", shape: "cross" },
-  unknown: { box: "bg-unknown-bg text-unknown", mark: "text-unknown", shape: "question" },
-  found: { box: "bg-found-bg text-found", mark: "text-found", shape: "check" },
+const TONE: Record<EmptyTone, { mark: string; shape: "cross" | "question" | "check" }> = {
+  missing: { mark: "text-ink", shape: "cross" },
+  unknown: { mark: "text-unknown", shape: "question" },
+  found: { mark: "text-found", shape: "check" },
 };
 
 function EmptyPage({
@@ -125,17 +90,8 @@ function EmptyPage({
 }) {
   const t = TONE[tone];
   return (
-    <figure className="space-y-3">
-      <div
-        className={`${SHEET} flex items-center justify-center p-4`}
-        style={{ background: EMPTY_STRIPES }}
-      >
-        <p
-          className={`rounded-md px-2 py-2 text-center font-serif text-base font-semibold leading-snug sm:px-3 sm:text-xl ${t.box}`}
-        >
-          {text}
-        </p>
-      </div>
+    <figure className="space-y-4">
+      <EmptySpace sticker={{ text, tone }} surface="wall" />
       <figcaption>
         <span className="flex items-center gap-2 text-lg font-semibold">
           <span className={t.mark}>
@@ -195,7 +151,7 @@ export function ParentView({
   const detail = p.requiredAt(target.schools.length, THRESHOLD_PERCENT);
 
   return (
-    <div className="space-y-5 rounded-lg bg-muted p-5 sm:p-8">
+    <div className="space-y-6 rounded-[3px] bg-wall p-5 sm:p-8">
       <h3 className="text-2xl sm:text-3xl">
         {missing ? p.heading(inSentence) : p.headingFound}
       </h3>
@@ -240,7 +196,7 @@ export function ParentView({
             <p>
               <a
                 href={code ? `?lang=${code}#do-heading` : "#do-heading"}
-                className="inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:opacity-90"
+                className="inline-block rounded-[3px] bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline shadow-[inset_0_-3px_0_var(--door-deep)] transition-colors hover:bg-door-deep active:translate-y-px"
               >
                 {p.askFor(inSentence)}
               </a>

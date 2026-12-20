@@ -45,10 +45,10 @@ function ColumnTable({ id, file, cols }: { id: string; file: string; cols: [stri
   return (
     <div className="space-y-3">
       <h3 id={`${id}-columns`} className="font-mono text-2xl">{file}</h3>
-      <div role="region" aria-labelledby={`${id}-columns`} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+      <div role="region" aria-labelledby={`${id}-columns`} tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
         <table className="w-full min-w-[34rem] text-lg">
           <caption className="sr-only">Columns in {file}</caption>
-          <thead className="bg-muted">
+          <thead className="bg-door text-on-door">
             <tr>
               <th scope="col" className="px-4 py-3 text-left">Column</th>
               <th scope="col" className="px-4 py-3 text-left">What it means</th>
@@ -56,7 +56,7 @@ function ColumnTable({ id, file, cols }: { id: string; file: string; cols: [stri
           </thead>
           <tbody>
             {cols.map(([name, text]) => (
-              <tr key={name} className="align-top even:bg-muted/50">
+              <tr key={name} className="align-top even:bg-wall">
                 <th scope="row" className="px-4 py-3 text-left font-mono text-base font-semibold [overflow-wrap:anywhere]">{name}</th>
                 <td className="px-4 py-3">{text}</td>
               </tr>
@@ -83,7 +83,7 @@ export function DataPage({ locale }: { locale: Locale }) {
   return (
     <div className="space-y-12">
       {locale === "es" ? (
-        <p lang="es" className="max-w-[65ch] rounded-md bg-muted p-4">
+        <p lang="es" className="max-w-[65ch] rounded-[3px] bg-wall p-4">
           Esta página está solo en inglés, igual que los archivos. Si necesita ayuda con los datos en español, escriba a{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>{CONTACT_EMAIL}</a>.
         </p>
@@ -110,10 +110,10 @@ export function DataPage({ locale }: { locale: Locale }) {
         </section>
 
         <Section id="files" heading="The files">
-          <div role="region" aria-label="Release files" tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+          <div role="region" aria-label="Release files" tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
             <table className="w-full min-w-[34rem] text-lg">
               <caption className="sr-only">Files in release v1</caption>
-              <thead className="bg-muted">
+              <thead className="bg-door text-on-door">
                 <tr>
                   <th scope="col" className="px-4 py-3 text-left">File</th>
                   <th scope="col" className="px-4 py-3 text-left">What it is</th>
@@ -123,7 +123,7 @@ export function DataPage({ locale }: { locale: Locale }) {
               </thead>
               <tbody>
                 {files.map((f) => (
-                  <tr key={f.name} className="align-top even:bg-muted/50">
+                  <tr key={f.name} className="align-top even:bg-wall">
                     <th scope="row" className="px-4 py-3 text-left font-mono text-base font-semibold [overflow-wrap:anywhere]">
                       <a href={href(f.name)} download className={LINK}>{f.name}</a>
                     </th>
@@ -159,10 +159,10 @@ export function DataPage({ locale }: { locale: Locale }) {
             Each file has a SHA-256 checksum. Download all the files into one folder, then run <code className="font-mono text-base">shasum -a 256 -c MANIFEST.sha256</code> inside it.
             Every line should say OK; a missing file shows as FAILED.
           </p>
-          <div role="region" aria-label="Checksums" tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+          <div role="region" aria-label="Checksums" tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
             <table className="w-full min-w-[34rem] text-lg">
               <caption className="sr-only">SHA-256 checksum of each release file</caption>
-              <thead className="bg-muted">
+              <thead className="bg-door text-on-door">
                 <tr>
                   <th scope="col" className="px-4 py-3 text-left">File</th>
                   <th scope="col" className="px-4 py-3 text-left">SHA-256</th>
@@ -170,7 +170,7 @@ export function DataPage({ locale }: { locale: Locale }) {
               </thead>
               <tbody>
                 {files.filter((f) => f.name !== "MANIFEST.sha256").map((f) => (
-                  <tr key={f.name} className="align-top even:bg-muted/50">
+                  <tr key={f.name} className="align-top even:bg-wall">
                     <th scope="row" className="px-4 py-3 text-left font-mono text-base font-semibold [overflow-wrap:anywhere]">{f.name}</th>
                     <td className="px-4 py-3 font-mono text-sm [overflow-wrap:anywhere]">{f.sha256}</td>
                   </tr>

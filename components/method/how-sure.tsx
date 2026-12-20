@@ -9,7 +9,7 @@ type SureWords = ReturnType<typeof getMessages>["method"]["ai"]["sure"];
 
 function Card({ title, big, main, children }: { title: string; big: string; main: string; children: ReactNode }) {
   return (
-    <li className="space-y-2 rounded-lg bg-muted p-5">
+    <li className="space-y-2 rounded-[3px] bg-wall p-5">
       <h4 className="text-xl font-bold">{title}</h4>
       <p>
         <span className="block text-4xl font-semibold tabular-nums">{big}</span>

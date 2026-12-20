@@ -17,7 +17,7 @@ export function ExpertsSection({ locale, read }: { locale: Locale; read: string 
       <h2 id="experts-heading" className="text-3xl sm:text-4xl">{w.heading}</h2>
       <p className="max-w-[65ch]">{w.intro}</p>
 
-      <figure id="experts-quote" className="max-w-[70ch] space-y-3 border-l-[6px] border-primary py-1 pl-5">
+      <figure id="experts-quote" className="max-w-[70ch] space-y-3 rounded-[3px] bg-wall p-5 sm:p-7">
         <blockquote lang="en" className="font-serif text-xl">“{q.text}”</blockquote>
         {method.ai.expertTranslation ? (
           <>
@@ -32,7 +32,7 @@ export function ExpertsSection({ locale, read }: { locale: Locale; read: string 
 
       <ul className="space-y-4">
         {w.others.map((o) => (
-          <li key={o.who} className="max-w-[65ch] space-y-2 rounded-md bg-muted p-5">
+          <li key={o.who} className="max-w-[65ch] space-y-2 rounded-[3px] bg-wall p-5">
             <h3 className="text-xl">{o.who}</h3>
             <p><span className="font-semibold">{w.saidLabel}</span> {o.said}</p>
             <p><span className="font-semibold">{w.changedLabel}</span> {o.changed}</p>

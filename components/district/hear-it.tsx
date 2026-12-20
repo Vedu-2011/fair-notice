@@ -27,7 +27,7 @@ function Side({ n, title, elsewhere, locale }: { n: CheckedNotice; title: string
   const t = getMessages(locale).district.hearIt;
   const reading = readingLine(n, locale);
   return (
-    <div className="space-y-4 rounded-lg bg-card p-6">
+    <div className="space-y-4 rounded-[3px] bg-card p-6">
       <h3 className="text-2xl">{title}</h3>
       <p>
         <a href={n.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(n, locale)}</a>
@@ -39,7 +39,7 @@ function Side({ n, title, elsewhere, locale }: { n: CheckedNotice; title: string
       {reading ? <p>{t.reading}{reading}</p> : null}
       <ul className="space-y-3">
         {lines(n, t).map((l) => (
-          <li key={l.lead} className="rounded-md bg-muted p-4">
+          <li key={l.lead} className="rounded-[3px] bg-wall p-4">
             <strong>{l.lead}</strong> {l.heard}
           </li>
         ))}

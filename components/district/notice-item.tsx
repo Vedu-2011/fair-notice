@@ -15,7 +15,7 @@ export function NoticeItem({ notice, locale = "en" }: { notice: Notice; locale?:
   const reading = readingLine(notice, locale);
   const full = fullTestLine(notice, locale);
   return (
-    <li className="space-y-2 rounded-md bg-muted p-4">
+    <li className="space-y-2 rounded-[3px] bg-wall p-4">
       <p>
         <a href={notice.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(notice, locale)}</a>
       </p>

@@ -128,7 +128,7 @@ export function CountySection({ data, locale }: { data: DataSet; locale: Locale 
             return (
               <li key={county}>
                 <details id={s?.id} className="group rounded-md open:bg-card open:pb-3">
-                  <summary className="cursor-pointer rounded-md px-3 py-2 hover:bg-muted">
+                  <summary className="cursor-pointer rounded-md px-3 py-2 hover:bg-accent active:translate-y-px">
                     <span className="text-lg font-semibold">{mm.countyName(county)}</span>
                     <RowShare s={s} districts={plural(list.length, h.district[0], h.district[1], locale)} locale={locale} />
                   </summary>

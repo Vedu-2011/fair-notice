@@ -32,12 +32,12 @@ function Quote({ text, cite, url, note, original }: {
   original?: Original;
 }) {
   return (
-    <figure className="max-w-[70ch] space-y-3 border-l-[6px] border-primary py-1 pl-5">
-      <blockquote cite={url} className="font-serif text-xl">“{text}”</blockquote>
+    <figure className="max-w-[70ch] space-y-3 rounded-[3px] bg-wall p-5 sm:p-7">
+      <blockquote cite={url} className="font-display text-xl">“{text}”</blockquote>
       {original ? (
         <>
           <p className="text-muted-foreground">{original.label}</p>
-          <blockquote lang="en" cite={url} className="font-serif text-lg">“{original.text}”</blockquote>
+          <blockquote lang="en" cite={url} className="font-display text-lg">“{original.text}”</blockquote>
         </>
       ) : null}
       <figcaption>
@@ -53,12 +53,12 @@ function ExpertQuote({ m }: { m: MethodWords }) {
   const q = KIMMONS_QUOTE;
   return (
     <>
-      <figure id="expert-quote" className="max-w-[70ch] space-y-3 border-l-[6px] border-primary py-1 pl-5">
-        <blockquote lang="en" className="font-serif text-xl">“{q.text}”</blockquote>
+      <figure id="expert-quote" className="max-w-[70ch] space-y-3 rounded-[3px] bg-wall p-5 sm:p-7">
+        <blockquote lang="en" className="font-display text-xl">“{q.text}”</blockquote>
         {m.ai.expertTranslation ? (
           <>
             <p className="text-muted-foreground">{m.ai.expertTranslationLabel}</p>
-            <p className="font-serif text-lg">“{m.ai.expertTranslation}”</p>
+            <p className="font-display text-lg">“{m.ai.expertTranslation}”</p>
           </>
         ) : null}
         <figcaption>{m.ai.expertAttribution(q.name, q.org)}</figcaption>
@@ -95,7 +95,7 @@ function LawQuotes({ locale, m }: { locale: Locale; m: MethodWords }) {
 /** Exact quotes stay one click away, so the plain steps come first. Closed until opened. */
 function RuleText({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <details className="rounded-md bg-muted p-4">
+    <details className="rounded-[3px] bg-wall p-4">
       <summary className="cursor-pointer text-lg font-semibold text-primary underline">{label}</summary>
       <div className="space-y-4 pt-4">{children}</div>
     </details>
@@ -119,7 +119,7 @@ function CommonRules({ rules, locale, m }: { rules: PdfUaRules; locale: Locale; 
       <p>{m.pdf.rulesIntro(n(rules.tested))}</p>
       <ol className="space-y-3">
         {sorted.map((r) => (
-          <li key={r.rule} className="rounded-md bg-card p-4">
+          <li key={r.rule} className="rounded-[3px] bg-card p-4">
             <p className="text-lg"><strong>{m.pdf.ruleCount(n(r.pdfsFailing), n(rules.tested))}</strong> <PlainRule rule={r.rule} description={r.description} locale={locale} /></p>
           </li>
         ))}
@@ -151,7 +151,7 @@ function AccuracyCharts({ acc, follow, locale, m }: { acc: Accuracy; follow: Fol
     ...(follow.fresh ? [{ label: c.fresh, ...asRow(follow.fresh.notFound) }] : []),
   ];
   return (
-    <div className="space-y-6 rounded-lg bg-card p-5 shadow-[0_1px_2px_rgb(29_27_24/0.06),0_6px_20px_-8px_rgb(29_27_24/0.18)] sm:p-8">
+    <div className="space-y-6 rounded-[3px] bg-card p-5 shadow-[0_1px_2px_rgb(29_27_24/0.06),0_6px_20px_-8px_rgb(29_27_24/0.18)] sm:p-8">
       <h3 id="accuracy-charts" className="text-2xl">{c.heading}</h3>
       <div className="max-w-[46rem] space-y-8">
         <RightChart title={c.title(v.Found)} rows={found} testCol={c.testCol} rightCol={c.rightCol} say={say} />
@@ -178,16 +178,16 @@ function AccuracySection({ acc, follow, locale, m }: { acc: Accuracy; follow: Fo
     <section aria-labelledby="accuracy-heading" className="space-y-4 border-t-4 border-foreground pt-6">
       <h2 id="accuracy-heading" className="text-3xl sm:text-4xl">{w.heading}</h2>
       <p className="max-w-[65ch]">{w.intro(n(acc.scored))}</p>
-      <ul className="grid gap-4 lg:grid-cols-3">
-        <li className="space-y-1 rounded-md bg-muted p-5">
+      <ul className="max-w-[65ch] space-y-5">
+        <li className="space-y-1">
           <p className="text-2xl font-semibold">{w.found(n(found.yes), n(foundSettled))}</p>
           {found.cantCheck > 0 ? <p>{w.notChecked(morePairs(found.cantCheck))}</p> : null}
         </li>
-        <li className="space-y-1 rounded-md bg-muted p-5">
+        <li className="space-y-1">
           <p className="text-2xl font-semibold">{w.notFound(n(notFound.no), n(nfSettled), pct(notFound.no, nfSettled))}</p>
           <p>{w.notFoundBody(n(notFound.yes), notFound.cantCheck > 0 ? w.notFoundTail(morePairs(notFound.cantCheck)) : "")}</p>
         </li>
-        <li className="space-y-1 rounded-md bg-muted p-5">
+        <li className="space-y-1">
           <p className="text-2xl font-semibold">{w.cantTell(n(cantTell.yes), n(cantTell.pairs))}</p>
           <p>{w.cantTellBody(n(cantTell.no), n(cantTell.cantCheck))}</p>
         </li>
@@ -248,7 +248,7 @@ function WhoDecides({ counts, check, sure, locale, m, n }: {
         <table className="w-full max-w-[75ch] border-collapse text-left text-lg">
           <caption className="sr-only">{t.caption}</caption>
           <thead>
-            <tr className="bg-muted">
+            <tr className="bg-door text-on-door">
               <th scope="col" className="p-3">{t.what}</th>
               <th scope="col" className="p-3">{t.who}</th>
             </tr>
@@ -307,7 +307,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
         <ol aria-label={m.stepsLabel} className="max-w-[65ch] list-decimal space-y-1 pl-6 text-xl font-semibold">
           {m.steps.map((step) => <li key={step}>{step}</li>)}
         </ol>
-        {m.translationNote ? <p className="max-w-[65ch] rounded-md bg-muted p-4">{m.translationNote}</p> : null}
+        {m.translationNote ? <p className="max-w-[65ch] rounded-[3px] bg-wall p-4">{m.translationNote}</p> : null}
       </section>
 
       {manifest.madeUp ? null : <FaqSection manifest={manifest} locale={locale} />}
@@ -333,18 +333,18 @@ export function MethodPage({ locale }: { locale: Locale }) {
           <li>{m.math.step4(THRESHOLD_PERCENT)}</li>
           <li>{m.math.step5}</li>
         </ol>
-        <p className="rounded-md bg-muted p-4 font-mono text-base">{m.math.formula(THRESHOLD_PERCENT)}</p>
+        <p className="rounded-[3px] bg-wall p-4 font-mono text-base">{m.math.formula(THRESHOLD_PERCENT)}</p>
         {manifest.languageDataYear ? (
           <p>{m.math.year(manifest.languageDataYear)}</p>
         ) : (
-          <p className="rounded-md bg-muted p-4">{m.math.notLoaded}</p>
+          <p className="rounded-[3px] bg-wall p-4">{m.math.notLoaded}</p>
         )}
       </section>
 
       <section aria-labelledby="find-heading" className="space-y-4">
         <h2 id="find-heading" className="text-3xl sm:text-4xl">{m.find.heading}</h2>
         {manifest.madeUp ? (
-          <p className="rounded-md bg-sample-bg p-4 font-semibold text-sample-fg">{m.find.madeUp}</p>
+          <p className="rounded-[3px] bg-sample-bg p-4 font-semibold text-sample-fg">{m.find.madeUp}</p>
         ) : null}
         <ol className="list-decimal space-y-2 pl-6">
           <li>{m.find.step1}</li>
@@ -356,7 +356,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
         <h3 id="counts-heading" className="pt-2 text-2xl">{m.find.countsHeading}</h3>
         <p>{m.find.countsIntro}</p>
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="space-y-3 rounded-lg bg-card p-6">
+          <div className="space-y-3 rounded-[3px] bg-card p-6">
             <h4 className="text-xl font-bold">{m.find.everyFile}</h4>
             <ul className="space-y-2">
               <li>{m.find.districts(n(c.districts))}</li>
@@ -367,7 +367,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
               <li>{m.find.other(n(otherDocuments))}</li>
             </ul>
           </div>
-          <div className="space-y-3 rounded-lg bg-card p-6">
+          <div className="space-y-3 rounded-[3px] bg-card p-6">
             <h4 className="text-xl font-bold">{m.find.yearlyOnly}</h4>
             <ul className="space-y-2">
               <li>{m.find.yearlyPdfs(n(a.pdfsChecked))}</li>
@@ -427,7 +427,7 @@ export function MethodPage({ locale }: { locale: Locale }) {
           <li>{m.pdf.check3}</li>
         </ol>
         {a.pdfsChecked > 0 ? (
-          <p id="plain-counts" className="rounded-md bg-muted p-4 text-lg">
+          <p id="plain-counts" className="rounded-[3px] bg-wall p-4 text-lg">
             {m.pdf.plainCounts(n(a.pdfsChecked), n(a.tagged), n(a.titled), n(a.langSet), n(a.threeChecks))}
           </p>
         ) : null}

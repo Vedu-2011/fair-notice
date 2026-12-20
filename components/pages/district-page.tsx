@@ -59,7 +59,7 @@ function requestHref(language: string): string {
 }
 
 const BUTTON_LINK =
-  "inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:opacity-90 focus-visible:outline-3";
+  "inline-block rounded-[3px] bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline shadow-[inset_0_-3px_0_var(--door-deep)] transition-colors hover:bg-door-deep active:translate-y-px focus-visible:outline-3";
 
 function whyMap(required: RequiredLanguage[], districtNotices: Notice[], locale: Locale): WhyMap {
   const m = getMessages(locale);
@@ -82,15 +82,6 @@ function DataText({ text, locale }: { text: string; locale: Locale }) {
   return d.translated ? <>{inner}</> : <span lang="en">{inner}</span>;
 }
 
-/** The side bar repeats the verdict's color; the badge next to the heading says it in words. */
-function barColor(r: RequiredLanguage): string {
-  const v = r.finding?.verdict;
-  if (v === "Found") return "border-found";
-  if (v === "Not found online") return "border-ink";
-  if (v === "Can't tell") return "border-unknown";
-  return "border-muted-foreground";
-}
-
 /** Said in words under a verdict that leans on an AI label, with a link to how the labels were checked. */
 function AiNote({ r, locale, className = "" }: { r: RequiredLanguage; locale: Locale; className?: string }) {
   if (!r.finding?.aiDependent) return null;
@@ -111,7 +102,7 @@ function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | u
   const reason = r.finding ? r.finding.reason : null;
   const checked = r.finding?.evidence.filter((e) => e.kind !== "notice" && e.text !== r.finding?.reason) ?? [];
   return (
-    <li id={`lang-${slug(r.language)}`} className={`space-y-4 rounded-r-lg border-l-[6px] bg-card p-4 [overflow-wrap:anywhere] sm:p-6 ${barColor(r)}`}>
+    <li id={`lang-${slug(r.language)}`} className="space-y-4 rounded-[3px] bg-card p-4 shadow-[0_1px_2px_rgb(10_20_30/0.08)] [overflow-wrap:anywhere] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-3xl">{m.words.language(r.language)}</h3>
         <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} className="text-lg" locale={locale} />
@@ -127,14 +118,14 @@ function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | u
         )}
       </p>
       {why ? (
-        <div className="space-y-2 rounded-md bg-muted p-4">
+        <div className="space-y-2 rounded-[3px] bg-wall p-4">
           <p className="text-lg"><strong>{t.whyLabel}</strong> {why}</p>
           <p><strong>{t.whatToDoLabel}</strong> {cantTellNext(inSentence(r.language), locale)}{" "}<a href={requestHref(r.language)} className="text-primary underline">{t.goToRequest}</a></p>
         </div>
       ) : reason ? (
         <>
           <p className="text-lg"><DataText text={reason} locale={locale} /></p>
-          {linksOnlyHandbooks(r) ? <p className="rounded-md bg-muted p-4">{t.handbookLink}</p> : null}
+          {linksOnlyHandbooks(r) ? <p className="rounded-[3px] bg-wall p-4">{t.handbookLink}</p> : null}
           {r.finding?.verdict === "Not found online" ? (
             <p><a href={requestHref(r.language)} className="text-primary underline">{t.goToRequest}</a></p>
           ) : null}
@@ -155,7 +146,7 @@ function LanguageCard({ r, why, locale }: { r: RequiredLanguage; why: string | u
           </ul>
         </div>
       ) : null}
-      <details className="rounded-md bg-muted p-4">
+      <details className="rounded-[3px] bg-wall p-4">
         <summary className="cursor-pointer font-semibold">{t.schoolsSummary(THRESHOLD_PERCENT, inSentence(r.language))}</summary>
         <ul className="mt-3 space-y-1">
           {r.schools.map(({ school, need }) => (
@@ -195,7 +186,7 @@ function LanguageCardsSmall({ required, why, locale }: { required: RequiredLangu
       {required.map((r) => {
         const n = bestEvidence(r);
         return (
-          <li key={r.language} className="space-y-2 rounded-md bg-muted p-4">
+          <li key={r.language} className="space-y-2 rounded-[3px] bg-wall p-4">
             <p className="flex flex-wrap items-center justify-between gap-2 text-lg">
               <a href={`#lang-${slug(r.language)}`} className="font-semibold text-primary underline">{m.words.language(r.language)}</a>
               <VerdictBadge verdict={r.finding?.verdict ?? null} basis={r.finding?.evidenceBasis} locale={locale} />
@@ -230,7 +221,7 @@ function LanguageTable({ required, year, why, locale }: { required: RequiredLang
       </p>
       {required.some(isLinkOnly) ? <p>{t.linkOnlyDefinition(m.words.foundLinkOnly)}</p> : null}
       <LanguageCardsSmall required={required} why={why} locale={locale} />
-      <div role="region" aria-labelledby="must-use-heading" tabIndex={0} className="hidden overflow-x-auto rounded-md bg-muted focus-visible:outline-3 sm:block">
+      <div role="region" aria-labelledby="must-use-heading" tabIndex={0} className="hidden overflow-x-auto rounded-[3px] bg-wall focus-visible:outline-3 sm:block">
         <table className="w-full min-w-[44rem] text-lg">
           <thead>
             <tr>
@@ -305,7 +296,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale, stat
       <h2 id="answer-heading" className="text-3xl sm:text-4xl">{t.heading}</h2>
       {!pending && required.length > 0 ? (
         <>
-          <p className="max-w-[38ch] font-serif text-2xl font-semibold leading-snug sm:text-3xl">
+          <p className="max-w-[38ch] font-display text-2xl font-semibold leading-snug sm:text-3xl">
             <span className={`mr-2 inline-block text-6xl font-bold leading-none ${found > 0 ? "text-primary" : anyNotFound ? "text-ink" : "text-unknown"}`}>{formatNumber(found, locale)}</span>{" "}
             {t.foundOf(required.length)}
           </p>
@@ -329,7 +320,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale, stat
           </p>
           <ul className="space-y-3">
             {rows.map((r) => (
-              <li key={r.language} className="space-y-1 rounded-md bg-muted p-4">
+              <li key={r.language} className="space-y-1 rounded-[3px] bg-wall p-4">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-lg">
                   <a href={r.notice.url} className="font-semibold text-primary underline" rel="noopener noreferrer">{linkText(r.notice, locale)}</a>
                   <AccessBadge status={r.status} locale={locale} />
@@ -373,7 +364,7 @@ function FileList({ notices, heading, headingId, openLabel, locale }: { notices:
       <h2 id={headingId} className="text-3xl sm:text-4xl">{heading}</h2>
       {current.length > 0 ? <ul className="space-y-3">{current.map((n) => <NoticeItem key={n.id} notice={n} locale={locale} />)}</ul> : null}
       {more.length > 0 ? (
-        <details className="space-y-3 rounded-lg bg-card p-4 sm:p-6">
+        <details className="space-y-3 rounded-[3px] bg-card p-4 sm:p-6">
           <summary className="cursor-pointer text-xl font-semibold">{openLabel} ({formatNumber(more.length, locale)})</summary>
           <ul className="mt-3 space-y-3">{more.map((n) => <NoticeItem key={n.id} notice={n} locale={locale} />)}</ul>
         </details>
@@ -419,13 +410,14 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
 
   return (
     <div className="space-y-14">
-      <section className="space-y-3">
-        <p className="pb-4"><Link href={localePath(locale, "/")} className="text-primary underline">{t.backToSearch}</Link></p>
-        <h1 className="text-4xl sm:text-6xl">{district.name}</h1>
-        <p className="text-xl text-muted-foreground">
+      {/* The district's name on the door: the same navy band as the header, bleeding to the screen edges (.door-band). */}
+      <section className="door-band -mt-8 space-y-3 bg-door pb-10 pt-6 text-on-door [--ring:var(--on-door)] sm:-mt-12 sm:pb-12 sm:pt-8">
+        <p className="pb-4"><Link href={localePath(locale, "/")} className="underline decoration-2 underline-offset-4">{t.backToSearch}</Link></p>
+        <h1 className="text-[2.6rem] sm:text-6xl lg:text-7xl">{district.name}</h1>
+        <p className="text-xl text-on-door-soft">
           {t.placeLine(district.city, district.county, formatNumber(district.enrollment, locale), district.source.year)}
         </p>
-        <p><Link href={localePath(locale, `/district/${cds}/print`)} className="text-primary underline">{t.printLink}</Link></p>
+        <p><Link href={localePath(locale, `/district/${cds}/print`)} className="font-semibold underline decoration-2 underline-offset-4">{t.printLink}</Link></p>
       </section>
 
       <AnswerBox notices={districtNotices} required={required} pending={pending} year={data.manifest.languageDataYear} why={why} thumbs={getThumbIds()} locale={locale} state={pending ? null : stateShare(data.manifest, locale)} />
@@ -451,7 +443,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
 
       {pair ? <HearIt pair={pair} locale={locale} /> : null}
 
-      <section aria-labelledby="do-heading" className="space-y-4 rounded-lg bg-accent p-6 sm:p-8">
+      <section aria-labelledby="do-heading" className="space-y-4 rounded-[3px] bg-accent p-6 sm:p-8">
         <h2 id="do-heading" className="text-3xl sm:text-4xl">{t.request.heading}</h2>
         <p className="max-w-[65ch]">
           {t.request.intro(
@@ -506,7 +498,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
       </details>
 
       {/* The footer right below already says "Posting online is not the only way…", so this line only adds what the footer does not. */}
-      <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">{t.closing.trim()}</p>
+      <p className="max-w-[40ch] font-display text-2xl font-bold leading-snug sm:text-3xl">{t.closing.trim()}</p>
     </div>
   );
 }

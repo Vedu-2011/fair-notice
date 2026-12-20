@@ -88,7 +88,7 @@ export function CorrectionsSection({ manifest, acc, follow, aiCheck, locale }: C
     <section className="space-y-4">
       <h2 id="corrections-heading" className="text-3xl sm:text-4xl">{t.heading}</h2>
       <p className="max-w-[65ch]">{t.intro}</p>
-      <div role="region" aria-labelledby="corrections-heading" tabIndex={0} className="overflow-x-auto rounded-md bg-muted focus-visible:outline-3">
+      <div role="region" aria-labelledby="corrections-heading" tabIndex={0} className="overflow-x-auto rounded-[3px] bg-wall focus-visible:outline-3">
         <table className="w-full min-w-[40rem] text-lg">
           <caption className="sr-only">{t.caption}</caption>
           <thead>

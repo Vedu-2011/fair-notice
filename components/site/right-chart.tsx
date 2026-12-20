@@ -21,7 +21,7 @@ export function RightChart({ title, rows, testCol, rightCol, say }: RightChartPr
   if (shown.length === 0) return null;
   return (
     <table className="w-full table-fixed text-lg">
-      <caption className="pb-3 text-left font-serif text-xl font-semibold">{title}</caption>
+      <caption className="pb-3 text-left font-display text-xl font-semibold">{title}</caption>
       <colgroup>
         <col className="w-[44%] sm:w-[40%]" />
         <col />

@@ -64,10 +64,10 @@ function ResultsTable({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num;
     { label: v["Not found online"], s: t.notFound },
   ];
   return (
-    <div role="region" aria-label={w.sure.rangeNote} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+    <div role="region" aria-label={w.sure.rangeNote} tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
       <table className="w-full min-w-[30rem] text-lg">
         <caption className="sr-only">{w.sure.fresh(n(t.pairs))}</caption>
-        <thead className="bg-muted">
+        <thead className="bg-door text-on-door">
           <tr>
             <th scope="col" className="px-4 py-3 text-left">{w.sure.cols.verdict}</th>
             <th scope="col" className="px-4 py-3 text-right">{w.sure.cols.right}</th>
@@ -77,7 +77,7 @@ function ResultsTable({ f, w, n, locale }: { f: ResearchFacts; w: Words; n: Num;
         </thead>
         <tbody>
           {rows.map(({ label, s }) => (
-            <tr key={label} className="even:bg-muted/50">
+            <tr key={label} className="even:bg-wall">
               <th scope="row" className="px-4 py-3 text-left font-semibold">{label}</th>
               <td className="px-4 py-3 text-right tabular-nums">{w.sure.ofText(n(s.right), n(s.of))}</td>
               <td className="px-4 py-3 text-right tabular-nums">{pct(s.percent)}%</td>
@@ -98,10 +98,10 @@ function RigorBlock({ r, w, n }: { r: RigorSummary; w: Words; n: Num }) {
     <div className="space-y-3">
       <h3 className="pt-2 text-2xl">{s.rigorHeading}</h3>
       <p className="max-w-[65ch]">{s.rigorIntro(read, n(r.frame))}</p>
-      <div role="region" aria-label={s.rigorCaption(read)} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+      <div role="region" aria-label={s.rigorCaption(read)} tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
         <table className="w-full min-w-[44rem] text-lg">
           <caption className="sr-only">{s.rigorCaption(read)}</caption>
-          <thead className="bg-muted">
+          <thead className="bg-door text-on-door">
             <tr>
               <th scope="col" className="px-4 py-3 text-left">{s.rigorCols.label}</th>
               <th scope="col" className="px-4 py-3 text-right">{s.rigorCols.all}</th>
@@ -112,7 +112,7 @@ function RigorBlock({ r, w, n }: { r: RigorSummary; w: Words; n: Num }) {
           </thead>
           <tbody>
             {r.fields.map(({ key, value: v }) => (
-              <tr key={key} className="even:bg-muted/50">
+              <tr key={key} className="even:bg-wall">
                 <th scope="row" className="px-4 py-3 text-left font-semibold">{s.rigorFields[key]}</th>
                 <td className="px-4 py-3 text-right tabular-nums">{s.rigorCell(n(v.agree), n(v.n), pct(v.agreementPct))}</td>
                 <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{pct(v.wilson95[0])}% – {pct(v.wilson95[1])}%</td>
@@ -156,10 +156,10 @@ function ValidationBlock({ v, w, n, locale }: { v: ValidationSummary; w: Words; 
     <div className="space-y-3">
       <h3 className="pt-2 text-2xl">{t.heading}</h3>
       <p className="max-w-[65ch]">{t.intro(n(v.sample), quota("Found"), quota("Not found online"), n(ct.pairs))}</p>
-      <div role="region" aria-label={t.caption(n(v.sample))} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+      <div role="region" aria-label={t.caption(n(v.sample))} tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
         <table className="w-full min-w-[52rem] text-lg">
           <caption className="sr-only">{t.caption(n(v.sample))}</caption>
-          <thead className="bg-muted">
+          <thead className="bg-door text-on-door">
             <tr>
               <th scope="col" className="px-4 py-3 text-left">{t.cols.verdict}</th>
               <th scope="col" className="px-4 py-3 text-right">{t.cols.agree}</th>
@@ -176,7 +176,7 @@ function ValidationBlock({ v, w, n, locale }: { v: ValidationSummary; w: Words; 
               const p = opened ? d.precisionOpenedOnlyPct : d.precisionPct;
               const r = opened ? d.wilson95OpenedOnly : d.wilson95;
               return (
-                <tr key={label} className="even:bg-muted/50">
+                <tr key={label} className="even:bg-wall">
                   <th scope="row" className="px-4 py-3 text-left font-semibold">{label}</th>
                   <td className="px-4 py-3 text-right tabular-nums">{n(agree)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{n(d.disagree)}</td>
@@ -255,10 +255,10 @@ function Elsewhere({ w }: { w: Words }) {
   return (
     <Section id="elsewhere" heading={e.heading}>
       <p className="max-w-[65ch]">{e.intro}</p>
-      <div role="region" aria-label={e.tableCaption} tabIndex={0} className="overflow-x-auto rounded-lg bg-card focus-visible:outline-3">
+      <div role="region" aria-label={e.tableCaption} tabIndex={0} className="overflow-x-auto rounded-[3px] bg-card focus-visible:outline-3">
         <table className="w-full min-w-[48rem] text-lg">
           <caption className="sr-only">{e.tableCaption}</caption>
-          <thead className="bg-muted">
+          <thead className="bg-door text-on-door">
             <tr>
               <th scope="col" className="px-4 py-3 text-left">{e.cols.state}</th>
               <th scope="col" className="px-4 py-3 text-left">{e.cols.rule}</th>
@@ -268,7 +268,7 @@ function Elsewhere({ w }: { w: Words }) {
           </thead>
           <tbody>
             {e.rows.map((row) => (
-              <tr key={row.id} className="align-top even:bg-muted/50">
+              <tr key={row.id} className="align-top even:bg-wall">
                 <th scope="row" className="px-4 py-3 text-left font-semibold">{row.state}</th>
                 <td className="px-4 py-3">
                   <a href={STATE_RULE_URLS[row.id]} aria-label={e.sourceLabel(row.state, row.rule)} className={LINK} {...external}>{row.rule}</a>
@@ -306,8 +306,8 @@ export function ResearchPage({ locale }: { locale: Locale }) {
       <section className="space-y-4">
         <h1 className="text-4xl sm:text-6xl">{w.title}</h1>
         <p className="max-w-[65ch] text-xl">{w.lead}</p>
-        {w.translationNote ? <p className="max-w-[65ch] rounded-md bg-muted p-4">{w.translationNote}</p> : null}
-        {f.madeUp ? <p className="rounded-md bg-sample-bg p-4 font-semibold text-sample-fg">{w.madeUp}</p> : null}
+        {w.translationNote ? <p className="max-w-[65ch] rounded-[3px] bg-wall p-4">{w.translationNote}</p> : null}
+        {f.madeUp ? <p className="rounded-[3px] bg-sample-bg p-4 font-semibold text-sample-fg">{w.madeUp}</p> : null}
         <nav aria-label={w.contentsLabel}>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-lg">
             {(["question", "measured", "results", "sure", "pdf", "experts", "limits", "open", "elsewhere", "use"] as const).filter((id) => (id !== "pdf" || hasPdfFeatures(data)) && (id !== "results" || hasResultCharts(data))).map((id) => (
@@ -367,14 +367,14 @@ export function ResearchPage({ locale }: { locale: Locale }) {
           ) : null}
           <li>{lim.older}</li>
         </ul>
-        <p className="max-w-[65ch] border-l-[6px] border-primary pl-5 font-serif text-xl font-semibold">{common.notTheWholeStory}</p>
+        <p className="max-w-[65ch] font-display text-2xl font-bold leading-snug sm:text-3xl">{common.notTheWholeStory}</p>
       </Section>
 
       <Section id="open" heading={w.open.heading}>
         <p className="max-w-[65ch]">{w.open.intro}</p>
         <ol className="space-y-4">
           {w.open.questions.map((item) => (
-            <li key={item.q} className="max-w-[65ch] space-y-1 rounded-md bg-muted p-5">
+            <li key={item.q} className="max-w-[65ch] space-y-1">
               <p className="text-xl font-semibold">{item.q}</p>
               <p><span className="font-semibold">{w.open.needs}</span> {item.needs}</p>
             </li>
@@ -400,7 +400,7 @@ export function ResearchPage({ locale }: { locale: Locale }) {
 
         <h3 className="pt-2 text-2xl">{w.use.citeHeading}</h3>
         <p className="max-w-[65ch]">{w.use.citeIntro}</p>
-        <blockquote lang="en" className="max-w-[65ch] rounded-md bg-muted p-4 font-mono text-base">{citationText(f.publishedAt)}</blockquote>
+        <blockquote lang="en" className="max-w-[65ch] rounded-[3px] bg-wall p-4 font-mono text-base">{citationText(f.publishedAt)}</blockquote>
         <p><a href="/data/CITATION.cff" download className={LINK}>{w.use.citationFile}</a></p>
 
         <h3 className="pt-2 text-2xl">{w.use.contactHeading}</h3>

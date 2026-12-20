@@ -67,7 +67,7 @@ export function GuideBody({ guide }: { guide: GuideMeta | "en" }) {
       <header className="space-y-4">
         <h1 className="max-w-[24ch] font-serif text-4xl font-bold leading-tight sm:text-5xl">{f(raw.title)}</h1>
         {isEn ? null : (
-          <p role="note" className="max-w-[65ch] rounded-md bg-secondary px-4 py-3 text-lg">{f(raw.machineLabel)}</p>
+          <p role="note" className="max-w-[65ch] rounded-[3px] bg-secondary px-4 py-3 text-lg">{f(raw.machineLabel)}</p>
         )}
         <p className="max-w-[65ch] text-xl">{f(raw.lead)}</p>
       </header>
@@ -81,7 +81,7 @@ export function GuideBody({ guide }: { guide: GuideMeta | "en" }) {
         <h2 id="check" className="font-serif text-3xl font-bold">{raw.checkHeading}</h2>
         <Steps items={raw.check.map(f)} ordered translated={!isEn} />
         <p className="mt-5">
-          <Link href="/" lang="en" className="inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:underline">
+          <Link href="/" lang="en" className="inline-block rounded-[3px] bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:underline">
             <span lang={htmlLang}>{raw.openSite}</span>
           </Link>
         </p>

@@ -19,7 +19,7 @@ import { PLAIN_CHECKS, THRESHOLD_PERCENT, type PlainCheck } from "@/lib/schema";
 function Fact({ id, num, rest, children }: { id: string; num: string; rest: string; children: React.ReactNode }) {
   return (
     <li aria-labelledby={id} className="space-y-4 border-t-4 border-foreground pt-5">
-      <p id={id} className="font-serif text-2xl font-semibold leading-snug sm:text-3xl">
+      <p id={id} className="font-display text-2xl font-semibold leading-snug sm:text-3xl">
         <span className="mr-2 inline-block text-6xl font-bold leading-none tracking-tight text-primary sm:text-7xl">{num}</span>{" "}
         {rest}
       </p>
@@ -158,7 +158,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </p>
               ) : null}
               {lang.notChecked > 0 ? <p>{h.notCheckedYet(formatNumber(lang.notChecked, locale))}</p> : null}
-              <ul className="space-y-2 rounded-md bg-muted p-4">
+              <ul className="max-w-xl space-y-2">
                 <SplitStat label={m.words.language("Spanish")} found={lang.spanish.found} required={lang.spanish.required} locale={locale} />
                 <SplitStat label={h.everyOtherLanguage} found={lang.otherThanSpanish.found} required={lang.otherThanSpanish.required} locale={locale} />
               </ul>
@@ -179,7 +179,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {access.pdfUaTested > 0 && access.pdfUaTested < access.pdfsChecked ? (
               <p>{h.readerOpened(formatNumber(access.pdfsChecked, locale), formatNumber(access.pdfUaTested, locale))}</p>
             ) : null}
-            <ul className="space-y-2 rounded-md bg-muted p-4">
+            <ul className="max-w-xl space-y-2">
               {PLAIN_CHECKS.map((key) => (
                 <PlainStat key={key} label={h.plainCheck[key]} n={access[PLAIN_FACT[key]]} of={access.pdfsChecked} locale={locale} />
               ))}

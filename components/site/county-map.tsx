@@ -143,11 +143,11 @@ export function CountyMap({
       <div className="space-y-6">
         <div
           aria-hidden="true"
-          className="min-h-[7.5rem] rounded-lg bg-card p-5 shadow-[0_1px_2px_rgb(29_27_24/0.06),0_6px_20px_-8px_rgb(29_27_24/0.18)]"
+          className="min-h-[7.5rem] rounded-[3px] bg-card p-5 shadow-[0_1px_2px_rgb(29_27_24/0.06),0_6px_20px_-8px_rgb(29_27_24/0.18)]"
         >
           {current ? (
             <>
-              <p className="font-serif text-2xl font-semibold leading-tight">
+              <p className="font-display text-2xl font-semibold leading-tight">
                 {current.readout.title}
               </p>
               {current.readout.lines.map((line) => (
