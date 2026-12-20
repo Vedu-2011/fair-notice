@@ -152,8 +152,8 @@
     @apply font-sans;
   }
   h1, h2, h3 {
-    font-family: var(--font-display), Georgia, "Times New Roman", serif;
-    letter-spacing: -0.015em;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   h1 {
@@ -286,32 +286,6 @@
   clip-path: inset(0 -100vmax);
 }
 
-/* One page-load reveal on the home hero: the line, the question, the summary and the search rise in turn, then each sheet is
-   pinned to the door one after another. --i on each element sets its place in the order. Off for reduced motion. */
-/* No opacity in either: text and stickers keep full contrast in every frame (axe and low-vision readers see them as
-   they end up). Lines wipe up into place; sheets drop and settle as if just taped. */
-@keyframes fn-rise {
-  from { clip-path: inset(0 -10% 100% -10%); transform: translateY(14px); }
-  to { clip-path: inset(-10% -10% -10% -10%); transform: none; }
-}
-@keyframes fn-pin {
-  from { transform: translateY(-16px) rotate(-2.5deg); }
-  to { transform: none; }
-}
-.reveal {
-  animation: fn-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
-}
-.pin {
-  animation: fn-pin 480ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
-  transform-origin: 50% 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal, .pin {
-    animation: none;
-  }
-}
 
 /* ---------- Round 2: house style (docs/DESIGN-DIRECTION.md) ---------- */
 :root {
@@ -325,37 +299,17 @@
 /* Headings that will rise start hidden only when motion is allowed and JS will reveal them; if the script never runs they
    still appear at 2.5 s, so the page can never get stuck blank. */
 @keyframes fn-show { to { visibility: visible; } }
-.motion-ok [data-split] {
+.motion-ok :is([data-split], [data-hero-item]) {
   visibility: hidden;
   animation: fn-show 0s 2.5s forwards;
 }
 
-/* Warm light falling on the door from the hallway: a soft inner glow around the viewport. Fixed, under nothing clickable. */
-/* Only on the home page's first screen (the navy door). On the light wall below it read as a stain, so it stays up top. */
-.edge-glow { display: none; }
-body:has(.hero-door) .edge-glow {
-  display: block;
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 100svh;
-  z-index: 30;
-  pointer-events: none;
-  box-shadow:
-    inset 0 0 140px -20px color-mix(in srgb, var(--hall-light) 26%, transparent),
-    inset 0 0 18px 0 color-mix(in srgb, var(--hall-light) 14%, transparent);
-}
-@media (max-width: 767px) {
-  .edge-glow { box-shadow: inset 0 0 48px 0 color-mix(in srgb, var(--hall-light) 26%, transparent); }
-}
-@media (forced-colors: active) {
-  .edge-glow { display: none; }
-}
 
 /* The hero question: display size first (house rule 2). Two lines, white then hallway light, set tight. */
 .hero-title {
   font-size: clamp(3.1rem, 13.5vw, 4.6rem);
   line-height: 0.96;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
   font-weight: 800;
 }
 @media (min-width: 640px) {
@@ -374,19 +328,6 @@ body:has(.hero-door) .edge-glow {
   .hero-search input { height: 5.25rem; font-size: 1.5rem; padding-inline: 1.75rem; }
 }
 
-/* The artifact moment: the red labels press onto the empty spaces after the sheets are taped up. Transform only. */
-@keyframes fn-stamp {
-  0% { transform: scale(1.6) translateY(-6px); }
-  60% { transform: scale(0.96); }
-  100% { transform: none; }
-}
-.hero-door .pin [class*="border-dashed"] > span {
-  animation: fn-stamp 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  animation-delay: calc(900ms + var(--i, 0) * 120ms);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-door .pin [class*="border-dashed"] > span { animation: none; }
-}
 
 /* Room the floating capsule nav needs at the top of every page (two rows on phones, one on laptops). */
 :root { --nav-room: 7.25rem; --main-gap: 2rem; }
@@ -405,23 +346,6 @@ body:has(.hero-door) .edge-glow {
 /* Without smooth scroll (reduced motion, or before the script loads), #anchors still land below the floating nav. */
 html { scroll-padding-top: calc(var(--nav-room) + 1rem); }
 
-/* The 3D notice (only when WebGL + motion + 768px+). It sits in the right column next to the district's count and
-   caveat, so it never covers the headline, the search box or the count, and it stays above the fold at 1440x900. */
-.notice-stage { position: relative; height: 400px; width: 100%; pointer-events: none; }
-@media (min-width: 1024px) {
-  .door-fig:has([data-three]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    grid-auto-rows: min-content;
-    column-gap: 1rem;
-    align-items: start;
-  }
-  .door-fig:has([data-three]) > * { margin-top: 0 !important; grid-column: 1; }
-  .door-fig:has([data-three]) > [data-three] { grid-column: 2; grid-row: 1 / span 4; }
-  .door-fig:has([data-three]) > figcaption + [data-three] + * { margin-top: 1.5rem !important; }
-  .door-fig:has([data-three]) > :last-child { margin-top: 1.5rem !important; }
-  .notice-stage { height: clamp(360px, 28vw, 400px); margin-top: -1.5rem; }
-}
 
 /* Phones: the four links stay on one row and scroll sideways if a language makes them too long. */
 .nav-scroll { scrollbar-width: none; }
@@ -441,3 +365,117 @@ html { scroll-padding-top: calc(var(--nav-room) + 1rem); }
   [data-pinned] .how-step-text { grid-area: 1 / 1; }
   [data-pinned] .how-step-shot { grid-area: 1 / 2; width: 100%; }
 }
+
+/* ---------- Round 3 (job 030): dark door, one light wall, motion ---------- */
+
+/* The home page is the door at night: navy from the top through the story and the three steps. The facts and the county map
+   sit on one light wall sheet that rises over it, so their light-background colors (map greens, status labels) stay valid. */
+body:has(.home-dark) { background: var(--door); }
+html:has(.home-dark) { overflow-x: clip; }
+.home-dark { color: var(--on-door); --muted-foreground: var(--on-door-soft); --ring: var(--on-door); }
+.wall-sheet {
+  --muted-foreground: #47505e;
+  --ring: var(--door);
+  position: relative;
+  z-index: 25;
+  color: var(--foreground);
+  background: var(--wall);
+  border-radius: 2rem;
+  margin-inline: calc(50% - 50vw);
+  padding: 4.5rem max(1.25rem, calc(50vw - 50% + 1.25rem)) 4rem;
+  box-shadow: 0 -30px 80px -30px rgb(243 181 98 / 0.28);
+}
+@media (min-width: 1024px) { .wall-sheet { border-radius: 3rem; padding-block: 7rem 5.5rem; } }
+
+/* Warm hallway light around the screen edges while the door fills the screen; it fades out when the wall sheet arrives. */
+.edge-glow { display: none; }
+body:has(.home-dark) .edge-glow {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 120px -30px color-mix(in srgb, #ffcf8a 38%, transparent),
+    inset 0 0 6px 0 color-mix(in srgb, #ffcf8a 30%, transparent);
+}
+@media (max-width: 767px) {
+  body:has(.home-dark) .edge-glow { position: absolute; height: 100svh; box-shadow: inset 0 0 44px -6px color-mix(in srgb, #ffcf8a 32%, transparent); }
+}
+/* Fine film grain over the night door, so the navy never looks like flat fill. A static picture, no filters. */
+body:has(.home-dark)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  pointer-events: none;
+  background: url("/grain.png");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+@media (forced-colors: active) {
+  .edge-glow, body:has(.home-dark)::after { display: none !important; }
+}
+
+/* The opening curtain (first visit on laptops). It covers the page for ~1 s, never takes clicks, and is gone by 2.5 s
+   even without the script. */
+.preloader { display: none; }
+.first-visit .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  background: var(--door-deep);
+  pointer-events: none;
+  animation: fn-gone 0s 2.5s forwards;
+}
+@keyframes fn-gone { to { visibility: hidden; } }
+.preloader-name { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; color: var(--on-door); }
+.preloader-bar { display: block; width: 9rem; height: 4px; border-radius: 99px; background: rgb(255 255 255 / 0.12); overflow: hidden; }
+.preloader-bar > span { display: block; height: 100%; background: var(--hall-light); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* The hero's 3D notice: this box holds its place in the right column; the full-screen canvas draws the sheet over it. */
+.notice-stage { position: relative; width: 100%; height: clamp(380px, 34vw, 470px); margin-top: -1rem; pointer-events: none; }
+@media (min-width: 1024px) {
+  .door-fig:has([data-three]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    grid-auto-rows: min-content;
+    column-gap: 1rem;
+    align-items: start;
+  }
+  .door-fig:has([data-three]) > * { margin-top: 0 !important; grid-column: 1; }
+  .door-fig:has([data-three]) > [data-three] { grid-column: 2; grid-row: 1 / span 4; }
+  .door-fig:has([data-three]) > :last-child { margin-top: 1.5rem !important; }
+}
+/* The motif: a warm page outline that draws itself behind the sheet during the opening, a little larger and turned. */
+.notice-motif { position: absolute; inset: -4% 6%; width: 88%; height: 108%; overflow: visible; transform: rotate(-5deg); }
+.notice-motif rect { fill: none; stroke: var(--hall-light); stroke-width: 0.6; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.75; }
+.motion-ok .notice-motif rect { stroke-dashoffset: 1; animation: fn-draw 0s 2.5s forwards; }
+@keyframes fn-draw { to { stroke-dashoffset: 0; } }
+
+/* How it works on the dark door: the step rail and the landing box for the 3D notice. */
+.how-steps-rail { display: none; }
+.how-steps-anchor { display: none; }
+@media (min-width: 1024px) {
+  .how-steps-inner { position: relative; }
+  [data-pinned] .how-steps-rail { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+  [data-pinned] .how-steps-rail > span { position: relative; width: 3.5rem; height: 4px; border-radius: 99px; background: rgb(255 255 255 / 0.16); overflow: hidden; }
+  [data-pinned] .how-steps-rail > span::after { content: ""; position: absolute; inset: 0; background: var(--hall-light); transform: scaleX(var(--fill, 0)); transform-origin: 0 50%; }
+  [data-pinned] .how-steps-anchor {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: calc(50% - 2rem);
+    height: min(62svh, 560px);
+    transform: translateY(-38%);
+    pointer-events: none;
+  }
+  /* When the 3D notice is on, it shows each step's result itself, so the flat pictures step aside (still in the HTML). */
+  html[data-notice3d] [data-pinned] .how-step-shot { visibility: hidden !important; }
+}
+.how-step-text { color: var(--on-door); letter-spacing: -0.035em; }

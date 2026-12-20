@@ -42,12 +42,11 @@ function FilePage({
   const p = getMessages(locale).district.parent;
   return (
     <figure className="space-y-4">
-      {/* The real first page, taped up; plain paper with a "Found" label when I have no picture of it. */}
+      {/* The real first page; plain paper with a "Found" label when I have no picture of it. */}
       <PostedSheet
         src={thumbs.has(notice.id) ? `/thumbs/${notice.id}.webp` : undefined}
         alt={thumbs.has(notice.id) ? p.picture(label) : undefined}
         sticker={thumbs.has(notice.id) ? undefined : { text: getMessages(locale).words.verdict.Found, tone: "found" }}
-        tilt={-1.2}
       />
       <figcaption>
         <span className="flex items-center gap-2 text-lg font-semibold">

@@ -20,9 +20,9 @@ import { PLAIN_CHECKS, THRESHOLD_PERCENT, type PlainCheck } from "@/lib/schema";
 /** One finding written as a sentence, its first number set large. The sentence keeps the id the tests and video clips use. */
 function Fact({ id, num, rest, children }: { id: string; num: string; rest: string; children: React.ReactNode }) {
   return (
-    <li aria-labelledby={id} className="space-y-4 border-t-4 border-foreground pt-5">
-      <p id={id} className="font-display text-2xl font-semibold leading-snug sm:text-3xl">
-        <span className="mr-2 inline-block text-6xl font-bold leading-none tracking-tight text-primary sm:text-7xl">{num}</span>{" "}
+    <li aria-labelledby={id} className="space-y-5">
+      <p id={id} className="font-display text-2xl font-semibold leading-snug tracking-[-0.02em] sm:text-3xl">
+        <span className="mr-2 inline-block text-6xl font-extrabold leading-none tracking-[-0.045em] text-primary sm:text-8xl">{num}</span>{" "}
         {rest}
       </p>
       <div className="max-w-[65ch] space-y-3 text-lg">{children}</div>
@@ -82,13 +82,19 @@ function Story({ s, m, locale }: { s: LeadStory; m: Messages; locale: Locale }) 
   const owedList = listLanguages(s.owed.map((o) => say(o.language)), h.joinAnd);
   const where = listLanguages(s.owed.map((o) => h.owedAt(say(o.language), plural(o.schools, h.school[0], h.school[1], locale))), h.joinAnd);
   return (
-    <div className="max-w-[65ch] space-y-4 text-xl leading-relaxed">
+    <div className="max-w-[65ch] space-y-4 text-xl leading-relaxed text-on-door-soft">
       {/* House style: the story opens in the display face, large, so the page doesn't drop from the hero into small text. */}
-      <p className="max-w-[30ch] pb-2 font-display text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:max-w-[34ch] lg:text-5xl">{h.storyOwes(<strong>{s.name}</strong>, THRESHOLD_PERCENT, where, owedList)}</p>
+      {/* On laptops the words fill from dim to white as you scroll through them (data-fill); the dim color still passes 3:1. */}
+      <p data-fill className="max-w-[30ch] pb-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-on-door sm:text-4xl lg:max-w-[30ch] lg:text-6xl">{h.storyOwes(<strong>{s.name}</strong>, THRESHOLD_PERCENT, where, owedList)}</p>
       <p>{h.storyEnglishOnly(s.englishYear, plural(s.pages, h.page[0], h.page[1], locale), s.tagged)}</p>
       <p>{h.storyCaveat(owedList)}</p>
       <p>
-        <Link href={localePath(locale, `/district/${s.cds}`)} className="font-semibold text-primary underline decoration-2">
+        {/* The page's one bright button. On laptops it leans toward the pointer (data-magnetic). */}
+        <Link
+          href={localePath(locale, `/district/${s.cds}`)}
+          data-magnetic
+          className="mt-4 inline-flex min-h-14 items-center rounded-full bg-hall-light px-7 text-lg font-bold text-door-deep no-underline shadow-[0_10px_40px_-8px_rgb(243_181_98/0.55)] [--ring:var(--hall-light)] hover:no-underline"
+        >
           {h.storyLink(s.name)}
         </Link>
       </p>
@@ -113,29 +119,35 @@ export function HomePage({ locale }: { locale: Locale }) {
   const thumbs = getThumbIds();
 
   return (
-    <div className="space-y-16">
+    <div className="home-dark space-y-24 sm:space-y-32">
+      {/* The opening curtain: first visit on laptops only (page-shell sets "first-visit"). Never takes clicks; CSS removes it by
+          2.5 s even if the script never runs. */}
+      <div aria-hidden="true" data-preloader className="preloader">
+        <span className="preloader-name">{m.common.siteName}</span>
+        <span className="preloader-bar"><span data-preloader-bar /></span>
+      </div>
       {/* The door, round 2: a full navy band with warm light at the edges. A huge two-tone question, then the search and the
           statewide count on the left, and on the right one real district's notice (3D on laptops, taped flat elsewhere). */}
-      <section aria-labelledby="page-title" className="door-band band-top hero-door bg-door pb-16 text-on-door [--ring:var(--on-door)] sm:pb-24">
-        <p className="reveal text-base text-on-door-soft" style={{ "--i": 0 } as React.CSSProperties}>
+      <section aria-labelledby="page-title" className="band-top hero-door pb-16 text-on-door [--ring:var(--on-door)] sm:pb-24">
+        <p data-hero-item className="text-base text-on-door-soft">
           {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
         </p>
         {/* Screen readers hear the full question once; the two big lines are the same words, shown and animated. */}
-        <h1 id="page-title" className="hero-title mt-5 sm:mt-8">
+        <h1 id="page-title" data-hero-title className="hero-title mt-5 sm:mt-8">
           <span className="sr-only">{h.title}</span>
           <span aria-hidden="true" data-split className="block">{h.heroTitleTop}</span>
-          <span aria-hidden="true" data-split data-delay="0.14" className="block text-hall-light">{h.heroTitleBottom}</span>
+          <span aria-hidden="true" data-split className="block text-hall-light">{h.heroTitleBottom}</span>
         </h1>
         <div className={door ? "mt-10 grid gap-y-12 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-x-16" : "mt-10 grid max-w-3xl gap-y-10"}>
           <div className="space-y-8 lg:pt-4">
-            <p id="site-summary" className="reveal max-w-[46ch] text-xl leading-relaxed text-on-door-soft" style={{ "--i": 2 } as React.CSSProperties}>{h.summary}</p>
-            <div className="reveal hero-search" style={{ "--i": 3 } as React.CSSProperties}>
+            <p id="site-summary" data-hero-item className="max-w-[46ch] text-xl leading-relaxed text-on-door-soft">{h.summary}</p>
+            <div data-hero-item className="hero-search">
               <DistrictSearch example={example} locale={locale} />
             </div>
             {lang && lang.required > 0 ? (
-              <p className="reveal grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 pt-2" style={{ "--i": 4 } as React.CSSProperties}>
+              <p data-hero-item className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 pt-2">
                 <span className="sr-only">{`${h.statewideLabel}: ${formatNumber(lang.found, locale)} ${h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}`}</span>
-                <span aria-hidden="true" data-count={lang.found} className="placard-num font-display text-7xl font-extrabold leading-[0.85] text-hall-light sm:text-8xl">
+                <span aria-hidden="true" data-count={lang.found} className="placard-num font-display text-7xl font-extrabold leading-[0.85] tracking-[-0.045em] text-hall-light sm:text-8xl">
                   {formatNumber(lang.found, locale)}
                 </span>
                 <span aria-hidden="true" className="max-w-[24ch] pb-1 text-lg leading-snug">
@@ -151,13 +163,15 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       <div className="space-y-6">
         {story ? <Story s={story} m={m} locale={locale} /> : null}
-        <p className="max-w-[65ch] text-lg">{h.intro(THRESHOLD_PERCENT)}</p>
+        <p className="max-w-[65ch] text-lg text-on-door-soft">{h.intro(THRESHOLD_PERCENT)}</p>
       </div>
 
       <HowItWorks door={door} thumbs={thumbs} locale={locale} />
 
+      {/* The light wall rises over the dark door: the facts and the map sit on it, in the light colors they were made for. */}
+      <div data-wall className="wall-sheet space-y-24">
       <section aria-labelledby="facts-heading" className="space-y-8">
-        <h2 id="facts-heading" className="text-3xl sm:text-4xl">{h.factsHeading}</h2>
+        <h2 id="facts-heading" data-rise className="text-4xl tracking-[-0.035em] sm:text-6xl">{h.factsHeading}</h2>
         <ul className="grid gap-12 lg:grid-cols-2">
           {lang ? (
             <Fact id="fact-language" num={formatNumber(lang.found, locale)} rest={h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}>
@@ -229,6 +243,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <p>
         <Link href={localePath(locale, "/method")} className="text-xl font-semibold text-primary underline">{h.methodLink}</Link>
       </p>
+      </div>
       <Reveals locale={locale} />
     </div>
   );

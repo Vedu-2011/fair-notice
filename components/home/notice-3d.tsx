@@ -1,179 +1,337 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, RoundedBox } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { noticeMotion } from "@/components/motion/notice-store";
 
-/** One back side of the turning notice: a required language and what I found for it. */
-export type NoticeBack = { language: string; label: string; tone: "missing" | "unknown" | "found" };
+type Tone = "missing" | "unknown" | "found";
 
-export interface Notice3DProps {
+/** Everything the notice's faces show, already in the page's language. Every value comes from the district's real data. */
+export interface NoticeFaces {
   /** The real first page of the district's English notice (public/thumbs/*.webp). */
   frontSrc: string;
-  backs: NoticeBack[];
+  /** Step 1: the languages the state's school counts say the district owes. */
+  owed: { title: string; rows: { name: string; detail: string }[] };
+  /** Step 2: what the website search found, one label per language. */
+  search: { rows: { name: string; label: string; tone: Tone }[] };
+  /** Step 3: the three plain checks on the English PDF. */
+  pdf: { title: string; rows: { label: string; ok: boolean }[] };
 }
 
-/** A letter-size sheet in scene units (8.5 x 11). */
-const SHEET = { w: 1.7, h: 2.2, d: 0.03 } as const;
-/** Radians per second of the slow turn, and how far the pointer and the scroll can tip it. */
-const SPIN = 0.55;
-const POINTER_TILT = 0.22;
-const SCROLL_TURN = 1.2;
-/** Canvas size for the drawn back pages (letter ratio). */
-const BACK_PX = { w: 680, h: 880 } as const;
+/** A letter-size sheet in scene units (8.5 x 11), and how far its side edges curl toward the viewer. */
+const SHEET = { w: 1.7, h: 2.2, curl: 0.085 } as const;
+/** Face drawings, letter ratio, sharp enough for a 560 px tall sheet on a 2x screen. */
+const FACE_PX = { w: 1020, h: 1320 } as const;
+const POINTER_TILT = 0.2;
+/** The idle sway in the hero: small, slow, never enough to show the back. */
+const SWAY = { amount: 0.16, speed: 0.55 } as const;
+/** The entrance: how long the sheet takes to rise, turn and settle once the load timeline starts it. */
+const INTRO_MS = 1150;
+/** How much of its anchor box the sheet fills. */
+const FILL = 0.92;
 
-const TONE: Record<NoticeBack["tone"], string> = { missing: "#B3261E", unknown: "#465063", found: "#1C6B3A" };
+const TONE: Record<Tone, string> = { missing: "#B3261E", unknown: "#465063", found: "#1C6B3A" };
+const INK = "#14181d";
 
 function cssVar(name: string, fallback: string): string {
   if (typeof window === "undefined") return fallback;
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
 
-/** Draws one back page: plain paper, a dashed space where the notice should be, the language name and the stuck-on label. */
-function drawBack(back: NoticeBack): THREE.CanvasTexture {
+/** Fast start, long soft landing: the same feel as the page's "fn-in" ease. */
+const easeOut = (k: number) => 1 - Math.pow(1 - k, 4);
+const easeInOut = (k: number) => (k < 0.5 ? 8 * k ** 4 : 1 - Math.pow(-2 * k + 2, 4) / 2);
+const clamp01 = (k: number) => Math.min(1, Math.max(0, k));
+
+function face(draw: (g: CanvasRenderingContext2D, fonts: { display: string; sans: string }) => void): THREE.CanvasTexture {
   const c = document.createElement("canvas");
-  c.width = BACK_PX.w;
-  c.height = BACK_PX.h;
+  c.width = FACE_PX.w;
+  c.height = FACE_PX.h;
   const g = c.getContext("2d");
   if (g) {
-    const display = cssVar("--font-display", "Georgia");
-    const sans = cssVar("--font-sans", "system-ui");
     g.fillStyle = "#ffffff";
     g.fillRect(0, 0, c.width, c.height);
-    g.strokeStyle = back.tone === "found" ? "#c6ced8" : TONE[back.tone];
-    g.globalAlpha = 0.55;
-    g.lineWidth = 8;
-    g.setLineDash([30, 20]);
-    g.strokeRect(60, 170, c.width - 120, c.height - 250);
-    g.globalAlpha = 1;
-    g.setLineDash([]);
-    g.fillStyle = "#14181d";
-    g.font = `800 76px ${display}`;
-    g.textAlign = "center";
-    g.fillText(back.language, c.width / 2, 120);
-    // The red label, a little crooked, like a sticker someone pressed on.
-    g.save();
-    g.translate(c.width / 2, c.height / 2 + 40);
-    g.rotate(-0.06);
-    g.font = `700 52px ${sans}`;
-    const tw = Math.min(g.measureText(back.label).width, c.width - 180);
-    g.fillStyle = TONE[back.tone];
-    g.shadowColor = "rgba(0,0,0,0.25)";
-    g.shadowBlur = 18;
-    g.shadowOffsetY = 6;
-    g.fillRect(-tw / 2 - 34, -50, tw + 68, 100);
-    g.shadowColor = "transparent";
-    g.fillStyle = "#ffffff";
-    g.textBaseline = "middle";
-    g.fillText(back.label, 0, 2, c.width - 180);
-    g.restore();
+    draw(g, { display: cssVar("--font-display", "system-ui"), sans: cssVar("--font-sans", "system-ui") });
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   return tex;
 }
 
-function useFront(src: string): THREE.Texture {
+/** A filled rounded label with a drawn mark (check / cross / question) and its word, like the labels in the page. */
+function label(g: CanvasRenderingContext2D, sans: string, text: string, tone: Tone, right: number, cy: number) {
+  g.font = `700 40px ${sans}`;
+  const tw = g.measureText(text).width;
+  const w = tw + 112;
+  const x = right - w;
+  g.fillStyle = TONE[tone];
+  g.beginPath();
+  g.roundRect(x, cy - 34, w, 68, 12);
+  g.fill();
+  g.strokeStyle = "#ffffff";
+  g.lineWidth = 6;
+  g.lineCap = "round";
+  g.beginPath();
+  const mx = x + 44;
+  if (tone === "found") {
+    g.moveTo(mx - 13, cy + 1);
+    g.lineTo(mx - 3, cy + 11);
+    g.lineTo(mx + 14, cy - 10);
+  } else if (tone === "missing") {
+    g.moveTo(mx - 11, cy - 11);
+    g.lineTo(mx + 11, cy + 11);
+    g.moveTo(mx + 11, cy - 11);
+    g.lineTo(mx - 11, cy + 11);
+  } else {
+    g.arc(mx, cy - 4, 9, Math.PI, Math.PI * 2.4);
+  }
+  g.stroke();
+  g.fillStyle = "#ffffff";
+  g.textBaseline = "middle";
+  g.fillText(text, x + 76, cy + 2);
+}
+
+function useFaces(faces: NoticeFaces) {
+  const textures = useMemo(() => {
+    const L = 84;
+    const R = FACE_PX.w - 84;
+    const owed = face((g, f) => {
+      g.fillStyle = INK;
+      g.font = `800 76px ${f.display}`;
+      g.fillText(faces.owed.title, L, 190, R - L);
+      faces.owed.rows.forEach((row, i) => {
+        const y = 330 + i * 190;
+        g.fillStyle = "rgba(20,24,29,0.06)";
+        g.beginPath();
+        g.roundRect(L, y, R - L, 150, 18);
+        g.fill();
+        g.fillStyle = INK;
+        g.font = `800 64px ${f.display}`;
+        g.fillText(row.name, L + 40, y + 70, R - L - 80);
+        g.font = `400 36px ${f.sans}`;
+        g.fillStyle = "#3a4350";
+        g.fillText(row.detail, L + 40, y + 122, R - L - 80);
+      });
+    });
+    const search = face((g, f) => {
+      faces.search.rows.forEach((row, i) => {
+        const y = 230 + i * 150;
+        g.fillStyle = INK;
+        g.font = `800 60px ${f.display}`;
+        g.textBaseline = "middle";
+        g.fillText(row.name, L, y, R - L - 420);
+        label(g, f.sans, row.label, row.tone, R, y);
+      });
+    });
+    const pdf = face((g, f) => {
+      g.fillStyle = INK;
+      g.textBaseline = "alphabetic";
+      g.font = `800 76px ${f.display}`;
+      g.fillText(faces.pdf.title, L, 190, R - L);
+      faces.pdf.rows.forEach((row, i) => {
+        const y = 300 + i * 170;
+        g.fillStyle = "rgba(20,24,29,0.06)";
+        g.beginPath();
+        g.roundRect(L, y, R - L, 130, 18);
+        g.fill();
+        g.fillStyle = INK;
+        g.font = `700 46px ${f.sans}`;
+        g.textBaseline = "middle";
+        g.fillText(row.label, L + 40, y + 66, R - L - 200);
+        label(g, f.sans, row.ok ? "✓" : "✗", row.ok ? "found" : "missing", R - 30, y + 65);
+      });
+    });
+    // The real page: loaded once, then drawn into the search face too (its top half, under the labels).
+    const real = new THREE.TextureLoader().load(faces.frontSrc, (loaded) => {
+      const img = loaded.image as HTMLImageElement;
+      const g = (search.image as HTMLCanvasElement).getContext("2d");
+      if (!g) return;
+      const top = 230 + faces.search.rows.length * 150;
+      const h = FACE_PX.h - top - 60;
+      g.save();
+      g.globalAlpha = 0.9;
+      g.drawImage(img, 0, 0, img.width, img.height * (h / FACE_PX.h), 84, top, FACE_PX.w - 168, h);
+      g.restore();
+      search.needsUpdate = true;
+    });
+    real.colorSpace = THREE.SRGBColorSpace;
+    real.anisotropy = 8;
+    return { real, owed, search, pdf };
+  }, [faces]);
+
+  useEffect(() => () => Object.values(textures).forEach((t) => t.dispose()), [textures]);
+  return textures;
+}
+
+/** A plane bent so its side edges curl a little toward the viewer, like a page lifted off the door. */
+function useCurledPlane(): THREE.PlaneGeometry {
+  const geo = useMemo(() => {
+    const g = new THREE.PlaneGeometry(SHEET.w, SHEET.h, 28, 1);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i) / (SHEET.w / 2);
+      pos.setZ(i, SHEET.curl * x * x);
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  useEffect(() => () => geo.dispose(), [geo]);
+  return geo;
+}
+
+/** Warm light behind the sheet: a soft radial glow that travels with it. */
+function useGlow(color: string): THREE.CanvasTexture {
   const tex = useMemo(() => {
-    const t = new THREE.TextureLoader().load(src);
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d");
+    if (g) {
+      const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 256, 256);
+    }
+    const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
-    // The stored page is small (180 px wide): no mipmaps, so it stays as sharp as it can when the sheet turns.
-    t.generateMipmaps = false;
-    t.minFilter = THREE.LinearFilter;
-    t.anisotropy = 4;
     return t;
-  }, [src]);
+  }, [color]);
   useEffect(() => () => tex.dispose(), [tex]);
   return tex;
 }
 
-/** The sheet: real front page, drawn back pages that change each time the back is turned away, two strips of tape. */
-function Sheet({ frontSrc, backs }: Notice3DProps) {
+function rectOf(el: Element | null): DOMRect | null {
+  return el ? el.getBoundingClientRect() : null;
+}
+
+/** The sheet: placed each frame over its anchor box in the page, flown between the hero and the steps, turned by the scroll. */
+function Sheet({ faces }: { faces: NoticeFaces }) {
   const group = useRef<THREE.Group>(null);
+  const frontMat = useRef<THREE.MeshStandardMaterial>(null);
   const backMat = useRef<THREE.MeshStandardMaterial>(null);
-  const front = useFront(frontSrc);
-  const backTextures = useMemo(() => backs.map(drawBack), [backs]);
-  useEffect(() => () => backTextures.forEach((t) => t.dispose()), [backTextures]);
-  const state = useRef({ angle: -0.5, shown: 0, pointerX: 0, pointerY: 0 });
-  // The canvas never takes clicks (it may sit near the search box), so the pointer is read from the whole window.
-  const pointer = useRef({ x: 0, y: 0 });
+  const glowMat = useRef<THREE.MeshBasicMaterial>(null);
+  const tex = useFaces(faces);
+  const geo = useCurledPlane();
+  const glow = useGlow(cssVar("--hall-light", "#F3B562"));
+  const { size, viewport } = useThree();
+  const anchors = useRef<{ hero: Element | null; steps: Element | null }>({ hero: null, steps: null });
+  const pointer = useRef({ x: 0, y: 0, sx: 0, sy: 0 });
+
+  // The back face is the same curled surface seen from behind; mirror its pictures so they read the right way round.
   useEffect(() => {
+    for (const t of [tex.owed, tex.pdf]) {
+      t.wrapS = THREE.RepeatWrapping;
+      t.repeat.x = -1;
+      t.needsUpdate = true;
+    }
+  }, [tex.owed, tex.pdf]);
+
+  useEffect(() => {
+    // If the load timeline never set a start time (it skips itself on a slow load), ease in now.
+    if (!Number.isFinite(noticeMotion.introAt)) noticeMotion.introAt = performance.now() + 100;
+    // The canvas never takes clicks, so the pointer is read from the whole window.
     const move = (e: PointerEvent) => {
-      pointer.current = { x: (e.clientX / window.innerWidth) * 2 - 1, y: -((e.clientY / window.innerHeight) * 2 - 1) };
+      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
-  useFrame((_, dt) => {
+  useFrame(({ clock }) => {
     const g = group.current;
     if (!g) return;
-    const s = state.current;
-    const scroll = Math.min(window.scrollY / window.innerHeight, 1);
-    s.angle += Math.min(dt, 0.05) * SPIN;
-    s.pointerX += (pointer.current.x - s.pointerX) * 0.06;
-    s.pointerY += (pointer.current.y - s.pointerY) * 0.06;
-    g.rotation.y = s.angle + scroll * SCROLL_TURN + s.pointerX * POINTER_TILT;
-    g.rotation.x = -s.pointerY * POINTER_TILT * 0.6 - scroll * 0.25;
-    // Swap to the next language only while the back faces away from the viewer, so the change is never seen.
-    const turn = Math.floor((g.rotation.y + Math.PI / 2) / (Math.PI * 2));
-    const next = ((turn % backTextures.length) + backTextures.length) % backTextures.length;
-    if (next !== s.shown && backMat.current && Math.cos(g.rotation.y) > 0.3) {
-      s.shown = next;
-      backMat.current.map = backTextures[next] ?? null;
+    const a = anchors.current;
+    if (!a.hero?.isConnected) a.hero = document.querySelector('[data-notice-anchor="hero"]');
+    if (!a.steps?.isConnected) a.steps = document.querySelector('[data-notice-anchor="steps"]');
+    const ra = rectOf(a.hero);
+    if (!ra) {
+      g.visible = false;
+      return;
+    }
+    const rb = rectOf(a.steps) ?? ra;
+    const t = easeInOut(clamp01(noticeMotion.travel));
+    const lerp = (p: number, q: number) => p + (q - p) * t;
+    const top = lerp(ra.top, rb.top);
+    const height = lerp(ra.height, rb.height);
+    const left = lerp(ra.left, rb.left);
+    const width = lerp(ra.width, rb.width);
+    const k = clamp01((performance.now() - noticeMotion.introAt) / INTRO_MS);
+    // Off screen, or not started yet: draw nothing.
+    g.visible = k > 0 && top + height > -80 && top < size.height + 80;
+    if (!g.visible) return;
+
+    const e = easeOut(k);
+    const perPx = viewport.height / size.height;
+    const fit = Math.min((height * perPx * FILL) / SHEET.h, (width * perPx * FILL) / SHEET.w);
+    g.position.set((left + width / 2 - size.width / 2) * perPx, -(top + height / 2 - size.height / 2) * perPx - (1 - e) * 0.35, 0);
+    g.scale.setScalar(fit * (0.84 + 0.16 * e));
+
+    const p = pointer.current;
+    p.sx += (p.x - p.sx) * 0.06;
+    p.sy += (p.y - p.sy) * 0.06;
+    const calm = 1 - t * 0.6;
+    // u counts half-turns: 0 = the real page (hero), 1 = languages owed, 2 = search results, 3 = PDF checks.
+    const u = t + noticeMotion.step;
+    const sway = Math.sin(clock.elapsedTime * SWAY.speed) * SWAY.amount * (1 - t);
+    g.rotation.y = u * Math.PI + sway + p.sx * POINTER_TILT * calm - (1 - e) * 1.1;
+    g.rotation.x = -p.sy * POINTER_TILT * 0.5 * calm + (1 - e) * 0.25;
+    g.rotation.z = (1 - e) * -0.12 + 0.03 * (1 - t);
+
+    // A face changes picture only while it is turned away, so the swap is never seen.
+    const front = u < 1 ? tex.real : tex.search;
+    const back = u < 2 ? tex.owed : tex.pdf;
+    if (frontMat.current && frontMat.current.map !== front) {
+      frontMat.current.map = front;
+      frontMat.current.needsUpdate = true;
+    }
+    if (backMat.current && backMat.current.map !== back) {
+      backMat.current.map = back;
       backMat.current.needsUpdate = true;
     }
+    if (glowMat.current) glowMat.current.opacity = 0.5 * e;
   });
 
-  const paper = { color: "#ffffff", roughness: 0.62, metalness: 0 } as const;
+  const paper = { roughness: 0.55, metalness: 0 } as const;
   return (
-    <group ref={group}>
-      <RoundedBox args={[SHEET.w, SHEET.h, SHEET.d]} radius={0.012} smoothness={2}>
-        <meshStandardMaterial {...paper} color="#f4f1ea" />
-      </RoundedBox>
-      <mesh position={[0, 0, SHEET.d / 2 + 0.001]}>
-        <planeGeometry args={[SHEET.w * 0.985, SHEET.h * 0.985]} />
-        <meshStandardMaterial {...paper} map={front} />
+    <group ref={group} visible={false}>
+      <mesh position={[0, 0, -0.9]} scale={[4.6, 4.6, 1]}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial ref={glowMat} map={glow} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>
-      <mesh position={[0, 0, -SHEET.d / 2 - 0.001]} rotation={[0, Math.PI, 0]}>
-        <planeGeometry args={[SHEET.w * 0.985, SHEET.h * 0.985]} />
-        <meshStandardMaterial ref={backMat} {...paper} map={backTextures[0] ?? null} />
+      <mesh geometry={geo}>
+        <meshStandardMaterial ref={frontMat} {...paper} map={tex.real} side={THREE.FrontSide} />
       </mesh>
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[side * SHEET.w * 0.3, SHEET.h / 2 - 0.02, 0]} rotation={[0, 0, side * -0.12]}>
-          <boxGeometry args={[0.55, 0.15, SHEET.d + 0.02]} />
-          <meshPhysicalMaterial color="#ecdfb6" roughness={0.85} transmission={0.25} thickness={0.05} transparent opacity={0.92} />
-        </mesh>
-      ))}
+      <mesh geometry={geo} position={[0, 0, -0.004]}>
+        <meshStandardMaterial ref={backMat} {...paper} map={tex.owed} side={THREE.BackSide} />
+      </mesh>
     </group>
   );
 }
 
 /**
- * The hero's 3D signature object: the district's real notice as a sheet of paper, slowly turning on the door. Each time it
- * turns, its back shows the next language the law asks for, with what I found. Warm hallway light rims its edges.
- * Purely visual: the same facts are in the page as text (the flat door stays in the DOM for screen readers).
+ * The home page's 3D signature object: the district's real notice. It eases in during the load sequence, sways with the
+ * pointer in the hero, then flies into the pinned "three steps" and turns one half-turn per step, showing each step's real
+ * result on its faces. One full-screen transparent canvas that never takes clicks; the same facts are in the page as text.
  */
-export default function Notice3D({ frontSrc, backs }: Notice3DProps) {
+export default function Notice3D({ faces }: { faces: NoticeFaces }) {
   const rim = cssVar("--hall-light", "#F3B562");
   return (
     <Canvas
       aria-hidden="true"
       dpr={[1, 1.75]}
-      camera={{ position: [0, 0, 4.4], fov: 35 }}
+      camera={{ position: [0, 0, 6], fov: 35 }}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
-      style={{ pointerEvents: "none" }}
+      style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 20 }}
     >
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[2.5, 3, 4]} intensity={1.6} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[2.5, 3, 5]} intensity={1.5} />
       {/* Warm rim from behind on both sides: the hallway light catching the paper's edges. */}
-      <pointLight position={[-2.6, 1.4, -1.6]} intensity={14} color={rim} distance={9} />
-      <pointLight position={[2.6, -1.2, -1.4]} intensity={10} color={rim} distance={9} />
-      <Float speed={1.4} rotationIntensity={0.18} floatIntensity={0.5} floatingRange={[-0.06, 0.06]}>
-        <Sheet frontSrc={frontSrc} backs={backs} />
-      </Float>
+      <pointLight position={[-2.4, 1.6, -1.2]} intensity={16} color={rim} distance={10} />
+      <pointLight position={[2.4, -1.4, -1.2]} intensity={12} color={rim} distance={10} />
+      <Sheet faces={faces} />
     </Canvas>
   );
 }

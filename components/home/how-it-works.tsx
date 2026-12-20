@@ -1,5 +1,5 @@
 import { stickerFor } from "@/components/home/door";
-import { PostedSheet, SheetSticker, Tape } from "@/components/site/posted-sheet";
+import { PostedSheet, SheetSticker } from "@/components/site/posted-sheet";
 import type { DoorView } from "@/lib/data/lead-story";
 import { plural } from "@/lib/content/format";
 import { type Locale } from "@/lib/i18n/locale";
@@ -8,22 +8,18 @@ import { getMessages } from "@/messages";
 
 type Words = ReturnType<typeof getMessages>;
 
-/** Each step's picture is a sheet of paper taped to the wall (the site's artifact), not a card. */
-const PANEL = "bg-paper p-6 text-foreground shadow-[0_2px_3px_rgb(10_20_30/0.14),0_24px_40px_-22px_rgb(10_20_30/0.5)] sm:p-8";
+/** Each step's picture is the notice itself: a flat white page with a soft shadow, lit by the hall light behind it. */
+const PANEL =
+  "rounded-[14px] bg-white p-6 text-[#14181d] shadow-[0_1px_2px_rgb(5_12_20/0.2),0_30px_60px_-30px_rgb(5_12_20/0.7),0_0_80px_-20px_rgb(243_181_98/0.35)] sm:p-8";
 
-function Taped({ tilt, className = "", children }: { tilt: number; className?: string; children: React.ReactNode }) {
-  return (
-    <div className="relative" style={{ transform: `rotate(${tilt}deg)` }}>
-      <Tape />
-      <div className={`${PANEL} ${className}`}>{children}</div>
-    </div>
-  );
+function Panel({ children }: { children: React.ReactNode }) {
+  return <div className={PANEL}>{children}</div>;
 }
 
 /** Step 1: the languages the state's school counts say this district owes. */
 function OwedShot({ door, m }: { door: DoorView; m: Words }) {
   return (
-    <Taped tilt={-0.8}>
+    <Panel>
       <p className="font-display text-2xl font-bold">{door.name}</p>
       <ul className="mt-5 space-y-3">
         {door.required.map((r) => (
@@ -33,15 +29,15 @@ function OwedShot({ door, m }: { door: DoorView; m: Words }) {
           </li>
         ))}
       </ul>
-    </Taped>
+    </Panel>
   );
 }
 
-/** Step 2: the real English first page taped up, and what the website search turned up for each language (same labels as everywhere). */
+/** Step 2: the real English first page, and what the website search turned up for each language (same labels as everywhere). */
 function SearchShot({ door, m, src }: { door: DoorView; m: Words; src?: string }) {
   return (
-    <div className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-center gap-8">
-      <PostedSheet src={src} tilt={-1.5} />
+    <div className={`${PANEL} grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)] items-center gap-6`}>
+      <PostedSheet src={src} />
       <ul className="space-y-3">
         <li className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-lg font-bold">{m.words.language("English")}</span>
@@ -63,7 +59,7 @@ function PdfShot({ door, m, locale }: { door: DoorView; m: Words; locale: Locale
   const pdf = door.english?.pdf;
   if (!pdf) return null;
   return (
-    <Taped tilt={-0.5}>
+    <Panel>
       <p className="font-display text-2xl font-bold">
         {m.words.language("English")} PDF{" "}
         <span className="text-lg font-normal">{plural(pdf.pages, m.home.page[0], m.home.page[1], locale)}</span>
@@ -79,7 +75,7 @@ function PdfShot({ door, m, locale }: { door: DoorView; m: Words; locale: Locale
           );
         })}
       </ul>
-    </Taped>
+    </Panel>
   );
 }
 
@@ -102,6 +98,14 @@ export function HowItWorks({ door, thumbs, locale }: { door: DoorView | null; th
     <section aria-labelledby="steps-heading" data-steps className="how-steps">
       <div className="how-steps-inner">
         <h2 id="steps-heading" className="text-3xl sm:text-4xl">{m.method.stepsLabel}</h2>
+        {/* How far through the three steps the reader is; filled by the scroll on laptops. */}
+        <div aria-hidden="true" className="how-steps-rail">
+          {steps.map((step) => (
+            <span key={step} data-step-rail />
+          ))}
+        </div>
+        {/* Where the 3D notice lands and turns while the steps are pinned. Empty: the canvas draws over it. */}
+        <div aria-hidden="true" data-notice-anchor="steps" className="how-steps-anchor" />
         <ol className="how-steps-list">
           {steps.map((step, i) => (
             <li key={step} className="how-step">
