@@ -14,7 +14,6 @@ import Lenis from "lenis";
  * Pages stay server-rendered and opt in with data attributes, so nothing here owns any words or numbers:
  *  - data-split      a heading whose lines rise out of a mask on page load (SplitText).
  *  - data-count      a number that counts up from 0 to the number already written in it.
- *  - data-magnetic   a button that leans a little toward the pointer.
  *  - data-steps      the pinned "how it works" block (see how-it-works.tsx for its markup).
  *
  * Reduced motion: no Lenis, no reveals, no count-up; everything is already in its final state in the HTML.
@@ -29,7 +28,6 @@ CustomEase.create("fn-move", "0.65, 0, 0.35, 1");
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 /** Hover effects only where there is a real pointer. */
-const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const COUNT_SECONDS = 1.4;
 const LINE_STAGGER = 0.08;
 /** Jumping to an #anchor stops this many pixels short, so the floating nav never covers the heading. */
@@ -86,31 +84,6 @@ function countUps(root: ParentNode, locale: string) {
       },
     });
   });
-}
-
-/** Buttons lean toward the pointer by up to a few pixels and spring back when it leaves. */
-function magnets(root: ParentNode): () => void {
-  const offs: Array<() => void> = [];
-  root.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
-    const x = gsap.quickTo(el, "x", { duration: 0.4, ease: "fn-in" });
-    const y = gsap.quickTo(el, "y", { duration: 0.4, ease: "fn-in" });
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      x((e.clientX - (r.left + r.width / 2)) * 0.18);
-      y((e.clientY - (r.top + r.height / 2)) * 0.25);
-    };
-    const leave = () => {
-      x(0);
-      y(0);
-    };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerleave", leave);
-    offs.push(() => {
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerleave", leave);
-    });
-  });
-  return () => offs.forEach((off) => off());
 }
 
 /**
@@ -171,7 +144,6 @@ export function Reveals({ locale }: { locale: string }) {
       splitReveals(document);
       countUps(document, locale === "es" ? "es-US" : "en-US");
     });
-    mm.add(FINE_POINTER, () => magnets(document));
     mm.add("(min-width: 1024px)", () => {
       pinnedSteps(document);
     });

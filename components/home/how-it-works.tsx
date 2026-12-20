@@ -1,7 +1,7 @@
 import { stickerFor } from "@/components/home/door";
 import { PostedSheet, SheetSticker } from "@/components/site/posted-sheet";
 import type { DoorView } from "@/lib/data/lead-story";
-import { formatNumber, plural } from "@/lib/content/format";
+import { plural } from "@/lib/content/format";
 import { type Locale } from "@/lib/i18n/locale";
 import { PLAIN_CHECKS, THRESHOLD_PERCENT } from "@/lib/schema";
 import { getMessages } from "@/messages";
@@ -97,7 +97,6 @@ export function HowItWorks({ door, thumbs, locale }: { door: DoorView | null; th
           {steps.map((step, i) => (
             <li key={step} className="how-step">
               <p data-step-text className="how-step-text font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                <span aria-hidden="true" className="mb-3 block font-sans text-lg font-bold tracking-normal text-primary">{formatNumber(i + 1, locale)}</span>
                 {step}
               </p>
               <div data-step-shot aria-hidden="true" inert className="how-step-shot">

@@ -331,9 +331,13 @@
 }
 
 /* Warm light falling on the door from the hallway: a soft inner glow around the viewport. Fixed, under nothing clickable. */
-.edge-glow {
-  position: fixed;
-  inset: 0;
+/* Only on the home page's first screen (the navy door). On the light wall below it read as a stain, so it stays up top. */
+.edge-glow { display: none; }
+body:has(.hero-door) .edge-glow {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100svh;
   z-index: 30;
   pointer-events: none;
   box-shadow:
