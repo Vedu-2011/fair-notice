@@ -82,7 +82,8 @@ function countUp(el: HTMLElement, format: Intl.NumberFormat, duration: number): 
 
 /** Shows every opening piece in its final state at once (late hydration). */
 function showOpeningNow(root: HTMLElement) {
-  root.querySelectorAll<HTMLElement>("[data-split], [data-hero-item]").forEach((el) => (el.style.visibility = "visible"));
+  root.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => (el.style.visibility = "visible"));
+  root.querySelectorAll<HTMLElement>("[data-hero-item]").forEach((el) => (el.style.opacity = "1"));
   root.querySelectorAll<SVGElement>("[data-motif]").forEach((el) => (el.style.strokeDashoffset = "0"));
   document.querySelector<HTMLElement>("[data-preloader]")?.style.setProperty("display", "none");
   noticeMotion.introAt = performance.now();
@@ -103,7 +104,8 @@ function opening(hero: HTMLElement, format: Intl.NumberFormat): gsap.core.Timeli
   let t0 = 0;
   if (curtain) {
     tl.to(curtain.querySelector("[data-preloader-bar]"), { scaleX: 1, duration: OPEN.bar, ease: "fn-move" }, 0)
-      .to(curtain, { clipPath: "inset(0 0 100% 0)", duration: 0.6, ease: "fn-move" }, OPEN.wipe)
+      // The whole curtain slides up as one panel (a clipped edge sweeping empty navy read as a glitch).
+      .to(curtain, { yPercent: -100, duration: 0.7, ease: "fn-move" }, OPEN.wipe)
       .set(curtain, { display: "none" });
     t0 = OPEN.wipe + 0.05;
   }
@@ -116,14 +118,14 @@ function opening(hero: HTMLElement, format: Intl.NumberFormat): gsap.core.Timeli
         line.style.visibility = "visible";
         return gsap.fromTo(
           s.lines,
-          { yPercent: 115, filter: "blur(14px)" },
+          { yPercent: 115, filter: "blur(5px)" },
           { yPercent: 0, filter: "blur(0px)", duration: 1.05, ease: "fn-expo", stagger: 0.08, delay: t0 + OPEN.title + i * 0.1, clearProps: "filter" },
         );
       },
     });
   });
   const items = gsap.utils.toArray<HTMLElement>(hero.querySelectorAll("[data-hero-item]"));
-  tl.fromTo(items, { autoAlpha: 0, y: 28, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.9, stagger: 0.06, clearProps: "filter,transform" }, t0 + OPEN.items);
+  tl.fromTo(items, { opacity: 0, y: 28, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, stagger: 0.06, clearProps: "filter,transform" }, t0 + OPEN.items);
   hero.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
     const tw = countUp(el, format, OPEN.countFor);
     if (tw) tl.add(tw, t0 + OPEN.count);
@@ -175,6 +177,8 @@ function wordFills(root: ParentNode) {
   root.querySelectorAll<HTMLElement>("[data-fill]").forEach((el) => {
     SplitText.create(el, {
       type: "words",
+      // "none": the words stay real text, so the <strong> keeps its meaning and no aria-label lands on a <p> (axe flags that).
+      aria: "none",
       autoSplit: true,
       onSplit: (s) =>
         gsap.fromTo(

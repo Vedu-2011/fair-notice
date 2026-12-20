@@ -63,8 +63,8 @@ function face(draw: (g: CanvasRenderingContext2D, fonts: { display: string; sans
 /** A filled rounded label with a drawn mark (check / cross / question) and its word, like the labels in the page. */
 function label(g: CanvasRenderingContext2D, sans: string, text: string, tone: Tone, right: number, cy: number) {
   g.font = `700 40px ${sans}`;
-  const tw = g.measureText(text).width;
-  const w = tw + 112;
+  // An empty text draws an icon-only badge (the PDF checks: the row already names what passed or failed).
+  const w = text ? g.measureText(text).width + 112 : 88;
   const x = right - w;
   g.fillStyle = TONE[tone];
   g.beginPath();
@@ -140,7 +140,7 @@ function useFaces(faces: NoticeFaces) {
         g.font = `700 46px ${f.sans}`;
         g.textBaseline = "middle";
         g.fillText(row.label, L + 40, y + 66, R - L - 200);
-        label(g, f.sans, row.ok ? "✓" : "✗", row.ok ? "found" : "missing", R - 30, y + 65);
+        label(g, f.sans, "", row.ok ? "found" : "missing", R - 30, y + 65);
       });
     });
     // The real page: loaded once, then drawn into the search face too (its top half, under the labels).
@@ -294,7 +294,8 @@ function Sheet({ faces }: { faces: NoticeFaces }) {
     if (glowMat.current) glowMat.current.opacity = 0.5 * e;
   });
 
-  const paper = { roughness: 0.55, metalness: 0 } as const;
+  // Warm off-white paper, lit bright enough that it reads as paper, not a gray card.
+  const paper = { roughness: 0.7, metalness: 0, color: "#fffaf1" } as const;
   return (
     <group ref={group} visible={false}>
       <mesh position={[0, 0, -0.9]} scale={[4.6, 4.6, 1]}>
@@ -326,8 +327,8 @@ export default function Notice3D({ faces }: { faces: NoticeFaces }) {
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 20 }}
     >
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[2.5, 3, 5]} intensity={1.5} />
+      <ambientLight intensity={1.15} />
+      <directionalLight position={[2.5, 3, 5]} intensity={2.3} />
       {/* Warm rim from behind on both sides: the hallway light catching the paper's edges. */}
       <pointLight position={[-2.4, 1.6, -1.2]} intensity={16} color={rim} distance={10} />
       <pointLight position={[2.4, -1.4, -1.2]} intensity={12} color={rim} distance={10} />

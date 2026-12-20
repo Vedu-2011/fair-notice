@@ -299,9 +299,15 @@
 /* Headings that will rise start hidden only when motion is allowed and JS will reveal them; if the script never runs they
    still appear at 2.5 s, so the page can never get stuck blank. */
 @keyframes fn-show { to { visibility: visible; } }
-.motion-ok :is([data-split], [data-hero-item]) {
+@keyframes fn-opaque { to { opacity: 1; } }
+.motion-ok [data-split] {
   visibility: hidden;
   animation: fn-show 0s 2.5s forwards;
+}
+/* Hero pieces fade with opacity only, never visibility: the search box must take keyboard focus even mid-opening. */
+.motion-ok [data-hero-item] {
+  opacity: 0;
+  animation: fn-opaque 0s 2.5s forwards;
 }
 
 
@@ -395,12 +401,13 @@ body:has(.home-dark) .edge-glow {
   inset: 0;
   z-index: 30;
   pointer-events: none;
+  /* A lit rim, not a haze: a wide soft inner glow over navy read as a brown stain. */
   box-shadow:
-    inset 0 0 120px -30px color-mix(in srgb, #ffcf8a 38%, transparent),
-    inset 0 0 6px 0 color-mix(in srgb, #ffcf8a 30%, transparent);
+    inset 0 0 0 1.5px color-mix(in srgb, #ffcf8a 55%, transparent),
+    inset 0 0 28px -8px color-mix(in srgb, #ffcf8a 30%, transparent);
 }
 @media (max-width: 767px) {
-  body:has(.home-dark) .edge-glow { position: absolute; height: 100svh; box-shadow: inset 0 0 44px -6px color-mix(in srgb, #ffcf8a 32%, transparent); }
+  body:has(.home-dark) .edge-glow { position: absolute; height: 100svh; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #ffcf8a 50%, transparent), inset 0 0 20px -6px color-mix(in srgb, #ffcf8a 26%, transparent); }
 }
 /* Fine film grain over the night door, so the navy never looks like flat fill. A static picture, no filters. */
 body:has(.home-dark)::after {
@@ -476,6 +483,9 @@ body:has(.home-dark)::after {
     pointer-events: none;
   }
   /* When the 3D notice is on, it shows each step's result itself, so the flat pictures step aside (still in the HTML). */
-  html[data-notice3d] [data-pinned] .how-step-shot { visibility: hidden !important; }
+  html[data-notice3d] [data-pinned] .how-step-shot { visibility: hidden !important; position: absolute; }
+  /* With the 3D sheet as the picture, the heading, rail and step words sit together as one block beside it. */
+  html[data-notice3d] [data-pinned] .how-steps-list { margin-top: 3rem; align-items: start; }
+  html[data-notice3d] [data-pinned] .how-step-text { font-size: clamp(3.75rem, 5.4vw, 5.25rem); }
 }
 .how-step-text { color: var(--on-door); letter-spacing: -0.035em; }
