@@ -83,7 +83,8 @@ function Story({ s, m, locale }: { s: LeadStory; m: Messages; locale: Locale }) 
   const where = listLanguages(s.owed.map((o) => h.owedAt(say(o.language), plural(o.schools, h.school[0], h.school[1], locale))), h.joinAnd);
   return (
     <div className="max-w-[65ch] space-y-4 text-xl leading-relaxed">
-      <p>{h.storyOwes(<strong>{s.name}</strong>, THRESHOLD_PERCENT, where, owedList)}</p>
+      {/* House style: the story opens in the display face, large, so the page doesn't drop from the hero into small text. */}
+      <p className="max-w-[30ch] pb-2 font-display text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:max-w-[34ch] lg:text-5xl">{h.storyOwes(<strong>{s.name}</strong>, THRESHOLD_PERCENT, where, owedList)}</p>
       <p>{h.storyEnglishOnly(s.englishYear, plural(s.pages, h.page[0], h.page[1], locale), s.tagged)}</p>
       <p>{h.storyCaveat(owedList)}</p>
       <p>
