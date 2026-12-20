@@ -9,8 +9,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-heading: var(--font-serif);
-  --font-serif: var(--font-serif);
+  --font-heading: var(--font-display);
+  --font-serif: var(--font-display);
+  --font-display: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,6 +50,13 @@
   --color-sample-bg: var(--sample-bg);
   --color-sample-fg: var(--sample-fg);
   --color-ink: var(--ink);
+  --color-door: var(--door);
+  --color-door-deep: var(--door-deep);
+  --color-on-door: var(--on-door);
+  --color-on-door-soft: var(--on-door-soft);
+  --color-wall: var(--wall);
+  --color-paper: var(--paper);
+  --color-tape: var(--tape);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -58,37 +66,47 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Fair Notice palette: newsprint paper, warm black ink, one deep teal for links, one rust ink that means "Not found online".
-   No hairline borders: blocks are separated by space, type weight and tinted paper. All text pairs pass WCAG AA (most AAA). */
+/* Fair Notice palette (docs/DESIGN-DIRECTION.md): the notice taped to the school door.
+   Door navy is the one dominant color (header, hero, footer, links, buttons). Notice red means "Not found online" and nothing
+   else. Paper is white; the wall around the door is a cool gray, never cream. Found green and Can't-tell slate are status
+   colors only. No hairline borders: blocks are separated by space, the door band, paper on wall and soft shadows.
+   Every text pair passes WCAG AA (most AAA). */
 :root {
-  --background: #f8f5ee;
-  --foreground: #1d1b18;
-  --card: #fffdf9;
-  --card-foreground: #1d1b18;
-  --popover: #fffdf9;
-  --popover-foreground: #1d1b18;
-  --primary: #0b5650;
+  --door: #16324f;
+  --door-deep: #0f2439;
+  --on-door: #ffffff;
+  --on-door-soft: #c9d6e3;
+  --wall: #eef1f4;
+  --paper: #ffffff;
+  --tape: rgb(236 224 186 / 0.88);
+  --background: var(--wall);
+  --foreground: #14181d;
+  --card: var(--paper);
+  --card-foreground: #14181d;
+  --popover: var(--paper);
+  --popover-foreground: #14181d;
+  --primary: var(--door);
   --primary-foreground: #ffffff;
-  --secondary: #ece6da;
-  --secondary-foreground: #1d1b18;
-  --muted: #efeae0;
-  --muted-foreground: #4b4a45;
-  --accent: #e4eee9;
-  --accent-foreground: #0b3f3b;
-  --destructive: #9c3412;
-  --border: #d8d0c2;
-  --input: #6f685c;
-  --ring: #0b5650;
-  --radius: 0.375rem;
-  --found: #1c6a3b;
-  --found-bg: #e2efe4;
-  --missing: #9c3412;
-  --missing-bg: #f8e6da;
-  --unknown: #3d4450;
-  --unknown-bg: #e6e8ec;
+  --secondary: #e3e8ee;
+  --secondary-foreground: #14181d;
+  --muted: #e3e8ee;
+  --muted-foreground: #47505e;
+  --accent: #dde6ef;
+  --accent-foreground: var(--door);
+  --destructive: #b3261e;
+  --border: #c6ced8;
+  --input: #47505e;
+  --ring: var(--door);
+  --radius: 0.25rem;
+  --found: #1c6b3a;
+  --found-bg: #e1f0e6;
+  --missing: #b3261e;
+  --missing-bg: #f9e3e1;
+  --unknown: #465063;
+  --unknown-bg: #e3e7ec;
   --sample-bg: #fff2b8;
   --sample-fg: #3d3100;
-  --ink: #9c3412;
+  --ink: #b3261e;
 }
 
 @layer base {
@@ -134,17 +152,21 @@
     @apply font-sans;
   }
   h1, h2, h3 {
-    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display), Georgia, "Times New Roman", serif;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
   h1 {
-    font-weight: 700;
-    line-height: 1.08;
+    font-weight: 800;
+    line-height: 1.02;
   }
   h2, h3 {
-    font-weight: 650;
-    line-height: 1.2;
+    font-weight: 750;
+    line-height: 1.12;
+  }
+  /* Counts line up and never jump width. */
+  .tabular-nums, .placard-num {
+    font-variant-numeric: tabular-nums lining-nums;
   }
   p {
     text-wrap: pretty;

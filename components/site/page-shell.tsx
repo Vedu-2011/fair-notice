@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next, Source_Serif_4 } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Noto_Serif_Display } from "next/font/google";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SampleBanner } from "@/components/site/sample-banner";
@@ -9,15 +9,16 @@ import { getMessages } from "@/messages";
 import "@/app/globals.css";
 
 // Body: Atkinson Hyperlegible Next, made by the Braille Institute so letters like I, l and 1 never look alike (an accessibility choice).
-// Headlines: Source Serif 4, a plain newspaper serif.
+// Headlines, the name and the big counts: Noto Serif Display, the high-contrast heading face of a printed official notice
+// (docs/DESIGN-DIRECTION.md). Variable weight, so 800 display headings sit against 400 body text.
 // Spanish letters like ñ and á are in the "latin" files, so only those are preloaded. next/font still writes a rule for every other
 // alphabet (latin-ext, Vietnamese, Cyrillic, Greek) and the browser fetches one only on a page that uses its letters. Declaring the
 // font a second time to "turn off" preloading made the browser download the same files twice, so there is one declaration.
 const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], axes: ["opsz"] });
+const display = Noto_Serif_Display({ variable: "--font-display", subsets: ["latin"] });
 
 /** The font classes every <html> frame uses (also the parent guides' frame). */
-export const FONT_CLASSES = `${sans.variable} ${serif.variable} h-full antialiased`;
+export const FONT_CLASSES = `${sans.variable} ${display.variable} h-full antialiased`;
 
 export function shellMetadata(locale: Locale): Metadata {
   const m = getMessages(locale).common;
