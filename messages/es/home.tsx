@@ -34,6 +34,10 @@ export const home: Messages["home"] = {
     </>
   ),
   title: "¿Pueden todos los padres de California leer el aviso de sus derechos?",
+  /** The huge two-tone hero heading, two short lines (the full question stays in "title" for share images). */
+  heroTitleTop: "¿Pueden todos los padres",
+  heroTitleBottom: "leer sus derechos?",
+  statewideLabel: "En todo California",
   intro: (pct) => (
     <>
       Cada distrito escolar debe enviar a las familias un aviso anual de sus derechos. Cuando el {pct}% o más de los estudiantes de una

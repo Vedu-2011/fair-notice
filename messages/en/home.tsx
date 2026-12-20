@@ -38,6 +38,10 @@ export const home = {
     </>
   ),
   title: "Can every California parent read the notice of their rights?",
+  /** The huge two-tone hero heading, two short lines (the full question stays in "title" for share images). */
+  heroTitleTop: "Can every parent",
+  heroTitleBottom: "read their rights?",
+  statewideLabel: "Across California",
   intro: (pct: number): ReactNode => (
     <>
       Every school district must send families a yearly notice of their rights. When {pct}% or more of a school&apos;s students

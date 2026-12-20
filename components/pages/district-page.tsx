@@ -411,7 +411,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   return (
     <div className="space-y-14">
       {/* The district's name on the door: the same navy band as the header, bleeding to the screen edges (.door-band). */}
-      <section className="door-band -mt-8 space-y-3 bg-door pb-10 pt-6 text-on-door [--ring:var(--on-door)] sm:-mt-12 sm:pb-12 sm:pt-8">
+      <section className="door-band band-top space-y-3 bg-door pb-10 text-on-door [--ring:var(--on-door)] sm:pb-12">
         <p className="pb-4"><Link href={localePath(locale, "/")} className="underline decoration-2 underline-offset-4">{t.backToSearch}</Link></p>
         <h1 className="text-[2.6rem] sm:text-6xl lg:text-7xl">{district.name}</h1>
         <p className="text-xl text-on-door-soft">

@@ -16,7 +16,7 @@ export function LanguageSwitch({ label }: { label: string }) {
   const pathname = usePathname() ?? "/";
   const current = localeOf(pathname);
   return (
-    <nav aria-label={label} className="text-lg">
+    <nav aria-label={label} className="text-base">
       <ul className="flex items-center gap-x-1">
         {CHOICES.map((c, i) => (
           <li key={c.locale} className="flex items-center gap-x-1">

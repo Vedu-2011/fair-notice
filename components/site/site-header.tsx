@@ -4,24 +4,29 @@ import { localePath, type Locale } from "@/lib/i18n/locale";
 import { getMessages } from "@/messages";
 
 const NAV_LINK =
-  "rounded-sm underline decoration-on-door/40 decoration-2 underline-offset-[6px] transition-colors hover:decoration-on-door active:text-on-door-soft";
+  "block rounded-[8px] px-2.5 py-1.5 no-underline transition-[background-color,transform] duration-150 hover:bg-on-door/10 active:scale-[0.97]";
 
-/** The door: a navy band with the name, four links and English/Español. On the home page the hero carries the same navy on. */
+/**
+ * One floating capsule (house style): the logo chip and name, four links and English/Español. It floats over the navy hero
+ * on the home page and over the wall elsewhere; the page keeps room for it at the top (--nav-room in globals.css).
+ */
 export function SiteHeader({ locale }: { locale: Locale }) {
   const m = getMessages(locale).common;
   const to = (path: string) => localePath(locale, path);
   return (
-    <header className="bg-door text-on-door [--ring:var(--on-door)]">
-      {/* Phones: name and English/Español on one row, the four links on the next. Laptops: one row. */}
-      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 px-5 pb-4 pt-5 lg:flex lg:gap-x-10 lg:py-6">
-        <Link href={to("/")} className="whitespace-nowrap font-display text-[1.65rem] font-extrabold leading-none tracking-tight no-underline hover:underline sm:text-[2rem]">
-          {m.siteName}
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-3 sm:top-4">
+      <div className="nav-capsule pointer-events-auto grid w-full max-w-[60rem] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 rounded-[18px] bg-door/90 px-3 py-2 text-on-door backdrop-blur-md [--ring:var(--on-door)] lg:flex lg:w-auto lg:gap-x-6 lg:px-3">
+        <Link href={to("/")} className="flex items-center gap-2.5 whitespace-nowrap rounded-[10px] pr-2 no-underline">
+          <span aria-hidden="true" className="grid size-9 place-items-center rounded-[9px] bg-hall-light font-display text-lg font-extrabold leading-none text-door">
+            F
+          </span>
+          <span className="font-display text-xl font-extrabold leading-none tracking-tight">{m.siteName}</span>
         </Link>
         <div className="lg:order-last">
           <LanguageSwitch label={m.switchLabel} />
         </div>
-        <nav aria-label={m.navLabel} className="col-span-2 lg:ml-auto">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base font-semibold sm:gap-x-7 sm:text-lg">
+        <nav aria-label={m.navLabel} className="col-span-2">
+          <ul className="flex flex-wrap gap-x-0.5 text-[0.95rem] font-semibold sm:text-base">
             <li><Link href={to("/")} className={NAV_LINK}>{m.nav.home}</Link></li>
             <li><Link href={to("/languages")} className={NAV_LINK}>{m.nav.languages}</Link></li>
             <li><Link href={to("/method")} className={NAV_LINK}>{m.nav.method}</Link></li>

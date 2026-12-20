@@ -11,6 +11,7 @@ import { searchExample } from "@/lib/search/payload";
 import { accessDetail, accessFacts, cantTellCauses, languageFacts, type AccessFacts } from "@/lib/data/facts";
 import { doorDistrict, leadStory, type LeadStory } from "@/lib/data/lead-story";
 import { Door } from "@/components/home/door";
+import { Reveals } from "@/components/motion/motion-provider";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
 import { PLAIN_CHECKS, THRESHOLD_PERCENT, type PlainCheck } from "@/lib/schema";
@@ -110,33 +111,38 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-16">
-      {/* The door: a navy band that carries on from the header, the question and the search on it, and one real district's
-          notices taped up beside them. The band bleeds to the screen edges without widening the page (see .door-band). */}
-      <section aria-labelledby="page-title" className="door-band -mt-8 bg-door pb-14 pt-8 text-on-door [--ring:var(--on-door)] sm:-mt-12 sm:pb-20 sm:pt-12">
-        {/* Phones: line, question, the door, then the summary and search, so the real notices are on the first screen.
-            Laptops: question, summary and search on the left, the door on the right across all rows. */}
-        <div
-          className={
-            door
-              ? "grid gap-y-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-16 lg:[grid-template-areas:'line_door'_'title_door'_'summary_door'_'search_door']"
-              : "grid max-w-3xl gap-y-6"
-          }
-        >
-          <p className="reveal text-base text-on-door-soft lg:[grid-area:line]" style={{ "--i": 0 } as React.CSSProperties}>
-            {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
-          </p>
-          <h1 id="page-title" className="reveal max-w-[17ch] text-[2.6rem] sm:text-6xl lg:text-[3.6rem] lg:[grid-area:title]" style={{ "--i": 1 } as React.CSSProperties}>
-            {h.title}
-          </h1>
-          {door ? (
-            <div className="py-4 lg:py-0 lg:[grid-area:door]">
-              <Door door={door} thumbs={getThumbIds()} locale={locale} />
+      {/* The door, round 2: a full navy band with warm light at the edges. A huge two-tone question, then the search and the
+          statewide count on the left, and on the right one real district's notice (3D on laptops, taped flat elsewhere). */}
+      <section aria-labelledby="page-title" className="door-band band-top hero-door bg-door pb-16 text-on-door [--ring:var(--on-door)] sm:pb-24">
+        <p className="reveal text-base text-on-door-soft" style={{ "--i": 0 } as React.CSSProperties}>
+          {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
+        </p>
+        {/* Screen readers hear the full question once; the two big lines are the same words, shown and animated. */}
+        <h1 id="page-title" className="hero-title mt-5 sm:mt-8">
+          <span className="sr-only">{h.title}</span>
+          <span aria-hidden="true" data-split className="block">{h.heroTitleTop}</span>
+          <span aria-hidden="true" data-split data-delay="0.14" className="block text-hall-light">{h.heroTitleBottom}</span>
+        </h1>
+        <div className={door ? "mt-10 grid gap-y-12 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-x-16" : "mt-10 grid max-w-3xl gap-y-10"}>
+          <div className="space-y-8 lg:pt-4">
+            <p id="site-summary" className="reveal max-w-[46ch] text-xl leading-relaxed text-on-door-soft" style={{ "--i": 2 } as React.CSSProperties}>{h.summary}</p>
+            <div className="reveal hero-search" style={{ "--i": 3 } as React.CSSProperties}>
+              <DistrictSearch example={example} locale={locale} />
             </div>
-          ) : null}
-          <p id="site-summary" className="reveal max-w-[48ch] text-xl leading-relaxed text-on-door-soft lg:[grid-area:summary]" style={{ "--i": 2 } as React.CSSProperties}>{h.summary}</p>
-          <div className="reveal pt-2 lg:[grid-area:search]" style={{ "--i": 3 } as React.CSSProperties}>
-            <DistrictSearch example={example} locale={locale} />
+            {lang && lang.required > 0 ? (
+              <p className="reveal grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 pt-2" style={{ "--i": 4 } as React.CSSProperties}>
+                <span className="sr-only">{`${h.statewideLabel}: ${formatNumber(lang.found, locale)} ${h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}`}</span>
+                <span aria-hidden="true" data-count={lang.found} className="placard-num font-display text-7xl font-extrabold leading-[0.85] text-hall-light sm:text-8xl">
+                  {formatNumber(lang.found, locale)}
+                </span>
+                <span aria-hidden="true" className="max-w-[24ch] pb-1 text-lg leading-snug">
+                  <span className="block font-semibold text-on-door">{h.statewideLabel}</span>
+                  {h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}
+                </span>
+              </p>
+            ) : null}
           </div>
+          {door ? <Door door={door} thumbs={getThumbIds()} locale={locale} stage /> : null}
         </div>
       </section>
 
@@ -218,6 +224,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <p>
         <Link href={localePath(locale, "/method")} className="text-xl font-semibold text-primary underline">{h.methodLink}</Link>
       </p>
+      <Reveals locale={locale} />
     </div>
   );
 }

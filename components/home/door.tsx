@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NoticeStage } from "@/components/home/notice-stage";
 import { EmptySpace, PostedSheet, type SheetLabel } from "@/components/site/posted-sheet";
 import type { RequiredLanguage } from "@/lib/data/derive";
 import type { DoorView } from "@/lib/data/lead-story";
@@ -62,7 +63,7 @@ function LanguageSheet({ r, thumbs, tilt, m }: { r: RequiredLanguage; thumbs: Se
  * The home hero's artifact: one real district's door. The English notice hangs as its real first page; every language the
  * district owes hangs next to it, or is an empty dashed space with a red "Not found online" label. Above them, the count.
  */
-export function Door({ door, thumbs, locale }: { door: DoorView; thumbs: Set<string>; locale: Locale }) {
+export function Door({ door, thumbs, locale, stage = false }: { door: DoorView; thumbs: Set<string>; locale: Locale; stage?: boolean }) {
   const m = getMessages(locale);
   const p = m.district.parent;
   const h = m.home.door;
@@ -71,8 +72,35 @@ export function Door({ door, thumbs, locale }: { door: DoorView; thumbs: Set<str
   const extra = door.required.length - shown.length;
   const english = door.english;
   const englishPic = english ? thumbs.has(english.id) : false;
+  // The 3D notice's back pages: every language the law asks for, with what I found, in the same words as the stickers.
+  const backs = door.required.map((r) => {
+    const s = stickerFor(r, m.words);
+    return { language: m.words.language(r.language), label: s.text, tone: s.tone };
+  });
+  const sheets = (
+      <ul className={`grid gap-4 pt-3 sm:gap-7 ${shown.length >= 3 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
+          <li className="pin" style={{ "--i": 4 } as React.CSSProperties}>
+            {english ? (
+              <>
+                <PostedSheet src={englishPic ? `/thumbs/${english.id}.webp` : undefined} alt={englishPic ? p.picture(p.english) : undefined} sticker={englishPic ? undefined : { text: m.words.verdict.Found, tone: "found" }} tilt={TILTS[0]} />
+                <Caption title={p.english} detail={p.fileLine(english.kind === "handbook" ? "handbook" : "annual", english.schoolYear, english.pdf?.pages ?? null)} />
+              </>
+            ) : (
+              <>
+                <EmptySpace sticker={{ text: m.words.verdict["Not found online"], tone: "missing" }} surface="door" />
+                <Caption title={p.english} detail={p.noEnglish} />
+              </>
+            )}
+          </li>
+          {shown.map((r, i) => (
+            <li key={r.language} className="pin" style={{ "--i": 5 + i } as React.CSSProperties}>
+              <LanguageSheet r={r} thumbs={thumbs} tilt={TILTS[(i + 1) % TILTS.length]} m={m} />
+            </li>
+          ))}
+        </ul>
+  );
   return (
-    <figure aria-labelledby="door-label" className="space-y-5 sm:space-y-7">
+    <figure aria-labelledby="door-label" className="door-fig space-y-5 sm:space-y-7">
       <figcaption className="reveal space-y-2" style={{ "--i": 3 } as React.CSSProperties}>
         <p id="door-label" className="sr-only">{h.label(door.name)}</p>
         <p className="font-display text-2xl font-bold sm:text-3xl">
@@ -85,26 +113,13 @@ export function Door({ door, thumbs, locale }: { door: DoorView; thumbs: Set<str
           <span className="max-w-[22ch]">{m.district.answer.foundOf(door.required.length)}</span>
         </p>
       </figcaption>
-      <ul className={`grid gap-4 pt-3 sm:gap-7 ${shown.length >= 3 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
-        <li className="pin" style={{ "--i": 4 } as React.CSSProperties}>
-          {english ? (
-            <>
-              <PostedSheet src={englishPic ? `/thumbs/${english.id}.webp` : undefined} alt={englishPic ? p.picture(p.english) : undefined} sticker={englishPic ? undefined : { text: m.words.verdict.Found, tone: "found" }} tilt={TILTS[0]} />
-              <Caption title={p.english} detail={p.fileLine(english.kind === "handbook" ? "handbook" : "annual", english.schoolYear, english.pdf?.pages ?? null)} />
-            </>
-          ) : (
-            <>
-              <EmptySpace sticker={{ text: m.words.verdict["Not found online"], tone: "missing" }} surface="door" />
-              <Caption title={p.english} detail={p.noEnglish} />
-            </>
-          )}
-        </li>
-        {shown.map((r, i) => (
-          <li key={r.language} className="pin" style={{ "--i": 5 + i } as React.CSSProperties}>
-            <LanguageSheet r={r} thumbs={thumbs} tilt={TILTS[(i + 1) % TILTS.length]} m={m} />
-          </li>
-        ))}
-      </ul>
+      {stage ? (
+        <NoticeStage frontSrc={english && englishPic ? `/thumbs/${english.id}.webp` : null} backs={backs}>
+          {sheets}
+        </NoticeStage>
+      ) : (
+        sheets
+      )}
       {extra > 0 ? <p className="text-lg">{h.more(extra)}</p> : null}
       <p className="reveal text-base text-on-door-soft" style={{ "--i": 8 } as React.CSSProperties}>
         {h.caveat}{" "}

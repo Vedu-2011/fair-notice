@@ -45,13 +45,13 @@ export function PageShell({ locale, children }: { locale: Locale; children: Reac
         </a>
         <SiteHeader locale={locale} />
         {manifest.madeUp ? <SampleBanner locale={locale} /> : null}
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 pb-12 pt-8 sm:pt-12 focus:outline-none">
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 shell-main px-5 pb-12 focus:outline-none">
           {children}
         </main>
         <SiteFooter manifest={manifest} locale={locale} />
         {/* Warm hallway light around the screen edges (house style). Pure decoration, never over text contrast. */}
         <div aria-hidden="true" className="edge-glow" />
-        <Motion locale={locale} />
+        <Motion />
       </body>
     </html>
   );

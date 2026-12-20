@@ -32,9 +32,11 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const COUNT_SECONDS = 1.4;
 const LINE_STAGGER = 0.08;
+/** Jumping to an #anchor stops this many pixels short, so the floating nav never covers the heading. */
+const NAV_OFFSET = 104;
 
 function startLenis(): () => void {
-  const lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.12 });
+  const lenis = new Lenis({ autoRaf: false, anchors: { offset: -NAV_OFFSET }, lerp: 0.12 });
   lenis.on("scroll", ScrollTrigger.update);
   const tick = (time: number) => lenis.raf(time * 1000);
   gsap.ticker.add(tick);
@@ -136,17 +138,28 @@ function pinnedSteps(root: ParentNode) {
   });
 }
 
-/** Mount once in the page shell. Re-runs on every route change so new pages get their reveals. */
-export function Motion({ locale }: { locale: string }) {
+/** Mount once in the page shell: smooth scroll for every page. It never touches page text, so it is safe during hydration. */
+export function Motion() {
   const pathname = usePathname();
 
   useEffect(() => {
     const reduced = window.matchMedia(REDUCED).matches;
-    document.documentElement.classList.toggle("motion-ok", !reduced);
     if (reduced) return;
     return startLenis();
   }, []);
 
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, [pathname]);
+
+  return null;
+}
+
+/**
+ * Put at the END of a page's own content (inside the same tree as the headings and numbers it animates). Its effect runs
+ * only after everything before it has hydrated, so splitting text and counting numbers never clash with React.
+ */
+export function Reveals({ locale }: { locale: string }) {
   useEffect(() => {
     if (window.matchMedia(REDUCED).matches) return;
     const mm = gsap.matchMedia();
@@ -154,11 +167,7 @@ export function Motion({ locale }: { locale: string }) {
       splitReveals(document);
       countUps(document, locale === "es" ? "es-US" : "en-US");
     });
-    let offMagnets = () => {};
-    mm.add(FINE_POINTER, () => {
-      offMagnets = magnets(document);
-      return () => offMagnets();
-    });
+    mm.add(FINE_POINTER, () => magnets(document));
     mm.add("(min-width: 1024px)", () => {
       pinnedSteps(document);
     });
@@ -167,7 +176,7 @@ export function Motion({ locale }: { locale: string }) {
       ctx.revert();
       mm.revert();
     };
-  }, [pathname, locale]);
+  }, [locale]);
 
   return null;
 }
