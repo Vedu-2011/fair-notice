@@ -128,3 +128,41 @@ navy door passes the squint test. The house "warm base + glow" is met by warm ha
 The real Irvine Unified notice, as a 3D sheet of paper, slowly turning on the navy door. Its back sides are the
 languages the law asks for, and each is blank with a red "Not found online" sticker. It only makes sense for this app.
 Fallback (phones < 768px, no WebGL, reduced motion): the round-1 taped door, which is the same real data, flat.
+
+## What I built and the calls I made (round 2)
+- **Hero:** the question is two lines at 9vw on laptops ("Can every parent" white, "read their rights?" in hall-light). It's
+  shown with SplitText line masks, and the full sentence stays as the h1's screen-reader text. The statewide count (228)
+  counts up from 0 in 1.4 s. Everything is done by about 2.2 s, with a CSS fail-safe that shows the text at 2.5 s if JS
+  never runs.
+- **3D notice (notice-3d.tsx):** Irvine's real stored first page on a paper slab with two translucent tape strips and warm
+  rim lights from behind. It turns slowly, also turns with scroll, and tilts toward the pointer (read from the window, so
+  the canvas never takes clicks). Each time it turns, the back shows the next required language with its label (Chinese /
+  Spanish, "Not found online"). It loads with next/dynamic ssr:false after idle time and fonts. It never shows under 768px,
+  with reduced motion, or without WebGL; the flat taped door shows instead and stays in the page as screen-reader text.
+  It sits in the right column next to the district count and caveat, so it never covers the headline or the search.
+  I left the stored page blurred on purpose: make-thumbs.py blurs it so no name or phone number can be read.
+- **Capsule nav:** a fixed navy capsule with a "F" chip in hall-light and the 4 links plus EN/ES. On phones the links
+  stay on one row and scroll sideways, with a fade on the right edge.
+- **Pinned "The three steps":** uses the method page's own three sentences (en + es already existed, so no new copy). On
+  laptops with motion the block pins and each step hands off as you scroll. The pictures are real rows for Irvine
+  (languages owed and how many schools, what the search found, the three plain checks on its English PDF). They are
+  taped paper, not cards. They are inert and aria-hidden because each step's sentence already says it. Phones and
+  reduced motion get the steps stacked.
+- **No horizontal/parallax row:** the only list on home is the county list, which is a real table people read. Moving it
+  sideways would make it harder to use, so I skipped this optional item.
+
+## Subtraction pass (step 8): removed
+1. The edge glow everywhere except the home page's first screen. On the light wall it read as a beige stain.
+2. The magnetic-button helper: nothing used it.
+3. The "1 / 2 / 3" markers on the steps: the heading already says "The three steps".
+Also turned the step panels from rounded cards into taped paper (the guide bans cards around non-clickable blocks).
+
+## Slop check, round 2 (DESIGN-GUIDE section 5)
+- [x] Squint: a navy door with a huge white/amber question and a taped paper sheet turning on it. Not a cream page.
+- [x] Swap: the turning notice and its language backs only fit this app.
+- [x] Section-2 items: no indigo/violet/purple, no Inter, no border-gray, no pill buttons (radius 8–10px, capsule nav is
+  18px as a container, not a button), no transition-all. Step panels are taped paper, not cards.
+- [x] Hero = real data (Irvine's real page, its 2 required languages, the 228 of 803 count) + one action (search).
+- [~] Under 25 small words on the first screen: still PARTIAL, the same as round 1. The date line, the summary (a test
+  needs it right under the title) and the caveat (every page must carry it) are each needed. Logged for the planner.
+- [ ] Screenshots at 375/1440 and the motion study: see the handoff (they need a production build; the disk was full).
