@@ -86,6 +86,12 @@ export const home: Messages["home"] = {
     </>
   ),
   howItWorks: "Cómo funciona",
+  door: {
+    label: (name) => `Lo que encuentra publicado en internet una familia de ${name}`,
+    caveat: "No encontrado en internet no prueba que nunca se envió. Puede llegar a casa en papel.",
+    howIGotThis: "Cómo lo obtuve",
+    more: (n) => `y ${n} ${n === 1 ? "idioma requerido más" : "idiomas requeridos más"}`,
+  },
   map: {
     heading: "Condado por condado",
     intro: (pct) =>

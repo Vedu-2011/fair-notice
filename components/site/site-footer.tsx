@@ -14,18 +14,18 @@ export function SiteFooter({ manifest, locale }: { manifest: Manifest; locale: L
   const m = getMessages(locale).common;
   const checked = checkedDates(manifest, locale);
   return (
-    <footer className="mt-12 bg-secondary">
-      <div className="mx-auto max-w-5xl space-y-3 px-5 py-8 text-lg">
-        <p className="max-w-[65ch] font-serif text-xl font-semibold">{m.notTheWholeStory}</p>
+    <footer className="mt-12 bg-door text-on-door [--ring:var(--on-door)]">
+      <div className="mx-auto max-w-6xl space-y-4 px-5 py-10 text-lg">
+        <p className="max-w-[40ch] font-display text-2xl font-bold leading-snug sm:text-3xl">{m.notTheWholeStory}</p>
         <dl className="grid gap-x-8 gap-y-1 sm:grid-cols-[auto_1fr]">
-          <dt className="text-muted-foreground">{m.footer.languageCounts}</dt>
+          <dt className="text-on-door-soft">{m.footer.languageCounts}</dt>
           <dd>{manifest.languageDataYear ? m.footer.languageSource(manifest.madeUp, manifest.languageDataYear) : m.footer.notLoaded}</dd>
-          <dt className="text-muted-foreground">{m.footer.websitesChecked}</dt>
+          <dt className="text-on-door-soft">{m.footer.websitesChecked}</dt>
           <dd>{checked}</dd>
-          <dt className="text-muted-foreground">{m.footer.published}</dt>
+          <dt className="text-on-door-soft">{m.footer.published}</dt>
           <dd>{formatDate(manifest.publishedAt, locale)}</dd>
         </dl>
-        <p><a href="/data/findings.csv" download className="text-primary underline">{m.footer.download}</a></p>
+        <p><a href="/data/findings.csv" download className="font-semibold underline decoration-2 underline-offset-4">{m.footer.download}</a></p>
         {manifest.madeUp ? <p className="font-semibold">{m.footer.madeUp}</p> : null}
         {m.footer.translationNote ? <p className="max-w-[65ch]">{m.footer.translationNote}</p> : null}
       </div>

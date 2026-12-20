@@ -20,9 +20,9 @@ export function LanguageSwitch({ label }: { label: string }) {
       <ul className="flex items-center gap-x-1">
         {CHOICES.map((c, i) => (
           <li key={c.locale} className="flex items-center gap-x-1">
-            {i > 0 ? <span aria-hidden="true" className="px-1 text-muted-foreground">/</span> : null}
+            {i > 0 ? <span aria-hidden="true" className="px-1 opacity-70">/</span> : null}
             {c.locale === current ? (
-              <span lang={c.locale} aria-current="page" className="rounded-sm bg-muted px-2 py-0.5 font-semibold">{c.label}</span>
+              <span lang={c.locale} aria-current="page" className="rounded-sm bg-on-door px-2 py-0.5 font-semibold text-door">{c.label}</span>
             ) : (
               <a
                 href={switchPath(pathname, c.locale)}
@@ -38,7 +38,7 @@ export function LanguageSwitch({ label }: { label: string }) {
                     window.location.assign(new URL(`${switchPath(pathname, c.locale)}${extra}`, window.location.origin).href);
                   }
                 }}
-                className="rounded-sm px-2 py-0.5 font-semibold underline decoration-2 underline-offset-4 hover:text-primary"
+                className="rounded-sm px-2 py-0.5 font-semibold underline decoration-on-door/40 decoration-2 underline-offset-4 transition-colors hover:decoration-on-door"
               >
                 {c.label}
               </a>

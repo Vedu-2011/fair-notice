@@ -68,10 +68,11 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
 
   return (
     <div role="search" aria-label={m.ariaLabel} className="space-y-3">
-      <label htmlFor={inputId} className="block font-serif text-2xl font-semibold">
+      <label htmlFor={inputId} className="block font-display text-2xl font-bold sm:text-3xl">
         {m.label}
       </label>
-      <p id={hintId} className="text-lg text-muted-foreground">{m.hint}</p>
+      {/* The how-to line is read out with the box (aria-describedby); on screen the placeholder shows an example instead. */}
+      <p id={hintId} className="sr-only">{m.hint}</p>
       <input
         ref={inputRef}
         id={inputId}
@@ -97,17 +98,17 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
             }, () => {});
           }
         }}
-        className="w-full rounded-md border-2 border-input bg-card px-4 py-3 text-xl"
+        className="h-16 w-full rounded-[3px] border-0 bg-paper px-5 text-xl text-foreground shadow-[inset_0_-4px_0_var(--door-deep)] placeholder:text-muted-foreground"
         placeholder={example ? m.placeholder(example) : undefined}
       />
-      <p aria-live="polite" className="text-lg">
+      <p aria-live="polite" className="text-lg text-on-door-soft">
         {q && items.length > 0 ? (matches.length === 0 ? m.noMatches : m.matches(matches.length, MAX_RESULTS)) : ""}
       </p>
       {shown.length > 0 ? (
         <ul className="space-y-2">
           {shown.map((i) => (
             <li key={`${i.kind}-${i.href}-${i.name}`}>
-              <Link href={i.href} className="block rounded-md bg-card px-4 py-3 text-lg hover:bg-background">
+              <Link href={i.href} className="block rounded-[3px] bg-paper px-4 py-3 text-lg text-foreground transition-[transform,background-color] hover:bg-accent active:translate-y-px">
                 <span className="font-semibold underline">{i.name}</span>
                 <span className="block text-muted-foreground">
                   {i.kind === "district" ? m.schoolDistrict : m.schoolIn(i.districtName)}

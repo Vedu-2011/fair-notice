@@ -5,11 +5,12 @@ import { DistrictSearch } from "@/components/site/district-search";
 import { checkedDates } from "@/components/site/site-footer";
 import { VerdictBars } from "@/components/site/verdict-bars";
 import { CountySection } from "@/components/site/county-section";
-import { getData } from "@/lib/data/load";
+import { getData, getThumbIds } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
 import { searchExample } from "@/lib/search/payload";
 import { accessDetail, accessFacts, cantTellCauses, languageFacts, type AccessFacts } from "@/lib/data/facts";
-import { leadStory, type LeadStory } from "@/lib/data/lead-story";
+import { doorDistrict, leadStory, type LeadStory } from "@/lib/data/lead-story";
+import { Door } from "@/components/home/door";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
 import { PLAIN_CHECKS, THRESHOLD_PERCENT, type PlainCheck } from "@/lib/schema";
@@ -103,25 +104,40 @@ export function HomePage({ locale }: { locale: Locale }) {
   const detail = accessDetail(data);
   const lang = languageFacts(data);
   const story = leadStory(data);
+  const door = doorDistrict(data);
   const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
   const example = searchExample(searchIndex(data));
 
   return (
     <div className="space-y-16">
-      <section aria-labelledby="page-title" className="space-y-6">
-        <p className="text-base text-muted-foreground">
-          {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
-        </p>
-        <h1 id="page-title" className="max-w-[22ch] text-4xl sm:text-6xl">
-          {h.title}
-        </h1>
-        <p id="site-summary" className="max-w-[60ch] text-xl leading-relaxed sm:text-2xl">{h.summary}</p>
-        <div className="rounded-lg bg-accent p-6 sm:p-8">
-          <DistrictSearch example={example} locale={locale} />
+      {/* The door: a navy band that carries on from the header, the question and the search on it, and one real district's
+          notices taped up beside them. The band bleeds to the screen edges without widening the page (see .door-band). */}
+      <section aria-labelledby="page-title" className="door-band -mt-8 bg-door pb-14 pt-8 text-on-door [--ring:var(--on-door)] sm:-mt-12 sm:pb-20 sm:pt-12">
+        {/* Phones: line, question, the door, then the summary and search, so the real notices are on the first screen.
+            Laptops: question, summary and search on the left, the door on the right across all rows. */}
+        <div className="grid gap-y-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-16 lg:[grid-template-areas:'line_door'_'title_door'_'summary_door'_'search_door']">
+          <p className="reveal text-base text-on-door-soft lg:[grid-area:line]" style={{ "--i": 0 } as React.CSSProperties}>
+            {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
+          </p>
+          <h1 id="page-title" className="reveal max-w-[17ch] text-[2.6rem] sm:text-6xl lg:text-[3.6rem] lg:[grid-area:title]" style={{ "--i": 1 } as React.CSSProperties}>
+            {h.title}
+          </h1>
+          {door ? (
+            <div className="py-4 lg:py-0 lg:[grid-area:door]">
+              <Door door={door} thumbs={getThumbIds()} locale={locale} />
+            </div>
+          ) : null}
+          <p id="site-summary" className="reveal max-w-[48ch] text-xl leading-relaxed text-on-door-soft lg:[grid-area:summary]" style={{ "--i": 2 } as React.CSSProperties}>{h.summary}</p>
+          <div className="reveal pt-2 lg:[grid-area:search]" style={{ "--i": 3 } as React.CSSProperties}>
+            <DistrictSearch example={example} locale={locale} />
+          </div>
         </div>
+      </section>
+
+      <div className="space-y-6">
         {story ? <Story s={story} m={m} locale={locale} /> : null}
         <p className="max-w-[65ch] text-lg">{h.intro(THRESHOLD_PERCENT)}</p>
-      </section>
+      </div>
 
       <section aria-labelledby="facts-heading" className="space-y-8">
         <h2 id="facts-heading" className="text-3xl sm:text-4xl">{h.factsHeading}</h2>

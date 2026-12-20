@@ -1,7 +1,7 @@
 // The one district the home page opens with. Every number in the story is read from the published data, never typed in.
-import { districtView } from "@/lib/data/derive";
+import { districtView, type RequiredLanguage } from "@/lib/data/derive";
 import { districtAnswer } from "@/lib/data/notice-view";
-import type { DataSet } from "@/lib/schema";
+import type { DataSet, Notice } from "@/lib/schema";
 
 /** Irvine Unified: owes Chinese and Spanish, and posts its yearly notice only in English. */
 export const LEAD_DISTRICT_CDS = "30736500000000";
@@ -40,4 +40,35 @@ export function leadStory(data: DataSet, cds = LEAD_DISTRICT_CDS): LeadStory | n
     pages: pdf.pages,
     tagged: pdf.tagged,
   };
+}
+
+/** The district the home hero shows as sheets on a door: its English notice next to every language it owes. */
+export type DoorView = {
+  cds: string;
+  name: string;
+  english: Notice | null;
+  /** Required languages, most schools first (the same order as the story). */
+  required: RequiredLanguage[];
+};
+
+function doorFor(data: DataSet, cds: string): DoorView | null {
+  const view = districtView(data, cds);
+  if (!view || view.required.length === 0) return null;
+  const english = districtAnswer(data.notices.filter((n) => n.districtCds === cds)).rows.find((r) => r.language === "English")?.notice ?? null;
+  const required = [...view.required].sort((a, b) => b.schools.length - a.schools.length || a.language.localeCompare(b.language));
+  return { cds, name: view.district.name, english, required };
+}
+
+/**
+ * The lead district while its story is still true (live data: Irvine Unified). Otherwise (sample data, or a new crawl) the
+ * first district with an English notice on file and at least one language Not found online, so the hero always shows real
+ * rows from the data it was built with. Null when no district fits.
+ */
+export function doorDistrict(data: DataSet, cds = LEAD_DISTRICT_CDS): DoorView | null {
+  if (leadStory(data, cds)) return doorFor(data, cds);
+  for (const d of data.districts) {
+    const door = doorFor(data, d.cds);
+    if (door?.english && door.required.some((r) => r.finding?.verdict === "Not found online")) return door;
+  }
+  return null;
 }

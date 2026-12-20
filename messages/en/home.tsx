@@ -89,6 +89,13 @@ export const home = {
     </>
   ),
   howItWorks: "How it works",
+  /** The home hero: one real district's notices, shown like sheets on a school door. */
+  door: {
+    label: (name: string) => `What a parent finds posted online for ${name}`,
+    caveat: "Not found online is not proof it was never sent. It may go home on paper.",
+    howIGotThis: "How I got this",
+    more: (n: number) => `and ${n} more required ${n === 1 ? "language" : "languages"}`,
+  },
   map: {
     heading: "County by county",
     intro: (pct: number) =>
