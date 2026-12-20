@@ -11,6 +11,7 @@ import { searchExample } from "@/lib/search/payload";
 import { accessDetail, accessFacts, cantTellCauses, languageFacts, type AccessFacts } from "@/lib/data/facts";
 import { doorDistrict, leadStory, type LeadStory } from "@/lib/data/lead-story";
 import { Door } from "@/components/home/door";
+import { HowItWorks } from "@/components/home/how-it-works";
 import { Reveals } from "@/components/motion/motion-provider";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
@@ -108,6 +109,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const door = doorDistrict(data);
   const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
   const example = searchExample(searchIndex(data));
+  const thumbs = getThumbIds();
 
   return (
     <div className="space-y-16">
@@ -142,7 +144,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </p>
             ) : null}
           </div>
-          {door ? <Door door={door} thumbs={getThumbIds()} locale={locale} stage /> : null}
+          {door ? <Door door={door} thumbs={thumbs} locale={locale} stage /> : null}
         </div>
       </section>
 
@@ -150,6 +152,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         {story ? <Story s={story} m={m} locale={locale} /> : null}
         <p className="max-w-[65ch] text-lg">{h.intro(THRESHOLD_PERCENT)}</p>
       </div>
+
+      <HowItWorks door={door} thumbs={thumbs} locale={locale} />
 
       <section aria-labelledby="facts-heading" className="space-y-8">
         <h2 id="facts-heading" className="text-3xl sm:text-4xl">{h.factsHeading}</h2>

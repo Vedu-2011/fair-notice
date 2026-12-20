@@ -33,6 +33,8 @@ const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const COUNT_SECONDS = 1.4;
 const LINE_STAGGER = 0.08;
 /** Jumping to an #anchor stops this many pixels short, so the floating nav never covers the heading. */
+/** Share of a step's scroll each half of the hand-off (leave, then arrive) takes. */
+const STEP_HALF = 0.4;
 const NAV_OFFSET = 104;
 
 function startLenis(): () => void {
@@ -127,12 +129,14 @@ function pinnedSteps(root: ParentNode) {
     });
     texts.forEach((text, i) => {
       if (i === 0) return;
-      const at = i - 0.5;
+      const out = i - 0.6;
+      const into = out + STEP_HALF;
+      // The old step leaves before the new one arrives, so two steps never sit on top of each other mid-scroll.
       // Step words fade with opacity only, so screen readers still read every step wherever the scroll is.
-      tl.to(texts[i - 1], { opacity: 0, yPercent: -30 }, at)
-        .fromTo(text, { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0 }, at)
-        .to(shots[i - 1], { autoAlpha: 0, scale: 0.94, yPercent: -8 }, at)
-        .fromTo(shots[i], { autoAlpha: 0, scale: 1.04, yPercent: 8 }, { autoAlpha: 1, scale: 1, yPercent: 0 }, at);
+      tl.to(texts[i - 1], { opacity: 0, yPercent: -30, duration: STEP_HALF }, out)
+        .to(shots[i - 1], { autoAlpha: 0, scale: 0.96, yPercent: -6, duration: STEP_HALF }, out)
+        .fromTo(text, { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: STEP_HALF }, into)
+        .fromTo(shots[i], { autoAlpha: 0, scale: 1.03, yPercent: 6 }, { autoAlpha: 1, scale: 1, yPercent: 0, duration: STEP_HALF }, into);
     });
     tl.to({}, { duration: 0.5 });
   });

@@ -418,3 +418,22 @@ html { scroll-padding-top: calc(var(--nav-room) + 1rem); }
   .door-fig:has([data-three]) > :last-child { margin-top: 1.5rem !important; }
   .notice-stage { height: clamp(360px, 28vw, 400px); margin-top: -1.5rem; }
 }
+
+/* Phones: the four links stay on one row and scroll sideways if a language makes them too long. */
+.nav-scroll { scrollbar-width: none; }
+.nav-scroll::-webkit-scrollbar { display: none; }
+@media (max-width: 1023px) { .nav-scroll { mask-image: linear-gradient(to right, #000 88%, transparent); padding-right: 1.5rem; } }
+
+/* How it works: three steps stacked, each sentence then its picture. On laptops with motion the section pins and the
+   steps share one spot (motion-provider pinnedSteps fades one into the next as you scroll). */
+.how-steps-list { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
+.how-step { display: grid; gap: 1.5rem; }
+.how-step-shot { max-width: 34rem; }
+@media (min-width: 1024px) {
+  .how-step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4rem; }
+  .motion-ok .how-steps-inner { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--nav-room) + 1rem) 3rem; }
+  .motion-ok .how-steps-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+  .motion-ok .how-step { display: contents; }
+  .motion-ok .how-step-text { grid-area: 1 / 1; }
+  .motion-ok .how-step-shot { grid-area: 1 / 2; width: 100%; }
+}

@@ -19,7 +19,7 @@ function newest(list: Notice[]): Notice | null {
   return [...list].sort((a, b) => (b.schoolYear ?? "").localeCompare(a.schoolYear ?? "") || a.id.localeCompare(b.id))[0] ?? null;
 }
 
-function stickerFor(r: RequiredLanguage, w: Words["words"]): SheetLabel {
+export function stickerFor(r: RequiredLanguage, w: Words["words"]): SheetLabel {
   const v = r.finding?.verdict;
   if (v === "Not found online") return { text: w.verdict[v], tone: "missing" };
   if (v === "Can't tell") return { text: w.verdict[v], tone: "unknown" };

@@ -20,13 +20,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <span aria-hidden="true" className="grid size-9 place-items-center rounded-[9px] bg-hall-light font-display text-lg font-extrabold leading-none text-door">
             F
           </span>
-          <span className="font-display text-xl font-extrabold leading-none tracking-tight">{m.siteName}</span>
+          <span className="sr-only font-display text-xl font-extrabold leading-none tracking-tight min-[420px]:not-sr-only">{m.siteName}</span>
         </Link>
         <div className="lg:order-last">
           <LanguageSwitch label={m.switchLabel} />
         </div>
-        <nav aria-label={m.navLabel} className="col-span-2">
-          <ul className="flex flex-wrap gap-x-0.5 text-[0.95rem] font-semibold sm:text-base">
+        <nav aria-label={m.navLabel} className="nav-scroll col-span-2 -mx-1 overflow-x-auto">
+          <ul className="flex gap-x-0.5 whitespace-nowrap text-[0.95rem] font-semibold sm:text-base">
             <li><Link href={to("/")} className={NAV_LINK}>{m.nav.home}</Link></li>
             <li><Link href={to("/languages")} className={NAV_LINK}>{m.nav.languages}</Link></li>
             <li><Link href={to("/method")} className={NAV_LINK}>{m.nav.method}</Link></li>
