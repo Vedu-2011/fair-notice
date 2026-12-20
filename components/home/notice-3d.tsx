@@ -291,14 +291,14 @@ function Sheet({ faces }: { faces: NoticeFaces }) {
       backMat.current.map = back;
       backMat.current.needsUpdate = true;
     }
-    if (glowMat.current) glowMat.current.opacity = 0.5 * e;
+    if (glowMat.current) glowMat.current.opacity = 0.3 * e;
   });
 
   // Warm off-white paper, lit bright enough that it reads as paper, not a gray card.
   const paper = { roughness: 0.7, metalness: 0, color: "#fffaf1" } as const;
   return (
     <group ref={group} visible={false}>
-      <mesh position={[0, 0, -0.9]} scale={[4.6, 4.6, 1]}>
+      <mesh position={[0, 0, -0.9]} scale={[3.4, 3.4, 1]}>
         <planeGeometry args={[1, 1]} />
         <meshBasicMaterial ref={glowMat} map={glow} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>

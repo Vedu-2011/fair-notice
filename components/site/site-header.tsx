@@ -15,7 +15,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const to = (path: string) => localePath(locale, path);
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-3 sm:top-4">
-      <div className="nav-capsule pointer-events-auto grid w-full max-w-[60rem] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 rounded-[18px] bg-door/90 px-3 py-2 text-on-door backdrop-blur-md [--ring:var(--on-door)] lg:flex lg:w-auto lg:gap-x-6 lg:px-3">
+      <div className="nav-capsule pointer-events-auto grid w-full max-w-[60rem] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 rounded-[18px] bg-door/[0.97] px-3 py-2 text-on-door backdrop-blur-md [--ring:var(--on-door)] lg:flex lg:w-auto lg:gap-x-6 lg:px-3">
         <Link href={to("/")} className="flex items-center gap-2.5 whitespace-nowrap rounded-[10px] pr-2 no-underline">
           <span aria-hidden="true" className="grid size-9 place-items-center rounded-[9px] bg-hall-light font-display text-lg font-extrabold leading-none text-door">
             F

@@ -47,7 +47,7 @@ const STEP_HALF = 0.4;
 /** If the page hydrates later than this (slow phone), the opening is skipped and everything shows at once. */
 const LATE_MS = 1600;
 /** The opening, in seconds from its start. Ends by ~2.3 s with the curtain, ~1.8 s without. */
-const OPEN = { bar: 0.45, wipe: 0.5, title: 0.12, items: 0.42, count: 0.55, countFor: 1.25, sheet: 0.3, motif: 0.6, motifFor: 1.1 } as const;
+const OPEN = { bar: 0.32, wipe: 0.36, title: 0.12, items: 0.42, count: 0.55, countFor: 1.25, sheet: 0.3, motif: 0.6, motifFor: 1.1 } as const;
 const DIM_WORD = "#7890a8";
 
 function startLenis(): () => void {
