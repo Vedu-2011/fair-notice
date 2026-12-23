@@ -100,7 +100,7 @@ export function CountySection({ data, locale }: { data: DataSet; locale: Locale 
 
   return (
     <section aria-labelledby="map-heading" className="space-y-8">
-      <div className="max-w-[65ch] space-y-3">
+      <div className="max-w-[65ch] space-y-8">
         <h2 id="map-heading" data-rise className="big-heading">{mm.heading}</h2>
         {hasMap ? <p className="text-lg">{mm.intro(THRESHOLD_PERCENT)}</p> : null}
       </div>
