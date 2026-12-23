@@ -113,21 +113,23 @@ for (const p of [
   { path: "/research", method: "/method", heading: "What experts told me, and what I changed", link: "What experts told me, and what I changed", limit: "School boundaries and students who transfer" },
   { path: "/es/research", method: "/es/method", heading: "Lo que me dijeron los expertos, y lo que cambié", link: "Lo que me dijeron los expertos, y lo que cambié", limit: "Los límites de cada escuela" },
 ]) {
-  test(`${p.path}: experts section names and quotes only Kimmons, three experts by field, cites the plain-checks paper`, async ({ page }) => {
+  test(`${p.path}: experts section names and quotes only Kimmons and Duff Johnson, two experts by field, cites the plain-checks paper`, async ({ page }) => {
     await page.goto(p.path);
     const section = page.locator("section#experts");
     await expect(section.locator("> h2")).toHaveText(p.heading);
-    await expect(section.locator('blockquote[lang="en"]')).toHaveText(
+    await expect(section.locator('blockquote[lang="en"]').first()).toHaveText(
       "“Some checks can be determined with strong reliability (such as the Flesch-Kincaid reading level or whether an alt text for an image exists), while others are more subjective”",
     );
     await expect(section.locator("figcaption")).toContainText("Royce Kimmons, PhD, Brigham Young University");
-    await expect(section.locator("blockquote")).toHaveCount(1);
-    await expect(section.locator("ul > li")).toHaveCount(3);
-    await expect(section.locator("ul > li h3")).toHaveCount(3);
+    await expect(section.locator("blockquote")).toHaveCount(3);
+    await expect(section.locator("#experts-quote-pdf blockquote").first()).toHaveText("“I applaud your efforts to hold these agencies to account for accessible content!”");
+    await expect(section.locator("#experts-quote-pdf figcaption")).toHaveText("Duff Johnson, CEO, PDF Association (email to the author, December 2026)");
+    await expect(section.locator("ul > li")).toHaveCount(2);
+    await expect(section.locator("ul > li h3")).toHaveCount(2);
     await expect(section.locator('a[href="https://doi.org/10.1145/2993420"]')).toHaveCount(1);
     await expect(section.locator('cite[lang="en"]')).toContainText("Making the Field of Computing More Inclusive");
     const text = await page.locator("main").innerText();
-    for (const name of ["Umansky", "Duff", "Sugarman", "Curry", "Jonathan"]) expect(text).not.toContain(name);
+    for (const name of ["Umansky", "Sugarman", "Curry", "Jonathan"]) expect(text).not.toContain(name);
   });
 
   test(`${p.method}: links to the experts section and lists school boundaries as a limit`, async ({ page }) => {

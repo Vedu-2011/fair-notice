@@ -103,11 +103,18 @@ export const research: Messages["research"] = {
   experts: {
     heading: "Lo que me dijeron los expertos, y lo que cambié",
     intro:
-      "Les escribí a investigadores que estudian las escuelas, el acceso en otros idiomas y los PDF accesibles, y les mandé este sitio. Sus consejos cambiaron cómo mido y cómo presento los resultados. Solo nombro y cito a la única persona que me dio permiso. A las demás las describo por su campo. Ninguna de estas personas revisó mis datos ni respalda Fair Notice. Cualquier error es mío.",
+      "Les escribí a investigadores que estudian las escuelas, el acceso en otros idiomas y los PDF accesibles, y les mandé este sitio. Sus consejos cambiaron cómo mido y cómo presento los resultados. Solo nombro y cito a las personas que me dieron permiso. A las demás las describo por su campo. Ninguna de estas personas revisó mis datos ni respalda Fair Notice. Cualquier error es mío.",
     kimmonsAdvice:
       "Kimmons también me dijo que volviera a revisar una muestra al azar de todo lo que decide una IA, y que fuera humilde al presentar resultados de IA.",
     kimmonsChanged: (read) =>
       `Lo que cambié: el código mide lo que se puede medir (qué idiomas debe una escuela, el nivel de lectura, las revisiones de PDF). Una IA solo sugiere etiquetas, y cada respuesta que cambiaría sin una etiqueta de IA está marcada. Después, un segundo lector de IA volvió a revisar ${read ? `${read} documentos elegidos al azar, y la sección de arriba muestra con qué frecuencia los dos coincidieron.` : "una muestra al azar de esas etiquetas."}`,
+    duffChanged:
+      "Lo que cambié: dejé de usar el número de fallas de veraPDF como una puntuación. La página Método ahora dice lo que veraPDF no puede revisar, como el orden de lectura, las tablas y si el texto alternativo es correcto, así que una persona tiene que revisarlo.",
+    duffTranslationLabel: "En español (traducción mía, no del autor):",
+    duffTranslations: [
+      "¡Aplaudo tus esfuerzos por exigir a estas agencias que rindan cuentas sobre el contenido accesible!",
+      "Del mismo modo, el número de fallas que informa un validador automático no es, por sí solo, una medida confiable de la accesibilidad del documento. Una sola falla puede hacer que un documento sea inutilizable, mientras que docenas de fallas técnicas podrían no tener un efecto que se note de inmediato.",
+    ],
     saidLabel: "Lo que me dijeron:",
     changedLabel: "Lo que cambié:",
     others: [
@@ -115,11 +122,6 @@ export const research: Messages["research"] = {
         who: "Docente de política educativa en una universidad",
         said: "Tanto los estudiantes que todavía están aprendiendo inglés como los que ya lo hablan con fluidez cuentan para el 15%. Los límites de cada escuela y los estudiantes que se cambian de escuela hacen difícil un conteo exacto.",
         changed: "Así ya contaba yo, por eso el conteo no cambió. Agregué los límites escolares y los cambios de escuela a los límites de la página Método.",
-      },
-      {
-        who: "Especialista en las normas de accesibilidad de PDF",
-        said: "Los peores problemas para quienes usan un lector de pantalla son los archivos sin texto de verdad, un orden de lectura equivocado, la falta de estructura, y tablas, imágenes, formularios y enlaces sin marcar. veraPDF no puede revisar la mayoría de estas cosas. Contar las reglas que no se cumplen no da una puntuación de accesibilidad.",
-        changed: "La página Método ahora dice lo que veraPDF no puede revisar, como el orden de lectura, las tablas y si el texto alternativo es correcto, y que el número de reglas que no se cumplen no es una puntuación.",
       },
       {
         who: "Especialista en políticas de acceso en otros idiomas",

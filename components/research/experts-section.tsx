@@ -1,12 +1,12 @@
 import type { Locale } from "@/lib/i18n/locale";
-import { KIMMONS_QUOTE, LAZAR_2017 } from "@/lib/content/expert-quote";
+import { DUFF_QUOTES, KIMMONS_QUOTE, LAZAR_2017 } from "@/lib/content/expert-quote";
 import { getMessages } from "@/messages";
 
 const LINK = "font-semibold text-primary underline";
 
 /**
- * "What experts told me, and what I changed". Only Royce Kimmons is named and quoted (written permission, Dec 17 2026);
- * everyone else is described by field only, with what changed. See docs/FEEDBACK.md.
+ * "What experts told me, and what I changed". Named and quoted only with written permission: Royce Kimmons (Dec 17 2026)
+ * and the PDF Association CEO (he reviewed and approved the exact words, Dec 23 2026). Everyone else is described by field only.
  */
 export function ExpertsSection({ locale, read }: { locale: Locale; read: string | null }) {
   const { research, method } = getMessages(locale);
@@ -29,6 +29,22 @@ export function ExpertsSection({ locale, read }: { locale: Locale; read: string 
       </figure>
       <p className="max-w-[65ch]">{w.kimmonsAdvice}</p>
       <p className="max-w-[65ch]">{w.kimmonsChanged(read)}</p>
+
+      <figure id="experts-quote-pdf" className="max-w-[70ch] space-y-3 border-l-[6px] border-primary py-1 pl-5">
+        {DUFF_QUOTES.texts.map((t) => (
+          <blockquote key={t} lang="en" className="font-serif text-xl">“{t}”</blockquote>
+        ))}
+        {w.duffTranslations.some(Boolean) ? (
+          <>
+            <p className="text-muted-foreground">{w.duffTranslationLabel}</p>
+            {w.duffTranslations.map((t) => (
+              <p key={t} className="font-serif text-lg">“{t}”</p>
+            ))}
+          </>
+        ) : null}
+        <figcaption lang="en">{DUFF_QUOTES.credit}</figcaption>
+      </figure>
+      <p className="max-w-[65ch]">{w.duffChanged}</p>
 
       <ul className="space-y-4">
         {w.others.map((o) => (

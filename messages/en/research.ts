@@ -103,11 +103,15 @@ export const research = {
   experts: {
     heading: "What experts told me, and what I changed",
     intro:
-      "I wrote to researchers who study schools, language access and accessible PDFs, and sent them this site. Their advice changed how I measure and how I report. I name and quote only the one person who said I could. The others are described by their field. None of them checked my data, and none of them endorses Fair Notice. Any mistakes are mine.",
+      "I wrote to researchers who study schools, language access and accessible PDFs, and sent them this site. Their advice changed how I measure and how I report. I name and quote only the people who said I could. The others are described by their field. None of them checked my data, and none of them endorses Fair Notice. Any mistakes are mine.",
     kimmonsAdvice:
       "Dr. Kimmons also told me to re-check a random sample of anything an AI decides, and to be humble when I report AI results.",
     kimmonsChanged: (read: string | null): string =>
       `What I changed: code measures what can be measured (which languages a school owes, reading level, the PDF checks). An AI only suggests labels, and every answer that would change without an AI label is marked. A second AI reader then re-checked ${read ? `${read} documents picked at random, and the section above shows how often the two agreed.` : "a random sample of them."}`,
+    duffChanged:
+      "What I changed: I stopped treating the number of veraPDF failures as a score. The Method page now says what veraPDF cannot check, like reading order, tables and whether alt text is right, so a person has to check those.",
+    duffTranslationLabel: "",
+    duffTranslations: ["", ""] as string[],
     saidLabel: "What they told me:",
     changedLabel: "What I changed:",
     others: [
@@ -115,11 +119,6 @@ export const research = {
         who: "A professor of education policy",
         said: "Students who are still learning English and students who are now fluent in English both count toward the 15% line. School boundaries and students moving between schools make exact counts hard.",
         changed: "That is how I already counted, so the count stayed the same. I added school boundaries and transfers to the limits on the Method page.",
-      },
-      {
-        who: "An expert on PDF accessibility standards",
-        said: "The worst problems for screen reader users are files with no real text, a wrong reading order, missing structure, and tables, images, forms and links that are not marked up. veraPDF cannot check most of these. A count of broken rules is not an accessibility score.",
-        changed: "The Method page now says what veraPDF cannot check, like reading order, tables and whether alt text is right, and that the number of broken rules is not a score.",
       },
       {
         who: "A language-access policy researcher",
