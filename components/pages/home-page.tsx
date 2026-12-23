@@ -110,16 +110,17 @@ function Tiles({ m, locale }: { m: Messages; locale: Locale }) {
   const t = m.home.tiles;
   const district = `/district/${LEAD_DISTRICT_CDS}`;
   const tiles = [
+    // First and largest: the letter being written in another language.
+    { clip: "letter", href: `${district}#do-heading`, label: t.letter },
     { clip: "district", href: district, label: t.district },
     { clip: "hear", href: `${district}#hear-heading`, label: t.hear },
-    { clip: "letter", href: `${district}#do-heading`, label: t.letter },
     { clip: "languages", href: "/languages", label: t.languages },
     { clip: "print", href: `${district}/print`, label: t.print },
   ];
   return (
     <section aria-labelledby="tiles-heading">
       <h2 id="tiles-heading" data-rise className="big-heading">{t.heading}</h2>
-      <ul className="tile-row" data-drift>
+      <ul className="tile-row">
         {tiles.map((tile) => (
           <li key={tile.clip}>
             <Link href={localePath(locale, tile.href)} className="tile">

@@ -393,8 +393,10 @@ html[data-notice3d] .fan { visibility: hidden; }
 .tile-label { display: block; padding: 0.9rem 0.25rem 0; font-size: 1.125rem; font-weight: 700; line-height: 1.25; max-width: 20ch; }
 .tile:hover .tile-label { text-decoration: underline; }
 @media (min-width: 1024px) {
-  .tile-row { overflow: visible; margin-top: 4rem; gap: 1rem; margin-inline: -1.5vw; padding: 0; }
-  .tile-row > li { flex: 1 1 0; max-width: none; }
+  .tile-row { display: grid; grid-template-columns: 2.15fr 1fr 1fr; overflow: visible; margin-top: 4rem; gap: 2rem 1.5rem; margin-inline: 0; padding: 0; }
+  .tile-row > li { max-width: none; }
+  .tile-row > li:first-child { grid-row: span 2; }
+  .tile-row > li:first-child .tile-label { font-size: 1.75rem; letter-spacing: -0.02em; }
 }
 
 /* The close: one giant quiet word, one question, one button. */

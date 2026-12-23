@@ -15,7 +15,9 @@ type Scene = ComponentType<{ fan: Fan; onReady: () => void }>;
 function hasWebGL(): boolean {
   try {
     const c = document.createElement("canvas");
-    return Boolean(c.getContext("webgl2") ?? c.getContext("webgl"));
+    // Only with a real graphics chip: drawn in software, the scene would slow down typing in the search box.
+    const real = { failIfMajorPerformanceCaveat: true };
+    return Boolean(c.getContext("webgl2", real) ?? c.getContext("webgl", real));
   } catch {
     return false;
   }

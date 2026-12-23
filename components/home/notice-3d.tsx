@@ -39,9 +39,9 @@ const resultPose = (i: number, n: number, found: boolean): Pose => {
   const r = rowPose(i, n);
   return { ...r, y: found ? 0.08 : -0.07, z: found ? 0.3 : -0.35, rz: found ? -0.02 : (i % 2 ? 0.04 : -0.05) };
 };
-/** Step 3: English comes to the middle and turns over; the others step aside behind it. */
+/** Step 3: English comes forward and turns over in its own lane; the others slide back to the right, never across it. */
 const checkPose = (i: number): Pose =>
-  i === 0 ? { x: 0, y: 0, z: 1.5, ry: Math.PI, rz: 0 } : { x: i % 2 ? 0.95 : -0.95, y: 0.06, z: -1.1 - i * 0.2, ry: i % 2 ? -0.35 : 0.35, rz: i % 2 ? -0.08 : 0.08 };
+  i === 0 ? { x: -0.72, y: 0, z: 1, ry: Math.PI, rz: 0 } : { x: -0.38 + i * 0.95, y: 0.02, z: -0.7, ry: -0.12, rz: i % 2 ? -0.03 : 0.03 };
 
 function cssVar(name: string, fallback: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;

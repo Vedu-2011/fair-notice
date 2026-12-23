@@ -16,13 +16,15 @@ const [WIDTH, HEIGHT] = [360, 450];
 const OUT_W = 520;
 const HOLD_S = 1.1;
 const MOVE_S = 1.2;
+const PICK_S = 1.6;
 const TOP_GAP = 18;
 const DISTRICT = "/district/30736500000000"; // Irvine Unified, the district the home page opens with
 // stops: "top", or a CSS selector to bring near the top of the frame.
 const CLIPS = [
   { name: "district", path: DISTRICT, stops: ["h1", "#answer-heading", "#langs-heading"] },
   { name: "hear", path: DISTRICT, stops: ["#hear-heading", "+260"] },
-  { name: "letter", path: DISTRICT, stops: ["#do-heading", "+420"] },
+  // The tool at work: the request letter rewritten in one language after another.
+  { name: "letter", path: DISTRICT, stops: ["label:has(+ select), select"], pick: ["zh-Hans", "es", "vi"], size: [460, 575], outW: 880 },
   { name: "languages", path: "/languages", stops: ["#by-language-heading", "+300", "+300"] },
   { name: "print", path: `${DISTRICT}/print`, stops: [".print-sheet", "+260"] },
 ];
@@ -35,7 +37,9 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 await Promise.all(["en", "es"].map(async (locale) => {
   for (const clip of CLIPS) {
-    const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 2, reducedMotion: "reduce" });
+    const [w, h] = clip.size ?? [WIDTH, HEIGHT];
+    const outW = clip.outW ?? OUT_W;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     await page.goto(`${BASE}${locale === "es" ? "/es" : ""}${clip.path}`, { waitUntil: "networkidle" });
     await page.addStyleTag({ content: CLEAN_CSS });
@@ -63,7 +67,14 @@ await Promise.all(["en", "es"].map(async (locale) => {
       await page.evaluate((v) => window.scrollTo(0, v), y);
       await page.screenshot({ path: name(frame++), type: "jpeg", quality: 92 });
     };
-    for (let s = 0; s < loop.length - 1; s++) {
+    for (const language of clip.pick ?? []) {
+      await page.locator("select").first().selectOption(language);
+      await page.waitForTimeout(300);
+      await shot(ys[0]);
+      const held = frame - 1;
+      for (let f = 1; f < PICK_S * FPS; f++) copyFileSync(name(held), name(frame++));
+    }
+    for (let s = 0; !clip.pick && s < loop.length - 1; s++) {
       await shot(loop[s]);
       // Nothing moves while the clip holds, so the held frames are copies of the first.
       const held = frame - 1;
@@ -72,7 +83,7 @@ await Promise.all(["en", "es"].map(async (locale) => {
     }
     await ctx.close();
     const file = join(OUT, `${clip.name}-${locale}`);
-    const scale = `scale=${OUT_W}:${Math.round((OUT_W * HEIGHT) / WIDTH / 2) * 2}:flags=lanczos`;
+    const scale = `scale=${outW}:${Math.round((outW * h) / w / 2) * 2}:flags=lanczos`;
     execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-framerate", String(FPS), "-i", join(dir, "%04d.jpg"), "-vf", scale, "-c:v", "libx264", "-preset", "slow", "-crf", CRF, "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", `${file}.mp4`]);
     execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", join(dir, "0000.jpg"), "-vf", scale, "-q:v", "4", `${file}.jpg`]);
     console.log(`${clip.name}-${locale}: ${frame} frames, stops ${ys.join(", ")}`);

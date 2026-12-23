@@ -61,7 +61,7 @@ export function CountyMap({
   const current = shown === null ? null : counties[shown];
   const outlined = [...new Set([focused, hovered])].filter((i): i is number => i !== null);
   return (
-    <div className="grid items-start gap-6 md:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] md:gap-10">
+    <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-12">
       <div className="relative">
         <a
           href={`#${skipTo}`}
@@ -73,7 +73,7 @@ export function CountyMap({
           viewBox={`0 0 ${width} ${height}`}
           role="group"
           aria-label={mapLabel}
-          className="county-map block h-auto w-full max-w-[30rem]"
+          className="county-map block h-auto w-full max-w-[52rem]"
           onMouseLeave={() => setHovered(null)}
         >
           <defs>

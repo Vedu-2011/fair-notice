@@ -21,7 +21,6 @@ import { noticeMotion } from "@/components/motion/notice-store";
  *  - data-fill        a big sentence whose words fill from dim to full as it scrolls through.
  *  - data-rise        a heading that rises into place when it scrolls into view.
  *  - data-steps       the pinned "how it works" block (how-it-works.tsx); it also drives the 3D sheets.
- *  - data-drift       a row that drifts sideways with the scroll (laptops).
  *  - data-close-word  the giant quiet word behind the closing question.
  *  - data-light       a light sheet; the edge glow warms up while one fills the screen.
  *  - data-magnetic    a button that leans toward the pointer.
@@ -51,7 +50,7 @@ const STEP_HALF = 0.4;
 const LATE_MS = 1600;
 /** The opening, in seconds from its start. Everything has landed by ~2.2 s with the curtain, ~1.8 s without. */
 const OPEN = { bar: 0.32, wipe: 0.36, title: 0.12, item: 0.5, light: 0.15, sheets: 0.25 } as const;
-const COUNT_S = 1.4;
+const COUNT_S = 0.6;
 /** Words not read yet, on the light sheet. Only the fill color changes; the text's real color stays full strength. */
 const DIM_WORD = "#76828f"; // 3.4:1 on the light sheet: large text stays readable before it fills in
 const FULL_WORD = "#14181d";
@@ -173,11 +172,8 @@ function lightEdges(root: ParentNode) {
   });
 }
 
-/** The tile row and the giant closing word slide sideways a little with the scroll. */
+/** The giant closing word slides sideways a little with the scroll. */
 function drifts(root: ParentNode) {
-  root.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
-    gsap.fromTo(el, { xPercent: 1.5 }, { xPercent: -1.5, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
-  });
   root.querySelectorAll<HTMLElement>("[data-close-word]").forEach((el) => {
     gsap.fromTo(el, { xPercent: 8 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom bottom", scrub: true } });
   });
@@ -225,10 +221,11 @@ function pinnedSteps(root: ParentNode): () => void {
     texts.forEach((text, i) => {
       if (i === 0) return;
       const out = i - 0.6;
-      const into = out + STEP_HALF * 0.6;
-      tl.fromTo(texts[i - 1], { clipPath: SHOWN, yPercent: 0 }, { clipPath: CUT_TOP, yPercent: -30, immediateRender: false }, out)
+      // Old and new share one wipe edge, so there is always a headline to read.
+      const into = out;
+      tl.fromTo(texts[i - 1], { clipPath: SHOWN, yPercent: 0 }, { clipPath: CUT_TOP, yPercent: -8, immediateRender: false }, out)
         .fromTo(shots[i - 1], { clipPath: SHOWN }, { clipPath: CUT_TOP, immediateRender: false }, out)
-        .fromTo(text, { clipPath: CUT_BOTTOM, yPercent: 30 }, { clipPath: SHOWN, yPercent: 0 }, into)
+        .fromTo(text, { clipPath: CUT_BOTTOM, yPercent: 8 }, { clipPath: SHOWN, yPercent: 0 }, into)
         .fromTo(shots[i], { clipPath: CUT_BOTTOM }, { clipPath: SHOWN }, into);
     });
     tl.to({}, { duration: 0.5 });
