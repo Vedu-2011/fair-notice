@@ -208,7 +208,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {story?.cds === LEAD_DISTRICT_CDS ? <Tiles m={m} locale={locale} /> : null}
       <section aria-labelledby="facts-heading" className="space-y-8">
         <h2 id="facts-heading" data-rise className="big-heading">{h.factsHeading}</h2>
-        <ul className="grid gap-12 lg:grid-cols-2">
+        <ul className="grid gap-12 pt-6 lg:grid-cols-2 lg:pt-10">
           {lang ? (
             <Fact id="fact-language" num={formatNumber(lang.found, locale)} rest={rest}>
               <p>{h.countedPerDistrict(m.words.verdict.Found)}</p>

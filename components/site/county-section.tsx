@@ -121,7 +121,7 @@ export function CountySection({ data, locale }: { data: DataSet; locale: Locale 
 
       <div className="space-y-4">
         <h3 id="county-list" tabIndex={-1} className="text-2xl sm:text-3xl">{mm.listHeading}</h3>
-        <ul className="grid items-start gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid items-start gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
           {counties.map((county) => {
             const list = groups.get(county) ?? [];
             const s = shares.get(county);

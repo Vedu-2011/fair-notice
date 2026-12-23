@@ -41,7 +41,7 @@ const resultPose = (i: number, n: number, found: boolean): Pose => {
 };
 /** Step 3: English comes forward and turns over in its own lane; the others slide back to the right, never across it. */
 const checkPose = (i: number): Pose =>
-  i === 0 ? { x: -0.72, y: 0, z: 1, ry: Math.PI, rz: 0 } : { x: -0.38 + i * 0.95, y: 0.02, z: -0.7, ry: -0.12, rz: i % 2 ? -0.03 : 0.03 };
+  i === 0 ? { x: -0.72, y: 0, z: 1, ry: Math.PI, rz: 0 } : { x: -0.42 + i * 0.9, y: 0.02, z: -0.9, ry: -0.12, rz: i % 2 ? -0.03 : 0.03 };
 
 function cssVar(name: string, fallback: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
