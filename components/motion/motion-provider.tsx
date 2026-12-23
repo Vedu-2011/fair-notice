@@ -153,7 +153,7 @@ function riseOnEnter(root: ParentNode) {
       type: "lines",
       mask: "lines",
       autoSplit: true,
-      onSplit: (s) => gsap.from(s.lines, { yPercent: 110, duration: 1.1, ease: "fn-expo", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 85%", once: true } }),
+      onSplit: (s) => gsap.from(s.lines, { yPercent: 110, duration: 0.7, ease: "fn-expo", stagger: 0.05, scrollTrigger: { trigger: el, start: "top 97%", once: true } }),
     });
   });
 }

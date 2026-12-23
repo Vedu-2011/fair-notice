@@ -399,9 +399,14 @@ html[data-notice3d] .fan { visibility: hidden; }
   .tile-row > li:first-child .tile-label { font-size: 1.75rem; letter-spacing: -0.02em; }
 }
 
+.clips-button { min-height: 2.75rem; margin-top: 1.5rem; padding: 0 1rem; border-radius: 8px; background: rgb(22 50 79 / 0.09); color: var(--door); font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
+.clips-button:hover { background: rgb(22 50 79 / 0.16); }
+@media (prefers-reduced-motion: reduce) { .clips-button { display: none; } }
+
 /* The close: one giant quiet word, one question, one button. */
 .close { position: relative; display: grid; align-content: center; justify-items: center; gap: 2.25rem; min-height: 88svh; padding-block: 6rem; text-align: center; overflow: clip; color: var(--on-door); }
 .close > * { position: relative; }
+.close-heading { margin-bottom: 0.32em; }
 .close-word { position: absolute; inset-inline: 0; bottom: -0.14em; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 38vw; line-height: 0.9; letter-spacing: -0.07em; white-space: nowrap; color: rgb(255 255 255 / 0.05); pointer-events: none; }
 :lang(es) .close-word { font-size: 25vw; }
 /* Pure decoration, so it is drawn here and is never text in the page. */

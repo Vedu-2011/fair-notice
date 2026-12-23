@@ -61,7 +61,7 @@ function PdfShot({ door, m, locale }: { door: DoorView; m: Words; locale: Locale
   return (
     <Panel>
       <p className="font-display text-2xl font-bold">
-        {m.words.language("English")} PDF{" "}
+        {m.home.englishPdf}{" "}
         <span className="text-lg font-normal">{plural(pdf.pages, m.home.page[0], m.home.page[1], locale)}</span>
       </p>
       <ul className="mt-5 space-y-3">

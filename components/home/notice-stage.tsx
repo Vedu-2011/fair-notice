@@ -34,11 +34,13 @@ export function NoticeStage({ fan }: { fan: Fan }) {
   useEffect(() => {
     if (!window.matchMedia(MIN_WIDTH).matches || window.matchMedia(REDUCED).matches || !hasWebGL()) return;
     let live = true;
+    let gaveUp = false;
     const root = document.documentElement;
     // "wait" hides the flat fan while the opening plays, so one never pops into the other.
     root.dataset.notice3d = "wait";
     const giveUp = () => {
       if (live && root.dataset.notice3d !== "true") {
+        gaveUp = true;
         delete root.dataset.notice3d;
         setScene(null);
       }
@@ -47,7 +49,7 @@ export function NoticeStage({ fan }: { fan: Fan }) {
     // The sheets are drawn with the page's fonts, so those come first.
     Promise.all([import("@/components/home/notice-3d"), document.fonts.ready]).then(
       ([mod]) => {
-        if (live) setScene({ Scene: mod.default });
+        if (live && !gaveUp) setScene({ Scene: mod.default });
       },
       giveUp,
     );

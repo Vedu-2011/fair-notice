@@ -14,7 +14,7 @@ import { Door, fanSheets } from "@/components/home/door";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { NoticeStage } from "@/components/home/notice-stage";
 import { SearchButton } from "@/components/home/search-button";
-import { ClipTile } from "@/components/motion/clip-tile";
+import { ClipsButton, ClipTile } from "@/components/motion/clip-tile";
 import { Reveals } from "@/components/motion/motion-provider";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
@@ -130,6 +130,7 @@ function Tiles({ m, locale }: { m: Messages; locale: Locale }) {
           </li>
         ))}
       </ul>
+      <ClipsButton pause={t.pause} play={t.play} />
     </section>
   );
 }
@@ -190,7 +191,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </p>
         ) : null}
         <div className="mt-10 grid gap-x-16 gap-y-6 text-xl leading-relaxed lg:mt-16 lg:grid-cols-2">
-          <p className="max-w-[52ch]">{h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}. {h.door.caveat}</p>
+          <p className="max-w-[52ch]">{h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}.{door ? null : ` ${h.door.caveat}`}</p>
           <p className="max-w-[52ch] text-muted-foreground">{h.intro(THRESHOLD_PERCENT)}</p>
         </div>
         {door || story ? (

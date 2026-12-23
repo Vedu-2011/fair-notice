@@ -89,6 +89,7 @@ export function fanSheets(door: DoorView | null, thumbs: Set<string>, locale: Lo
         };
       }),
     ],
+    checksTitle: m.home.englishPdf,
     checks: PLAIN_CHECKS.map((key) => ({ label: m.home.plainCheck[key], ok: pdf[key] })),
   };
 }

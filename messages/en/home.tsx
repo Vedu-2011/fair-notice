@@ -48,7 +48,10 @@ export const home = {
     letter: "A letter that asks the school for the notice",
     languages: "Every language, side by side",
     print: "One page to print and bring along",
+    pause: "Pause the clips",
+    play: "Play the clips",
   },
+  englishPdf: "English PDF",
   close: { word: "rights", heading: "Is your notice there?", action: "Look up my district" },
   statewideLabel: "Across California",
   intro: (pct: number): ReactNode => (

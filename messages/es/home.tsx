@@ -42,7 +42,10 @@ export const home: Messages["home"] = {
     letter: "Una carta para pedirle el aviso a la escuela",
     languages: "Todos los idiomas, lado a lado",
     print: "Una página para imprimir y llevar",
+    pause: "Pausar los videos",
+    play: "Reproducir los videos",
   },
+  englishPdf: "PDF en inglés",
   close: { word: "derechos", heading: "¿Está ahí su aviso?", action: "Buscar mi distrito" },
   statewideLabel: "En todo California",
   intro: (pct) => (

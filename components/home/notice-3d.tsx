@@ -23,6 +23,8 @@ const easeOut = (k: number) => 1 - Math.pow(1 - k, 4);
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+const SWAY_MS = 4500;
+
 /** Where one sheet is: x and y in sheet widths from the middle of its box, z toward the viewer, turns in radians. */
 interface Pose { x: number; y: number; z: number; ry: number; rz: number }
 
@@ -142,8 +144,8 @@ function checksFace(fan: Fan): THREE.CanvasTexture {
     g.fillStyle = "#ffffff";
     g.fillRect(0, 0, PX.w, PX.h);
     g.fillStyle = INK;
-    fitFont(g, `${fan.sheets[0].name} PDF`, 800, 130, display, PX.w - MARGIN * 2);
-    g.fillText(`${fan.sheets[0].name} PDF`, MARGIN, 230);
+    fitFont(g, fan.checksTitle, 800, 130, display, PX.w - MARGIN * 2);
+    g.fillText(fan.checksTitle, MARGIN, 230);
     // One size for all three, set by the longest.
     const longest = fan.checks.reduce((a, c) => (c.label.length > a.length ? c.label : a), "");
     fitFont(g, longest, 700, 74, sans, PX.w - MARGIN * 2 - 230);
@@ -291,6 +293,8 @@ function Sheets({ fan, onReady }: { fan: Fan; onReady: () => void }) {
 
     const now = performance.now() - noticeMotion.introAt;
     const time = clock.elapsedTime;
+    // The sheets sway as they land, then rest: nothing keeps moving by itself for more than 5 seconds.
+    const sway = 1 - smooth(clamp01((now - SWAY_MS / 2) / (SWAY_MS / 2)));
     // How far the hero has scrolled away (0 to 1), and how far the steps' box has come up from below (0 to 1).
     const leaving = hero ? clamp01(window.scrollY / Math.max(1, size.height)) : 0;
     const arriving = steps ? smooth(clamp01(1.25 - steps.top / size.height)) : 1;
@@ -308,15 +312,14 @@ function Sheets({ fan, onReady }: { fan: Fan; onReady: () => void }) {
         const h = heroPose(i);
         const stack: Pose = { x: 0.1, y: -1.5, z: -i * 0.05, ry: -1.3, rz: -0.3 };
         pose = mixPose(stack, h, k);
-        pose.y += Math.sin(time * 0.8 + i * 1.3) * 0.018;
-        pose.ry += Math.sin(time * 0.55 + i) * 0.05 + leaving * 0.7;
+        pose.y += Math.sin(time * 0.8 + i * 1.3) * 0.018 * sway;
+        pose.ry += Math.sin(time * 0.55 + i) * 0.05 * sway + leaving * 0.7;
         pose.x += leaving * (i - 0.5) * 0.4;
       } else {
         const low: Pose = { x: (i - (n - 1) / 2) * 0.3, y: 0.55, z: -i * 0.3, ry: 1.2, rz: 0.35 - i * 0.2 };
         pose = mixPose(low, rowPose(i, n), arriving);
         pose = mixPose(pose, resultPose(i, n, fan.sheets[i].tone === "found"), toResult);
         pose = mixPose(pose, checkPose(i), toChecks);
-        pose.ry += Math.sin(time * 0.55 + i) * 0.03;
       }
       item.position.set(pose.x * SHEET.w, pose.y * SHEET.h, pose.z);
       item.rotation.set(0, pose.ry, pose.rz);

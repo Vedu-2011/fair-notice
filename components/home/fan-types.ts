@@ -13,6 +13,8 @@ export interface FanSheet {
 }
 export interface Fan {
   sheets: FanSheet[];
+  /** Heading over the checks: "English PDF". */
+  checksTitle: string;
   /** The three plain checks on the English PDF. */
   checks: { label: string; ok: boolean }[];
 }

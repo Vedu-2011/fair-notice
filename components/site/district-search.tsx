@@ -42,7 +42,21 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
   const m = SEARCH_WORDS[locale];
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<SearchItem[]>([]);
+  // The answers float over the page, so they close when someone moves on and come back with the box.
+  const [open, setOpen] = useState(true);
+  const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const away = (e: Event) => {
+      if (e.target instanceof Node && !boxRef.current?.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("focusin", away);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("focusin", away);
+    };
+  }, []);
   // Someone can start typing before the page's script loads; keep what they typed.
   useEffect(() => {
     const typed = inputRef.current?.value;
@@ -65,9 +79,10 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
   const q = normalize(query);
   const matches = findMatches(items, q);
   const shown = matches.slice(0, MAX_RESULTS);
+  const showing = open && q !== "" && loaded;
 
   return (
-    <div role="search" aria-label={m.ariaLabel} className="relative">
+    <div ref={boxRef} role="search" aria-label={m.ariaLabel} className="relative">
       <label htmlFor={inputId} className="mb-2.5 block text-lg font-semibold">
         {m.label}
       </label>
@@ -80,10 +95,17 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
         autoComplete="off"
         aria-describedby={hintId}
         value={query}
-        onFocus={warm}
+        onFocus={() => {
+          setOpen(true);
+          warm();
+        }}
         onPointerEnter={warm}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => {
+          setOpen(true);
+          setQuery(e.target.value);
+        }}
         onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
           if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
           if (shown[0]) {
             e.preventDefault();
@@ -102,11 +124,11 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
         placeholder={example ? m.placeholder(example) : undefined}
       />
       {/* The answers open over the page, so the first screen never jumps while someone types. */}
-      <div className={q && loaded ? "search-results" : undefined} data-lenis-prevent={q && loaded ? "" : undefined}>
+      <div className={showing ? "search-results" : undefined} data-lenis-prevent={showing ? "" : undefined}>
         <p aria-live="polite" className="px-2 text-lg text-foreground">
-          {q && items.length > 0 ? (matches.length === 0 ? m.noMatches : m.matches(matches.length, MAX_RESULTS)) : ""}
+          {showing ? (matches.length === 0 ? m.noMatches : m.matches(matches.length, MAX_RESULTS)) : ""}
         </p>
-        {shown.length > 0 ? (
+        {showing && shown.length > 0 ? (
           <ul className="mt-2 space-y-1">
             {shown.map((i) => (
               <li key={`${i.kind}-${i.href}-${i.name}`}>
