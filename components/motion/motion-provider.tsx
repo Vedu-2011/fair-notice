@@ -53,7 +53,7 @@ const LATE_MS = 1600;
 const OPEN = { bar: 0.32, wipe: 0.36, title: 0.12, item: 0.5, light: 0.15, sheets: 0.25 } as const;
 const COUNT_S = 1.4;
 /** Words not read yet, on the light sheet. Only the fill color changes; the text's real color stays full strength. */
-const DIM_WORD = "#aab4c0";
+const DIM_WORD = "#76828f"; // 3.4:1 on the light sheet: large text stays readable before it fills in
 const FULL_WORD = "#14181d";
 /** The nav hides only after this much scrolling, so it never flickers on the first screen. */
 const NAV_HIDE_AFTER = 240;
@@ -179,7 +179,7 @@ function drifts(root: ParentNode) {
     gsap.fromTo(el, { xPercent: 1.5 }, { xPercent: -1.5, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
   });
   root.querySelectorAll<HTMLElement>("[data-close-word]").forEach((el) => {
-    gsap.fromTo(el, { xPercent: 8 }, { xPercent: -8, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom bottom", scrub: true } });
+    gsap.fromTo(el, { xPercent: 8 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom bottom", scrub: true } });
   });
 }
 

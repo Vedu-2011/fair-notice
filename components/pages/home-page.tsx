@@ -281,7 +281,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </div>
 
       <section aria-labelledby="close-heading" className="close bleed">
-        <span aria-hidden="true" data-close-word className="close-word">{h.close.word}</span>
+        <span aria-hidden="true" data-close-word data-word={h.close.word} className="close-word" />
         <h2 id="close-heading" data-rise className="close-heading">{h.close.heading}</h2>
         <SearchButton>{h.close.action}</SearchButton>
       </section>

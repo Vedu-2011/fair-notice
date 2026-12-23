@@ -303,7 +303,7 @@
 .hero-title { position: relative; font-size: clamp(2.7rem, 14.6vw, 6.4rem); line-height: 0.93; letter-spacing: -0.055em; font-weight: 800; text-wrap: wrap; }
 :lang(es) .hero-title { font-size: clamp(2.4rem, 12.4vw, 5.6rem); }
 .hero-line[data-lit="true"] { color: var(--hall-light); }
-.hero-search { position: relative; margin-top: 1.75rem; max-width: 27rem; }
+.hero-search { position: relative; margin-top: 2.5rem; max-width: 27rem; }
 .hero-search input { --muted-foreground: #47505e; }
 .search-results {
   position: absolute; inset-inline: 0; top: calc(100% + 0.6rem); z-index: 35; max-height: min(26rem, 52svh); overflow-y: auto; overscroll-behavior: contain;
@@ -349,7 +349,7 @@ html[data-notice3d] .fan { visibility: hidden; }
 .fan-page { width: 100%; height: auto; margin-top: 3cqh; opacity: 0.85; }
 @media (min-width: 640px) { .fan-stage { height: 28rem; } .fan-sheet { width: 60%; } }
 @media (min-width: 1024px) {
-  .fan-stage { position: absolute; right: 2.5vw; bottom: -10svh; width: min(62vw, 64rem); height: min(50svh, 34rem); margin: 0; }
+  .fan-stage { position: absolute; right: 2.5vw; bottom: -10svh; width: min(58vw, calc(95vw - 32rem), 64rem); height: min(50svh, 34rem); margin: 0; }
   .fan-sheet {
     left: auto; right: 0; top: 4%; width: auto; height: 100cqh; padding: 6cqh 6cqh 0;
     background: linear-gradient(135deg, rgb(196 216 236 / 0.42), rgb(120 152 186 / 0.28) 55%, rgb(243 181 98 / 0.42));
@@ -402,6 +402,8 @@ html[data-notice3d] .fan { visibility: hidden; }
 .close > * { position: relative; }
 .close-word { position: absolute; inset-inline: 0; bottom: -0.14em; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 38vw; line-height: 0.9; letter-spacing: -0.07em; white-space: nowrap; color: rgb(255 255 255 / 0.05); pointer-events: none; }
 :lang(es) .close-word { font-size: 25vw; }
+/* Pure decoration, so it is drawn here and is never text in the page. */
+.close-word::before { content: attr(data-word); }
 .close-heading { font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.92; letter-spacing: -0.055em; max-width: 11ch; }
 main:has(.home-dark) { padding-bottom: 0; }
 body:has(.home-dark) footer { margin-top: 0; }
