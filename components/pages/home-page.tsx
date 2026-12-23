@@ -9,9 +9,12 @@ import { getData, getThumbIds } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
 import { searchExample } from "@/lib/search/payload";
 import { accessDetail, accessFacts, cantTellCauses, languageFacts, type AccessFacts } from "@/lib/data/facts";
-import { doorDistrict, leadStory, type LeadStory } from "@/lib/data/lead-story";
-import { Door } from "@/components/home/door";
+import { doorDistrict, leadStory, LEAD_DISTRICT_CDS, type LeadStory } from "@/lib/data/lead-story";
+import { Door, fanSheets } from "@/components/home/door";
 import { HowItWorks } from "@/components/home/how-it-works";
+import { NoticeStage } from "@/components/home/notice-stage";
+import { SearchButton } from "@/components/home/search-button";
+import { ClipTile } from "@/components/motion/clip-tile";
 import { Reveals } from "@/components/motion/motion-provider";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
@@ -82,23 +85,51 @@ function Story({ s, m, locale }: { s: LeadStory; m: Messages; locale: Locale }) 
   const owedList = listLanguages(s.owed.map((o) => say(o.language)), h.joinAnd);
   const where = listLanguages(s.owed.map((o) => h.owedAt(say(o.language), plural(o.schools, h.school[0], h.school[1], locale))), h.joinAnd);
   return (
-    <div className="max-w-[65ch] space-y-4 text-xl leading-relaxed text-on-door-soft">
-      {/* House style: the story opens in the display face, large, so the page doesn't drop from the hero into small text. */}
-      {/* On laptops the words fill from dim to white as you scroll through them (data-fill); the dim color still passes 3:1. */}
-      <p data-fill className="max-w-[30ch] pb-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-on-door sm:text-4xl lg:max-w-[30ch] lg:text-6xl">{h.storyOwes(<strong>{s.name}</strong>, THRESHOLD_PERCENT, where, owedList)}</p>
+    <div className="max-w-[60ch] space-y-5 text-xl leading-relaxed text-muted-foreground">
+      <p className="font-display text-3xl font-semibold leading-[1.14] tracking-[-0.03em] text-foreground lg:text-4xl">{h.storyOwes(<strong>{s.name}</strong>, THRESHOLD_PERCENT, where, owedList)}</p>
       <p>{h.storyEnglishOnly(s.englishYear, plural(s.pages, h.page[0], h.page[1], locale), s.tagged)}</p>
       <p>{h.storyCaveat(owedList)}</p>
       <p>
-        {/* The page's one bright button. On laptops it leans toward the pointer (data-magnetic). */}
         <Link
           href={localePath(locale, `/district/${s.cds}`)}
           data-magnetic
-          className="mt-4 inline-flex min-h-14 items-center rounded-full bg-hall-light px-7 text-lg font-bold text-door-deep no-underline shadow-[0_10px_40px_-8px_rgb(243_181_98/0.55)] [--ring:var(--hall-light)] hover:no-underline"
+          className="button-door mt-3"
         >
           {h.storyLink(s.name)}
         </Link>
       </p>
     </div>
+  );
+}
+
+/**
+ * A row of short recordings of the real pages, each opening the page it shows. The recordings are of one real district
+ * (scripts/record-clips.mjs), so the row only shows while that district is the one the page opens with.
+ */
+function Tiles({ m, locale }: { m: Messages; locale: Locale }) {
+  const t = m.home.tiles;
+  const district = `/district/${LEAD_DISTRICT_CDS}`;
+  const tiles = [
+    { clip: "district", href: district, label: t.district },
+    { clip: "hear", href: `${district}#hear-heading`, label: t.hear },
+    { clip: "letter", href: `${district}#do-heading`, label: t.letter },
+    { clip: "languages", href: "/languages", label: t.languages },
+    { clip: "print", href: `${district}/print`, label: t.print },
+  ];
+  return (
+    <section aria-labelledby="tiles-heading">
+      <h2 id="tiles-heading" data-rise className="big-heading">{t.heading}</h2>
+      <ul className="tile-row" data-drift>
+        {tiles.map((tile) => (
+          <li key={tile.clip}>
+            <Link href={localePath(locale, tile.href)} className="tile">
+              <span className="tile-shot"><ClipTile name={`${tile.clip}-${locale}`} /></span>
+              <span className="tile-label">{tile.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -117,64 +148,68 @@ export function HomePage({ locale }: { locale: Locale }) {
   const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
   const example = searchExample(searchIndex(data));
   const thumbs = getThumbIds();
+  const fan = fanSheets(door, thumbs, locale);
+  const rest = lang ? h.languageRest(formatNumber(lang.required, locale), lang.required === 1) : "";
 
   return (
-    <div className="home-dark space-y-24 sm:space-y-32">
+    <div className="home-dark">
       {/* The opening curtain: first visit on laptops only (page-shell sets "first-visit"). Never takes clicks; CSS removes it by
           2.5 s even if the script never runs. */}
       <div aria-hidden="true" data-preloader className="preloader">
         <span className="preloader-name">{m.common.siteName}</span>
         <span className="preloader-bar"><span data-preloader-bar /></span>
       </div>
-      {/* The door, round 2: a full navy band with warm light at the edges. A huge two-tone question, then the search and the
-          statewide count on the left, and on the right one real district's notice (3D on laptops, taped flat elsewhere). */}
-      <section aria-labelledby="page-title" className="band-top hero-door pb-16 text-on-door [--ring:var(--on-door)] sm:pb-24">
-        <p data-hero-item className="text-base text-on-door-soft">
-          {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
-        </p>
-        {/* Screen readers hear the full question once; the two big lines are the same words, shown and animated. */}
-        <h1 id="page-title" data-hero-title className="hero-title mt-5 sm:mt-8">
+
+      {/* The first screen: the question, one box to type in, and the notice as sheets of paper. Nothing else. */}
+      <section aria-labelledby="page-title" className="band-top hero-door bleed text-on-door [--ring:var(--on-door)]">
+        <div aria-hidden="true" data-hero-light className="hero-light" />
+        {/* Screen readers hear the full question once; the big lines are the same words, shown and animated. */}
+        <h1 id="page-title" data-hero-title className="hero-title">
           <span className="sr-only">{h.title}</span>
-          <span aria-hidden="true" data-split className="block">{h.heroTitleTop}</span>
-          <span aria-hidden="true" data-split className="block text-hall-light">{h.heroTitleBottom}</span>
+          {h.heroLines.map((line, i) => (
+            <span key={line} aria-hidden="true" className="hero-line" data-lit={i === h.heroLines.length - 1}>
+              <span data-hero-line className="hero-line-in">{line}</span>{" "}
+            </span>
+          ))}
         </h1>
-        <div className={door ? "mt-10 grid gap-y-12 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-x-16" : "mt-10 grid max-w-3xl gap-y-10"}>
-          <div className="space-y-8 lg:pt-4">
-            <p id="site-summary" data-hero-item className="max-w-[46ch] text-xl leading-relaxed text-on-door-soft">{h.summary}</p>
-            <div data-hero-item className="hero-search">
-              <DistrictSearch example={example} locale={locale} />
-            </div>
-            {lang && lang.required > 0 ? (
-              <p data-hero-item className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 pt-2">
-                <span className="sr-only">{`${h.statewideLabel}: ${formatNumber(lang.found, locale)} ${h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}`}</span>
-                <span aria-hidden="true" data-count={lang.found} className="placard-num font-display text-7xl font-extrabold leading-[0.85] tracking-[-0.045em] text-hall-light sm:text-8xl">
-                  {formatNumber(lang.found, locale)}
-                </span>
-                <span aria-hidden="true" className="max-w-[24ch] pb-1 text-lg leading-snug">
-                  <span className="block font-semibold text-on-door">{h.statewideLabel}</span>
-                  {h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}
-                </span>
-              </p>
-            ) : null}
-          </div>
-          {door ? <Door door={door} thumbs={thumbs} locale={locale} stage /> : null}
+        <p id="site-summary" className="sr-only">{h.summary}</p>
+        <div data-hero-item className="hero-search">
+          <DistrictSearch example={example} locale={locale} />
         </div>
+        {fan ? <NoticeStage fan={fan} /> : null}
       </section>
 
-      <div className="space-y-6">
-        {story ? <Story s={story} m={m} locale={locale} /> : null}
-        <p className="max-w-[65ch] text-lg text-on-door-soft">{h.intro(THRESHOLD_PERCENT)}</p>
+      {/* The proof: the statewide count, then one real district. */}
+      <div data-light className="light-sheet bleed">
+        {lang && lang.required > 0 ? (
+          <p className="proof">
+            <span className="sr-only">{`${h.statewideLabel}: ${formatNumber(lang.found, locale)} ${rest}`}</span>
+            <span aria-hidden="true" data-count={lang.found} className="proof-num placard-num">{formatNumber(lang.found, locale)}</span>
+            <span aria-hidden="true" data-fill className="proof-rest">{rest}</span>
+          </p>
+        ) : null}
+        <div className="mt-10 grid gap-x-16 gap-y-6 text-xl leading-relaxed lg:mt-16 lg:grid-cols-2">
+          <p className="max-w-[52ch]">{h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}. {h.door.caveat}</p>
+          <p className="max-w-[52ch] text-muted-foreground">{h.intro(THRESHOLD_PERCENT)}</p>
+        </div>
+        {door || story ? (
+          <div className="mt-24 grid items-start gap-x-16 gap-y-16 lg:mt-36 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+            {story ? <Story s={story} m={m} locale={locale} /> : null}
+            {door ? <Door door={door} thumbs={thumbs} locale={locale} /> : null}
+          </div>
+        ) : null}
       </div>
 
       <HowItWorks door={door} thumbs={thumbs} locale={locale} />
 
-      {/* The light wall rises over the dark door: the facts and the map sit on it, in the light colors they were made for. */}
-      <div data-wall className="wall-sheet space-y-24">
+      {/* Light again: the real pages, the facts and the county map, in the light colors they were made for. */}
+      <div data-light className="light-sheet bleed space-y-28 lg:space-y-40">
+      {story?.cds === LEAD_DISTRICT_CDS ? <Tiles m={m} locale={locale} /> : null}
       <section aria-labelledby="facts-heading" className="space-y-8">
-        <h2 id="facts-heading" data-rise className="text-4xl tracking-[-0.035em] sm:text-6xl">{h.factsHeading}</h2>
+        <h2 id="facts-heading" data-rise className="big-heading">{h.factsHeading}</h2>
         <ul className="grid gap-12 lg:grid-cols-2">
           {lang ? (
-            <Fact id="fact-language" num={formatNumber(lang.found, locale)} rest={h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}>
+            <Fact id="fact-language" num={formatNumber(lang.found, locale)} rest={rest}>
               <p>{h.countedPerDistrict(m.words.verdict.Found)}</p>
               {lang.required > 0 ? (
                 <VerdictBars found={lang.found} notFound={lang.notFound} cantTell={lang.cantTell} total={lang.required} captionId="bars-caption" locale={locale} />
@@ -244,6 +279,12 @@ export function HomePage({ locale }: { locale: Locale }) {
         <Link href={localePath(locale, "/method")} className="text-xl font-semibold text-primary underline">{h.methodLink}</Link>
       </p>
       </div>
+
+      <section aria-labelledby="close-heading" className="close bleed">
+        <span aria-hidden="true" data-close-word className="close-word">{h.close.word}</span>
+        <h2 id="close-heading" data-rise className="close-heading">{h.close.heading}</h2>
+        <SearchButton>{h.close.action}</SearchButton>
+      </section>
       <Reveals locale={locale} />
     </div>
   );

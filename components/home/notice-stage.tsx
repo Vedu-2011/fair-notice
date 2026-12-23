@@ -1,16 +1,16 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
-import type { NoticeFaces } from "@/components/home/notice-3d";
+import type { Fan } from "@/components/home/fan-types";
 
-/** The 3D code (three.js) is its own file, loaded only where it will be shown. */
-const Notice3D = dynamic(() => import("@/components/home/notice-3d"), { ssr: false });
-
-/** Laptops only: the notice flies into the pinned steps, which only pin from this width. Phones keep the flat door. */
-const MIN_WIDTH = "(min-width: 1024px)";
+/** Laptops only: the sheets fly on into the pinned steps, which pin from this width. */
+const MIN_WIDTH = "(min-width: 1024px) and (min-height: 640px)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
+/** If the 3D scene has not drawn by now, the flat fan comes back. */
+const GIVE_UP_MS = 6000;
+
+type Scene = ComponentType<{ fan: Fan; onReady: () => void }>;
 
 function hasWebGL(): boolean {
   try {
@@ -21,49 +21,55 @@ function hasWebGL(): boolean {
   }
 }
 
-interface NoticeStageProps {
-  faces: NoticeFaces | null;
-  /** The flat door: always rendered, so screen readers, phones and no-WebGL browsers get the real facts. */
-  children: React.ReactNode;
-}
-
 /**
- * Shows the 3D notice on laptops with WebGL and motion allowed; everywhere else the flat door stays.
- * When the 3D notice shows, the flat door stays in the page for screen readers (sr-only) and the canvas is aria-hidden.
- * The box below (data-notice-anchor="hero") only holds the place: the full-screen canvas draws the sheet over it, and a
- * warm page outline (the motif) draws itself behind the sheet during the opening.
+ * The hero's artifact: the notice in English, and behind it a see-through sheet for each language the district owes.
+ * Everyone gets the flat fan below (plain HTML and CSS, so it is sharp, light and always built from the data). On laptops with
+ * WebGL and motion allowed, the 3D scene takes its place. Decoration for screen readers: the same facts are text further down.
  */
-export function NoticeStage({ faces, children }: NoticeStageProps) {
-  const [three, setThree] = useState(false);
+export function NoticeStage({ fan }: { fan: Fan }) {
+  const [scene, setScene] = useState<{ Scene: Scene } | null>(null);
 
   useEffect(() => {
-    if (!faces) return;
     if (!window.matchMedia(MIN_WIDTH).matches || window.matchMedia(REDUCED).matches || !hasWebGL()) return;
     let live = true;
-    // After the fonts (the faces are drawn with them). Not on idle: the sheet is part of the opening, so it must be ready by ~1 s.
-    document.fonts.ready.then(() => {
-      if (!live) return;
-      document.documentElement.dataset.notice3d = "true";
-      setThree(true);
-    });
+    const root = document.documentElement;
+    // "wait" hides the flat fan while the opening plays, so one never pops into the other.
+    root.dataset.notice3d = "wait";
+    const giveUp = () => {
+      if (live && root.dataset.notice3d !== "true") {
+        delete root.dataset.notice3d;
+        setScene(null);
+      }
+    };
+    const timer = window.setTimeout(giveUp, GIVE_UP_MS);
+    // The sheets are drawn with the page's fonts, so those come first.
+    Promise.all([import("@/components/home/notice-3d"), document.fonts.ready]).then(
+      ([mod]) => {
+        if (live) setScene({ Scene: mod.default });
+      },
+      giveUp,
+    );
     return () => {
       live = false;
-      delete document.documentElement.dataset.notice3d;
+      window.clearTimeout(timer);
+      delete root.dataset.notice3d;
     };
-  }, [faces]);
+  }, []);
 
   return (
-    <div data-three={three ? "true" : undefined}>
-      <div className={three ? "sr-only" : undefined}>{children}</div>
-      {three && faces ? (
-        <div className="notice-stage" data-notice-anchor="hero">
-          <svg aria-hidden="true" className="notice-motif" viewBox="0 0 85 110" preserveAspectRatio="xMidYMid meet">
-            <rect data-motif x="1.5" y="1.5" width="82" height="107" rx="3" pathLength="1" />
-          </svg>
-          {/* In <body>, so no moving or clipped parent ever changes where the fixed canvas sits. */}
-          {createPortal(<Notice3D faces={faces} />, document.body)}
-        </div>
-      ) : null}
+    <div aria-hidden="true" className="fan-stage" data-notice-anchor="hero">
+      <div className="fan">
+        {[...fan.sheets].reverse().map((s, i) => (
+          <div key={s.name} className="fan-sheet" data-found={s.tone === "found"} style={{ "--i": fan.sheets.length - 1 - i } as React.CSSProperties}>
+            <span className="fan-from">{s.from}</span>
+            <span className="fan-name">{s.name}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- a 6 KB decoration; next/image adds nothing here */}
+            {s.src ? <img src={s.src} alt="" width={180} height={233} loading="lazy" className="fan-page" /> : null}
+          </div>
+        ))}
+      </div>
+      {/* In <body>, so no moving or clipped parent ever changes where the fixed canvas sits. */}
+      {scene ? createPortal(<scene.Scene fan={fan} onReady={() => (document.documentElement.dataset.notice3d = "true")} />, document.body) : null}
     </div>
   );
 }

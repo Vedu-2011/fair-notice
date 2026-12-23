@@ -67,8 +67,8 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
   const shown = matches.slice(0, MAX_RESULTS);
 
   return (
-    <div role="search" aria-label={m.ariaLabel} className="space-y-3">
-      <label htmlFor={inputId} className="block font-display text-2xl font-bold sm:text-3xl">
+    <div role="search" aria-label={m.ariaLabel} className="relative">
+      <label htmlFor={inputId} className="mb-2.5 block text-lg font-semibold">
         {m.label}
       </label>
       {/* The how-to line is read out with the box (aria-describedby); on screen the placeholder shows an example instead. */}
@@ -98,27 +98,30 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
             }, () => {});
           }
         }}
-        className="h-16 w-full rounded-[3px] border-0 bg-paper px-5 text-xl text-foreground shadow-[inset_0_-4px_0_var(--door-deep)] placeholder:text-muted-foreground"
+        className="h-16 w-full rounded-[10px] border-0 bg-paper px-5 text-xl text-foreground placeholder:text-muted-foreground"
         placeholder={example ? m.placeholder(example) : undefined}
       />
-      <p aria-live="polite" className="text-lg text-on-door-soft">
-        {q && items.length > 0 ? (matches.length === 0 ? m.noMatches : m.matches(matches.length, MAX_RESULTS)) : ""}
-      </p>
-      {shown.length > 0 ? (
-        <ul className="space-y-2">
-          {shown.map((i) => (
-            <li key={`${i.kind}-${i.href}-${i.name}`}>
-              <Link href={i.href} className="block rounded-[3px] bg-paper px-4 py-3 text-lg text-foreground transition-[transform,background-color] hover:bg-accent active:translate-y-px">
-                <span className="font-semibold underline">{i.name}</span>
-                <span className="block text-muted-foreground">
-                  {i.kind === "district" ? m.schoolDistrict : m.schoolIn(i.districtName)}
-                  {i.place ? ` · ${i.place}` : ""}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      {/* The answers open over the page, so the first screen never jumps while someone types. */}
+      <div className={q && loaded ? "search-results" : undefined} data-lenis-prevent={q && loaded ? "" : undefined}>
+        <p aria-live="polite" className="px-2 text-lg text-foreground">
+          {q && items.length > 0 ? (matches.length === 0 ? m.noMatches : m.matches(matches.length, MAX_RESULTS)) : ""}
+        </p>
+        {shown.length > 0 ? (
+          <ul className="mt-2 space-y-1">
+            {shown.map((i) => (
+              <li key={`${i.kind}-${i.href}-${i.name}`}>
+                <Link href={i.href} className="block rounded-[8px] px-2 py-2.5 text-lg text-foreground transition-[transform,background-color] hover:bg-accent active:translate-y-px">
+                  <span className="font-semibold underline">{i.name}</span>
+                  <span className="block text-muted-foreground">
+                    {i.kind === "district" ? m.schoolDistrict : m.schoolIn(i.districtName)}
+                    {i.place ? ` · ${i.place}` : ""}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </div>
   );
 }

@@ -34,13 +34,22 @@ export const home = {
   readerThreeRest: (checked: string) => `of ${checked} yearly parent rights PDFs pass all three plain checks a screen reader needs.`,
   heroLine: (count: string, dates: string): ReactNode => (
     <>
-      {count} California school districts · websites checked {dates}
+      {count} California school districts, websites checked {dates}
     </>
   ),
   title: "Can every California parent read the notice of their rights?",
-  /** The huge two-tone hero heading, two short lines (the full question stays in "title" for share images). */
-  heroTitleTop: "Can every parent",
-  heroTitleBottom: "read their rights?",
+  /** The hero question on screen: the same words as "title", cut into three wide lines on laptops. The last one is lit. */
+  heroLines: ["Can every California", "parent read the notice", "of their rights?"] as [string, string, string],
+  /** The row of real screens. Each opens the page it shows. */
+  tiles: {
+    heading: "Look it up, hear it, ask for it.",
+    district: "What one district posted",
+    hear: "What a screen reader says",
+    letter: "A letter that asks the school for the notice",
+    languages: "Every language, side by side",
+    print: "One page to print and bring along",
+  },
+  close: { word: "rights", heading: "Is your notice there?", action: "Look up my district" },
   statewideLabel: "Across California",
   intro: (pct: number): ReactNode => (
     <>

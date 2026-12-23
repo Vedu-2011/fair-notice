@@ -3,233 +3,252 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import type { Fan, FanSheet, FanTone } from "@/components/home/fan-types";
 import { noticeMotion } from "@/components/motion/notice-store";
 
-type Tone = "missing" | "unknown" | "found";
-
-/** Everything the notice's faces show, already in the page's language. Every value comes from the district's real data. */
-export interface NoticeFaces {
-  /** The real first page of the district's English notice (public/thumbs/*.webp). */
-  frontSrc: string;
-  /** Step 1: the languages the state's school counts say the district owes. */
-  owed: { title: string; rows: { name: string; detail: string }[] };
-  /** Step 2: what the website search found, one label per language. */
-  search: { rows: { name: string; label: string; tone: Tone }[] };
-  /** Step 3: the three plain checks on the English PDF. */
-  pdf: { title: string; rows: { label: string; ok: boolean }[] };
-}
-
 /** A letter-size sheet in scene units (8.5 x 11), and how far its side edges curl toward the viewer. */
-const SHEET = { w: 1.7, h: 2.2, curl: 0.085 } as const;
+const SHEET = { w: 1.7, h: 2.2, curl: 0.1 } as const;
 /** Face drawings, letter ratio, sharp enough for a 560 px tall sheet on a 2x screen. */
-const FACE_PX = { w: 1020, h: 1320 } as const;
-const POINTER_TILT = 0.2;
-/** The idle sway in the hero: small, slow, never enough to show the back. */
-const SWAY = { amount: 0.16, speed: 0.55 } as const;
-/** The entrance: how long the sheet takes to rise, turn and settle once the load timeline starts it. */
-const INTRO_MS = 1150;
-/** How much of its anchor box the sheet fills. */
-const FILL = 0.92;
-
-const TONE: Record<Tone, string> = { missing: "#B3261E", unknown: "#465063", found: "#1C6B3A" };
+const PX = { w: 1020, h: 1320 } as const;
+const LABEL_PX = { w: 1020, h: 180 } as const;
+const MARGIN = 84;
+const POINTER_TILT = 0.16;
+const INTRO_MS = 1300;
+const STAGGER_MS = 130;
 const INK = "#14181d";
+const TONE: Record<FanTone, string> = { missing: "#B3261E", unknown: "#465063", found: "#1C6B3A" };
+
+const clamp01 = (k: number) => Math.min(1, Math.max(0, k));
+const easeOut = (k: number) => 1 - Math.pow(1 - k, 4);
+const smooth = (k: number) => k * k * (3 - 2 * k);
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Where one sheet is: x and y in sheet widths from the middle of its box, z toward the viewer, turns in radians. */
+interface Pose { x: number; y: number; z: number; ry: number; rz: number }
+
+const mixPose = (a: Pose, b: Pose, t: number): Pose => ({
+  x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), z: mix(a.z, b.z, t), ry: mix(a.ry, b.ry, t), rz: mix(a.rz, b.rz, t),
+});
+
+/** The hero: English in front, the owed languages fanned out behind it to the right. */
+const heroPose = (i: number): Pose => ({ x: -0.92 + i * 0.92, y: -0.05 + i * 0.045, z: 0.3 - i * 0.2, ry: -0.24 + i * 0.1, rz: 0.08 - i * 0.08 });
+/** Step 1: all sheets side by side. */
+const rowPose = (i: number, n: number): Pose => ({ x: (i - (n - 1) / 2) * 1.03, y: 0, z: 0, ry: ((n - 1) / 2 - i) * 0.16, rz: 0 });
+/** Step 2: the found one steps forward, the missing ones sink back. */
+const resultPose = (i: number, n: number, found: boolean): Pose => {
+  const r = rowPose(i, n);
+  return { ...r, y: found ? 0.08 : -0.07, z: found ? 0.3 : -0.35, rz: found ? -0.02 : (i % 2 ? 0.04 : -0.05) };
+};
+/** Step 3: English comes to the middle and turns over; the others step aside behind it. */
+const checkPose = (i: number): Pose =>
+  i === 0 ? { x: 0, y: 0, z: 1.5, ry: Math.PI, rz: 0 } : { x: i % 2 ? 0.95 : -0.95, y: 0.06, z: -1.1 - i * 0.2, ry: i % 2 ? -0.35 : 0.35, rz: i % 2 ? -0.08 : 0.08 };
 
 function cssVar(name: string, fallback: string): string {
-  if (typeof window === "undefined") return fallback;
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
 
-/** Fast start, long soft landing: the same feel as the page's "fn-in" ease. */
-const easeOut = (k: number) => 1 - Math.pow(1 - k, 4);
-const easeInOut = (k: number) => (k < 0.5 ? 8 * k ** 4 : 1 - Math.pow(-2 * k + 2, 4) / 2);
-const clamp01 = (k: number) => Math.min(1, Math.max(0, k));
-
-function face(draw: (g: CanvasRenderingContext2D, fonts: { display: string; sans: string }) => void): THREE.CanvasTexture {
+function drawn(w: number, h: number, draw: (g: CanvasRenderingContext2D, display: string, sans: string) => void): THREE.CanvasTexture {
   const c = document.createElement("canvas");
-  c.width = FACE_PX.w;
-  c.height = FACE_PX.h;
+  c.width = w;
+  c.height = h;
   const g = c.getContext("2d");
-  if (g) {
-    g.fillStyle = "#ffffff";
-    g.fillRect(0, 0, c.width, c.height);
-    draw(g, { display: cssVar("--font-display", "system-ui"), sans: cssVar("--font-sans", "system-ui") });
-  }
+  if (g) draw(g, cssVar("--font-display", "system-ui"), cssVar("--font-sans", "system-ui"));
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   return tex;
 }
 
-/** A filled rounded label with a drawn mark (check / cross / question) and its word, like the labels in the page. */
-function label(g: CanvasRenderingContext2D, sans: string, text: string, tone: Tone, right: number, cy: number) {
-  g.font = `700 40px ${sans}`;
-  // An empty text draws an icon-only badge (the PDF checks: the row already names what passed or failed).
-  const w = text ? g.measureText(text).width + 112 : 88;
-  const x = right - w;
-  g.fillStyle = TONE[tone];
-  g.beginPath();
-  g.roundRect(x, cy - 34, w, 68, 12);
-  g.fill();
+/** The largest size, up to `max`, at which the text fits the width. */
+function fitFont(g: CanvasRenderingContext2D, text: string, weight: number, max: number, family: string, width: number) {
+  g.font = `${weight} ${max}px ${family}`;
+  const w = g.measureText(text).width;
+  if (w > width) g.font = `${weight} ${Math.floor((max * width) / w)}px ${family}`;
+}
+
+/** A drawn check, cross or question mark, so the label never relies on color alone. */
+function mark(g: CanvasRenderingContext2D, tone: FanTone, x: number, y: number, s: number) {
   g.strokeStyle = "#ffffff";
-  g.lineWidth = 6;
+  g.lineWidth = s * 0.32;
   g.lineCap = "round";
+  g.lineJoin = "round";
   g.beginPath();
-  const mx = x + 44;
   if (tone === "found") {
-    g.moveTo(mx - 13, cy + 1);
-    g.lineTo(mx - 3, cy + 11);
-    g.lineTo(mx + 14, cy - 10);
+    g.moveTo(x - s, y);
+    g.lineTo(x - s * 0.25, y + s * 0.75);
+    g.lineTo(x + s, y - s * 0.75);
   } else if (tone === "missing") {
-    g.moveTo(mx - 11, cy - 11);
-    g.lineTo(mx + 11, cy + 11);
-    g.moveTo(mx + 11, cy - 11);
-    g.lineTo(mx - 11, cy + 11);
+    g.moveTo(x - s * 0.8, y - s * 0.8);
+    g.lineTo(x + s * 0.8, y + s * 0.8);
+    g.moveTo(x + s * 0.8, y - s * 0.8);
+    g.lineTo(x - s * 0.8, y + s * 0.8);
   } else {
-    g.arc(mx, cy - 4, 9, Math.PI, Math.PI * 2.4);
+    g.arc(x, y - s * 0.35, s * 0.6, Math.PI, Math.PI * 2.5);
+    g.lineTo(x, y + s * 0.45);
+    g.moveTo(x, y + s);
+    g.lineTo(x, y + s);
   }
   g.stroke();
-  g.fillStyle = "#ffffff";
-  g.textBaseline = "middle";
-  g.fillText(text, x + 76, cy + 2);
 }
 
-function useFaces(faces: NoticeFaces) {
-  const textures = useMemo(() => {
-    const L = 84;
-    const R = FACE_PX.w - 84;
-    const owed = face((g, f) => {
-      g.fillStyle = INK;
-      g.font = `800 76px ${f.display}`;
-      g.fillText(faces.owed.title, L, 190, R - L);
-      faces.owed.rows.forEach((row, i) => {
-        const y = 330 + i * 190;
-        g.fillStyle = "rgba(20,24,29,0.06)";
-        g.beginPath();
-        g.roundRect(L, y, R - L, 150, 18);
-        g.fill();
-        g.fillStyle = INK;
-        g.font = `800 64px ${f.display}`;
-        g.fillText(row.name, L + 40, y + 70, R - L - 80);
-        g.font = `400 36px ${f.sans}`;
-        g.fillStyle = "#3a4350";
-        g.fillText(row.detail, L + 40, y + 122, R - L - 80);
-      });
-    });
-    const search = face((g, f) => {
-      faces.search.rows.forEach((row, i) => {
-        const y = 230 + i * 150;
-        g.fillStyle = INK;
-        g.font = `800 60px ${f.display}`;
-        g.textBaseline = "middle";
-        g.fillText(row.name, L, y, R - L - 420);
-        label(g, f.sans, row.label, row.tone, R, y);
-      });
-    });
-    const pdf = face((g, f) => {
-      g.fillStyle = INK;
-      g.textBaseline = "alphabetic";
-      g.font = `800 76px ${f.display}`;
-      g.fillText(faces.pdf.title, L, 190, R - L);
-      faces.pdf.rows.forEach((row, i) => {
-        const y = 300 + i * 170;
-        g.fillStyle = "rgba(20,24,29,0.06)";
-        g.beginPath();
-        g.roundRect(L, y, R - L, 130, 18);
-        g.fill();
-        g.fillStyle = INK;
-        g.font = `700 46px ${f.sans}`;
-        g.textBaseline = "middle";
-        g.fillText(row.label, L + 40, y + 66, R - L - 200);
-        label(g, f.sans, "", row.ok ? "found" : "missing", R - 30, y + 65);
-      });
-    });
-    // The real page: loaded once, then drawn into the search face too (its top half, under the labels).
-    const real = new THREE.TextureLoader().load(faces.frontSrc, (loaded) => {
-      const img = loaded.image as HTMLImageElement;
-      const g = (search.image as HTMLCanvasElement).getContext("2d");
+function heading(g: CanvasRenderingContext2D, s: FanSheet, display: string, sans: string, ink: string, soft: string) {
+  g.fillStyle = soft;
+  fitFont(g, s.from, 600, 46, sans, PX.w - MARGIN * 2);
+  g.fillText(s.from, MARGIN, 140);
+  g.fillStyle = ink;
+  g.letterSpacing = "-6px";
+  fitFont(g, s.name, 800, 210, display, PX.w - MARGIN * 2);
+  g.fillText(s.name, MARGIN - 6, 340);
+  g.letterSpacing = "0px";
+}
+
+/** The posted notice: white paper, its language in big crisp type, and the blurred real page under it. */
+function paperFace(s: FanSheet): THREE.CanvasTexture {
+  const tex = drawn(PX.w, PX.h, (g, display, sans) => {
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, PX.w, PX.h);
+    heading(g, s, display, sans, INK, "#47505e");
+  });
+  if (s.src) {
+    const img = new Image();
+    img.onload = () => {
+      const g = (tex.image as HTMLCanvasElement).getContext("2d");
       if (!g) return;
-      const top = 230 + faces.search.rows.length * 150;
-      const h = FACE_PX.h - top - 60;
-      g.save();
-      g.globalAlpha = 0.9;
-      g.drawImage(img, 0, 0, img.width, img.height * (h / FACE_PX.h), 84, top, FACE_PX.w - 168, h);
-      g.restore();
-      search.needsUpdate = true;
-    });
-    real.colorSpace = THREE.SRGBColorSpace;
-    real.anisotropy = 8;
-    return { real, owed, search, pdf };
-  }, [faces]);
-
-  useEffect(() => () => Object.values(textures).forEach((t) => t.dispose()), [textures]);
-  return textures;
-}
-
-/** A plane bent so its side edges curl a little toward the viewer, like a page lifted off the door. */
-function useCurledPlane(): THREE.PlaneGeometry {
-  const geo = useMemo(() => {
-    const g = new THREE.PlaneGeometry(SHEET.w, SHEET.h, 28, 1);
-    const pos = g.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i) / (SHEET.w / 2);
-      pos.setZ(i, SHEET.curl * x * x);
-    }
-    g.computeVertexNormals();
-    return g;
-  }, []);
-  useEffect(() => () => geo.dispose(), [geo]);
-  return geo;
-}
-
-/** Warm light behind the sheet: a soft radial glow that travels with it. */
-function useGlow(color: string): THREE.CanvasTexture {
-  const tex = useMemo(() => {
-    const c = document.createElement("canvas");
-    c.width = c.height = 256;
-    const g = c.getContext("2d");
-    if (g) {
-      const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-      grad.addColorStop(0, color);
-      grad.addColorStop(1, "rgba(0,0,0,0)");
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 256, 256);
-    }
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  }, [color]);
-  useEffect(() => () => tex.dispose(), [tex]);
+      const w = PX.w - MARGIN * 2;
+      g.drawImage(img, 0, img.height * 0.06, img.width, img.height * 0.94, MARGIN, 440, w, (w * img.height * 0.94) / img.width);
+      tex.needsUpdate = true;
+    };
+    img.src = s.src;
+  }
   return tex;
 }
 
-function rectOf(el: Element | null): DOMRect | null {
-  return el ? el.getBoundingClientRect() : null;
+/** A language with no notice to show: a pane of tinted glass where the page should be. */
+function glassFace(s: FanSheet): THREE.CanvasTexture {
+  return drawn(PX.w, PX.h, (g, display, sans) => {
+    const fill = g.createLinearGradient(0, 0, PX.w, PX.h);
+    fill.addColorStop(0, "rgba(196,216,236,0.42)");
+    fill.addColorStop(0.55, "rgba(120,152,186,0.26)");
+    fill.addColorStop(1, "rgba(243,181,98,0.38)");
+    g.fillStyle = fill;
+    g.fillRect(0, 0, PX.w, PX.h);
+    heading(g, s, display, sans, "#ffffff", "#e6eef6");
+  });
 }
 
-/** The sheet: placed each frame over its anchor box in the page, flown between the hero and the steps, turned by the scroll. */
-function Sheet({ faces }: { faces: NoticeFaces }) {
-  const group = useRef<THREE.Group>(null);
-  const frontMat = useRef<THREE.MeshStandardMaterial>(null);
-  const backMat = useRef<THREE.MeshStandardMaterial>(null);
-  const glowMat = useRef<THREE.MeshBasicMaterial>(null);
-  const tex = useFaces(faces);
-  const geo = useCurledPlane();
-  const glow = useGlow(cssVar("--hall-light", "#F3B562"));
+/** The back of the English notice: the three checks on its PDF. */
+function checksFace(fan: Fan): THREE.CanvasTexture {
+  const tex = drawn(PX.w, PX.h, (g, display, sans) => {
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, PX.w, PX.h);
+    g.fillStyle = INK;
+    fitFont(g, `${fan.sheets[0].name} PDF`, 800, 130, display, PX.w - MARGIN * 2);
+    g.fillText(`${fan.sheets[0].name} PDF`, MARGIN, 230);
+    // One size for all three, set by the longest.
+    const longest = fan.checks.reduce((a, c) => (c.label.length > a.length ? c.label : a), "");
+    fitFont(g, longest, 700, 74, sans, PX.w - MARGIN * 2 - 230);
+    fan.checks.forEach((c, i) => {
+      const y = 350 + i * 290;
+      g.fillStyle = c.ok ? "#e1f0e6" : "#f9e3e1";
+      g.beginPath();
+      g.roundRect(MARGIN, y, PX.w - MARGIN * 2, 250, 26);
+      g.fill();
+      g.fillStyle = TONE[c.ok ? "found" : "missing"];
+      g.beginPath();
+      g.roundRect(MARGIN + 40, y + 65, 120, 120, 20);
+      g.fill();
+      mark(g, c.ok ? "found" : "missing", MARGIN + 100, y + 125, 32);
+      g.fillStyle = INK;
+      g.textBaseline = "middle";
+      g.fillText(c.label, MARGIN + 200, y + 128);
+      g.textBaseline = "alphabetic";
+    });
+  });
+  // Seen from behind, a picture is mirrored; mirror it back so it reads the right way round.
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.repeat.x = -1;
+  return tex;
+}
+
+function labelFace(s: FanSheet): THREE.CanvasTexture {
+  return drawn(LABEL_PX.w, LABEL_PX.h, (g, _display, sans) => {
+    fitFont(g, s.label, 700, 84, sans, LABEL_PX.w - 250);
+    const w = g.measureText(s.label).width + 210;
+    g.fillStyle = TONE[s.tone];
+    g.beginPath();
+    g.roundRect(0, 10, w, 160, 26);
+    g.fill();
+    g.fillStyle = "#ffffff";
+    g.textBaseline = "middle";
+    g.fillText(s.label, 160, 94);
+    mark(g, s.tone, 86, 90, 30);
+  });
+}
+
+function detailFace(s: FanSheet): THREE.CanvasTexture {
+  return drawn(LABEL_PX.w, LABEL_PX.h, (g, display) => {
+    g.fillStyle = s.tone === "found" ? INK : "#ffffff";
+    g.textBaseline = "middle";
+    fitFont(g, s.detail, 700, 96, display, LABEL_PX.w - 40);
+    g.fillText(s.detail, 0, 94);
+  });
+}
+
+/** A soft dark spot, used as the shadow under the front sheet. */
+function shadowFace(): THREE.CanvasTexture {
+  return drawn(256, 256, (g) => {
+    const grad = g.createRadialGradient(128, 128, 20, 128, 128, 128);
+    grad.addColorStop(0, "rgba(5,12,20,0.75)");
+    grad.addColorStop(1, "rgba(5,12,20,0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 256);
+  });
+}
+
+/** A plane bent so its side edges curl a little toward the viewer, like a page lifted off a door. */
+function curledPlane(): THREE.PlaneGeometry {
+  const g = new THREE.PlaneGeometry(SHEET.w, SHEET.h, 28, 1);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) / (SHEET.w / 2);
+    pos.setZ(i, SHEET.curl * x * x);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+function Sheets({ fan, onReady }: { fan: Fan; onReady: () => void }) {
+  const n = fan.sheets.length;
+  const all = useRef<THREE.Group>(null);
+  const items = useRef<(THREE.Group | null)[]>([]);
+  const labels = useRef<(THREE.Mesh | null)[]>([]);
+  const details = useRef<(THREE.Mesh | null)[]>([]);
   const { size, viewport } = useThree();
   const anchors = useRef<{ hero: Element | null; steps: Element | null }>({ hero: null, steps: null });
   const pointer = useRef({ x: 0, y: 0, sx: 0, sy: 0 });
+  const ready = useRef(false);
 
-  // The back face is the same curled surface seen from behind; mirror its pictures so they read the right way round.
-  useEffect(() => {
-    for (const t of [tex.owed, tex.pdf]) {
-      t.wrapS = THREE.RepeatWrapping;
-      t.repeat.x = -1;
-      t.needsUpdate = true;
-    }
-  }, [tex.owed, tex.pdf]);
+  const art = useMemo(
+    () => ({
+      geo: curledPlane(),
+      shadow: shadowFace(),
+      checks: checksFace(fan),
+      sheets: fan.sheets.map((s) => ({ face: s.tone === "found" ? paperFace(s) : glassFace(s), label: labelFace(s), detail: detailFace(s) })),
+    }),
+    [fan],
+  );
+  useEffect(
+    () => () => {
+      art.geo.dispose();
+      art.shadow.dispose();
+      art.checks.dispose();
+      art.sheets.forEach((s) => Object.values(s).forEach((t) => t.dispose()));
+    },
+    [art],
+  );
 
   useEffect(() => {
-    // If the load timeline never set a start time (it skips itself on a slow load), ease in now.
+    // If the load timeline never set a start time (it skips itself on a slow load), fan out now.
     if (!Number.isFinite(noticeMotion.introAt)) noticeMotion.introAt = performance.now() + 100;
     // The canvas never takes clicks, so the pointer is read from the whole window.
     const move = (e: PointerEvent) => {
@@ -241,84 +260,130 @@ function Sheet({ faces }: { faces: NoticeFaces }) {
   }, []);
 
   useFrame(({ clock }) => {
-    const g = group.current;
+    const g = all.current;
     if (!g) return;
+    if (!ready.current) {
+      ready.current = true;
+      onReady();
+    }
     const a = anchors.current;
     if (!a.hero?.isConnected) a.hero = document.querySelector('[data-notice-anchor="hero"]');
     if (!a.steps?.isConnected) a.steps = document.querySelector('[data-notice-anchor="steps"]');
-    const ra = rectOf(a.hero);
-    if (!ra) {
-      g.visible = false;
-      return;
-    }
-    const rb = rectOf(a.steps) ?? ra;
-    const t = easeInOut(clamp01(noticeMotion.travel));
-    const lerp = (p: number, q: number) => p + (q - p) * t;
-    const top = lerp(ra.top, rb.top);
-    const height = lerp(ra.height, rb.height);
-    const left = lerp(ra.left, rb.left);
-    const width = lerp(ra.width, rb.width);
-    const k = clamp01((performance.now() - noticeMotion.introAt) / INTRO_MS);
-    // Off screen, or not started yet: draw nothing.
-    g.visible = k > 0 && top + height > -80 && top < size.height + 80;
-    if (!g.visible) return;
+    const hero = a.hero?.getBoundingClientRect();
+    const steps = a.steps?.getBoundingClientRect();
+    const inHero = Boolean(hero && hero.bottom > 0);
+    const box = inHero ? hero : steps;
+    g.visible = Boolean(box && box.width > 0 && box.bottom > -120 && box.top < size.height + 120);
+    if (!box || !g.visible) return;
 
-    const e = easeOut(k);
     const perPx = viewport.height / size.height;
-    const fit = Math.min((height * perPx * FILL) / SHEET.h, (width * perPx * FILL) / SHEET.w);
-    g.position.set((left + width / 2 - size.width / 2) * perPx, -(top + height / 2 - size.height / 2) * perPx - (1 - e) * 0.35, 0);
-    g.scale.setScalar(fit * (0.84 + 0.16 * e));
+    const fit = inHero
+      ? Math.min((box.height * perPx) / SHEET.h, (box.width * perPx) / (SHEET.w * 2.9))
+      : Math.min((box.height * perPx * 0.95) / SHEET.h, (box.width * perPx) / (SHEET.w * (1.03 * n)));
+    g.position.set((box.left + box.width / 2 - size.width / 2) * perPx, -(box.top + box.height / 2 - size.height / 2) * perPx, 0);
+    g.scale.setScalar(fit);
 
     const p = pointer.current;
     p.sx += (p.x - p.sx) * 0.06;
     p.sy += (p.y - p.sy) * 0.06;
-    const calm = 1 - t * 0.6;
-    // u counts half-turns: 0 = the real page (hero), 1 = languages owed, 2 = search results, 3 = PDF checks.
-    const u = t + noticeMotion.step;
-    const sway = Math.sin(clock.elapsedTime * SWAY.speed) * SWAY.amount * (1 - t);
-    g.rotation.y = u * Math.PI + sway + p.sx * POINTER_TILT * calm - (1 - e) * 1.1;
-    g.rotation.x = -p.sy * POINTER_TILT * 0.5 * calm + (1 - e) * 0.25;
-    g.rotation.z = (1 - e) * -0.12 + 0.03 * (1 - t);
+    g.rotation.y = p.sx * POINTER_TILT;
+    g.rotation.x = -p.sy * POINTER_TILT * 0.6;
 
-    // A face changes picture only while it is turned away, so the swap is never seen.
-    const front = u < 1 ? tex.real : tex.search;
-    const back = u < 2 ? tex.owed : tex.pdf;
-    if (frontMat.current && frontMat.current.map !== front) {
-      frontMat.current.map = front;
-      frontMat.current.needsUpdate = true;
+    const now = performance.now() - noticeMotion.introAt;
+    const time = clock.elapsedTime;
+    // How far the hero has scrolled away (0 to 1), and how far the steps' box has come up from below (0 to 1).
+    const leaving = hero ? clamp01(window.scrollY / Math.max(1, size.height)) : 0;
+    const arriving = steps ? smooth(clamp01(1.25 - steps.top / size.height)) : 1;
+    const s = noticeMotion.step;
+    const toResult = smooth(clamp01(s));
+    const toChecks = smooth(clamp01(s - 1));
+
+    for (let i = 0; i < n; i++) {
+      const item = items.current[i];
+      if (!item) continue;
+      let pose: Pose;
+      if (inHero) {
+        // Opening: a closed stack rises from below, then fans out one sheet after another.
+        const k = easeOut(clamp01((now - i * STAGGER_MS) / INTRO_MS));
+        const h = heroPose(i);
+        const stack: Pose = { x: 0.1, y: -1.5, z: -i * 0.05, ry: -1.3, rz: -0.3 };
+        pose = mixPose(stack, h, k);
+        pose.y += Math.sin(time * 0.8 + i * 1.3) * 0.018;
+        pose.ry += Math.sin(time * 0.55 + i) * 0.05 + leaving * 0.7;
+        pose.x += leaving * (i - 0.5) * 0.4;
+      } else {
+        const low: Pose = { x: (i - (n - 1) / 2) * 0.3, y: 0.55, z: -i * 0.3, ry: 1.2, rz: 0.35 - i * 0.2 };
+        pose = mixPose(low, rowPose(i, n), arriving);
+        pose = mixPose(pose, resultPose(i, n, fan.sheets[i].tone === "found"), toResult);
+        pose = mixPose(pose, checkPose(i), toChecks);
+        pose.ry += Math.sin(time * 0.55 + i) * 0.03;
+      }
+      item.position.set(pose.x * SHEET.w, pose.y * SHEET.h, pose.z);
+      item.rotation.set(0, pose.ry, pose.rz);
+
+      // Step 1 writes the count on each sheet; step 2 stamps the result over it, one after another.
+      const detail = details.current[i];
+      if (detail) {
+        const show = inHero ? 0 : smooth(clamp01(arriving * 3 - 2 - i * 0.15));
+        (detail.material as THREE.MeshBasicMaterial).opacity = show;
+        detail.visible = show > 0.01;
+      }
+      const label = labels.current[i];
+      if (label) {
+        const stamp = inHero ? 0 : clamp01((s - 0.35 - i * 0.12) / 0.3);
+        label.visible = stamp > 0;
+        label.scale.setScalar(1 + (1 - easeOut(stamp)) * 0.9);
+        (label.material as THREE.MeshBasicMaterial).opacity = clamp01(stamp * 2);
+      }
     }
-    if (backMat.current && backMat.current.map !== back) {
-      backMat.current.map = back;
-      backMat.current.needsUpdate = true;
-    }
-    if (glowMat.current) glowMat.current.opacity = 0.3 * e;
   });
 
-  // Warm off-white paper, lit bright enough that it reads as paper, not a gray card.
-  const paper = { roughness: 0.7, metalness: 0, color: "#fffaf1" } as const;
+  const small = [SHEET.w * 0.835, (SHEET.w * 0.835 * LABEL_PX.h) / LABEL_PX.w] as const;
   return (
-    <group ref={group} visible={false}>
-      <mesh position={[0, 0, -0.9]} scale={[3.4, 3.4, 1]}>
-        <planeGeometry args={[1, 1]} />
-        <meshBasicMaterial ref={glowMat} map={glow} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
-      </mesh>
-      <mesh geometry={geo}>
-        <meshStandardMaterial ref={frontMat} {...paper} map={tex.real} side={THREE.FrontSide} />
-      </mesh>
-      <mesh geometry={geo} position={[0, 0, -0.004]}>
-        <meshStandardMaterial ref={backMat} {...paper} map={tex.owed} side={THREE.BackSide} />
-      </mesh>
+    <group ref={all} visible={false}>
+      {fan.sheets.map((s, i) => {
+        const found = s.tone === "found";
+        const a = art.sheets[i];
+        return (
+          <group key={s.name} ref={(el) => void (items.current[i] = el)}>
+            <mesh position={[0.06, -0.12, -0.14]} scale={[SHEET.w * 1.5, SHEET.h * 1.4, 1]} visible={found} renderOrder={0}>
+              <planeGeometry args={[1, 1]} />
+              <meshBasicMaterial map={art.shadow} transparent depthWrite={false} />
+            </mesh>
+            <mesh geometry={art.geo}>
+              {found ? (
+                <meshStandardMaterial map={a.face} color="#fffaf1" roughness={0.75} />
+              ) : (
+                <meshBasicMaterial map={a.face} transparent side={THREE.DoubleSide} depthWrite={false} />
+              )}
+            </mesh>
+            {i === 0 ? (
+              <mesh geometry={art.geo} position={[0, 0, -0.004]}>
+                <meshStandardMaterial map={art.checks} color="#fffaf1" roughness={0.75} side={THREE.BackSide} />
+              </mesh>
+            ) : null}
+            <mesh ref={(el) => void (details.current[i] = el)} position={[0, found ? -0.62 : 0.24, 0.1]} visible={false}>
+              <planeGeometry args={[small[0], small[1]]} />
+              <meshBasicMaterial map={a.detail} transparent opacity={0} depthWrite={false} />
+            </mesh>
+            <mesh ref={(el) => void (labels.current[i] = el)} position={[0, -0.88, 0.13]} visible={false}>
+              <planeGeometry args={[small[0], small[1]]} />
+              <meshBasicMaterial map={a.label} transparent opacity={0} depthWrite={false} />
+            </mesh>
+          </group>
+        );
+      })}
     </group>
   );
 }
 
 /**
- * The home page's 3D signature object: the district's real notice. It eases in during the load sequence, sways with the
- * pointer in the hero, then flies into the pinned "three steps" and turns one half-turn per step, showing each step's real
- * result on its faces. One full-screen transparent canvas that never takes clicks; the same facts are in the page as text.
+ * The home page's 3D signature object: one district's notices as sheets of paper. In the hero they fan out behind the English
+ * one; in the pinned "three steps" they line up, get their results stamped on, and the English one turns over to show the
+ * three checks on its PDF. One full-screen transparent canvas that never takes clicks; the same facts are in the page as text.
  */
-export default function Notice3D({ faces }: { faces: NoticeFaces }) {
-  const rim = cssVar("--hall-light", "#F3B562");
+export default function Notice3D({ fan, onReady }: { fan: Fan; onReady: () => void }) {
+  const warm = cssVar("--hall-light", "#F3B562");
   return (
     <Canvas
       aria-hidden="true"
@@ -327,12 +392,11 @@ export default function Notice3D({ faces }: { faces: NoticeFaces }) {
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 20 }}
     >
-      <ambientLight intensity={1.15} />
-      <directionalLight position={[2.5, 3, 5]} intensity={2.3} />
-      {/* Warm rim from behind on both sides: the hallway light catching the paper's edges. */}
-      <pointLight position={[-2.4, 1.6, -1.2]} intensity={16} color={rim} distance={10} />
-      <pointLight position={[2.4, -1.4, -1.2]} intensity={12} color={rim} distance={10} />
-      <Sheet faces={faces} />
+      <ambientLight intensity={2.5} />
+      <directionalLight position={[-2, 3, 5]} intensity={2.3} />
+      {/* The hallway light: warm, from behind on the right, catching the paper's edge. */}
+      <pointLight position={[3, -0.6, 1.4]} intensity={9} color={warm} distance={9} />
+      <Sheets fan={fan} onReady={onReady} />
     </Canvas>
   );
 }

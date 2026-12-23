@@ -296,58 +296,125 @@
   --color-hall-light: var(--hall-light);
 }
 
-/* Headings that will rise start hidden only when motion is allowed and JS will reveal them; if the script never runs they
-   still appear at 2.5 s, so the page can never get stuck blank. */
-@keyframes fn-show { to { visibility: visible; } }
-@keyframes fn-opaque { to { opacity: 1; } }
-.motion-ok [data-split] {
-  visibility: hidden;
-  animation: fn-show 0s 2.5s forwards;
+/* The first screen: the question fills the width, one box under it, sheets of paper at the bottom right. */
+.bleed { margin-inline: calc(50% - 50vw); padding-inline: max(1.25rem, 3.4vw); }
+.hero-door, .light-sheet { overflow-x: clip; }
+.hero-door { position: relative; min-height: 100svh; padding-top: calc(var(--nav-room) + 1.25rem); padding-bottom: 2rem; }
+.hero-title { position: relative; font-size: clamp(2.7rem, 14.6vw, 6.4rem); line-height: 0.93; letter-spacing: -0.055em; font-weight: 800; text-wrap: wrap; }
+:lang(es) .hero-title { font-size: clamp(2.4rem, 12.4vw, 5.6rem); }
+.hero-line[data-lit="true"] { color: var(--hall-light); }
+.hero-search { position: relative; margin-top: 1.75rem; max-width: 27rem; }
+.hero-search input { --muted-foreground: #47505e; }
+.search-results {
+  position: absolute; inset-inline: 0; top: calc(100% + 0.6rem); z-index: 35; max-height: min(26rem, 52svh); overflow-y: auto; overscroll-behavior: contain;
+  padding: 0.75rem; border-radius: 12px; background: var(--paper); color: var(--foreground); --muted-foreground: #47505e; --ring: var(--door);
+  box-shadow: 0 30px 70px -20px rgb(5 12 20 / 0.7);
 }
-/* Hero pieces fade with opacity only, never visibility: the search box must take keyboard focus even mid-opening. */
-.motion-ok [data-hero-item] {
-  opacity: 0;
-  animation: fn-opaque 0s 2.5s forwards;
-}
-
-
-/* The hero question: display size first (house rule 2). Two lines, white then hallway light, set tight. */
-.hero-title {
-  font-size: clamp(3.1rem, 13.5vw, 4.6rem);
-  line-height: 0.96;
-  letter-spacing: -0.045em;
-  font-weight: 800;
-}
-@media (min-width: 640px) {
-  .hero-title { font-size: clamp(4.6rem, 10vw, 8rem); }
+/* Warm light from the open door, bottom right. Hand-picked stops: amber straight into navy goes muddy brown. */
+.hero-light {
+  position: absolute; inset: 0; pointer-events: none; transform-origin: 85% 100%;
+  background: radial-gradient(95% 46% at 74% 106%, #ffcf8a 0%, #ee9d55 24%, #b8615a 46%, rgb(88 66 96 / 0.75) 66%, rgb(22 50 79 / 0) 100%);
 }
 @media (min-width: 1024px) {
-  .hero-title { font-size: clamp(5.5rem, 9vw, 8.1rem); line-height: 0.92; }
-  :lang(es) .hero-title { font-size: clamp(4.6rem, 7.4vw, 6.7rem); }
+  .hero-title { font-size: min(9.3vw, 19.5svh); line-height: 0.9; }
+  :lang(es) .hero-title { font-size: min(8vw, 18svh); }
+  .hero-line { display: block; white-space: nowrap; }
+  /* Masks for the opening. Room below keeps g and p whole, and accents above; the margins take the room back. */
+  .hero-line { overflow: clip; overflow-clip-margin: 0; padding: 0.14em 0.06em 0.24em; margin: -0.14em -0.06em -0.24em; }
+  .hero-line-in { display: block; }
+  .hero-light { background: radial-gradient(58% 78% at 80% 108%, #ffcf8a 0%, #ee9d55 22%, #b8615a 44%, rgb(88 66 96 / 0.7) 66%, rgb(22 50 79 / 0) 100%); }
+  .hero-search { margin-top: clamp(1.5rem, 4svh, 2.75rem); }
 }
-/* The split lines sit in masks; a little room under the line keeps descenders (g, y, p) from being clipped. */
-/* The line masks clip (overflow: clip) and the title's line-height is under 1, so give each mask room for descenders
-   (g, p, y) and accents, then pull the layout back with negative margins: same spacing, no cut letters. */
-.hero-title [data-split] > div { padding: 0.1em 0 0.24em; margin: -0.1em 0 -0.24em; }
+@media (max-width: 1023px) {
+  .motion-ok .hero-title { animation: fn-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+}
+@keyframes fn-rise { from { transform: translateY(1.6rem); } }
 
-/* The main action is the search box: bigger on the hero. */
-.hero-search input { height: 4.75rem; font-size: 1.375rem; }
+/* The paper fan, flat version (phones, reduced motion, no WebGL). The 3D scene uses the same box and replaces it. */
+.fan-stage { position: relative; pointer-events: none; height: 20rem; margin-top: 1.75rem; margin-bottom: -5rem; }
+.fan { position: absolute; inset: 0; container-type: size; }
+html[data-notice3d] .fan { visibility: hidden; }
+/* Phones: a stack, each language's name showing above the sheet in front of it. */
+.fan-sheet {
+  position: absolute; left: 8%; top: 38cqh; width: 78%; aspect-ratio: 8.5 / 11; padding: 4cqh 5cqh 0; overflow: hidden; display: flex; flex-direction: column;
+  border-radius: 6px; color: #fff; transform-origin: 50% 50%;
+  background: linear-gradient(135deg, rgb(150 178 206 / 0.92), rgb(98 128 160 / 0.9) 55%, rgb(228 160 96 / 0.92));
+  box-shadow: 0 -12px 40px -12px rgb(5 12 20 / 0.5);
+  transform: translate(calc(var(--i) * 3.5cqh), calc(var(--i) * -19cqh)) rotate(calc(-4deg + var(--i) * 4.5deg));
+}
+.fan-sheet:not([data-found="true"]) .fan-from { display: none; }
+.fan-sheet[data-found="true"] { background: #fff; color: #14181d; }
+.fan-from { font-size: 5cqh; font-weight: 600; line-height: 1.2; }
+.fan-name { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 13cqh; letter-spacing: -0.045em; line-height: 1.1; }
+.fan-page { width: 100%; height: auto; margin-top: 3cqh; opacity: 0.85; }
+@media (min-width: 640px) { .fan-stage { height: 28rem; } .fan-sheet { width: 60%; } }
 @media (min-width: 1024px) {
-  .hero-search input { height: 5.25rem; font-size: 1.5rem; padding-inline: 1.75rem; }
+  .fan-stage { position: absolute; right: 2.5vw; bottom: -10svh; width: min(62vw, 64rem); height: min(50svh, 34rem); margin: 0; }
+  .fan-sheet {
+    left: auto; right: 0; top: 4%; width: auto; height: 100cqh; padding: 6cqh 6cqh 0;
+    background: linear-gradient(135deg, rgb(196 216 236 / 0.42), rgb(120 152 186 / 0.28) 55%, rgb(243 181 98 / 0.42));
+    transform: translate(calc((var(--i) - 2) * 66cqh), calc(var(--i) * -3cqh)) rotate(calc(-5deg + var(--i) * 5deg));
+  }
+  .fan-sheet:not([data-found="true"]) .fan-from { display: block; }
+}
+.motion-ok .fan { animation: fn-fan 1s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes fn-fan { from { transform: translateY(40%) rotate(-6deg); } }
+
+/* Light sections rise over the dark door. */
+.light-sheet {
+  --muted-foreground: #47505e;
+  --ring: var(--door);
+  position: relative; z-index: 25; color: var(--foreground); background: var(--wall); border-radius: 2rem;
+  padding-block: 4.5rem;
+}
+@media (min-width: 1024px) { .light-sheet { border-radius: 3.5rem; padding-block: 8rem; } }
+.big-heading { font-size: clamp(2.6rem, 7vw, 6.75rem); line-height: 0.95; letter-spacing: -0.05em; max-width: 14ch; }
+/* The rising lines sit in masks: room for g, p, y and accents, taken back by the margins. */
+[data-rise] > div { padding: 0.12em 0 0.24em; margin: -0.12em 0 -0.24em; }
+.proof { font-family: var(--font-display), sans-serif; font-weight: 800; }
+.proof-num { display: block; font-size: min(56vw, 86svh); line-height: 0.78; letter-spacing: -0.075em; margin-left: -0.04em; color: var(--door); }
+.proof-rest { display: block; margin-top: 2.25rem; font-size: clamp(2.2rem, 6.2vw, 6rem); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+.button-light, .button-door {
+  display: inline-flex; align-items: center; min-height: 3.75rem; padding: 0 1.75rem; border-radius: 10px; font-size: 1.25rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer;
+}
+.button-light { background: var(--hall-light); color: var(--door-deep); --ring: var(--hall-light); }
+.button-light:hover { background: #ffcf8a; }
+.button-door { background: var(--door); color: #fff; }
+.button-door:hover { background: var(--door-deep); text-decoration: none; }
+
+/* The row of real screens runs from edge to edge; on phones it swipes. */
+.tile-row { display: flex; gap: 0.75rem; margin-top: 2.5rem; margin-inline: calc(-1 * max(1.25rem, 3.4vw)); padding: 6px max(1.25rem, 3.4vw); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.tile-row::-webkit-scrollbar { display: none; }
+.tile-row > li { flex: 0 0 68vw; max-width: 20rem; scroll-snap-align: center; }
+.tile { display: block; text-decoration: none; }
+.tile-shot { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; background: #dde6ef; box-shadow: 0 2px 6px rgb(15 36 57 / 0.08), 0 34px 60px -28px rgb(15 36 57 / 0.5); }
+.clip { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.tile:hover .clip { transform: scale(1.04); }
+.tile-label { display: block; padding: 0.9rem 0.25rem 0; font-size: 1.125rem; font-weight: 700; line-height: 1.25; max-width: 20ch; }
+.tile:hover .tile-label { text-decoration: underline; }
+@media (min-width: 1024px) {
+  .tile-row { overflow: visible; margin-top: 4rem; gap: 1rem; margin-inline: -1.5vw; padding: 0; }
+  .tile-row > li { flex: 1 1 0; max-width: none; }
 }
 
+/* The close: one giant quiet word, one question, one button. */
+.close { position: relative; display: grid; align-content: center; justify-items: center; gap: 2.25rem; min-height: 88svh; padding-block: 6rem; text-align: center; overflow: clip; color: var(--on-door); }
+.close > * { position: relative; }
+.close-word { position: absolute; inset-inline: 0; bottom: -0.14em; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 38vw; line-height: 0.9; letter-spacing: -0.07em; white-space: nowrap; color: rgb(255 255 255 / 0.05); pointer-events: none; }
+:lang(es) .close-word { font-size: 25vw; }
+.close-heading { font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.92; letter-spacing: -0.055em; max-width: 11ch; }
+main:has(.home-dark) { padding-bottom: 0; }
+body:has(.home-dark) footer { margin-top: 0; }
 
-/* Room the floating capsule nav needs at the top of every page (two rows on phones, one on laptops). */
-:root { --nav-room: 7.25rem; --main-gap: 2rem; }
-@media (min-width: 640px) { :root { --nav-room: 7.5rem; --main-gap: 3rem; } }
-@media (min-width: 1024px) { :root { --nav-room: 5.5rem; } }
+/* Room the floating capsule nav needs at the top of every page (one row at every width). */
+:root { --nav-room: 4.75rem; --main-gap: 2rem; }
+@media (min-width: 640px) { :root { --nav-room: 5.5rem; --main-gap: 3rem; } }
 .shell-main { padding-top: calc(var(--nav-room) + var(--main-gap)); }
 /* A navy band at the top of a page runs up behind the capsule, so the capsule floats on the door. */
 .band-top {
   margin-top: calc(-1 * (var(--nav-room) + var(--main-gap)));
   padding-top: calc(var(--nav-room) + var(--main-gap));
 }
-.hero-door { padding-top: calc(var(--nav-room) + 2.25rem); min-height: 100svh; }
 .nav-capsule {
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.09), 0 14px 34px -14px rgb(5 12 20 / 0.65);
 }
@@ -355,62 +422,58 @@
 html { scroll-padding-top: calc(var(--nav-room) + 1rem); }
 
 
-/* Phones: the four links stay on one row and scroll sideways if a language makes them too long. */
-.nav-scroll { scrollbar-width: none; }
-.nav-scroll::-webkit-scrollbar { display: none; }
-@media (max-width: 1023px) { .nav-scroll { mask-image: linear-gradient(to right, #000 88%, transparent); padding-right: 1.5rem; } }
+/* The nav slides away while reading down, and comes back on the way up or when something in it has the keyboard. */
+.site-header { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+html.nav-away .site-header:not(:focus-within) { transform: translateY(-160%); }
 
 /* How it works: three steps stacked, each sentence then its picture. On laptops with motion the section pins and the
-   steps share one spot once pinnedSteps has marked the block data-pinned (it fades one into the next as you scroll). */
-.how-steps-list { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
-.how-step { display: grid; gap: 1.5rem; }
-.how-step-shot { max-width: 34rem; }
+   steps share one spot once pinnedSteps has marked the block data-pinned. */
+.how-steps { position: relative; padding-block: 6rem; }
+.how-steps-inner { position: relative; }
+.how-steps-list { display: grid; gap: 4.5rem; margin-top: 2.5rem; }
+.how-step { display: grid; gap: 1.75rem; }
+.how-step-text { font-size: clamp(2.6rem, 11vw, 4.6rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.05em; color: var(--on-door); max-width: 12ch; }
+.how-step-shot { max-width: 34rem; color: #14181d; --muted-foreground: #47505e; }
+.how-steps-rail, .how-steps-anchor { display: none; }
 @media (min-width: 1024px) {
   .how-step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4rem; }
-  [data-pinned] .how-steps-inner { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--nav-room) + 1rem) 3rem; }
-  [data-pinned] .how-steps-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+  .how-step-text { font-size: clamp(3.2rem, 5.2vw, 6rem); }
+  .how-steps[data-pinned] { padding-block: 0; }
+  [data-pinned] .how-steps-inner::before {
+    content: ""; position: absolute; inset: 0 calc(-1 * max(1.25rem, 3.4vw)); pointer-events: none;
+    background: radial-gradient(52% 70% at 72% 112%, #f3b562 0%, #d98a58 20%, #9a5660 42%, rgb(74 62 94 / 0.7) 64%, rgb(22 50 79 / 0) 100%);
+  }
+  [data-pinned] .how-steps-inner > * { position: relative; }
+  [data-pinned] .how-steps-inner { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 5rem; }
+  [data-pinned] .how-steps-list { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
   [data-pinned] .how-step { display: contents; }
-  [data-pinned] .how-step-text { grid-area: 1 / 1; }
+  [data-pinned] .how-step-text { grid-area: 1 / 1; padding-block: 0.1em 0.2em; }
   [data-pinned] .how-step-shot { grid-area: 1 / 2; width: 100%; }
+  [data-pinned] .how-steps-rail { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+  [data-pinned] .how-steps-rail > span { position: relative; width: 4.5rem; height: 5px; border-radius: 99px; background: rgb(255 255 255 / 0.16); overflow: hidden; }
+  [data-pinned] .how-steps-rail > span::after { content: ""; position: absolute; inset: 0; background: var(--hall-light); transform: scaleX(var(--fill, 0)); transform-origin: 0 50%; }
+  [data-pinned] .how-steps-inner > .how-steps-anchor { display: block; position: absolute; right: 0; top: 50%; width: 66%; height: min(70svh, 44rem); transform: translateY(-50%); pointer-events: none; }
+  /* When the 3D sheets are on, they show each step's result, so the flat pictures step aside (still in the HTML). */
+  html[data-notice3d="true"] [data-pinned] .how-step-shot { visibility: hidden !important; }
 }
 
 /* ---------- Round 3 (job 030): dark door, one light wall, motion ---------- */
 
-/* The home page is the door at night: navy from the top through the story and the three steps. The facts and the county map
-   sit on one light wall sheet that rises over it, so their light-background colors (map greens, status labels) stay valid. */
+/* The home page is the door at night, navy from edge to edge. The proof, the facts and the county map sit on light sheets
+   that rise over it, so their light-background colors (map greens, status labels) stay valid. */
 body:has(.home-dark) { background: var(--door); }
 html:has(.home-dark) { overflow-x: clip; }
 .home-dark { color: var(--on-door); --muted-foreground: var(--on-door-soft); --ring: var(--on-door); }
-.wall-sheet {
-  --muted-foreground: #47505e;
-  --ring: var(--door);
-  position: relative;
-  z-index: 25;
-  color: var(--foreground);
-  background: var(--wall);
-  border-radius: 2rem;
-  margin-inline: calc(50% - 50vw);
-  padding: 4.5rem max(1.25rem, calc(50vw - 50% + 1.25rem)) 4rem;
-  box-shadow: 0 -30px 80px -30px rgb(243 181 98 / 0.28);
-}
-@media (min-width: 1024px) { .wall-sheet { border-radius: 3rem; padding-block: 7rem 5.5rem; } }
 
-/* Warm hallway light around the screen edges while the door fills the screen; it fades out when the wall sheet arrives. */
+/* The hallway light around the screen edge: a thin lit rim on the dark door, a thick warm glow on the light sheets. */
 .edge-glow { display: none; }
-body:has(.home-dark) .edge-glow {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  /* A lit rim, not a haze: a wide soft inner glow over navy read as a brown stain. */
-  box-shadow:
-    inset 0 0 0 1.5px color-mix(in srgb, #ffcf8a 55%, transparent),
-    inset 0 0 28px -8px color-mix(in srgb, #ffcf8a 30%, transparent);
-}
-@media (max-width: 767px) {
-  body:has(.home-dark) .edge-glow { position: absolute; height: 100svh; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #ffcf8a 50%, transparent), inset 0 0 20px -6px color-mix(in srgb, #ffcf8a 26%, transparent); }
-}
+body:has(.home-dark) .edge-glow { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.edge-glow::before, .edge-glow::after { content: ""; position: absolute; inset: 0; transition: opacity 0.7s ease; }
+.edge-glow::before { box-shadow: inset 0 0 0 1.5px rgb(255 207 138 / 0.5), inset 0 0 28px -8px rgb(255 207 138 / 0.3); }
+.edge-glow::after { opacity: 0; box-shadow: inset 0 0 16px 1px rgb(246 170 84 / 0.6), inset 0 0 40px -6px rgb(246 170 84 / 0.45); }
+@media (min-width: 1024px) { .edge-glow::after { box-shadow: inset 0 0 26px 6px rgb(246 170 84 / 0.7), inset 0 0 100px 14px rgb(246 170 84 / 0.42); } }
+html.on-light .edge-glow::before { opacity: 0; }
+html.on-light .edge-glow::after { opacity: 1; }
 /* Fine film grain over the night door, so the navy never looks like flat fill. A static picture, no filters. */
 body:has(.home-dark)::after {
   content: "";
@@ -445,49 +508,3 @@ body:has(.home-dark)::after {
 .preloader-name { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; color: var(--on-door); }
 .preloader-bar { display: block; width: 9rem; height: 4px; border-radius: 99px; background: rgb(255 255 255 / 0.12); overflow: hidden; }
 .preloader-bar > span { display: block; height: 100%; background: var(--hall-light); transform: scaleX(0); transform-origin: 0 50%; }
-
-/* The hero's 3D notice: this box holds its place in the right column; the full-screen canvas draws the sheet over it. */
-.notice-stage { position: relative; width: 100%; height: clamp(380px, 34vw, 470px); margin-top: -1rem; pointer-events: none; }
-@media (min-width: 1024px) {
-  .door-fig:has([data-three]) {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    grid-auto-rows: min-content;
-    column-gap: 1rem;
-    align-items: start;
-  }
-  .door-fig:has([data-three]) > * { margin-top: 0 !important; grid-column: 1; }
-  .door-fig:has([data-three]) > [data-three] { grid-column: 2; grid-row: 1 / span 4; }
-  .door-fig:has([data-three]) > :last-child { margin-top: 1.5rem !important; }
-}
-/* The motif: a warm page outline that draws itself behind the sheet during the opening, a little larger and turned. */
-.notice-motif { position: absolute; inset: -4% 6%; width: 88%; height: 108%; overflow: visible; transform: rotate(-5deg); }
-.notice-motif rect { fill: none; stroke: var(--hall-light); stroke-width: 0.6; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.75; }
-.motion-ok .notice-motif rect { stroke-dashoffset: 1; animation: fn-draw 0s 2.5s forwards; }
-@keyframes fn-draw { to { stroke-dashoffset: 0; } }
-
-/* How it works on the dark door: the step rail and the landing box for the 3D notice. */
-.how-steps-rail { display: none; }
-.how-steps-anchor { display: none; }
-@media (min-width: 1024px) {
-  .how-steps-inner { position: relative; }
-  [data-pinned] .how-steps-rail { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
-  [data-pinned] .how-steps-rail > span { position: relative; width: 3.5rem; height: 4px; border-radius: 99px; background: rgb(255 255 255 / 0.16); overflow: hidden; }
-  [data-pinned] .how-steps-rail > span::after { content: ""; position: absolute; inset: 0; background: var(--hall-light); transform: scaleX(var(--fill, 0)); transform-origin: 0 50%; }
-  [data-pinned] .how-steps-anchor {
-    display: block;
-    position: absolute;
-    right: 0;
-    top: 50%;
-    width: calc(50% - 2rem);
-    height: min(62svh, 560px);
-    transform: translateY(-38%);
-    pointer-events: none;
-  }
-  /* When the 3D notice is on, it shows each step's result itself, so the flat pictures step aside (still in the HTML). */
-  html[data-notice3d] [data-pinned] .how-step-shot { visibility: hidden !important; position: absolute; }
-  /* With the 3D sheet as the picture, the heading, rail and step words sit together as one block beside it. */
-  html[data-notice3d] [data-pinned] .how-steps-list { margin-top: 3rem; align-items: start; }
-  html[data-notice3d] [data-pinned] .how-step-text { font-size: clamp(3.75rem, 5.4vw, 5.25rem); }
-}
-.how-step-text { color: var(--on-door); letter-spacing: -0.035em; }

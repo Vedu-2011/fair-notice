@@ -95,21 +95,21 @@ export function HowItWorks({ door, thumbs, locale }: { door: DoorView | null; th
     <PdfShot key="pdf" door={door} m={m} locale={locale} />,
   ];
   return (
-    <section aria-labelledby="steps-heading" data-steps className="how-steps">
-      <div className="how-steps-inner">
-        <h2 id="steps-heading" className="text-3xl sm:text-4xl">{m.method.stepsLabel}</h2>
+    <section aria-labelledby="steps-heading" data-steps className="how-steps bleed">
+      <div data-steps-inner className="how-steps-inner">
+        <h2 id="steps-heading" className="text-2xl text-on-door-soft sm:text-3xl">{m.method.stepsLabel}</h2>
         {/* How far through the three steps the reader is; filled by the scroll on laptops. */}
         <div aria-hidden="true" className="how-steps-rail">
           {steps.map((step) => (
             <span key={step} data-step-rail />
           ))}
         </div>
-        {/* Where the 3D notice lands and turns while the steps are pinned. Empty: the canvas draws over it. */}
+        {/* Where the 3D sheets line up while the steps are pinned. Empty: the canvas draws over it. */}
         <div aria-hidden="true" data-notice-anchor="steps" className="how-steps-anchor" />
         <ol className="how-steps-list">
           {steps.map((step, i) => (
             <li key={step} className="how-step">
-              <p data-step-text className="how-step-text font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              <p data-step-text className="how-step-text font-display">
                 {step}
               </p>
               <div data-step-shot aria-hidden="true" inert className="how-step-shot">

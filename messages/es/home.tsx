@@ -30,13 +30,20 @@ export const home: Messages["home"] = {
     `de ${checked} archivos PDF del aviso anual de los derechos de los padres pasan las tres pruebas sencillas que necesita un lector de pantalla.`,
   heroLine: (count, dates) => (
     <>
-      {count} distritos escolares de California · sitios web revisados: {dates}
+      {count} distritos escolares de California, sitios web revisados: {dates}
     </>
   ),
   title: "¿Pueden todos los padres de California leer el aviso de sus derechos?",
-  /** The huge two-tone hero heading, two short lines (the full question stays in "title" for share images). */
-  heroTitleTop: "¿Pueden todos los padres",
-  heroTitleBottom: "leer sus derechos?",
+  heroLines: ["¿Pueden todos los padres", "de California leer el aviso", "de sus derechos?"],
+  tiles: {
+    heading: "Búsquelo, escúchelo, pídalo.",
+    district: "Lo que publicó un distrito",
+    hear: "Lo que dice un lector de pantalla",
+    letter: "Una carta para pedirle el aviso a la escuela",
+    languages: "Todos los idiomas, lado a lado",
+    print: "Una página para imprimir y llevar",
+  },
+  close: { word: "derechos", heading: "¿Está ahí su aviso?", action: "Buscar mi distrito" },
   statewideLabel: "En todo California",
   intro: (pct) => (
     <>

@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { NoticeStage } from "@/components/home/notice-stage";
 import { EmptySpace, PostedSheet, type SheetLabel } from "@/components/site/posted-sheet";
 import type { RequiredLanguage } from "@/lib/data/derive";
 import type { DoorView } from "@/lib/data/lead-story";
 import { formatNumber, plural } from "@/lib/content/format";
 import { localePath, type Locale } from "@/lib/i18n/locale";
 import { PLAIN_CHECKS, THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
-import type { NoticeFaces } from "@/components/home/notice-3d";
+import type { Fan } from "@/components/home/fan-types";
 import { getMessages } from "@/messages";
 
 /** At most this many required languages hang next to the English sheet; the rest are counted in words. */
@@ -52,48 +51,53 @@ function LanguageSheet({ r, thumbs, m }: { r: RequiredLanguage; thumbs: Set<stri
   }
   return (
     <>
-      <EmptySpace sticker={stickerFor(r, m.words)} surface="door" />
+      <EmptySpace sticker={stickerFor(r, m.words)} surface="wall" />
       <Caption title={name} detail={p.requiredAt(r.schools.length, THRESHOLD_PERCENT)} />
     </>
   );
 }
 
 /**
- * What the 3D notice shows on its faces, in the page's language: the real first page, then one face per "how it works" step
- * with this district's real result. Null when there is no picture of the English notice (the flat door shows instead).
+ * What the hero's paper fan shows, in the page's language: the posted English notice, then one see-through sheet per language
+ * the district owes, with this district's real result for each. Null when the data has no English PDF to show.
  */
-function noticeFaces(door: DoorView, englishPic: boolean, m: Words, locale: Locale): NoticeFaces | null {
-  const english = door.english;
+export function fanSheets(door: DoorView | null, thumbs: Set<string>, locale: Locale): Fan | null {
+  const english = door?.english;
   const pdf = english?.pdf;
-  if (!english || !englishPic || !pdf || door.required.length === 0) return null;
+  if (!door || !english || !pdf || door.required.length === 0) return null;
+  const m = getMessages(locale);
   const p = m.district.parent;
   return {
-    frontSrc: `/thumbs/${english.id}.webp`,
-    owed: {
-      title: door.name,
-      rows: door.required.slice(0, MAX_SHEETS).map((r) => ({ name: m.words.language(r.language), detail: p.requiredAt(r.schools.length, THRESHOLD_PERCENT) })),
-    },
-    search: {
-      rows: [
-        { name: p.english, label: m.words.verdict.Found, tone: "found" as const },
-        ...door.required.slice(0, MAX_SHEETS).map((r) => {
-          const s = stickerFor(r, m.words);
-          return { name: m.words.language(r.language), label: s.text, tone: s.tone };
-        }),
-      ],
-    },
-    pdf: {
-      title: `${m.words.language("English")} PDF · ${plural(pdf.pages, m.home.page[0], m.home.page[1], locale)}`,
-      rows: PLAIN_CHECKS.map((key) => ({ label: m.home.plainCheck[key], ok: pdf[key] })),
-    },
+    sheets: [
+      {
+        name: p.english,
+        from: door.name,
+        detail: plural(pdf.pages, m.home.page[0], m.home.page[1], locale),
+        label: m.words.verdict.Found,
+        tone: "found",
+        src: thumbs.has(english.id) ? `/thumbs/${english.id}.webp` : null,
+      },
+      ...door.required.slice(0, MAX_SHEETS).map((r) => {
+        const s = stickerFor(r, m.words);
+        return {
+          name: m.words.language(r.language),
+          from: door.name,
+          detail: plural(r.schools.length, m.home.school[0], m.home.school[1], locale),
+          label: s.text,
+          tone: s.tone,
+          src: null,
+        };
+      }),
+    ],
+    checks: PLAIN_CHECKS.map((key) => ({ label: m.home.plainCheck[key], ok: pdf[key] })),
   };
 }
 
 /**
- * The home hero's artifact: one real district's door. The English notice hangs as its real first page; every language the
- * district owes hangs next to it, or is an empty tinted space with a red "Not found online" label. Above them, the count.
+ * The proof under the headline: one real district's door. The English notice hangs as its real first page; every language the
+ * district owes hangs next to it, or is a tinted empty space with a red "Not found online" label. Above them, the count.
  */
-export function Door({ door, thumbs, locale, stage = false }: { door: DoorView; thumbs: Set<string>; locale: Locale; stage?: boolean }) {
+export function Door({ door, thumbs, locale }: { door: DoorView; thumbs: Set<string>; locale: Locale }) {
   const m = getMessages(locale);
   const p = m.district.parent;
   const h = m.home.door;
@@ -102,10 +106,9 @@ export function Door({ door, thumbs, locale, stage = false }: { door: DoorView; 
   const extra = door.required.length - shown.length;
   const english = door.english;
   const englishPic = english ? thumbs.has(english.id) : false;
-  const faces = noticeFaces(door, englishPic, m, locale);
   const sheets = (
       <ul className={`grid gap-4 pt-3 sm:gap-7 ${shown.length >= 3 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
-          <li data-hero-item>
+          <li>
             {english ? (
               <>
                 <PostedSheet src={englishPic ? `/thumbs/${english.id}.webp` : undefined} alt={englishPic ? p.picture(p.english) : undefined} sticker={englishPic ? undefined : { text: m.words.verdict.Found, tone: "found" }} />
@@ -113,13 +116,13 @@ export function Door({ door, thumbs, locale, stage = false }: { door: DoorView; 
               </>
             ) : (
               <>
-                <EmptySpace sticker={{ text: m.words.verdict["Not found online"], tone: "missing" }} surface="door" />
+                <EmptySpace sticker={{ text: m.words.verdict["Not found online"], tone: "missing" }} surface="wall" />
                 <Caption title={p.english} detail={p.noEnglish} />
               </>
             )}
           </li>
           {shown.map((r) => (
-            <li key={r.language} data-hero-item>
+            <li key={r.language}>
               <LanguageSheet r={r} thumbs={thumbs} m={m} />
             </li>
           ))}
@@ -127,10 +130,10 @@ export function Door({ door, thumbs, locale, stage = false }: { door: DoorView; 
   );
   return (
     <figure aria-labelledby="door-label" className="door-fig space-y-5 sm:space-y-7">
-      <figcaption data-hero-item className="space-y-2">
+      <figcaption className="space-y-2">
         <p id="door-label" className="sr-only">{h.label(door.name)}</p>
         <p className="font-display text-2xl font-bold sm:text-3xl">
-          <Link href={localePath(locale, `/district/${door.cds}`)} className="underline decoration-on-door/40 decoration-2 underline-offset-[6px] hover:decoration-on-door">
+          <Link href={localePath(locale, `/district/${door.cds}`)} className="underline decoration-foreground/30 decoration-2 underline-offset-[6px] hover:decoration-foreground">
             {door.name}
           </Link>
         </p>
@@ -139,17 +142,11 @@ export function Door({ door, thumbs, locale, stage = false }: { door: DoorView; 
           <span className="max-w-[22ch]">{m.district.answer.foundOf(door.required.length)}</span>
         </p>
       </figcaption>
-      {stage ? (
-        <NoticeStage faces={faces}>
-          {sheets}
-        </NoticeStage>
-      ) : (
-        sheets
-      )}
+      {sheets}
       {extra > 0 ? <p className="text-lg">{h.more(extra)}</p> : null}
-      <p data-hero-item className="text-base text-on-door-soft">
+      <p className="text-base text-muted-foreground">
         {h.caveat}{" "}
-        <Link href={localePath(locale, "/method")} className="font-semibold text-on-door underline decoration-2 underline-offset-4">{h.howIGotThis}</Link>
+        <Link href={localePath(locale, "/method")} className="font-semibold text-primary underline decoration-2 underline-offset-4">{h.howIGotThis}</Link>
       </p>
     </figure>
   );

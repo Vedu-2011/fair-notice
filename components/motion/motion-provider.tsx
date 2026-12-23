@@ -14,15 +14,16 @@ import { noticeMotion } from "@/components/motion/notice-store";
  *
  * Pages stay server-rendered and opt in with data attributes, so nothing here owns any words or numbers:
  *  - data-preloader   the opening curtain (first visit on laptops; page-shell marks it).
- *  - data-hero-title  the hero question; its [data-split] lines rise and sharpen from a blur.
- *  - data-hero-item   hero pieces that rise into place after the question, in page order.
- *  - data-count       a number that counts up from 0 to the number already written in it.
- *  - data-motif       the warm page outline behind the 3D notice; it draws itself.
- *  - data-split       any other heading whose lines rise out of a mask on load.
- *  - data-fill        a big paragraph whose words fill from dim to white as it scrolls through.
+ *  - data-hero-line   the lines of the hero question; they rise out of masks and sharpen from a blur (laptops).
+ *  - data-hero-item   the search box; it slides up after the question and can be typed in the whole time.
+ *  - data-hero-light  the warm light at the bottom right; it opens up.
+ *  - data-count       a number that counts up to the number already written in it when it scrolls into view.
+ *  - data-fill        a big sentence whose words fill from dim to full as it scrolls through.
  *  - data-rise        a heading that rises into place when it scrolls into view.
- *  - data-steps       the pinned "how it works" block (how-it-works.tsx); it also drives the 3D notice.
- *  - data-wall        the light wall sheet; the edge glow fades when it arrives.
+ *  - data-steps       the pinned "how it works" block (how-it-works.tsx); it also drives the 3D sheets.
+ *  - data-drift       a row that drifts sideways with the scroll (laptops).
+ *  - data-close-word  the giant quiet word behind the closing question.
+ *  - data-light       a light sheet; the edge glow warms up while one fills the screen.
  *  - data-magnetic    a button that leans toward the pointer.
  *
  * Reduced motion: none of this runs; the HTML is already in its final state.
@@ -39,6 +40,8 @@ CustomEase.create("fn-expo", "0.16, 1, 0.3, 1");
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const LAPTOP = "(min-width: 1024px)";
+/** Pinned scenes need a tall enough window for their words. */
+const CAN_PIN = "(min-width: 1024px) and (min-height: 640px)";
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 /** Jumping to an #anchor stops this many pixels short, so the floating nav never covers the heading. */
 const NAV_OFFSET = 104;
@@ -46,9 +49,14 @@ const NAV_OFFSET = 104;
 const STEP_HALF = 0.4;
 /** If the page hydrates later than this (slow phone), the opening is skipped and everything shows at once. */
 const LATE_MS = 1600;
-/** The opening, in seconds from its start. Ends by ~2.3 s with the curtain, ~1.8 s without. */
-const OPEN = { bar: 0.32, wipe: 0.36, title: 0.12, items: 0.42, count: 0.55, countFor: 1.25, sheet: 0.3, motif: 0.6, motifFor: 1.1 } as const;
-const DIM_WORD = "#7890a8";
+/** The opening, in seconds from its start. Everything has landed by ~2.2 s with the curtain, ~1.8 s without. */
+const OPEN = { bar: 0.32, wipe: 0.36, title: 0.12, item: 0.5, light: 0.15, sheets: 0.25 } as const;
+const COUNT_S = 1.4;
+/** Words not read yet, on the light sheet. Only the fill color changes; the text's real color stays full strength. */
+const DIM_WORD = "#aab4c0";
+const FULL_WORD = "#14181d";
+/** The nav hides only after this much scrolling, so it never flickers on the first screen. */
+const NAV_HIDE_AFTER = 240;
 
 function startLenis(): () => void {
   const lenis = new Lenis({ autoRaf: false, anchors: { offset: -NAV_OFFSET }, lerp: 0.12 });
@@ -80,27 +88,19 @@ function countUp(el: HTMLElement, format: Intl.NumberFormat, duration: number): 
   });
 }
 
-/** Shows every opening piece in its final state at once (late hydration). */
-function showOpeningNow(root: HTMLElement) {
-  root.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => (el.style.visibility = "visible"));
-  root.querySelectorAll<HTMLElement>("[data-hero-item]").forEach((el) => (el.style.opacity = "1"));
-  root.querySelectorAll<SVGElement>("[data-motif]").forEach((el) => (el.style.strokeDashoffset = "0"));
-  document.querySelector<HTMLElement>("[data-preloader]")?.style.setProperty("display", "none");
-  noticeMotion.introAt = performance.now();
-}
-
 /**
- * The first seconds, as one timeline: the curtain's bar fills and the curtain wipes up; the question's lines rise and
- * sharpen from a blur; the summary, search and count follow; the statewide number counts up; the 3D notice eases in; the
- * motif draws itself. Every piece ends in its final state, the same one reduced motion shows.
+ * The first seconds, as one timeline: the curtain's bar fills and the curtain wipes up; the question's lines rise out of
+ * their masks; the light opens; the search box slides up; the sheets of paper fan out. Every piece ends in its final state,
+ * the same one reduced motion shows. Nothing is hidden before this runs except by the curtain, so the page can't get stuck.
  */
-function opening(hero: HTMLElement, format: Intl.NumberFormat): gsap.core.Timeline | null {
+function opening(hero: HTMLElement) {
+  const curtain = document.documentElement.classList.contains("first-visit") ? document.querySelector<HTMLElement>("[data-preloader]") : null;
   if (performance.now() > LATE_MS) {
-    showOpeningNow(hero);
-    return null;
+    if (curtain) curtain.style.display = "none";
+    noticeMotion.introAt = performance.now();
+    return;
   }
   const tl = gsap.timeline({ defaults: { ease: "fn-expo" } });
-  const curtain = document.documentElement.classList.contains("first-visit") ? document.querySelector<HTMLElement>("[data-preloader]") : null;
   let t0 = 0;
   if (curtain) {
     tl.to(curtain.querySelector("[data-preloader-bar]"), { scaleX: 1, duration: OPEN.bar, ease: "fn-move" }, 0)
@@ -109,60 +109,17 @@ function opening(hero: HTMLElement, format: Intl.NumberFormat): gsap.core.Timeli
       .set(curtain, { display: "none" });
     t0 = OPEN.wipe + 0.05;
   }
-  hero.querySelectorAll<HTMLElement>("[data-hero-title] [data-split]").forEach((line, i) => {
-    SplitText.create(line, {
-      type: "lines",
-      mask: "lines",
-      autoSplit: true,
-      onSplit: (s) => {
-        line.style.visibility = "visible";
-        return gsap.fromTo(
-          s.lines,
-          { yPercent: 115, filter: "blur(5px)" },
-          { yPercent: 0, filter: "blur(0px)", duration: 1.05, ease: "fn-expo", stagger: 0.08, delay: t0 + OPEN.title + i * 0.1, clearProps: "filter" },
-        );
-      },
-    });
-  });
-  const items = gsap.utils.toArray<HTMLElement>(hero.querySelectorAll("[data-hero-item]"));
-  tl.fromTo(items, { opacity: 0, y: 28, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, stagger: 0.06, clearProps: "filter,transform" }, t0 + OPEN.items);
-  hero.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
-    const tw = countUp(el, format, OPEN.countFor);
-    if (tw) tl.add(tw, t0 + OPEN.count);
-  });
-  noticeMotion.introAt = performance.now() + (t0 + OPEN.sheet) * 1000;
-  hero.querySelectorAll<SVGElement>("[data-motif]").forEach((el) => {
-    tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: OPEN.motifFor, ease: "fn-move" }, t0 + OPEN.motif);
-  });
-  // The motif may mount a moment after this runs (it waits for the fonts); draw it on arrival, finishing by the same time.
-  const end = performance.now() + (t0 + OPEN.motif + OPEN.motifFor) * 1000;
-  const watch = new MutationObserver(() => {
-    const el = hero.querySelector<SVGElement>("[data-motif]");
-    if (!el || el.dataset.drawn) return;
-    el.dataset.drawn = "true";
-    const left = Math.max(0.3, (end - performance.now()) / 1000);
-    gsap.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: left, ease: "fn-move" });
-    watch.disconnect();
-  });
-  watch.observe(hero, { childList: true, subtree: true });
-  gsap.delayedCall(3, () => watch.disconnect());
-  return tl;
-}
-
-/** Other [data-split] headings (not the hero): lines rise out of their own mask on load. */
-function splitReveals(root: ParentNode) {
-  root.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
-    if (el.closest("[data-hero-title]")) return;
-    SplitText.create(el, {
-      type: "lines",
-      mask: "lines",
-      autoSplit: true,
-      onSplit: (s) => {
-        el.style.visibility = "visible";
-        return gsap.from(s.lines, { yPercent: 110, duration: 1, ease: "fn-in", stagger: 0.08, delay: Number(el.dataset.delay ?? 0) });
-      },
-    });
-  });
+  noticeMotion.introAt = performance.now() + (t0 + OPEN.sheets) * 1000;
+  const light = hero.querySelector("[data-hero-light]");
+  if (light) tl.fromTo(light, { scale: 0.35 }, { scale: 1, duration: 1.6 }, t0 + OPEN.light);
+  // Phones paint the question at once and lift it with CSS alone, so it is readable before any script arrives.
+  if (!window.matchMedia(LAPTOP).matches) return;
+  tl.fromTo(
+    hero.querySelectorAll("[data-hero-line]"),
+    { yPercent: 125, filter: "blur(6px)" },
+    { yPercent: 0, filter: "blur(0px)", duration: 1.15, stagger: 0.1, clearProps: "transform,filter" },
+    t0 + OPEN.title,
+  ).fromTo(hero.querySelectorAll("[data-hero-item]"), { y: 60 }, { y: 0, duration: 1, clearProps: "transform" }, t0 + OPEN.item);
 }
 
 /** The hero question drifts up a little slower than the page as it scrolls away: depth without moving the text you read. */
@@ -172,7 +129,7 @@ function heroParallax(hero: HTMLElement) {
   gsap.to(title, { yPercent: -22, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
 }
 
-/** Words of each [data-fill] paragraph fill from dim to white as the paragraph scrolls through the middle of the screen. */
+/** Words of each [data-fill] paragraph fill from dim to dark as the paragraph scrolls through the middle of the screen. */
 function wordFills(root: ParentNode) {
   root.querySelectorAll<HTMLElement>("[data-fill]").forEach((el) => {
     SplitText.create(el, {
@@ -183,8 +140,8 @@ function wordFills(root: ParentNode) {
       onSplit: (s) =>
         gsap.fromTo(
           s.words,
-          { color: DIM_WORD },
-          { color: "#ffffff", ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: true } },
+          { webkitTextFillColor: DIM_WORD },
+          { webkitTextFillColor: FULL_WORD, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: true } },
         ),
     });
   });
@@ -202,13 +159,28 @@ function riseOnEnter(root: ParentNode) {
   });
 }
 
-/** The wall sheet rises a little as it arrives, and the warm edge light fades out over it (it read as a stain on light). */
-function wallArrival(root: ParentNode) {
-  const wall = root.querySelector<HTMLElement>("[data-wall]");
-  if (!wall) return;
-  gsap.fromTo(wall, { y: 90 }, { y: 0, ease: "none", scrollTrigger: { trigger: wall, start: "top bottom", end: "top 35%", scrub: true } });
-  const glow = document.querySelector(".edge-glow");
-  if (glow) gsap.to(glow, { autoAlpha: 0, ease: "none", scrollTrigger: { trigger: wall, start: "top 70%", end: "top 15%", scrub: true } });
+/** Numbers marked data-count count up once, when they scroll into view. Until then the real number is simply there. */
+function countOnEnter(root: ParentNode, format: Intl.NumberFormat) {
+  root.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+    ScrollTrigger.create({ trigger: el, start: "top 96%", once: true, onEnter: () => countUp(el, format, COUNT_S) });
+  });
+}
+
+/** While a light sheet holds the middle of the screen, the warm glow around the edges thickens (html.on-light). */
+function lightEdges(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>("[data-light]").forEach((el) => {
+    ScrollTrigger.create({ trigger: el, start: "top 55%", end: "bottom 45%", toggleClass: { targets: document.documentElement, className: "on-light" } });
+  });
+}
+
+/** The tile row and the giant closing word slide sideways a little with the scroll. */
+function drifts(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
+    gsap.fromTo(el, { xPercent: 1.5 }, { xPercent: -1.5, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+  });
+  root.querySelectorAll<HTMLElement>("[data-close-word]").forEach((el) => {
+    gsap.fromTo(el, { xPercent: 8 }, { xPercent: -8, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom bottom", scrub: true } });
+  });
 }
 
 /** How far through the steps a pinned timeline is: 0 on step 1, 1 on step 2, 2 on step 3 (each hand-off eased in between). */
@@ -218,22 +190,31 @@ function stepProgress(time: number, count: number): number {
   return s;
 }
 
+const SHOWN = "inset(0% 0% 0% 0%)";
+const CUT_TOP = "inset(0% 0% 100% 0%)";
+const CUT_BOTTOM = "inset(100% 0% 0% 0%)";
+
 /**
- * The pinned "how it works" block: on laptops the block pins and each step takes its turn as you scroll. The step rail fills,
- * and the 3D notice (if on) flies down from the hero as the block arrives, then turns one half-turn per step.
+ * The pinned "how it works" block: on laptops the block pins and each step takes its turn as you scroll. The step rail fills
+ * and the 3D sheets (if on) line up, get their results stamped on, and the English one turns over to its three PDF checks.
+ * Step words are wiped, never faded, so they keep full contrast and stay readable to screen readers.
  * Markup: [data-steps] > [data-step-text] items and [data-step-shot] items, same order; [data-step-rail] segments.
  */
-function pinnedSteps(root: ParentNode) {
+function pinnedSteps(root: ParentNode): () => void {
+  const offs: (() => void)[] = [];
   root.querySelectorAll<HTMLElement>("[data-steps]").forEach((block) => {
     const texts = gsap.utils.toArray<HTMLElement>(block.querySelectorAll("[data-step-text]"));
     const shots = gsap.utils.toArray<HTMLElement>(block.querySelectorAll("[data-step-shot]"));
     const rail = gsap.utils.toArray<HTMLElement>(block.querySelectorAll("[data-step-rail]"));
     if (texts.length < 2 || texts.length !== shots.length) return;
+    const inner = block.querySelector<HTMLElement>("[data-steps-inner]");
+    if (!inner) return;
     block.dataset.pinned = "true";
+    offs.push(() => delete block.dataset.pinned);
     const setRail = (s: number) => rail.forEach((seg, i) => seg.style.setProperty("--fill", String(gsap.utils.clamp(0, 1, s + 1 - i))));
     const tl = gsap.timeline({
-      defaults: { ease: "fn-move", duration: 1 },
-      scrollTrigger: { trigger: block, start: "top top", end: `+=${texts.length * 80}%`, pin: true, scrub: 0.6 },
+      defaults: { ease: "fn-move", duration: STEP_HALF },
+      scrollTrigger: { trigger: block, start: "top top", end: `+=${texts.length * 80}%`, pin: inner, scrub: 0.6 },
       onUpdate: () => {
         const s = stepProgress(tl.time(), texts.length);
         noticeMotion.step = s;
@@ -245,25 +226,30 @@ function pinnedSteps(root: ParentNode) {
       if (i === 0) return;
       const out = i - 0.6;
       const into = out + STEP_HALF * 0.6;
-      // The new step arrives as the old one is almost gone: never two full steps on top of each other, never an empty frame.
-      // Step words fade with opacity only, so screen readers still read every step wherever the scroll is.
-      tl.to(texts[i - 1], { opacity: 0, yPercent: -30, filter: "blur(6px)", duration: STEP_HALF }, out)
-        .to(shots[i - 1], { autoAlpha: 0, scale: 0.96, yPercent: -6, duration: STEP_HALF }, out)
-        .fromTo(text, { opacity: 0, yPercent: 30, filter: "blur(6px)" }, { opacity: 1, yPercent: 0, filter: "blur(0px)", duration: STEP_HALF }, into)
-        .fromTo(shots[i], { autoAlpha: 0, scale: 1.03, yPercent: 6 }, { autoAlpha: 1, scale: 1, yPercent: 0, duration: STEP_HALF }, into);
+      tl.fromTo(texts[i - 1], { clipPath: SHOWN, yPercent: 0 }, { clipPath: CUT_TOP, yPercent: -30, immediateRender: false }, out)
+        .fromTo(shots[i - 1], { clipPath: SHOWN }, { clipPath: CUT_TOP, immediateRender: false }, out)
+        .fromTo(text, { clipPath: CUT_BOTTOM, yPercent: 30 }, { clipPath: SHOWN, yPercent: 0 }, into)
+        .fromTo(shots[i], { clipPath: CUT_BOTTOM }, { clipPath: SHOWN }, into);
     });
     tl.to({}, { duration: 0.5 });
-    // The flight: from the hero's spot to the steps' landing box, while the block scrolls up to its pinned place.
-    ScrollTrigger.create({
-      trigger: block,
-      start: "top 75%",
-      end: "top top",
-      scrub: 0.8,
-      onUpdate: (st) => {
-        noticeMotion.travel = st.progress;
-      },
-    });
   });
+  return () => offs.forEach((off) => off());
+}
+
+/** The nav slides away on the way down and comes back on the way up (CSS keeps it out while it has keyboard focus). */
+function navAway(): () => void {
+  let last = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (Math.abs(y - last) < 6) return;
+    document.documentElement.classList.toggle("nav-away", y > last && y > NAV_HIDE_AFTER);
+    last = y;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => {
+    window.removeEventListener("scroll", onScroll);
+    document.documentElement.classList.remove("nav-away");
+  };
 }
 
 /** Buttons marked data-magnetic lean a few pixels toward the pointer and spring back when it leaves. */
@@ -317,31 +303,33 @@ export function Reveals({ locale }: { locale: string }) {
     if (window.matchMedia(REDUCED).matches) return;
     const format = new Intl.NumberFormat(locale === "es" ? "es-US" : "en-US");
     const mm = gsap.matchMedia();
-    let offMagnetic = () => {};
     const ctx = gsap.context(() => {
       const hero = document.querySelector<HTMLElement>(".hero-door");
       if (hero) {
-        opening(hero, format);
+        opening(hero);
         heroParallax(hero);
       }
-      splitReveals(document);
-      riseOnEnter(document);
-      wallArrival(document);
-      if (!hero) document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => countUp(el, format, 1.4)?.delay(0.35));
+      countOnEnter(document, format);
     });
+    // The pinned block adds height, so it is set up before the triggers further down the page.
+    mm.add(CAN_PIN, () => pinnedSteps(document));
     mm.add(LAPTOP, () => {
       wordFills(document);
-      pinnedSteps(document);
+      drifts(document);
     });
-    mm.add(FINE_POINTER, () => {
-      offMagnetic = magnetic(document);
-      return () => offMagnetic();
+    ctx.add(() => {
+      riseOnEnter(document);
+      lightEdges(document);
     });
+    mm.add(FINE_POINTER, () => magnetic(document));
+    const offNav = navAway();
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
     return () => {
+      offNav();
       ctx.revert();
       mm.revert();
-      noticeMotion.travel = 0;
+      document.documentElement.classList.remove("on-light");
       noticeMotion.step = 0;
     };
   }, [locale]);
