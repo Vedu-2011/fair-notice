@@ -119,9 +119,11 @@ export function CountySection({ data, locale }: { data: DataSet; locale: Locale 
         </CountyMap>
       ) : null}
 
-      <div className="space-y-4">
-        <h3 id="county-list" tabIndex={-1} className="text-2xl sm:text-3xl">{mm.listHeading}</h3>
-        <ul className="grid items-start gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+      <details>
+        <summary id="county-list" className="cursor-pointer">
+          <h3 className="inline text-2xl sm:text-3xl">{mm.listHeading}</h3>
+        </summary>
+        <ul className="mt-4 grid items-start gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
           {counties.map((county) => {
             const list = groups.get(county) ?? [];
             const s = shares.get(county);
@@ -147,7 +149,7 @@ export function CountySection({ data, locale }: { data: DataSet; locale: Locale 
             );
           })}
         </ul>
-      </div>
+      </details>
     </section>
   );
 }

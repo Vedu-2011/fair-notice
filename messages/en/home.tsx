@@ -30,7 +30,9 @@ export const home = {
       find it online, so a parent looking there may not either.
     </>
   ),
-  storyLink: (name: string): ReactNode => <>Read what I found for {name}</>,
+  /** The one button on the first screen. */
+  tryIt: (name: string) => `See the result for ${name}`,
+  findYours: "Or find your own district",
   readerThreeRest: (checked: string) => `of ${checked} yearly parent rights PDFs pass all three plain checks a screen reader needs.`,
   heroLine: (count: string, dates: string): ReactNode => (
     <>

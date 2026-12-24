@@ -61,11 +61,14 @@ function FilePage({
   label,
   thumbs,
   locale,
+  first,
 }: {
   notice: Notice;
   label: string;
   thumbs: Set<string>;
   locale: Locale;
+  /** On the first screen: load the picture right away. */
+  first?: boolean;
 }) {
   const p = getMessages(locale).district.parent;
   return (
@@ -78,6 +81,7 @@ function FilePage({
             height={THUMB.height}
             alt={p.picture(label)}
             unoptimized
+            preload={first}
             className="h-full w-full bg-white object-cover object-top"
           />
         ) : (
@@ -149,35 +153,25 @@ function EmptyPage({
   );
 }
 
-type ParentViewProps = {
-  required: RequiredLanguage[];
+type NoticePairProps = {
+  target: RequiredLanguage;
   english: Notice | null;
   thumbs: Set<string>;
   locale: Locale;
+  first?: boolean;
 };
 
 /**
- * "What a parent gets": the English notice next to the language a parent could not find, side by side.
+ * The English notice next to one required language, side by side (district page and home page).
  * Built only from stored data: the picture is the first page of the file I found; a missing file is an empty page.
  */
-export function ParentView({
-  required,
-  english,
-  thumbs,
-  locale,
-}: ParentViewProps) {
+export function NoticePair({ target, english, thumbs, locale, first }: NoticePairProps) {
   const m = getMessages(locale);
   const p = m.district.parent;
-  const target = pickOrder(required)[0];
-  if (!target) return null;
   const verdict = target.finding?.verdict ?? null;
   const name = m.words.language(target.language);
   const inSentence = m.words.languageInSentence(target.language);
   const found = verdict === "Found" ? newest(target.notices) : null;
-  const missing = verdict !== "Found";
-  const others = required
-    .filter((r) => r !== target && r.finding?.verdict === "Not found online")
-    .map((r) => m.words.languageInSentence(r.language));
   // Every verdict gets its own words: an unchecked language is never shown as "not found", and a Found with no stored
   // file (a link-only Found) says Found instead of showing an empty "not found" page.
   const emptyText =
@@ -191,8 +185,70 @@ export function ParentView({
             : m.words.verdict.Found
           : m.words.notCheckedYet;
   const emptyTone: EmptyTone = verdict === "Not found online" ? "missing" : verdict === "Found" ? "found" : "unknown";
-  const code = letterLangFor(target.language);
   const detail = p.requiredAt(target.schools.length, THRESHOLD_PERCENT);
+
+  return (
+    <div className="grid grid-cols-2 gap-5 sm:gap-8">
+      {english ? (
+        <FilePage
+          notice={english}
+          label={p.english}
+          thumbs={thumbs}
+          locale={locale}
+          first={first}
+        />
+      ) : (
+        <EmptyPage
+          text={p.noEnglish}
+          label={p.english}
+          detail=""
+          tone="missing"
+        />
+      )}
+      {found ? (
+        <FilePage
+          notice={found}
+          label={name}
+          thumbs={thumbs}
+          locale={locale}
+          first={first}
+        />
+      ) : (
+        <EmptyPage
+          text={emptyText}
+          label={name}
+          detail={detail}
+          tone={emptyTone}
+        />
+      )}
+    </div>
+  );
+}
+
+type ParentViewProps = {
+  required: RequiredLanguage[];
+  english: Notice | null;
+  thumbs: Set<string>;
+  locale: Locale;
+};
+
+/** "What a parent gets": the two pages, what else is missing, and the way to the request letter. */
+export function ParentView({
+  required,
+  english,
+  thumbs,
+  locale,
+}: ParentViewProps) {
+  const m = getMessages(locale);
+  const p = m.district.parent;
+  const target = pickOrder(required)[0];
+  if (!target) return null;
+  const inSentence = m.words.languageInSentence(target.language);
+  const missing = target.finding?.verdict !== "Found";
+  const others = required
+    .filter((r) => r !== target && r.finding?.verdict === "Not found online")
+    .map((r) => m.words.languageInSentence(r.language));
+  const code = letterLangFor(target.language);
 
   return (
     <div className="space-y-5 rounded-lg bg-muted p-5 sm:p-8">
@@ -200,38 +256,7 @@ export function ParentView({
         {missing ? p.heading(inSentence) : p.headingFound}
       </h3>
       <div className="grid gap-6 md:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] md:items-center md:gap-10">
-        <div className="grid grid-cols-2 gap-5 sm:gap-8">
-          {english ? (
-            <FilePage
-              notice={english}
-              label={p.english}
-              thumbs={thumbs}
-              locale={locale}
-            />
-          ) : (
-            <EmptyPage
-              text={p.noEnglish}
-              label={p.english}
-              detail=""
-              tone="missing"
-            />
-          )}
-          {found ? (
-            <FilePage
-              notice={found}
-              label={name}
-              thumbs={thumbs}
-              locale={locale}
-            />
-          ) : (
-            <EmptyPage
-              text={emptyText}
-              label={name}
-              detail={detail}
-              tone={emptyTone}
-            />
-          )}
-        </div>
+        <NoticePair target={target} english={english} thumbs={thumbs} locale={locale} />
         <div className="space-y-5">
           {others.length > 0 ? (
             <p className="text-lg">{p.alsoMissing(others.join(", "))}</p>

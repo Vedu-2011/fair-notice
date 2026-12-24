@@ -33,7 +33,8 @@ type CountyMapProps = {
 /** Open the county's <details> row so a click on the map lands on its district list, already open. */
 function openRow(id: string) {
   const row = document.getElementById(id);
-  if (row instanceof HTMLDetailsElement) row.open = true;
+  // The row sits inside the closed "All districts by county" box, so that opens too.
+  for (let box = row?.closest("details"); box; box = box.parentElement?.closest("details")) box.open = true;
   // Focus after the browser has followed the #link (following it would otherwise leave focus on the page body).
   const summary = row?.querySelector("summary");
   if (summary) window.requestAnimationFrame(() => summary.focus({ preventScroll: true }));

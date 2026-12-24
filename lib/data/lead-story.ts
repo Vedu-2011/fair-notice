@@ -1,7 +1,7 @@
 // The one district the home page opens with. Every number in the story is read from the published data, never typed in.
-import { districtView } from "@/lib/data/derive";
+import { districtView, type DistrictView } from "@/lib/data/derive";
 import { districtAnswer } from "@/lib/data/notice-view";
-import type { DataSet } from "@/lib/schema";
+import type { DataSet, Notice } from "@/lib/schema";
 
 /** Irvine Unified: owes Chinese and Spanish, and posts its yearly notice only in English. */
 export const LEAD_DISTRICT_CDS = "30736500000000";
@@ -40,4 +40,23 @@ export function leadStory(data: DataSet, cds = LEAD_DISTRICT_CDS): LeadStory | n
     pages: pdf.pages,
     tagged: pdf.tagged,
   };
+}
+
+export type HomeExample = { district: DistrictView["district"]; required: DistrictView["required"]; english: Notice };
+
+/**
+ * The checked district pictured on the first screen: Irvine, or (sample data) the first district by name that owes a language
+ * and has a current English notice. Its verdict is shown as it stands, whatever it is, so this stays true after a new crawl.
+ */
+export function homeExample(data: DataSet, cds = LEAD_DISTRICT_CDS): HomeExample | null {
+  const byName = [...data.districts].sort((a, b) => a.name.localeCompare(b.name));
+  const order = [...byName.filter((d) => d.cds === cds), ...byName.filter((d) => d.cds !== cds)];
+  for (const d of order) {
+    const rows = districtAnswer(data.notices.filter((n) => n.districtCds === d.cds)).rows;
+    const english = rows.find((r) => r.language === "English")?.notice;
+    if (!english) continue;
+    const view = districtView(data, d.cds);
+    if (view && view.required.length > 0) return { district: view.district, required: view.required, english };
+  }
+  return null;
 }

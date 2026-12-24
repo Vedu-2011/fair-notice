@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 vi.mock("server-only", () => ({}));
 const { readDataSet } = await import("@/lib/data/load");
-const { leadStory } = await import("@/lib/data/lead-story");
+const { homeExample, leadStory } = await import("@/lib/data/lead-story");
 const { noticeLanguage } = await import("@/lib/data/derive");
 
 const live = readDataSet(join(process.cwd(), "public-data", "live"));
@@ -35,5 +35,31 @@ describe("home page lead story", () => {
     const korean = { ...english!, id: `${english!.id}-ko`, url: `${english!.url}?lang=ko`, languageClaimed: "Korean", languageDetected: "Korean" };
     const changed = { ...live, notices: [...live.notices, korean] };
     expect(leadStory(changed)).toBeNull();
+  });
+});
+
+describe("home page first-screen example", () => {
+  it("is Irvine on the live data, with its English notice and its required languages", () => {
+    const e = homeExample(live);
+    if (live.manifest.languageData !== "full") return;
+    expect(e!.district.name).toBe("Irvine Unified");
+    expect(noticeLanguage(e!.english)).toBe("English");
+    expect(e!.required.map((r) => r.language)).toContain("Chinese");
+  });
+
+  it("falls back to a district that owes a language when Irvine is not in the data (sample)", () => {
+    const e = homeExample(sample);
+    expect(e).not.toBeNull();
+    expect(e!.required.length).toBeGreaterThan(0);
+    expect(noticeLanguage(e!.english)).toBe("English");
+  });
+
+  it("shows the verdict as it stands: a language found later is no longer pictured as missing", () => {
+    const changed = { ...live, findings: live.findings.map((f) => (f.districtCds === "30736500000000" ? { ...f, verdict: "Found" as const } : f)) };
+    expect(homeExample(changed)!.required.every((r) => r.finding?.verdict === "Found")).toBe(true);
+  });
+
+  it("is skipped when there is nothing to picture", () => {
+    expect(homeExample({ ...sample, notices: [] })).toBeNull();
   });
 });

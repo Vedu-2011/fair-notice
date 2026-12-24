@@ -6,7 +6,6 @@ export const common = {
   description:
     "Checks whether California school districts post required parent notices in the languages their families speak, and whether screen readers can read them.",
   skipLink: "Skip to main content",
-  tagline: "California parent notices, checked district by district",
   navLabel: "Main",
   nav: { home: "Find a district", languages: "By language", method: "How it works", research: "For researchers" },
   /** The language switch. Each choice is written in its own language. */

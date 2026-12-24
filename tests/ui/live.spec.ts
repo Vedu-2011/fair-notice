@@ -194,3 +194,33 @@ test("live /method 'How sure I am' reads the 1,000-document re-check from rigor.
     await expect(sure).toContainText(kindWord);
   }
 });
+
+for (const locale of [
+  { path: "/", district: IRVINE, button: "See the result for Irvine Unified", missing: "No Chinese version found online" },
+  { path: "/es", district: `/es${IRVINE}`, button: "Vea el resultado de Irvine Unified", missing: "No se encontró una versión en chino en internet" },
+]) {
+  test(`live first screen ${locale.path}: one button opens the real result, and the picture says the same as that page`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(locale.path);
+    const button = page.getByRole("link", { name: locale.button });
+    await expect(button).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#example")).toBeInViewport();
+    await expect(page.locator("#example")).toContainText(locale.missing);
+    await button.click();
+    await expect(page).toHaveURL(new RegExp(`${locale.district}#answer-heading$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Irvine Unified");
+    await expect(page.locator("main")).toContainText(locale.missing);
+  });
+}
+
+test("live map: a click on a county opens the closed list and that county's row", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const row = page.locator("#county-list ~ ul details").filter({ hasText: "Irvine Unified" });
+  await expect(row).toBeHidden();
+  const id = await row.getAttribute("id");
+  await page.locator(`main svg a[href="#${id}"]`).click();
+  await expect(row).toHaveAttribute("open", "");
+  await expect(row.getByRole("link", { name: "Irvine Unified", exact: false }).first()).toBeVisible();
+  await expect(row.locator("summary")).toBeFocused();
+});

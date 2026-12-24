@@ -5,11 +5,12 @@ import { DistrictSearch } from "@/components/site/district-search";
 import { checkedDates } from "@/components/site/site-footer";
 import { VerdictBars } from "@/components/site/verdict-bars";
 import { CountySection } from "@/components/site/county-section";
-import { getData } from "@/lib/data/load";
+import { NoticePair, pickOrder } from "@/components/district/parent-view";
+import { getData, getThumbIds } from "@/lib/data/load";
 import { searchIndex } from "@/lib/data/derive";
 import { searchExample } from "@/lib/search/payload";
 import { accessDetail, accessFacts, cantTellCauses, languageFacts, type AccessFacts } from "@/lib/data/facts";
-import { leadStory, type LeadStory } from "@/lib/data/lead-story";
+import { homeExample, leadStory, type HomeExample, type LeadStory } from "@/lib/data/lead-story";
 import { formatNumber, plural } from "@/lib/content/format";
 import { sharePercent } from "@/lib/data/languages";
 import { PLAIN_CHECKS, THRESHOLD_PERCENT, type PlainCheck } from "@/lib/schema";
@@ -72,7 +73,24 @@ function PlainStat({ label, n, of, locale }: { label: string; n: number; of: num
 const listLanguages = (names: string[], and: string) =>
   names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} ${and} ${names[names.length - 1]}`;
 
-/** Two sentences about one real district, then a link to its page. Every number comes from the data. */
+/** The pictured result on the first screen: one checked district, exactly as its own page shows it. */
+function ExampleResult({ e, m, locale }: { e: HomeExample; m: Messages; locale: Locale }) {
+  const p = m.district.parent;
+  const target = pickOrder(e.required)[0];
+  const missing = target.finding?.verdict !== "Found";
+  return (
+    <section id="example" aria-labelledby="example-heading" className="space-y-4 rounded-lg bg-muted p-5 sm:p-7">
+      <h2 id="example-heading" className="text-xl leading-snug sm:text-2xl">
+        <span className="block font-sans text-base font-semibold tracking-normal text-muted-foreground">{e.district.name}</span>
+        {missing ? p.heading(m.words.languageInSentence(target.language)) : p.headingFound}
+      </h2>
+      <NoticePair target={target} english={e.english} thumbs={getThumbIds()} locale={locale} first />
+      <p className="text-base text-muted-foreground">{p.otherWays}</p>
+    </section>
+  );
+}
+
+/** What the picture shows, in words. Every number comes from the data. */
 function Story({ s, m, locale }: { s: LeadStory; m: Messages; locale: Locale }) {
   const h = m.home;
   const say = (language: string) => m.words.languageInSentence(language);
@@ -83,11 +101,6 @@ function Story({ s, m, locale }: { s: LeadStory; m: Messages; locale: Locale }) 
       <p>{h.storyOwes(<strong>{s.name}</strong>, THRESHOLD_PERCENT, where, owedList)}</p>
       <p>{h.storyEnglishOnly(s.englishYear, plural(s.pages, h.page[0], h.page[1], locale), s.tagged)}</p>
       <p>{h.storyCaveat(owedList)}</p>
-      <p>
-        <Link href={localePath(locale, `/district/${s.cds}`)} className="font-semibold text-primary underline decoration-2">
-          {h.storyLink(s.name)}
-        </Link>
-      </p>
     </div>
   );
 }
@@ -104,27 +117,47 @@ export function HomePage({ locale }: { locale: Locale }) {
   const lang = languageFacts(data);
   const story = leadStory(data);
   const topCauses = cantTellCauses(data).slice(0, TOP_CAUSES);
-  const example = searchExample(searchIndex(data));
+  const placeholder = searchExample(searchIndex(data));
+  const example = homeExample(data);
 
   return (
     <div className="space-y-16">
-      <section aria-labelledby="page-title" className="space-y-6">
-        <p className="text-base text-muted-foreground">
-          {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
-        </p>
-        <h1 id="page-title" className="max-w-[22ch] text-4xl sm:text-6xl">
-          {h.title}
-        </h1>
-        <p id="site-summary" className="max-w-[60ch] text-xl leading-relaxed sm:text-2xl">{h.summary}</p>
-        <div className="rounded-lg bg-accent p-6 sm:p-8">
-          <DistrictSearch example={example} locale={locale} />
+      <section aria-labelledby="page-title" className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="space-y-5">
+          <h1 id="page-title" className="text-4xl sm:text-6xl">
+            {h.title}
+          </h1>
+          <p id="site-summary" className="max-w-[60ch] leading-normal sm:text-xl sm:leading-relaxed">{h.summary}</p>
+          {example ? (
+            <p className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link
+                href={localePath(locale, `/district/${example.district.cds}#answer-heading`)}
+                className="inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:opacity-90"
+              >
+                {h.tryIt(example.district.name)}
+              </Link>
+              <a href="#find" className="font-semibold text-primary underline">{h.findYours}</a>
+            </p>
+          ) : null}
         </div>
-        {story ? <Story s={story} m={m} locale={locale} /> : null}
-        <p className="max-w-[65ch] text-lg">{h.intro(THRESHOLD_PERCENT)}</p>
+        {example ? <ExampleResult e={example} m={m} locale={locale} /> : null}
       </section>
 
+      <div className="space-y-8">
+        <div id="find" className="rounded-lg bg-accent p-6 sm:p-8">
+          <DistrictSearch example={placeholder} locale={locale} />
+        </div>
+        <p className="max-w-[65ch] text-xl leading-relaxed">{h.intro(THRESHOLD_PERCENT)}</p>
+        {story ? <Story s={story} m={m} locale={locale} /> : null}
+      </div>
+
       <section aria-labelledby="facts-heading" className="space-y-8">
-        <h2 id="facts-heading" className="text-3xl sm:text-4xl">{h.factsHeading}</h2>
+        <div className="space-y-2">
+          <h2 id="facts-heading" className="text-3xl sm:text-4xl">{h.factsHeading}</h2>
+          <p className="text-base text-muted-foreground">
+            {h.heroLine(formatNumber(data.districts.length, locale), checkedDates(data.manifest, locale))}
+          </p>
+        </div>
         <ul className="grid gap-12 lg:grid-cols-2">
           {lang ? (
             <Fact id="fact-language" num={formatNumber(lang.found, locale)} rest={h.languageRest(formatNumber(lang.required, locale), lang.required === 1)}>

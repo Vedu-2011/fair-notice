@@ -25,7 +25,8 @@ export const home: Messages["home"] = {
       lo encontré en internet, así que un padre o una madre que lo busque ahí tal vez tampoco lo encuentre.
     </>
   ),
-  storyLink: (name) => <>Lea lo que encontré sobre {name}</>,
+  tryIt: (name) => `Vea el resultado de ${name}`,
+  findYours: "O busque su propio distrito",
   readerThreeRest: (checked) =>
     `de ${checked} archivos PDF del aviso anual de los derechos de los padres pasan las tres pruebas sencillas que necesita un lector de pantalla.`,
   heroLine: (count, dates) => (

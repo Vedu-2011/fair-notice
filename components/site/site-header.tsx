@@ -14,7 +14,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <Link href={to("/")} className="block font-serif text-[1.625rem] font-bold leading-none tracking-tight no-underline hover:underline sm:text-3xl">
             {m.siteName}
           </Link>
-          <p className="mt-1 hidden text-base text-muted-foreground sm:block">{m.tagline}</p>
         </div>
         <div className="sm:order-last">
           <LanguageSwitch label={m.switchLabel} />

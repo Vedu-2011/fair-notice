@@ -5,7 +5,6 @@ export const common: Messages["common"] = {
   description:
     "Este sitio revisa si los distritos escolares de California publican los avisos para padres en los idiomas que hablan sus familias, y si un lector de pantalla puede leerlos.",
   skipLink: "Ir al contenido principal",
-  tagline: "Avisos para padres en California, revisados distrito por distrito",
   navLabel: "Principal",
   nav: { home: "Buscar un distrito", languages: "Por idioma", method: "Cómo funciona", research: "Para investigadores" },
   switchLabel: "Idioma",
