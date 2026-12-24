@@ -59,6 +59,10 @@ describe("home page first-screen example", () => {
     expect(homeExample(changed)!.required.every((r) => r.finding?.verdict === "Found")).toBe(true);
   });
 
+  it("never swaps in another district when Irvine is in the data but its English notice is gone", () => {
+    expect(homeExample({ ...live, notices: live.notices.filter((n) => n.districtCds !== "30736500000000") })).toBeNull();
+  });
+
   it("is skipped when there is nothing to picture", () => {
     expect(homeExample({ ...sample, notices: [] })).toBeNull();
   });

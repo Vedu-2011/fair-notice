@@ -73,7 +73,7 @@ function PlainStat({ label, n, of, locale }: { label: string; n: number; of: num
 const listLanguages = (names: string[], and: string) =>
   names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} ${and} ${names[names.length - 1]}`;
 
-/** The pictured result on the first screen: one checked district, exactly as its own page shows it. */
+/** The pictured result on the first screen: one checked district and the first language to look at, in the same words as its own page. */
 function ExampleResult({ e, m, locale }: { e: HomeExample; m: Messages; locale: Locale }) {
   const p = m.district.parent;
   const target = pickOrder(e.required)[0];
@@ -122,23 +122,23 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-16">
-      <section aria-labelledby="page-title" className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <section aria-labelledby="page-title" className={example ? "grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" : undefined}>
         <div className="space-y-5">
           <h1 id="page-title" className="text-4xl sm:text-6xl">
             {h.title}
           </h1>
           <p id="site-summary" className="max-w-[60ch] leading-normal sm:text-xl sm:leading-relaxed">{h.summary}</p>
-          {example ? (
-            <p className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {example ? (
               <Link
                 href={localePath(locale, `/district/${example.district.cds}#answer-heading`)}
                 className="inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:opacity-90"
               >
                 {h.tryIt(example.district.name)}
               </Link>
-              <a href="#find" className="font-semibold text-primary underline">{h.findYours}</a>
-            </p>
-          ) : null}
+            ) : null}
+            <a href="#find" className="font-semibold text-primary underline">{h.findYours}</a>
+          </p>
         </div>
         {example ? <ExampleResult e={example} m={m} locale={locale} /> : null}
       </section>

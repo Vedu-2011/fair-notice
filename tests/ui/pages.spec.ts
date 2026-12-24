@@ -210,23 +210,25 @@ test("/method lists the most common failed PDF/UA rules in plain words", async (
   await expect(exact.getByText("veraPDF rule 7.1-3")).toBeVisible();
 });
 
-test("home: one-line summary under the title, then the search, then the story; screen readers hear whole sentences", async ({ page }) => {
+test("home: one-line summary under the title, then the button, the pictured result and the search; screen readers hear whole sentences", async ({ page }) => {
   await page.goto("/");
   const summary = page.locator("#site-summary");
   await expect(summary).toHaveText(/^Fair Notice checks whether each California school district posts its yearly parent rights notice/);
-  // Order on the page: title, summary, search box, then the district story.
+  // Order on the page: title, summary, the one button, the pictured result, then the search box.
   const order = await page.evaluate(() => {
     const at = (el: Element | null) => (el ? [...document.querySelectorAll("*")].indexOf(el) : -1);
     return {
       h1: at(document.querySelector("h1")),
       summary: at(document.querySelector("#site-summary")),
       search: at(document.querySelector("main input")),
-      intro: at([...document.querySelectorAll("main p")].find((p) => p.textContent?.includes("Read what I found")) ?? null),
+      button: at(document.querySelector("main a[href*='#answer-heading']")),
+      example: at(document.querySelector("#example")),
     };
   });
   expect(order.h1).toBeLessThan(order.summary);
-  expect(order.summary).toBeLessThan(order.search);
-  if (order.intro >= 0) expect(order.search).toBeLessThan(order.intro);
+  expect(order.summary).toBeLessThan(order.button);
+  expect(order.button).toBeLessThan(order.example);
+  expect(order.example).toBeLessThan(order.search);
   await expect(page.locator("#cant-tell-causes")).toContainText("Can't tell means my tool could not settle it, not that the district failed.");
   await expect(page.locator(".sr-only", { hasText: "Spanish: 3 of 3 found (100%)" })).toHaveCount(1);
   await expect(page.locator(".sr-only", { hasText: "Found: 4 languages (57%)" })).toHaveCount(1);

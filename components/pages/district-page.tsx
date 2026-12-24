@@ -416,7 +416,7 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
   return (
     <div className="space-y-14">
       <section className="space-y-3">
-        <p className="pb-4"><Link href={localePath(locale, "/")} className="text-primary underline">{t.backToSearch}</Link></p>
+        <p className="pb-4"><Link href={localePath(locale, "/#find")} className="text-primary underline">{t.backToSearch}</Link></p>
         <h1 className="text-4xl sm:text-6xl">{district.name}</h1>
         <p className="text-xl text-muted-foreground">
           {t.placeLine(district.city, district.county, formatNumber(district.enrollment, locale), district.source.year)}

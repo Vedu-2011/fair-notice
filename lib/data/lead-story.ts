@@ -7,7 +7,6 @@ import type { DataSet, Notice } from "@/lib/schema";
 export const LEAD_DISTRICT_CDS = "30736500000000";
 
 export type LeadStory = {
-  cds: string;
   name: string;
   /** Required languages with how many schools reach 15% for each, most schools first. */
   owed: { language: string; schools: number }[];
@@ -31,7 +30,6 @@ export function leadStory(data: DataSet, cds = LEAD_DISTRICT_CDS): LeadStory | n
   const pdf = english?.notice.pdf;
   if (!english || !pdf || !english.notice.schoolYear) return null;
   return {
-    cds,
     name: view.district.name,
     owed: view.required
       .map((r) => ({ language: r.language, schools: r.schools.length }))
@@ -47,10 +45,12 @@ export type HomeExample = { district: DistrictView["district"]; required: Distri
 /**
  * The checked district pictured on the first screen: Irvine, or (sample data) the first district by name that owes a language
  * and has a current English notice. Its verdict is shown as it stands, whatever it is, so this stays true after a new crawl.
+ * If Irvine is in the data but can no longer be pictured, there is no example: another district is never put there by accident.
  */
 export function homeExample(data: DataSet, cds = LEAD_DISTRICT_CDS): HomeExample | null {
   const byName = [...data.districts].sort((a, b) => a.name.localeCompare(b.name));
-  const order = [...byName.filter((d) => d.cds === cds), ...byName.filter((d) => d.cds !== cds)];
+  const lead = byName.filter((d) => d.cds === cds);
+  const order = lead.length > 0 ? lead : byName;
   for (const d of order) {
     const rows = districtAnswer(data.notices.filter((n) => n.districtCds === d.cds)).rows;
     const english = rows.find((r) => r.language === "English")?.notice;

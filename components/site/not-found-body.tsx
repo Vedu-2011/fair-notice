@@ -9,7 +9,7 @@ export function NotFoundBody({ locale, heading = "h1" }: { locale: Locale; headi
     <div className="space-y-4">
       <Heading className="text-4xl font-bold">{m.title}</Heading>
       <p>{m.body}</p>
-      <p><Link href={localePath(locale, "/")} className="text-primary underline">{m.back}</Link></p>
+      <p><Link href={localePath(locale, "/#find")} className="text-primary underline">{m.back}</Link></p>
     </div>
   );
 }

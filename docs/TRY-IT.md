@@ -5,9 +5,9 @@ keyboard alone (Tab, Enter, Space) and at 375 pixels wide. Data: district websit
 for 2025-26.
 
 ## The 60-second version (3 clicks)
-1. **Open the home page `/`.** Read the first story: Irvine Unified has 20 schools where 15 percent or more of students speak
+1. **Open the home page `/`.** The picture shows Irvine Unified: 20 of its schools have 15 percent or more of students who speak
    Chinese, so its yearly notice of parent rights must also go out in Chinese. The only copy I found online is the English one.
-   Click **"Read what I found for Irvine Unified"**.
+   Click **"See the result for Irvine Unified"**.
 2. **On the Irvine page (`/district/30736500000000`)**, the answer line comes first, then one row per required language with its
    verdict and the reason. Scroll to **"What a screen reader does with these files"**: it says in plain words what a screen
    reader will probably do with the 80-page English PDF (no tags, so it guesses the reading order).

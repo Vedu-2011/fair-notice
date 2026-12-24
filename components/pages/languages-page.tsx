@@ -69,7 +69,7 @@ export function LanguagesPage({ locale }: { locale: Locale }) {
       <div className="space-y-6">
         <h1 className="text-4xl sm:text-6xl">{m.title}</h1>
         <p className="max-w-[65ch] text-xl">{m.noData}</p>
-        <p><Link href={localePath(locale, "/")} className="text-xl text-primary underline">{m.findDistrict}</Link></p>
+        <p><Link href={localePath(locale, "/#find")} className="text-xl text-primary underline">{m.findDistrict}</Link></p>
       </div>
     );
   }

@@ -204,7 +204,8 @@ for (const locale of [
     await page.goto(locale.path);
     const button = page.getByRole("link", { name: locale.button });
     await expect(button).toBeInViewport({ ratio: 1 });
-    await expect(page.locator("#example")).toBeInViewport();
+    // The top of the pictured notice, not just the edge of its box, is on the phone's first screen.
+    await expect(page.locator("#example img").first()).toBeInViewport({ ratio: 0.3 });
     await expect(page.locator("#example")).toContainText(locale.missing);
     await button.click();
     await expect(page).toHaveURL(new RegExp(`${locale.district}#answer-heading$`));
@@ -212,6 +213,16 @@ for (const locale of [
     await expect(page.locator("main")).toContainText(locale.missing);
   });
 }
+
+test("live: 'Find a district' and 'Back to search' land on the search box", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const [path, name] of [["/method", "Find a district"], [IRVINE, "Back to search"], ["/es/method", "Buscar un distrito"]]) {
+    await page.goto(path);
+    await page.getByRole("link", { name }).first().click();
+    await expect(page).toHaveURL(/#find$/);
+    await expect(page.getByRole("searchbox")).toBeInViewport({ ratio: 1 });
+  }
+});
 
 test("live map: a click on a county opens the closed list and that county's row", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
