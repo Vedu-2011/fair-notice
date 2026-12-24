@@ -120,7 +120,7 @@ for (const p of [
     await expect(section.locator('blockquote[lang="en"]').first()).toHaveText(
       "“Some checks can be determined with strong reliability (such as the Flesch-Kincaid reading level or whether an alt text for an image exists), while others are more subjective”",
     );
-    await expect(section.locator("figcaption")).toContainText("Royce Kimmons, PhD, Brigham Young University");
+    await expect(section.locator("figcaption").first()).toContainText("Royce Kimmons, PhD, Brigham Young University");
     await expect(section.locator("blockquote")).toHaveCount(3);
     await expect(section.locator("#experts-quote-pdf blockquote").first()).toHaveText("“I applaud your efforts to hold these agencies to account for accessible content!”");
     await expect(section.locator("#experts-quote-pdf figcaption")).toHaveText("Duff Johnson, CEO, PDF Association (email to the author, December 2026)");
