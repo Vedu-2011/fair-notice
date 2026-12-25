@@ -17,7 +17,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <p className="mt-1 hidden text-base text-muted-foreground sm:block">{m.tagline}</p>
         </div>
         <div className="sm:order-last">
-          <LanguageSwitch label={m.switchLabel} />
+          <LanguageSwitch label={m.switchLabel} current={locale} />
         </div>
         <nav aria-label={m.navLabel} className="col-span-2 sm:ml-auto">
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base font-semibold sm:gap-x-6 sm:text-lg">

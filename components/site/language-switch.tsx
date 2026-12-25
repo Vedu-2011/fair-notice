@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { localeOf, switchPath, type Locale } from "@/lib/i18n/locale";
+import { switchPath, type Locale } from "@/lib/i18n/locale";
 
 const CHOICES: { locale: Locale; label: string }[] = [
   { locale: "en", label: "English" },
@@ -11,10 +11,10 @@ const CHOICES: { locale: Locale; label: string }[] = [
 /**
  * "English / Español": plain links to the same page in the other language. Each name is written in its own language and
  * carries its own lang, so a screen reader says it right. The current one is marked, not linked. Hash and query are kept.
+ * `current` is the language the page is written in, not a guess from the address (the 404 page is the same at any address).
  */
-export function LanguageSwitch({ label }: { label: string }) {
+export function LanguageSwitch({ label, current }: { label: string; current: Locale }) {
   const pathname = usePathname() ?? "/";
-  const current = localeOf(pathname);
   return (
     <nav aria-label={label} className="text-lg">
       <ul className="flex items-center gap-x-1">

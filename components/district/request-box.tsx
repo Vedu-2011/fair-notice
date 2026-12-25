@@ -34,14 +34,17 @@ export function RequestBox({ districtName, required, other, missing, locale = "e
   // "Go to the request" on a language card links to #letter-<code>, so the box opens on that language's letter.
   // Older links said ?lang=<code>; they still work.
   useEffect(() => {
-    const openAsked = () => {
-      const { hash, search } = window.location;
-      const asked = hash.startsWith(`#${LETTER_ID}`) ? hash.slice(LETTER_ID.length + 1) : new URLSearchParams(search).get("lang");
+    const open = (asked: string | null) => {
       if (asked && [...required, ...other].some((l) => l.lang === asked)) setLang(asked);
     };
-    openAsked();
-    window.addEventListener("hashchange", openAsked);
-    return () => window.removeEventListener("hashchange", openAsked);
+    const fromHash = () => {
+      const { hash } = window.location;
+      return hash.startsWith(`#${LETTER_ID}`) ? hash.slice(LETTER_ID.length + 1) : null;
+    };
+    const onHashChange = () => open(fromHash());
+    open(fromHash() ?? new URLSearchParams(window.location.search).get("lang"));
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, [required, other]);
   const letter = all.find((l) => l.lang === lang) ?? all[0];
   if (!letter) return null;

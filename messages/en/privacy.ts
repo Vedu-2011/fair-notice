@@ -37,7 +37,7 @@ export const privacy = {
       id: "shown",
       heading: "What the site shows",
       items: [
-        "The numbers come from the California Department of Education and count whole schools and districts, never one student. The notices are files that districts put online.",
+        "The student numbers come from the California Department of Education's public files. They are totals for schools and districts, with no student names. In a very small school, a total can be as low as 1. The notices are files that districts put online.",
         "Some pages have a small picture of a notice's first page. If your name or something else about you is in one, tell me and I will take it down.",
         "The people named on the page for researchers are experts whose words or published work I quote.",
       ],

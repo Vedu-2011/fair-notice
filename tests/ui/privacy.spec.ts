@@ -81,6 +81,11 @@ test("an older ?lang= link still opens that letter, and an unknown one is ignore
   await open(page, `${DISTRICT}?lang=ko#do-heading`);
   const select = page.locator("section:has(#do-heading) select");
   await expect(select).toHaveValue("ko");
+  // Moving around the page afterwards (the skip link does this) keeps the letter the visitor picked.
+  await select.selectOption("es");
+  await page.evaluate(() => { window.location.hash = "main"; });
+  await page.waitForTimeout(200);
+  await expect(select).toHaveValue("es");
   await open(page, `${DISTRICT}?lang=%3Cscript%3E#letter-%22%3E%3Cimg%20src=x%3E`);
   await expect(select).toHaveValue(/^[a-z]{2,3}(-\w+)?$/);
 });

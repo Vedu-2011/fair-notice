@@ -38,7 +38,7 @@ export const privacy: Messages["privacy"] = {
       id: "shown",
       heading: "Qué muestra el sitio",
       items: [
-        "Los números vienen del Departamento de Educación de California y cuentan escuelas y distritos enteros, nunca a un solo estudiante. Los avisos son archivos que los distritos pusieron en internet.",
+        "Los números de estudiantes vienen de los archivos públicos del Departamento de Educación de California. Son totales por escuela y por distrito, sin nombres de estudiantes. En una escuela muy pequeña, un total puede ser de solo 1. Los avisos son archivos que los distritos pusieron en internet.",
         "Algunas páginas tienen una imagen pequeña de la primera página de un aviso. Si su nombre u otro dato suyo aparece en una, dígame y la quito.",
         "Las personas nombradas en la página para investigadores son expertos cuyas palabras o trabajos publicados cito.",
       ],
@@ -46,7 +46,7 @@ export const privacy: Messages["privacy"] = {
     {
       id: "young",
       heading: "Estudiantes y niños",
-      items: ["El sitio nunca pide nombre, edad, cuenta de la escuela ni foto, a nadie de ninguna edad. Por favor, no ponga el nombre ni los datos de un niño en una publicación de GitHub."],
+      items: ["El sitio nunca pide nombre, edad, cuenta de la escuela ni foto, a nadie de ninguna edad. Por favor, no ponga el nombre ni los datos de un niño en una publicación pública de GitHub."],
     },
   ],
   vercelLink: "Lea la política de privacidad de Vercel (en inglés)",

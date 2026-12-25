@@ -6,11 +6,11 @@ const DISTRICT = LIVE ? "/district/38684780000000" : "/district/99000010000000";
 const SITE = "https://fair-notice.vercel.app";
 const PAGES = ["/", "/languages", "/method", "/research", "/privacy", DISTRICT, `${DISTRICT}/print`];
 const ALL = [...PAGES, ...PAGES.map((p) => (p === "/" ? "/es" : `/es${p}`))];
-const UNKNOWN = "/no-such-page";
+const UNKNOWN = ["/no-such-page", "/es/no-such-page"];
 const WIDTHS = [375, 1440];
 
 test("every kind of answer carries the protective headers", async ({ request }) => {
-  for (const path of [...ALL, UNKNOWN, "/district/nope", "/search-index/en", "/data/findings.csv", "/robots.txt", "/sitemap.xml"]) {
+  for (const path of [...ALL, ...UNKNOWN, "/district/nope", "/search-index/en", "/data/findings.csv", "/robots.txt", "/sitemap.xml"]) {
     const h = (await request.get(path)).headers();
     const csp = h["content-security-policy"] ?? "";
     for (const rule of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", "connect-src 'self'"]) {
@@ -25,7 +25,7 @@ test("every kind of answer carries the protective headers", async ({ request }) 
   }
 });
 
-for (const path of [...ALL, UNKNOWN]) {
+for (const path of [...ALL, ...UNKNOWN]) {
   test(`${path}: nothing blocked or broken, fits the screen, axe 0, footer links to privacy`, async ({ page }) => {
     const problems: string[] = [];
     page.on("console", (m) => { if (["error", "warning"].includes(m.type())) problems.push(m.text()); });
@@ -37,10 +37,10 @@ for (const path of [...ALL, UNKNOWN]) {
       const axe = await new AxeBuilder({ page }).analyze();
       expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`), `${width}`).toEqual([]);
     }
-    const spanish = path.startsWith("/es");
+    const spanish = path.startsWith("/es") && !UNKNOWN.includes(path); // the 404 page is one page, in both languages
     await expect(page.locator("footer").getByRole("link", { name: spanish ? "Privacidad" : "Privacy" })).toHaveAttribute("href", spanish ? "/es/privacy" : "/privacy");
     // The browser itself logs the 404 of a page that does not exist.
-    expect(problems.filter((p) => !(path === UNKNOWN && /status of 404/.test(p)))).toEqual([]);
+    expect(problems.filter((p) => !(UNKNOWN.includes(path) && /status of 404/.test(p)))).toEqual([]);
   });
 }
 
