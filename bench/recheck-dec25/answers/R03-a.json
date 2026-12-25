@@ -1,0 +1,13 @@
+{
+ "pair": "R03",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://www.svesd.net/fs/resource-manager/view/b5aae601-44a7-4e8e-9c64-0c120ff95961",
+ "listedOn": "https://www.svesd.net/enrollment/parent-annual-notification",
+ "year": "2026-27",
+ "evidence": "listed",
+ "proof": "26-27 Annual Notification in Spanish",
+ "proofFrom": "text",
+ "notes": "The Parent Annual Notification page lists '26-27 Annual Notification in Spanish' as its own file, separate from the English one. The file could not be opened with browse.py (it starts as a download, 2 tries), so its language and contents were not confirmed. The Parent Handbook page also lists 'Spanish Parent/Student Handbook 26-27' (https://www.svesd.net/fs/resource-manager/view/a39c6178-ea99-4822-aa83-3d7f5041d458), which failed to open the same way.",
+ "pagesOpened": 6
+}
