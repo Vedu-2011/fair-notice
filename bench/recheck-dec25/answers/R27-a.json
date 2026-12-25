@@ -1,0 +1,13 @@
+{
+ "pair": "R27",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://www.fcusd.org/fs/resource-manager/view/d8d18c52-b640-431b-814a-adb35b70b55d",
+ "listedOn": "https://www.fcusd.org/family-community/rights-and-responsibilities",
+ "year": "2026-27",
+ "evidence": "listed",
+ "proof": "2026-27 Parents Rights and Responsibilities/Student Code of Conduct - Spanish",
+ "proofFrom": "text",
+ "notes": "The Rights and Responsibilities page lists a 2026-27 Spanish file next to the English and Russian ones, and a 2025-26 Spanish file too. Both Spanish links start a file download that browse.py could not open, so the text inside was not read and the Spanish is known only from the title. I also tried the same file on fcusdorg.finalsite.com, which robots.txt blocked, so it was not opened.",
+ "pagesOpened": 3
+}

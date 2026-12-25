@@ -1,0 +1,13 @@
+{
+ "pair": "R07",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://www.turlock.k12.ca.us/fs/resource-manager/view/090b4cd4-d2b8-4b8e-afb2-208615eff0be",
+ "listedOn": "https://www.turlock.k12.ca.us/student-services/student-services/annual-parent-notifications",
+ "year": "2026-27",
+ "evidence": "listed",
+ "proof": "Annual Parent Notifications (Spanish)",
+ "proofFrom": "text",
+ "notes": "The district's Annual Parent Notifications page lists this Spanish file under the heading '2026-2027 Annual Parent Notifications', next to the English one. The file starts a download that browse.py could not open, so its contents, language and year were not read; the year comes from the page heading.",
+ "pagesOpened": 5
+}
