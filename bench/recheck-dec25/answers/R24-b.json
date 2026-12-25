@@ -1,0 +1,13 @@
+{
+ "pair": "R24",
+ "checker": "b",
+ "answer": "CANT_CHECK",
+ "link": "https://5il.co/20k1l",
+ "listedOn": "https://www.luesd.k12.ca.us/page/parent-student-handbook",
+ "year": null,
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "The Parent & Student Handbook page describes the Annual Notification and links a 'Spanish Parent & Student Handbook' (https://5il.co/20k1l) next to the English one (https://5il.co/20k1m). Both files are on 5il.co, which robots.txt blocks, and neither the link titles nor the page give a school year, so I could not confirm that the Spanish file is current. All seven school home pages I opened link only the same English file; the 2026/2027 English-Spanish notice on the Complaints page covers uniform complaints only, so it does not count.",
+ "pagesOpened": 19
+}

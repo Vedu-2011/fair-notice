@@ -1,0 +1,13 @@
+{
+ "pair": "R26",
+ "checker": "a",
+ "answer": "NO",
+ "link": null,
+ "listedOn": "https://www.pylusd.org/apps/pages/index.jsp?uREC_ID=282444&type=d&pREC_ID=644573",
+ "year": null,
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "The Parent Info Handbook page says the 2026-27 handbook will be available in English and Spanish on 8/1/26, but the only handbook link there is '2026-27 Parent Information Handbook - ENGLISH' (https://4.files.edl.io/725b/08/07/26/190456-f8309dda-67f4-4fc4-9cde-98fee7a204ec.pdf); robots.txt blocked that PDF, so I could not check inside it for Spanish pages. No Spanish handbook was linked on the data confirmation, back to school, student services, enrollment, complaints, family resource or public notices pages (only Spanish enrollment, data confirmation and complaint papers). One school, Melrose Elementary, links a 2025-26 Spanish parent handbook (https://docs.google.com/document/d/1-QciwkuYu8-9_NIqBMeV1084F2K66bH7/edit), but it holds school rules only: a search of the whole file found no 48980, 'derechos', complaint procedure or directory information, so I did not count it.",
+ "pagesOpened": 19
+}
