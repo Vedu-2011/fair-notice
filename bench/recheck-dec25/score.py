@@ -109,12 +109,11 @@ def main():
         table(f"Fair Notice, key = {key}", rows, "ours", key)
         table(f"Chatbot, key = {key}", rows, "chat", key)
     table("Chatbot, key = final, an old-year yes counted as can't tell", rows, "chatStrict", "final")
-    settled = [r for r in rows if r["final"] in ("YES", "NO")]
-    for field in ("chat", "chatStrict"):
-        ours, chat = ({r["pair"] for r in settled if mark(r[k], r["final"]) == "right"} for k in ("ours", field))
+    for key, field in (("final", "chat"), ("only2627", "chat"), ("onlyOpened", "chat"), ("final", "chatStrict")):
+        ours, chat = ({r["pair"] for r in rows if mark(r[k], r[key]) == "right"} for k in ("ours", field))
         a, b = len(ours - chat), len(chat - ours)
         p = min(1, 2 * sum(comb(a + b, i) for i in range(min(a, b) + 1)) / 2 ** (a + b))
-        print(f"same pairs, {field}: only Fair Notice right {a} | only the chatbot right {b} | both {len(ours & chat)} | exact sign test p = {p:.3f}")
+        print(f"same pairs, key = {key}, {field}: only Fair Notice right {a} | only the chatbot right {b} | both {len(ours & chat)} | exact sign test p = {p:.3f}")
     for who, claim, field in (("Fair Notice", "ours", "ourLinks"), ("Chatbot", "chat", "chatLinks")):
         posted = [r for r in rows if r[claim] == "posted"]
         print(f"\n{who} says posted: {len(posted)} | with a RIGHT link {wilson(sum('RIGHT' in r[field] for r in posted), len(posted))}"
