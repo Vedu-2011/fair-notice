@@ -1,0 +1,162 @@
+[
+ {
+  "n": 161,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The handbook page links only the 2026-27 English file; it says a Spanish one will be available on 8/1/26 but no Spanish file is linked."
+ },
+ {
+  "n": 162,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Department page links one 2026-2027 Annual Parent Notification & Handbook file on Google Drive and does not label or list any Spanish version."
+ },
+ {
+  "n": 163,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the Special Education Rights of Parents and Children leaflet by language (Vietnamese included), not the yearly parents' rights notice, and shows no year."
+ },
+ {
+  "n": 164,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "School home page only; it lists no yearly rights notice or handbook in Spanish."
+ },
+ {
+  "n": 165,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists a Spanish Parent Student Handbook, but the linked file is named 2024-2025 (older year); only the English one is named 2025-2026. The Spanish file itself was not opened."
+ },
+ {
+  "n": 166,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Two-page English board policy BP 5020 on parent rights, not the yearly notice and not in Spanish."
+ },
+ {
+  "n": 167,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the 2026-27 Annual Notification in English and Spanish only, no Chinese."
+ },
+ {
+  "n": 168,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Only a bot-check (CAPTCHA) page came up on both tries; the second was browse.py's saved copy, so the page was never seen. The address is a state CDE profile, not a district page."
+ },
+ {
+  "n": 169,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists 'Parent & Student Rights and Responsibilities Handbook (Spanish)' but shows no year for it, and the file would not open in browse.py (starts a download), so 2025-26 or 2026-27 could not be confirmed; undated counts as wrong."
+ },
+ {
+  "n": 170,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow this file, so it was not opened."
+ },
+ {
+  "n": 171,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Public notice page lists handbooks for 24-25 and 25-26 with no Spanish label, and its only Spanish item is a 2016 parent involvement policy."
+ },
+ {
+  "n": 172,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "English Title I family engagement policy in a 2019-2020 folder, not the yearly rights notice."
+ },
+ {
+  "n": 173,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The site answers 404 - Page Not Found."
+ },
+ {
+  "n": 174,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Vietnamese parent/student handbook, but for 2022-2023, an older year."
+ },
+ {
+  "n": 175,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the 2026-2027 Annual Notification To Parents with no Chinese version listed."
+ },
+ {
+  "n": 176,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The file answers HTTP 404, page not found."
+ },
+ {
+  "n": 177,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Lemoore High School page lists a 2026-2027 handbook with no Spanish label; its Spanish handbook is 2023-24, an older year."
+ },
+ {
+  "n": 178,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Spanish special education handbook for parents, revised September 2014, not the yearly rights notice."
+ },
+ {
+  "n": 179,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Complaint procedures page; its Spanish files are uniform complaint notices and forms, not the yearly rights notice or handbook."
+ },
+ {
+  "n": 180,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Parents page lists the Annual Notification for 2024-2025 (older year) and a 25-26 handbook with no Spanish label; Spanish is only a translate-widget choice."
+ }
+]

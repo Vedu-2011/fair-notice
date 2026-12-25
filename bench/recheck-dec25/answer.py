@@ -7,12 +7,13 @@ Prints SAVED, or says what to fix.
 """
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STATE = HERE / "_state"
+STATE = Path(os.environ.get("RECHECK_STATE", HERE / "_state"))  # the second look uses an empty folder, so every link is really opened again
 ANSWERS = {"YES", "NO", "CANT_CHECK"}
 YEARS = {"2026-27", "2025-26"}
 

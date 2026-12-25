@@ -15,6 +15,7 @@ Every load is logged to _state/log.jsonl.
 import fcntl
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -30,7 +31,7 @@ from protego import Protego
 
 UA = "FairNoticeResearch/0.1 (student project)"
 HERE = Path(__file__).resolve().parent
-STATE = HERE / "_state"
+STATE = Path(os.environ.get("RECHECK_STATE", HERE / "_state"))  # the second look uses an empty folder, so every link is really opened again
 MAX_LOADS = 20
 HOST_DELAY = 2.0
 MAX_HOPS = 6

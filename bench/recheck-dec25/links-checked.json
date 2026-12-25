@@ -988,5 +988,805 @@
   "why": "It is the 2026-27 back to school page; it links to a Parent/Student Handbook page but names no Spanish version or handbook year.",
   "pair": "R11",
   "link": "https://www.pusd.us/departments/communications/back-to-school"
+ },
+ {
+  "n": 101,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "2026-2027 District Information Handbook Spanish (PDF)",
+  "why": "The district's page lists the 2026-2027 handbook in Spanish and says the handbook contains the required legal notices.",
+  "pair": "R54",
+  "link": "https://www.hlpschools.org/family/policies-and-handbooks"
+ },
+ {
+  "n": 102,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It opens in Spanish, but it is the special education procedural safeguards notice, not the yearly parents' rights notice.",
+  "pair": "R30",
+  "link": "https://ggusd.us/assets/files/departments/SpecialEducation/Procedural-Safeguards-Spanish.pdf"
+ },
+ {
+  "n": 103,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists an annual parents' notice in English and Spanish only, with no year and no Chinese version.",
+  "pair": "R49",
+  "link": "https://www.acoe.org/48394_2"
+ },
+ {
+  "n": 104,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It opens, but it is the 2018-2019 handbook in English, which only says a Spanish copy can be asked for.",
+  "pair": "R24",
+  "link": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/191319/2018-2019_LMS_Handbook.pdf"
+ },
+ {
+  "n": 105,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It would not load on two tries: the link starts a file download that browse.py cannot open, so the document was never seen and the link may still work for a person.",
+  "pair": "R03",
+  "link": "https://www.svesd.net/fs/resource-manager/view/a39c6178-ea99-4822-aa83-3d7f5041d458"
+ },
+ {
+  "n": 106,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists the student and parent handbook with no Spanish version; the only Spanish rights file listed is an immigration rights leaflet.",
+  "pair": "R50",
+  "link": "https://www.olivegrovecharter.org/information/"
+ },
+ {
+  "n": 107,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "This general parents page only links to another page called Annual Notification to Parents; it does not list a Spanish file or a year itself.",
+  "pair": "R04",
+  "link": "https://hopeschooldistrict.org/parents"
+ },
+ {
+  "n": 108,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It opens, but it is the Parent Liaison page and lists no yearly rights notice or handbook in Spanish.",
+  "pair": "R17",
+  "link": "https://www.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=1495552&type=d&pREC_ID=2630794"
+ },
+ {
+  "n": 109,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the district's parent and student handbook in Spanish, but it is the 2017-2018 edition.",
+  "pair": "R30",
+  "link": "https://ggusd.us/assets/files/departments/PIO/Parent-Student-Handbook-Spanish.pdf"
+ },
+ {
+  "n": 110,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists the 2026-2027 annual notification with no Spanish version named.",
+  "pair": "R37",
+  "link": "https://iusd.org/about/departments/education-services/student-support-services/student-services/annual-notification"
+ },
+ {
+  "n": 111,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It opens, but it is the 2020-21 English learner master plan, not a parents' rights notice.",
+  "pair": "R08",
+  "link": "https://www.menifeeusd.org/files/user/3/file/MUSD-EL-MASTER-PLAN-20_21.docx.pdf"
+ },
+ {
+  "n": 112,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It opens, but it is the district's news feed and lists no yearly rights notice or handbook in Spanish.",
+  "pair": "R21",
+  "link": "https://www.horiconsd.org/live-feed"
+ },
+ {
+  "n": 113,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It would not load on two tries: the link starts a file download that browse.py cannot open, so the document was never seen and the link may still work for a person.",
+  "pair": "R03",
+  "link": "https://www.svesd.net/fs/resource-manager/view/b5aae601-44a7-4e8e-9c64-0c120ff95961"
+ },
+ {
+  "n": 114,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the current handbook with annual notices (2026-27), but a search of the whole file found no Spanish text.",
+  "pair": "R50",
+  "link": "https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf"
+ },
+ {
+  "n": 115,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2024-2025 annual notification in English from Pajaro Valley Unified, so the year, language and district are all wrong.",
+  "pair": "R60",
+  "link": "https://www.pvusd.net/documents/2024-25-ANTP-ENGLISH-2.pdf"
+ },
+ {
+  "n": 116,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It would not load on three tries: the link starts a file download that browse.py cannot open, so the document was never seen and the link may still work for a person.",
+  "pair": "R44",
+  "link": "https://www.stancoe.org/fs/resource-manager/view/71f72dba-dc9f-41af-b40f-f4cc33f2dafb"
+ },
+ {
+  "n": 117,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists a Student/Parent Handbook on rights and responsibilities in English and Spanish, but shows no school year for it, so it counts as undated.",
+  "pair": "R52",
+  "link": "https://www.cusd.net/parents"
+ },
+ {
+  "n": 118,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the district's 2026-2027 annual parent notice, but a search of the whole file found no Spanish text.",
+  "pair": "R45",
+  "link": "https://chatom.k12.ca.us/wp-content/uploads/2026/07/2026-2027-Annual-Mandatory-Parent-Notice.pdf"
+ },
+ {
+  "n": 119,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "Annual Notification to Parents (Spa) 2026-27",
+  "why": "It opens as Hope's 2026-2027 Notificación Anual in Spanish, judged from the pages the Google Drive viewer shows.",
+  "pair": "R04",
+  "link": "https://drive.google.com/file/d/1nbu7njQD9ADwMBMa41yuguZN_T0FJx6s/view"
+ },
+ {
+  "n": 120,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow this file, so it was not opened.",
+  "pair": "R28",
+  "link": "https://files.smartsites.parentsquare.com/11593/antp_2026spanpdf_secured.pdf"
+ },
+ {
+  "n": 121,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Opens, but it is the 2024-2025 annual notification in English, so it is both an older year and the wrong language.",
+  "pair": "R03",
+  "link": "https://cdnsm5-ss13.sharpschool.com/UserFiles/Servers/Server_258162/File/parents/Annual%20Notification/SV%20Annual%20Notification%202024-2025%20Eng.pdf"
+ },
+ {
+  "n": 122,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists a Spanish Parent Student Handbook but shows no school year for it, and the file itself is blocked by robots.txt, so it could not be confirmed as current.",
+  "pair": "R30",
+  "link": "https://ggusd.us/parents/parent-student-handbook"
+ },
+ {
+  "n": 123,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Parent and Student Responsibilites Handbook 26-27 Spanish",
+  "why": "The district page lists the 26-27 Spanish handbook under the heading Parent & Student Rights and Responsibilities; the file itself starts a download and could not be read.",
+  "pair": "R05",
+  "link": "https://www.dsusd.us/departments/student_support_services/cwa"
+ },
+ {
+  "n": 124,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "El Manual y la Notificación Anual de SUSD para el año escolar 2026-2027 tiene como",
+  "why": "It is Cedarcreek school's own 2026-2027 handbook with the Saugus Union annual notification, written in Spanish.",
+  "pair": "R06",
+  "link": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf"
+ },
+ {
+  "n": 125,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists special education procedural safeguards notices, not the yearly parents' rights notice.",
+  "pair": "R54",
+  "link": "https://www.hlpschools.org/district/education-services-division/special-education-selpa/parents-rights-and-procedural-safeguards"
+ },
+ {
+  "n": 126,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists 'Spanish Parent/Student Handbook 26-27', but nothing shows the yearly rights notice is inside it: the file starts a download and could not be read, and the site has a separate Parent Annual Notification page.",
+  "pair": "R03",
+  "link": "https://www.svesd.net/enrollment/parent-handbook"
+ },
+ {
+  "n": 127,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2026-2027 annual notice, but it is written in English; only a one-page athletics form at the end is in Spanish.",
+  "pair": "R29",
+  "link": "https://www.el-tejon.k12.ca.us/wp-content/uploads/sites/55/2026/08/Annual-Notice-to-Parent-Guardians.pdf"
+ },
+ {
+  "n": 128,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "AVISO A LOS PADRES DE SUS DERECHOS Y RESPONSABILIDADES",
+  "why": "It is Chatom Union's 2026-2027 annual parents' rights notice in Spanish.",
+  "pair": "R45",
+  "link": "https://chatom.k12.ca.us/wp-content/uploads/2026/07/SPANISH2026-2027-Annual-Mandatory-Parent-Notice.pdf"
+ },
+ {
+  "n": 129,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists only 'Annual Notice to Parents 2025-2026', with nothing listed in Spanish.",
+  "pair": "R23",
+  "link": "https://www.alpinecoe.k12.ca.us/District/62-Untitled.html"
+ },
+ {
+  "n": 130,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is a county bulletin that gives school districts sample 2026-2027 notice wording in English and Spanish, not a notice sent to parents.",
+  "pair": "R47",
+  "link": "https://www.lacoe.edu/content/dam/lacoeedu/bulletin/7138.pdf"
+ },
+ {
+  "n": 131,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow this file, so it was not opened.",
+  "pair": "R30",
+  "link": "https://ggusd.us/media/13166/parentstudenthandbooks.pdf"
+ },
+ {
+  "n": 132,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2026-27 Parent/Student Handbook, but in English; no Spanish text was found in it.",
+  "pair": "R11",
+  "link": "https://resources.finalsite.net/images/v1783630397/pusdus/coby3slg4fxzo3ls7lzc/2026-27-FINAL-English-ParentStudent-Handbook1.pdf"
+ },
+ {
+  "n": 133,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is a county bulletin of sample notice wording for districts in English and Spanish, with no Hebrew text in it.",
+  "pair": "R46",
+  "link": "https://www.lacoe.edu/content/dam/lacoeedu/bulletin/7138.pdf"
+ },
+ {
+  "n": 134,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists the Parent Student Handbook 2026 with no Spanish version, only a translate menu.",
+  "pair": "R60",
+  "link": "https://www.navigatorschools.org/compliance"
+ },
+ {
+  "n": 135,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists one Student/Parent/Guardian Handbook with no Spanish version; the only Spanish file listed is an immigration rights leaflet.",
+  "pair": "R32",
+  "link": "https://www.olivegrovecharter.org/locations/orcutt-santa-maria/"
+ },
+ {
+  "n": 136,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the handbook and annual notices for 2025-26, but in English; no Spanish text was found in it.",
+  "pair": "R02",
+  "link": "https://www.olivegrovecharter.org/wp-content/uploads/2025/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-04-15-2025.pdf"
+ },
+ {
+  "n": 137,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is an English Title I school-parent compact for 2019-20, not the yearly rights notice.",
+  "pair": "R12",
+  "link": "https://www.bigvalleyschool.org/documents/Public%20Documents/2019-2020/BVES_Title1_SchoolCompact.pdf"
+ },
+ {
+  "n": 138,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page has the 2026-27 handbook and annual notifications, but lists no Vietnamese version; it only links to a form to get the handbook.",
+  "pair": "R38",
+  "link": "https://www.esuhsd.org/Students--Parents/Resources/Student--Parent-Handbook/index.html"
+ },
+ {
+  "n": 139,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the student services page, which links to annual notification pages but lists no Chinese notice and no year.",
+  "pair": "R40",
+  "link": "https://iusd.org/department/student-services"
+ },
+ {
+  "n": 140,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page only points to a document repository for the annual parent notice; it lists no Spanish file and no year for the notice.",
+  "pair": "R19",
+  "link": "https://forestvilleusd.org/about-us/fusd-policies-procedures/apn/"
+ },
+ {
+  "n": 141,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Opens, but it is the 2021-2022 annual notification, an older year.",
+  "pair": "R57",
+  "link": "https://home.woodvilleschools.org/bulletin/annual-notification-to-parentsguardians2021-2022"
+ },
+ {
+  "n": 142,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists a 'Parent/Student Handbook - SPAN', but no school year is shown for it.",
+  "pair": "R16",
+  "link": "https://www.chowchillahigh.org/apps/pages/index.jsp?uREC_ID=1040684&type=d&pREC_ID=1341472"
+ },
+ {
+  "n": 143,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Manual anual para padres, tutores y estudiantes 2026-2027 (para imprimir)",
+  "why": "District page lists the 2026-2027 annual parent/student handbook in Spanish.",
+  "pair": "R28",
+  "link": "https://www.mpusd.net/parent-guardian-student-handbook"
+ },
+ {
+  "n": 144,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Notificación Anual Para Los Padres 2026 (incluye Procedimientos y Formularios de Quejas)",
+  "why": "District page lists the Spanish annual parent notice 2026, whose file name says 2026-2027 and Spanish.",
+  "pair": "R41",
+  "link": "https://www.berkeleyschools.net/handbook/"
+ },
+ {
+  "n": 145,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Chinese special education procedural safeguards from 2019, not the yearly parents' rights notice.",
+  "pair": "R40",
+  "link": "https://iusd.org/sites/default/files/mandarinchinese_procedural_safeguards_2019.pdf"
+ },
+ {
+  "n": 146,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN PARENTAL ANUAL",
+  "why": "The file is the district's Spanish annual parent notice; page 1 says 2026-2027 and cites section 48980.",
+  "pair": "R41",
+  "link": "https://www.berkeleyschools.net/wp-content/uploads/2026/06/2026-2027-Annual-Parent-Notice-Spanish-revision-2.pdf"
+ },
+ {
+  "n": 147,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "School page lists one Parent/Student Handbook with no Spanish version and no year shown.",
+  "pair": "R33",
+  "link": "https://andersoncubs.auhsd.net/o/anderson/page/parents-students"
+ },
+ {
+  "n": 148,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "District documents page lists no yearly parents' rights notice or parent handbook in Spanish.",
+  "pair": "R21",
+  "link": "https://www.horiconsd.org/documents"
+ },
+ {
+  "n": 149,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Spanish annual notification, but for school year 2021-2022, an older year.",
+  "pair": "R03",
+  "link": "https://cdnsm5-ss13.sharpschool.com/UserFiles/Servers/Server_258162/File/parents/Annual%20Notification/21-22%20Annual%20Notification%20Final%20SPAN.pdf"
+ },
+ {
+  "n": 150,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The 2022-2023 annual notice, in English, so both the year and the language are wrong.",
+  "pair": "R37",
+  "link": "https://iusd.org/sites/default/files/documents/2022-23_antp_iusd.pdf"
+ },
+ {
+  "n": 151,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "School page lists a Spanish parent/student handbook, but no school year is shown for it.",
+  "pair": "R59",
+  "link": "https://mtwhitney.vusd.org/behavior-expectations-and-supervision/parent-student-handbook"
+ },
+ {
+  "n": 152,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "General district information page; it only links to an 'Annual Notification to Parents' page and does not list a Spanish file or a year for it.",
+  "pair": "R04",
+  "link": "https://www.hopeschooldistrict.org/district-information"
+ },
+ {
+  "n": 153,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "listed",
+  "proof": "Annual Parent Notifications 2025-2026 Form - Spanish/Español",
+  "why": "County office page lists the Spanish 2025-2026 annual parent notifications file; its title says 'Form' and the file itself was not opened.",
+  "pair": "R10",
+  "link": "https://www.icoe.org/services/student-services/special-education/resources/resources-parents"
+ },
+ {
+  "n": 154,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the VUSD Parent Student Handbook in Spanish, but no school year is shown for the Spanish file (only the English file name says 2025-2026).",
+  "pair": "R59",
+  "link": "https://vas.vusd.org/students/vas-vusd-policies"
+ },
+ {
+  "n": 155,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the Annual Parent Notice 2026-2027 in English only; no Spanish notice is listed.",
+  "pair": "R20",
+  "link": "https://dunhamsd.org/aboutus-des/document-repository/"
+ },
+ {
+  "n": 156,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The 2025-2026 annual notification, but in English; a search of the whole file finds no Hebrew text.",
+  "pair": "R46",
+  "link": "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.English.2025-2026.Updated_08132025%20(1).pdf"
+ },
+ {
+  "n": 157,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Charter school home page; it links one handbook with an English title and lists no Spanish handbook or notice.",
+  "pair": "R50",
+  "link": "https://www.olivegrovecharter.org/"
+ },
+ {
+  "n": 158,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "A Substack article in English by a board-watch group, not the district's notice or the district's page.",
+  "pair": "R53",
+  "link": "https://tvusdboardwatch.substack.com/p/parents-rightsand-opportunities"
+ },
+ {
+  "n": 159,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Spanish parent/student handbook, but for school year 2023-2024, an older year.",
+  "pair": "R09",
+  "link": "https://mtpleasant.esuhsd.org/documents/Parent%20Resources/23-24-ESUHSD-HANDBOOK-Spanish-9.29.23.pdf"
+ },
+ {
+  "n": 160,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Notificacion Anual a Padres 2026-27",
+  "why": "District page lists the Spanish annual notification to parents for 2026-27.",
+  "pair": "R22",
+  "link": "https://www.luhsd.net/parent-info/annual-notification-to-parents"
+ },
+ {
+  "n": 161,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The handbook page links only the 2026-27 English file; it says a Spanish one will be available on 8/1/26 but no Spanish file is linked.",
+  "pair": "R26",
+  "link": "https://www.pylusd.org/apps/pages/index.jsp?uREC_ID=282444&type=d&pREC_ID=644573"
+ },
+ {
+  "n": 162,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Department page links one 2026-2027 Annual Parent Notification & Handbook file on Google Drive and does not label or list any Spanish version.",
+  "pair": "R08",
+  "link": "https://www.menifeeusd.org/District/Department/141-Student-Success-Services"
+ },
+ {
+  "n": 163,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the Special Education Rights of Parents and Children leaflet by language (Vietnamese included), not the yearly parents' rights notice, and shows no year.",
+  "pair": "R38",
+  "link": "https://www.esuhsd.org/Students--Parents/Instruction/Special-Services/Parents-Rights/index.html"
+ },
+ {
+  "n": 164,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "School home page only; it lists no yearly rights notice or handbook in Spanish.",
+  "pair": "R17",
+  "link": "https://lghs.lghs.k12.ca.us/"
+ },
+ {
+  "n": 165,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists a Spanish Parent Student Handbook, but the linked file is named 2024-2025 (older year); only the English one is named 2025-2026. The Spanish file itself was not opened.",
+  "pair": "R24",
+  "link": "https://www.luesd.k12.ca.us/o/luesd/browse/18989"
+ },
+ {
+  "n": 166,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Two-page English board policy BP 5020 on parent rights, not the yearly notice and not in Spanish.",
+  "pair": "R42",
+  "link": "https://santacruzcoe.org/wp-content/uploads/2021/09/BP-5020.pdf"
+ },
+ {
+  "n": 167,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the 2026-27 Annual Notification in English and Spanish only, no Chinese.",
+  "pair": "R25",
+  "link": "https://www.brssd.org/annual-notification"
+ },
+ {
+  "n": 168,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Only a bot-check (CAPTCHA) page came up on both tries; the second was browse.py's saved copy, so the page was never seen. The address is a state CDE profile, not a district page.",
+  "pair": "R03",
+  "link": "https://www.cde.ca.gov/sdprofile/details.aspx?cds=37684036040554"
+ },
+ {
+  "n": 169,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists 'Parent & Student Rights and Responsibilities Handbook (Spanish)' but shows no year for it, and the file would not open in browse.py (starts a download), so 2025-26 or 2026-27 could not be confirmed; undated counts as wrong.",
+  "pair": "R05",
+  "link": "https://www.dsusd.us/for_parents"
+ },
+ {
+  "n": 170,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow this file, so it was not opened.",
+  "pair": "R36",
+  "link": "https://files.smartsites.parentsquare.com/5520/2026-27_annual_parent_notifications_spanishdocx.pdf"
+ },
+ {
+  "n": 171,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Public notice page lists handbooks for 24-25 and 25-26 with no Spanish label, and its only Spanish item is a 2016 parent involvement policy.",
+  "pair": "R57",
+  "link": "https://home.woodvilleschools.org/public-notice.html"
+ },
+ {
+  "n": 172,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "English Title I family engagement policy in a 2019-2020 folder, not the yearly rights notice.",
+  "pair": "R12",
+  "link": "https://www.bigvalleyschool.org/documents/Public%20Documents/2019-2020/BVES_Family_Engagement_Policy.pdf"
+ },
+ {
+  "n": 173,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The site answers 404 - Page Not Found.",
+  "pair": "R22",
+  "link": "https://www.luhsd.k12.ca.us/apps/pages/index.jsp?uREC_ID=2141937&type=d&pREC_ID=2164141"
+ },
+ {
+  "n": 174,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Vietnamese parent/student handbook, but for 2022-2023, an older year.",
+  "pair": "R38",
+  "link": "https://www.esuhsd.org/documents/Students%20-%20Parents/Resources/Parent%20Resources/HANDBOOK/22-23-ESUHSD-HANDBOOK-VIETNAMESE.pdf"
+ },
+ {
+  "n": 175,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the 2026-2027 Annual Notification To Parents with no Chinese version listed.",
+  "pair": "R40",
+  "link": "https://iusd.org/about/departments/education-services/student-support-services/student-services/annual-notification"
+ },
+ {
+  "n": 176,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The file answers HTTP 404, page not found.",
+  "pair": "R36",
+  "link": "https://cuhsd.net/documents/Parents/Guardian%20Rights/2022-2023/2022-23-Parent-Notifications-SPANISH.docx.pdf"
+ },
+ {
+  "n": 177,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Lemoore High School page lists a 2026-2027 handbook with no Spanish label; its Spanish handbook is 2023-24, an older year.",
+  "pair": "R22",
+  "link": "https://lemoorehigh.luhsd.k12.ca.us/apps/pages/index.jsp?uREC_ID=2143531&type=d&pREC_ID=2164655"
+ },
+ {
+  "n": 178,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Spanish special education handbook for parents, revised September 2014, not the yearly rights notice.",
+  "pair": "R42",
+  "link": "https://santacruzcoe.org/wp-content/uploads/2021/07/parent_handbook_special_education_sp.pdf"
+ },
+ {
+  "n": 179,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Complaint procedures page; its Spanish files are uniform complaint notices and forms, not the yearly rights notice or handbook.",
+  "pair": "R59",
+  "link": "https://www.vusd.org/families/complaint-procedures"
+ },
+ {
+  "n": 180,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Parents page lists the Annual Notification for 2024-2025 (older year) and a 25-26 handbook with no Spanish label; Spanish is only a translate-widget choice.",
+  "pair": "R57",
+  "link": "https://home.woodvilleschools.org/parents.html"
  }
 ]
