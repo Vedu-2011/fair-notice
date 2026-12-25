@@ -1,0 +1,162 @@
+[
+ {
+  "n": 61,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It opens the district's 2026-2027 annual notices, but the file is in English; its only Spanish is a line or two saying a Spanish version exists."
+ },
+ {
+  "n": 62,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "This county-run school page lists 'Parent Notice of Rights and Responsibilities - Spanish' but shows no school year for it, so it counts as undated."
+ },
+ {
+  "n": 63,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "This is the page about the translation unit; it lists no Arabic yearly rights notice or handbook, only a general link to the handbook page."
+ },
+ {
+  "n": 64,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is an English-only Big Valley student handbook for 2024-2025, so both the language and the year are wrong."
+ },
+ {
+  "n": 65,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN AL COMIENZO DEL CURSO DE LOS DERECHOS Y RESPONSABILIDADES;",
+  "why": "The link opens the district's 71-page Spanish annual parent notices PDF, which says school year 2026-2027."
+ },
+ {
+  "n": 66,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists a Student/Parent/Guardian Handbook with annual notices under an English title only; the only Spanish item seen is a leaflet on immigration enforcement."
+ },
+ {
+  "n": 67,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists a Spanish 2025-26 annual notice, but it is from Santa Cruz City Schools, a different district from the Santa Cruz County Office of Education."
+ },
+ {
+  "n": 68,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists a 2026-27 Spanish handbook, but it is Petaluma High School's own handbook, and a high school is not part of the elementary district."
+ },
+ {
+  "n": 69,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The browser tool failed on both tries with 'Download is starting', so the file was never seen; the server does seem to send a file."
+ },
+ {
+  "n": 70,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "opened",
+  "proof": "AVISO ANUAL PARA PADRES 2025-2026",
+  "why": "Spanish annual parent notice that names the Imperial County Office of Education; the Drive viewer showed only the first pages, and their footer still says 2023-2024."
+ },
+ {
+  "n": 71,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists the annual notice in English and Spanish and a handbook in English and Spanish, but nothing in Chinese."
+ },
+ {
+  "n": 72,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "2026 2027 Annual Parent Notification - Spanish.pdf",
+  "why": "The Drive folder lists the Spanish annual notification for 2026-27; the folder itself does not name the district and the file was not opened."
+ },
+ {
+  "n": 73,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "listed",
+  "proof": "25_26 Notificación Anual Para Padres o Tutores Respecto A Sus Derechos",
+  "why": "The district's annual notification page lists the Spanish notice for 2025-26."
+ },
+ {
+  "n": 74,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2025-2026 handbook of the school's charter group, but it is in English with only a few Spanish dress code lines, and it points to a separate Annual Notification Guide for the notices."
+ },
+ {
+  "n": 75,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page not found (HTTP 404)."
+ },
+ {
+  "n": 76,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "This is the special programs page; its Chinese files are special education safeguards, not the yearly rights notice."
+ },
+ {
+  "n": 77,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page has many links named only 'Spanish' and a Spanish complaint procedure, but no yearly parents' rights notice named in Spanish with a year."
+ },
+ {
+  "n": 78,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The link answers with a Word file the tool could not show as text; its name says it is only a cover page for the annual notification, and it gives no year."
+ },
+ {
+  "n": 79,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The state website showed a CAPTCHA page instead of the content, and asking again gave the same saved page, so the content was never seen."
+ },
+ {
+  "n": 80,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "2026-27 Parents Rights and Responsibilities/Student Code of Conduct - Spanish",
+  "why": "The district's rights and responsibilities page lists the Spanish document for 2026-27."
+ }
+]

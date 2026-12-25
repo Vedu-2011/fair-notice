@@ -1,0 +1,162 @@
+[
+ {
+  "n": 81,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page not found (404), and the address belongs to Torrance Unified, not Turlock Unified."
+ },
+ {
+  "n": 82,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the Special Education department page, with special education safeguards only, not the yearly notice."
+ },
+ {
+  "n": 83,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "listed",
+  "proof": "Annual Notification (Parents and Guardians) 2025-26 FINAL SPANISH(opens in new window) -> https://www.leusd.k12.ca.us/fs/resource-manager/view/0ac0b124-1b5e-4408-9d1c-57ed99d3a30a",
+  "why": "District Annual Notification page lists the 2025-26 notice in Spanish."
+ },
+ {
+  "n": 84,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "Notificación Anual (Spanish).pdf",
+  "why": "Menifee's 74-page yearly student and parent notice in Spanish, cover dated 2026-2027; judged from the first pages the Drive viewer shows."
+ },
+ {
+  "n": 85,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page not found (404) on the Banning Unified site."
+ },
+ {
+  "n": 86,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2026-27 handbook page, but in English only; it has no Arabic text and lists no Arabic file."
+ },
+ {
+  "n": 87,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "listed",
+  "proof": "Vui lòng truy cập liên kết bên dưới để xem lại Sổ tay dành cho Phụ huynh 25-26.",
+  "why": "High school's parents page points, in Vietnamese, to the 25-26 district parent handbook and says a Vietnamese version is there; the link goes to the district handbook page, not straight to the file."
+ },
+ {
+  "n": 88,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the Aeries student portal page; it does not list the yearly notice or a Spanish handbook."
+ },
+ {
+  "n": 89,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow it, so it was not opened."
+ },
+ {
+  "n": 90,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "listed",
+  "proof": "(opens in new window) -> https://resources.finalsite.net/images/v1754955397/vusdorg/zvnzyrjjegkyynjfkgbr/Parent-Student-Handbook-2025-2026-250811.pdf",
+  "why": "School page lists the district handbook file for 2025-2026 and says it holds both English and Spanish versions."
+ },
+ {
+  "n": 91,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2025-2026 yearly notice, but in English; a search of all 69 pages found no Spanish version inside."
+ },
+ {
+  "n": 92,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the Local Control and Accountability Plan page, not the yearly rights notice."
+ },
+ {
+  "n": 93,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the special education page; its Spanish files are special education rights and a SELPA handbook, not the yearly notice."
+ },
+ {
+  "n": 94,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page not found (404); the file name also says 23-24, an older year."
+ },
+ {
+  "n": 95,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the Dunham handbook in English, with dates from 2021."
+ },
+ {
+  "n": 96,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Second try opened the Rio Vista school home page; it lists a Spanish handbook and annual notifications file but shows no school year for it."
+ },
+ {
+  "n": 97,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is a parent resources page of portal links; it lists no yearly notice or handbook in Spanish."
+ },
+ {
+  "n": 98,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is a 2025-2026 yearly notice in Spanish, but its address (701 W. McCabe Road) and website (muesd.net) are McCabe Union Elementary's, not Central Union High's."
+ },
+ {
+  "n": 99,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2019 special education procedural safeguards in Spanish, not the yearly notice."
+ },
+ {
+  "n": 100,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2026-27 back to school page; it links to a Parent/Student Handbook page but names no Spanish version or handbook year."
+ }
+]
