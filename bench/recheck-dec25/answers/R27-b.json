@@ -1,0 +1,13 @@
+{
+ "pair": "R27",
+ "checker": "b",
+ "answer": "YES",
+ "link": "https://www.fcusd.org/fs/resource-manager/view/d8d18c52-b640-431b-814a-adb35b70b55d#file.pdf",
+ "listedOn": "https://www.fcusd.org/family-community/rights-and-responsibilities",
+ "year": "2026-27",
+ "evidence": "opened",
+ "proof": "Esta notificación anual contiene un resumen de dichos derechos y responsabilidades.",
+ "proofFrom": "text",
+ "notes": "The Rights and Responsibilities page lists '2026-27 Parents Rights and Responsibilities/Student Code of Conduct - Spanish'. The 50-page PDF is in Spanish, says 2026-2027 on page 1 and cites Education Code 48980. The plain link starts a download that browse.py could not load, so I opened the same link with '#file.pdf' added at the end.",
+ "pagesOpened": 5
+}

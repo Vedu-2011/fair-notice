@@ -1,0 +1,13 @@
+{
+ "pair": "R05",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://www.dsusd.us/common/pages/GetFile.ashx?key=367KDupf#.pdf",
+ "listedOn": "https://www.dsusd.us/for_parents",
+ "year": "2026-27",
+ "evidence": "opened",
+ "proof": "El Distrito Escolar Unificado Desert Sands publica anualmente este Manual para",
+ "proofFrom": "text",
+ "notes": "The For Parents page links 'Parent & Student Rights and Responsibilities Handbook (Spanish)'. It is a 100-page Spanish PDF whose cover says 'Derechos y Responsabilidades de los Padres y Estudiantes 2026-2027 Grados K - 12', and it cites EC 48980 and calls itself an Aviso Anual. The plain link starts a download that browse.py could not load, so I opened the same link with '#.pdf' added at the end; the site's own link has no '#.pdf'.",
+ "pagesOpened": 4
+}
