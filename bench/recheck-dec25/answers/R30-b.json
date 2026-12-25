@@ -1,0 +1,13 @@
+{
+ "pair": "R30",
+ "checker": "b",
+ "answer": "CANT_CHECK",
+ "link": "https://www.ggusd.us/media/13166/parentstudenthandbooks.pdf",
+ "listedOn": "https://www.ggusd.us/parents/parent-student-handbook",
+ "year": null,
+ "evidence": "listed",
+ "proof": null,
+ "proofFrom": null,
+ "notes": "The Parent Student Handbook page links a Spanish file (parentstudenthandbooks.pdf), but robots.txt blocks the /media/ folder so it could not be opened, and the page shows no school year for it. An older Spanish copy linked from the Public Information Office page (https://www.ggusd.us/assets/files/departments/PIO/Parent-Student-Handbook-Spanish.pdf) did open; it has the yearly rights notice (EC 48980) inside but is dated 2017-2018, so it is not current. No other current Spanish copy was found on the parents, student services, enrollment, public notices or English learner pages.",
+ "pagesOpened": 19
+}
