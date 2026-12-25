@@ -1,0 +1,1062 @@
+[
+ {
+  "pair": "R01",
+  "district": "Orchard Elementary",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R02",
+  "district": "SBE - Olive Grove Charter - Santa Barbara",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R03",
+  "district": "Spencer Valley Elementary",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {
+   "NOT CHECKED": 2
+  }
+ },
+ {
+  "pair": "R04",
+  "district": "Hope Elementary",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R05",
+  "district": "Desert Sands Unified",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R06",
+  "district": "Saugus Union",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R07",
+  "district": "Turlock Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R08",
+  "district": "Menifee Union",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R09",
+  "district": "East Side Union High",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "CANT_CHECK",
+  "final": "CANT_CHECK",
+  "changedByLink": false,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R10",
+  "district": "Imperial County Office of Education",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 1
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R11",
+  "district": "Pasadena Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R12",
+  "district": "Big Valley Joint Unified",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R13",
+  "district": "Rowland Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 1
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R14",
+  "district": "Santa Rita Union Elementary",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 1
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R15",
+  "district": "Banning Unified",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "CANT_CHECK",
+  "final": "CANT_CHECK",
+  "changedByLink": false,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R16",
+  "district": "Chowchilla Union High",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R17",
+  "district": "Le Grand Union High",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R18",
+  "district": "Konocti Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 1
+  },
+  "ourLinks": {
+   "NOT CHECKED": 2
+  }
+ },
+ {
+  "pair": "R19",
+  "district": "Forestville Union Elementary",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R20",
+  "district": "Dunham Elementary",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R21",
+  "district": "Horicon Elementary",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R22",
+  "district": "Lemoore Union High",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R23",
+  "district": "Alpine County Office of Education",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R24",
+  "district": "Lemoore Union Elementary",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R25",
+  "district": "Belmont-Redwood Shores Elementary",
+  "language": "Chinese",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R26",
+  "district": "Placentia-Yorba Linda Unified",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R27",
+  "district": "Folsom-Cordova Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 1
+  },
+  "ourLinks": {
+   "NOT CHECKED": 2
+  }
+ },
+ {
+  "pair": "R28",
+  "district": "Monterey Peninsula Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R29",
+  "district": "El Tejon Unified",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R30",
+  "district": "Garden Grove Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {
+   "NOT CHECKED": 2
+  }
+ },
+ {
+  "pair": "R31",
+  "district": "Sulphur Springs Union",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R32",
+  "district": "SBE - Olive Grove Charter - Orcutt/Santa Maria",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R33",
+  "district": "Anderson Union High",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R34",
+  "district": "Lake Elsinore Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 1
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R35",
+  "district": "Petaluma City Elementary",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R36",
+  "district": "Central Union High",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R37",
+  "district": "Irvine Unified",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R38",
+  "district": "East Side Union High",
+  "language": "Vietnamese",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "CANT_CHECK",
+  "final": "CANT_CHECK",
+  "changedByLink": false,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R39",
+  "district": "Oakland Unified",
+  "language": "Arabic",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R40",
+  "district": "Irvine Unified",
+  "language": "Chinese",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R41",
+  "district": "Berkeley Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R42",
+  "district": "Santa Cruz County Office of Education",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R43",
+  "district": "Big Oak Flat-Groveland Unified",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R44",
+  "district": "Stanislaus County Office of Education",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R45",
+  "district": "Chatom Union",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {
+   "NOT CHECKED": 2
+  }
+ },
+ {
+  "pair": "R46",
+  "district": "Los Angeles County Office of Education",
+  "language": "Hebrew",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R47",
+  "district": "Los Angeles County Office of Education",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R48",
+  "district": "South Bay Union",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R49",
+  "district": "Alameda County Office of Education",
+  "language": "Chinese",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R50",
+  "district": "SBE - Olive Grove Charter - Lompoc",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R51",
+  "district": "Carlsbad Unified",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "CANT_CHECK",
+  "final": "CANT_CHECK",
+  "changedByLink": false,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R52",
+  "district": "Carpinteria Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R53",
+  "district": "Temecula Valley Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 3
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R54",
+  "district": "Hacienda la Puente Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R55",
+  "district": "Pleasant Valley",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R56",
+  "district": "Manteca Unified",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": "YES",
+  "final": "YES",
+  "changedByLink": false,
+  "only2627": "YES",
+  "onlyOpened": "YES",
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R57",
+  "district": "Woodville Union Elementary",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 5
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R58",
+  "district": "McFarland Unified",
+  "language": "Spanish",
+  "fairNotice": "Can't tell",
+  "ours": "can't tell",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 2
+  },
+  "ourLinks": {}
+ },
+ {
+  "pair": "R59",
+  "district": "Visalia Unified",
+  "language": "Spanish",
+  "fairNotice": "Found",
+  "ours": "posted",
+  "chat": "?",
+  "blind": null,
+  "final": null,
+  "changedByLink": false,
+  "only2627": null,
+  "onlyOpened": null,
+  "chatLinks": {
+   "NOT CHECKED": 6
+  },
+  "ourLinks": {
+   "NOT CHECKED": 1
+  }
+ },
+ {
+  "pair": "R60",
+  "district": "SBE - Watsonville Prep",
+  "language": "Spanish",
+  "fairNotice": "Not found online",
+  "ours": "not posted",
+  "chat": "?",
+  "blind": "NO",
+  "final": "NO",
+  "changedByLink": false,
+  "only2627": "NO",
+  "onlyOpened": "NO",
+  "chatLinks": {
+   "NOT CHECKED": 4
+  },
+  "ourLinks": {}
+ }
+]
