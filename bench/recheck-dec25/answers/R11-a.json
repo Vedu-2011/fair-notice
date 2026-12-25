@@ -1,0 +1,13 @@
+{
+ "pair": "R11",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://www.pusd.us/fs/resource-manager/view/9b28ef1e-aba1-4f87-a17c-9c1c489f486a",
+ "listedOn": "https://www.pusd.us/families/parentstudent-handbooks",
+ "year": "2026-27",
+ "evidence": "listed",
+ "proof": "2026-27 Parent Student/Handbook English Spanish",
+ "proofFrom": "text",
+ "notes": "The handbooks page has the heading '2026-27 Parent Student/Handbook' with an English link and a Spanish link right under it, and says the handbook covers student and parent rights and is published every year. The file could not be opened with browse.py (it starts a download, and so does the English one), so I did not read the Spanish text or confirm its year or language inside. The proof is the heading plus its two link labels, which sit on separate lines; matching the link address to 'Spanish' is based on link order on the page.",
+ "pagesOpened": 8
+}

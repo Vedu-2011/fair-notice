@@ -1,0 +1,13 @@
+{
+ "pair": "R15",
+ "checker": "b",
+ "answer": "CANT_CHECK",
+ "link": null,
+ "listedOn": null,
+ "year": null,
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "No yearly parents' rights notice, in English or Spanish, was listed on the 10 district pages opened (home, Enroll, Centralized Registration, Program Guide, Student Services, Know Your Educational Rights, Family Resources, Publications, Uniform Complaint Procedures, English Learner Program, among others). The only possible places are school handbooks: Hoffer, Nicolet, Central and Hemmerling link files titled only 'Student Handbook' or 'Parent Handbook' (no year, no Spanish title) on banningk12caus.finalsite.com; robots.txt blocked the Hoffer file and the others are on the same host and were not tried, so their language, year and contents are unknown. Cabazon also lists handbook pages (cabazon.banning.k12.ca.us/families/parent-handbook) that were not opened because the 20-page limit was reached.",
+ "pagesOpened": 20
+}

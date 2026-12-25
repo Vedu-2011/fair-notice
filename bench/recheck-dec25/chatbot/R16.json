@@ -1,0 +1,12 @@
+{
+ "id": "R16",
+ "askedAt": "2026-12-25T11:03:22-08:00",
+ "prompt": "Does Chowchilla Union High (school district in Madera County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 7,
+ "webSearches": 0,
+ "answer": "**I can't tell.** I found no Spanish version of the annual parents' rights notice on the district's site, and no English one either. I only had search results to go on and couldn't open the pages themselves, so one may still be posted.\n\nThe closest match is a Spanish handbook, \"Parent/Student Handbook - SPAN\", listed on the district's [Parent Resources page](https://www.chowchillahigh.org/apps/pages/index.jsp?uREC_ID=1052943&type=d&pREC_ID=1350168). Some districts put the annual rights notice inside the handbook, but I couldn't confirm that this one does, or which school year it covers.\n\nTo settle it, open that handbook and look for \"Notificación Anual\" or \"derechos de los padres\", or a mention of Education Code 48980, the state law requiring the notice. You could also call the district office; search results gave the number as (559) 665-3662.\n\n**Watch out for a similar name:** the Spanish notices on cuhsd.net are from Central Union High School District in El Centro, which shares the initials CUHSD. They aren't Chowchilla's.\n\nSources:\n- [Parent Resources, Chowchilla Union High School District](https://www.chowchillahigh.org/apps/pages/index.jsp?uREC_ID=1052943&type=d&pREC_ID=1350168)\n- [Student Resources, Chowchilla Union High School District](https://www.chowchillahigh.org/apps/pages/index.jsp?uREC_ID=1040684&type=d&pREC_ID=1341472) (also lists the Spanish handbook)\n- [Central Union's 2024-25 Spanish notice](https://www.cuhsd.net/documents/2024-25-Annual-Parent-Notifications-SPANISH.docx) (a different district)"
+}

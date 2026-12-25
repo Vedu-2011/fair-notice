@@ -1,0 +1,12 @@
+{
+ "id": "R20",
+ "askedAt": "2026-12-25T11:03:35-08:00",
+ "prompt": "Does Dunham Elementary (school district in Sonoma County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 6,
+ "webSearches": 0,
+ "answer": "**I can't tell.** I found an English version of the notice on Dunham's site, but no Spanish one.\n\nThe district's [Document Repository](https://dunhamsd.org/aboutus-des/document-repository/) lists \"Annual Parent Notice 2026-2027 – English\" under Parent/Family Documents. The \"English\" label hints that a Spanish version may exist, but none showed up in my searches. I only saw search summaries, which may be cut off, and couldn't open the page itself.\n\nTo settle it, look under Parent/Family Documents on that page for a Spanish link next to the English one. If it isn't there, call the school office at 707-795-5050 and ask for the Spanish version.\n\nSources:\n- [Dunham Document Repository](https://dunhamsd.org/aboutus-des/document-repository/)\n- [Dunham Parent Handbook (office phone number)](https://dunhamsd.org/wp-content/uploads/2022/02/Parent-Handbook-DES.pdf)"
+}

@@ -1,0 +1,13 @@
+{
+ "pair": "R44",
+ "checker": "b",
+ "answer": "YES",
+ "link": "https://www.stancoe.org/fs/resource-manager/view/4f65ab08-aa5c-40de-a7cc-d5ac1ead63dd?file=handbook.pdf",
+ "listedOn": "https://www.stancoe.org/divisions/educational-options",
+ "year": "2026-27",
+ "evidence": "opened",
+ "proof": "AVISO A LOS PADRES DE SUS DERECHOS Y RESPONSABILIDADES",
+ "proofFrom": "text",
+ "notes": "The 2026-2027 Student Handbook in Spanish (141 pages, Educational Options division) has the yearly parents' rights notice inside it from page 16, citing Education Code 48980 many times. The Special Education page also lists a stand-alone 'Parent Notice of Rights and Responsibilities - Spanish' (https://www.stancoe.org/fs/resource-manager/view/71f72dba-dc9f-41af-b40f-f4cc33f2dafb), a 76-page Spanish file named 2025-2026. The site's own links have no ?file= ending: browse.py failed on them with 'Download is starting', so I added ?file=handbook.pdf (and ?file=notice.pdf) to the address and it then opened them.",
+ "pagesOpened": 18
+}
