@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -17,7 +18,7 @@ CHECKER = "k"
 
 
 def flat(text):
-    return re.sub(r"[\W_]+", "", text or "").lower()
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFC", text or "")).lower()  # some sites store accents as two characters
 
 
 def saved_text(batch, link):
@@ -42,7 +43,8 @@ def problem(batch, r, tried):
     if r.get("year") not in ("2026-27", "2025-26") or r.get("evidence") not in ("opened", "listed"):
         return "RIGHT without year or evidence"
     text, scan = copy
-    return None if scan or (len(flat(r.get("proof"))) >= 8 and flat(r["proof"]) in text) else "proof is not on that page"
+    proof = flat(re.sub(r"^p\.\d+: ", "", r.get("proof") or ""))  # browse.py puts the page number in front of a matching line
+    return None if scan or (len(proof) >= 8 and proof in text) else "proof is not on that page"
 
 
 def split():

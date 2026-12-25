@@ -25,3 +25,10 @@ Also shown: the same count if only the 2026-27 school year is accepted, and if o
 **Known limits, known before starting.** The checkers, the chatbot and Fair Notice's labels all come from Claude models. The three Olive Grove
 charter rows share one website, so they are close to one answer. All 20 "Not found online" pairs were in an earlier check
 (12 on Dec 14, 8 on Dec 17, all 20 on Dec 19); there are only 20, so that cannot be avoided. The other 40 were in none.
+
+## Added Dec 25, 3:40 PM PT, after the blind answers and the first link check: a fault in my page opener
+browse.py failed on addresses that start a file download ("Download is starting"), so checkers could not read some files that do open.
+It hit 13 of the 60 pairs. The opener is fixed. The first answers stay in answers/ as they were.
+- Every pair that lost a file this way and whose key was not YES gets two fresh blind checkers (saved as a2 and b2; c2 if they disagree).
+  Their answers become the key. The rule does not look at which way the first answers went, or at who it helps. A YES key cannot be changed by one more file.
+- Every link that failed this way in the link check is opened again by a fresh link checker (batch L12), which is not told why.

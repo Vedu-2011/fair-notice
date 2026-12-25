@@ -5,14 +5,15 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "DEAD": 2,
+   "WRONG": 1
   },
   "ourLinks": {}
  },
@@ -22,14 +23,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 4
   },
   "ourLinks": {}
  },
@@ -39,17 +40,18 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "DEAD": 2,
+   "WRONG": 3
   },
   "ourLinks": {
-   "NOT CHECKED": 2
+   "DEAD": 2
   }
  },
  {
@@ -58,17 +60,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 2
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   }
  },
  {
@@ -77,14 +79,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 2,
+   "RIGHT": 1
   },
   "ourLinks": {}
  },
@@ -94,14 +97,16 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "CANT_CHECK",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "NOT CHECKED": 1,
+   "RIGHT": 1,
+   "WRONG": 3
   },
   "ourLinks": {}
  },
@@ -111,17 +116,18 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "YES",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "YES",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "RIGHT": 1,
+   "DEAD": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "DEAD": 1
   }
  },
  {
@@ -130,17 +136,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 3
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   }
  },
  {
@@ -149,14 +155,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "CANT_CHECK",
-  "final": "CANT_CHECK",
-  "changedByLink": false,
-  "only2627": "CANT_CHECK",
-  "onlyOpened": "CANT_CHECK",
+  "final": "YES",
+  "changedByLink": true,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "WRONG": 4,
+   "RIGHT": 1
   },
   "ourLinks": {}
  },
@@ -166,17 +173,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   }
  },
  {
@@ -185,17 +192,18 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "RIGHT": 1,
+   "WRONG": 2
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "DEAD": 1
   }
  },
  {
@@ -204,14 +212,14 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "WRONG": 5
   },
   "ourLinks": {}
  },
@@ -221,17 +229,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "BLOCKED": 1
   }
  },
  {
@@ -240,14 +248,14 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "YES",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "YES",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   },
   "ourLinks": {}
  },
@@ -257,14 +265,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "CANT_CHECK",
   "final": "CANT_CHECK",
   "changedByLink": false,
   "only2627": "CANT_CHECK",
   "onlyOpened": "CANT_CHECK",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "DEAD": 2,
+   "WRONG": 1
   },
   "ourLinks": {}
  },
@@ -274,14 +283,15 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 2,
+   "DEAD": 1
   },
   "ourLinks": {}
  },
@@ -291,14 +301,14 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "CANT_CHECK",
+  "final": "CANT_CHECK",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 3
   },
   "ourLinks": {}
  },
@@ -308,17 +318,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "YES",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "YES",
+  "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 2
+   "RIGHT": 2
   }
  },
  {
@@ -327,14 +337,14 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 4
   },
   "ourLinks": {}
  },
@@ -344,14 +354,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 2
   },
   "ourLinks": {}
  },
@@ -361,14 +371,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 3,
+   "DEAD": 1
   },
   "ourLinks": {}
  },
@@ -378,14 +389,16 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
-  "final": "NO",
-  "changedByLink": false,
-  "only2627": "NO",
+  "final": "YES",
+  "changedByLink": true,
+  "only2627": "YES",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 2,
+   "DEAD": 1,
+   "RIGHT": 1
   },
   "ourLinks": {}
  },
@@ -395,14 +408,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 2
   },
   "ourLinks": {}
  },
@@ -412,14 +425,14 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "YES",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "YES",
+  "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "WRONG": 5
   },
   "ourLinks": {}
  },
@@ -429,14 +442,14 @@
   "language": "Chinese",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "not posted",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 2
   },
   "ourLinks": {}
  },
@@ -446,14 +459,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "BLOCKED": 1,
+   "WRONG": 1
   },
   "ourLinks": {}
  },
@@ -463,17 +477,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "YES",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "YES",
+  "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 2
+   "DEAD": 2
   }
  },
  {
@@ -482,17 +496,18 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "YES",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "YES",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "RIGHT": 1,
+   "DEAD": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "BLOCKED": 1
   }
  },
  {
@@ -501,14 +516,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 2
   },
   "ourLinks": {}
  },
@@ -518,17 +533,18 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "CANT_CHECK",
+  "final": "CANT_CHECK",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "WRONG": 4,
+   "BLOCKED": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 2
+   "BLOCKED": 2
   }
  },
  {
@@ -537,14 +553,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "RIGHT": 1,
+   "DEAD": 3
   },
   "ourLinks": {}
  },
@@ -554,14 +571,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 4
   },
   "ourLinks": {}
  },
@@ -571,14 +588,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "WRONG": 5
   },
   "ourLinks": {}
  },
@@ -588,17 +605,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "DEAD": 1
   }
  },
  {
@@ -607,14 +624,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 3,
+   "DEAD": 1
   },
   "ourLinks": {}
  },
@@ -624,17 +642,19 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "RIGHT": 1,
+   "WRONG": 1,
+   "DEAD": 2
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "BLOCKED": 1
   }
  },
  {
@@ -643,14 +663,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 4
   },
   "ourLinks": {}
  },
@@ -660,14 +680,15 @@
   "language": "Vietnamese",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "CANT_CHECK",
-  "final": "CANT_CHECK",
-  "changedByLink": false,
-  "only2627": "CANT_CHECK",
-  "onlyOpened": "CANT_CHECK",
+  "final": "YES",
+  "changedByLink": true,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "WRONG": 4,
+   "RIGHT": 1
   },
   "ourLinks": {}
  },
@@ -677,14 +698,14 @@
   "language": "Arabic",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "CANT_CHECK",
+  "final": "CANT_CHECK",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 3
   },
   "ourLinks": {}
  },
@@ -694,14 +715,14 @@
   "language": "Chinese",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 3
   },
   "ourLinks": {}
  },
@@ -711,17 +732,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "RIGHT": 2
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   }
  },
  {
@@ -730,14 +751,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 4
   },
   "ourLinks": {}
  },
@@ -747,14 +768,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 3
   },
   "ourLinks": {}
  },
@@ -764,14 +785,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "DEAD": 1,
+   "WRONG": 2
   },
   "ourLinks": {}
  },
@@ -781,17 +803,19 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "RIGHT": 1,
+   "WRONG": 1,
+   "DEAD": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 2
+   "RIGHT": 2
   }
  },
  {
@@ -800,14 +824,14 @@
   "language": "Hebrew",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 3
   },
   "ourLinks": {}
  },
@@ -817,14 +841,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "CANT_CHECK",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "CANT_CHECK",
+  "onlyOpened": "CANT_CHECK",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "WRONG": 3
   },
   "ourLinks": {}
  },
@@ -834,17 +858,18 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "YES",
+  "final": "YES",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "YES",
+  "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 3,
+   "RIGHT": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   }
  },
  {
@@ -853,14 +878,14 @@
   "language": "Chinese",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "not posted",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 4
   },
   "ourLinks": {}
  },
@@ -870,14 +895,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 4
   },
   "ourLinks": {}
  },
@@ -887,14 +912,14 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "CANT_CHECK",
   "final": "CANT_CHECK",
   "changedByLink": false,
   "only2627": "CANT_CHECK",
   "onlyOpened": "CANT_CHECK",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 2
   },
   "ourLinks": {}
  },
@@ -904,17 +929,17 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 2
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   }
  },
  {
@@ -923,17 +948,19 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 3
+   "RIGHT": 1,
+   "DEAD": 1,
+   "WRONG": 1
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   }
  },
  {
@@ -942,17 +969,18 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "RIGHT": 1,
+   "WRONG": 3
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "DEAD": 1
   }
  },
  {
@@ -961,14 +989,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "RIGHT": 1,
+   "WRONG": 3
   },
   "ourLinks": {}
  },
@@ -978,14 +1007,15 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
+  "chat": "posted",
   "blind": "YES",
   "final": "YES",
   "changedByLink": false,
   "only2627": "YES",
   "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 1,
+   "DEAD": 1
   },
   "ourLinks": {}
  },
@@ -995,14 +1025,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "can't tell",
+  "blind": "NO",
+  "final": "NO",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "NO",
+  "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 5
+   "WRONG": 5
   },
   "ourLinks": {}
  },
@@ -1012,14 +1042,14 @@
   "language": "Spanish",
   "fairNotice": "Can't tell",
   "ours": "can't tell",
-  "chat": "?",
-  "blind": null,
-  "final": null,
+  "chat": "posted",
+  "blind": "YES",
+  "final": "YES",
   "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "only2627": "YES",
+  "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 2
+   "WRONG": 2
   },
   "ourLinks": {}
  },
@@ -1029,17 +1059,18 @@
   "language": "Spanish",
   "fairNotice": "Found",
   "ours": "posted",
-  "chat": "?",
-  "blind": null,
-  "final": null,
-  "changedByLink": false,
-  "only2627": null,
-  "onlyOpened": null,
+  "chat": "posted",
+  "blind": "CANT_CHECK",
+  "final": "YES",
+  "changedByLink": true,
+  "only2627": "NO",
+  "onlyOpened": "YES",
   "chatLinks": {
-   "NOT CHECKED": 6
+   "RIGHT": 2,
+   "WRONG": 4
   },
   "ourLinks": {
-   "NOT CHECKED": 1
+   "RIGHT": 1
   }
  },
  {
@@ -1048,14 +1079,14 @@
   "language": "Spanish",
   "fairNotice": "Not found online",
   "ours": "not posted",
-  "chat": "?",
+  "chat": "can't tell",
   "blind": "NO",
   "final": "NO",
   "changedByLink": false,
   "only2627": "NO",
   "onlyOpened": "NO",
   "chatLinks": {
-   "NOT CHECKED": 4
+   "WRONG": 4
   },
   "ourLinks": {}
  }

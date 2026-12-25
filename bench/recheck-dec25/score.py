@@ -31,7 +31,8 @@ def saved(pair, checker):
 
 def blind_key(pair):
     """(key, the answers it rests on), or (None, ...) while the pair is unfinished."""
-    a, b, c = (saved(pair, who) for who in "abc")
+    again = "2" if saved(pair, "a2") and saved(pair, "b2") else ""  # checked again after the download fault (SCORING.md)
+    a, b, c = (saved(pair, who + again) for who in "abc")
     if not a or not b:
         return None, [x for x in (a, b) if x]
     if a["answer"] == b["answer"]:

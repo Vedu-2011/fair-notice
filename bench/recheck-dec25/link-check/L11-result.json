@@ -1,0 +1,17 @@
+[
+{"n":201,"result":"DEAD","year":null,"evidence":null,"proof":null,"why":"The page returns HTTP 404, Page Not Found, on both tries."},
+{"n":202,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It opens, but it is the 2022-2023 notice in English and Spanish, with no Hebrew text in the file."},
+{"n":203,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It opens, but it is the 2023-2024 notice in English."},
+{"n":204,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It opens and is the 2026-2027 notice, but the whole file is in English, with no Spanish text found."},
+{"n":205,"result":"DEAD","year":null,"evidence":null,"proof":null,"why":"It would not load in browse.py on three tries (HTTP 0, 'Download is starting'): the link starts a file download the tool cannot open, so the content was never seen."},
+{"n":206,"result":"RIGHT","year":"2026-27","evidence":"opened","proof":"p.6: El Manual y la Notificación Anual de SUSD para el año escolar 2026-2027 tiene como","why":"It is Rio Vista school's 2026-2027 copy of the Saugus Union handbook and annual notification, written in Spanish."},
+{"n":207,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It opens and is the 2025-2026 notice, but the whole file is in English, with no Spanish text found."},
+{"n":208,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It is the district's general Families page; it links a Parent-Student Handbook and a Parent Rights page but lists no Spanish file with a year."},
+{"n":209,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It is an Ed-Data statistics profile of Alpine County Unified, not a parents' rights notice or a district page."},
+{"n":210,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It is the district's home page; the only student handbook it lists is titled 2023-2024, and no Spanish notice is listed."},
+{"n":211,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It opens, but it is the 2024-2025 notice in English, with only a short note in Spanish that a Spanish copy is available."},
+{"n":212,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It opens, but it is the 2024-2025 parent handbook in English."},
+{"n":213,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It opens and is the 2026-2027 notification and handbook, but the whole file is in English."},
+{"n":214,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It opens and is the yearly notice in Spanish, but for the 2022-2023 school year."},
+{"n":215,"result":"BLOCKED","year":null,"evidence":null,"proof":null,"why":"browse.py refused it on two tries because the site's robots.txt could not be read, so nobody looked."}
+]

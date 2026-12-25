@@ -181,9 +181,10 @@ def fetch_page(url):
             with site_turn(urlparse(url).netloc):
                 try:
                     resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                except Exception:
-                    if not download:
+                except Exception as e:
+                    if not download and "Download is starting" not in str(e):
                         raise
+                    download = download or [url]  # the error can arrive before the download event does
                     resp = None
                 if resp:
                     try:
