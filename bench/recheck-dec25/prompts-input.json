@@ -1,0 +1,422 @@
+[
+ {
+  "id": "R01",
+  "district": "Orchard Elementary",
+  "county": "Santa Clara",
+  "siteUrl": "https://www.orchardsd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R02",
+  "district": "SBE - Olive Grove Charter - Santa Barbara",
+  "county": "Santa Barbara",
+  "siteUrl": "https://www.olivegrovecharter.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R03",
+  "district": "Spencer Valley Elementary",
+  "county": "San Diego",
+  "siteUrl": "https://www.svesd.net",
+  "language": "Spanish"
+ },
+ {
+  "id": "R04",
+  "district": "Hope Elementary",
+  "county": "Santa Barbara",
+  "siteUrl": "https://www.hopesdk6.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R05",
+  "district": "Desert Sands Unified",
+  "county": "Riverside",
+  "siteUrl": "https://www.dsusd.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R06",
+  "district": "Saugus Union",
+  "county": "Los Angeles",
+  "siteUrl": "https://www.saugususd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R07",
+  "district": "Turlock Unified",
+  "county": "Stanislaus",
+  "siteUrl": "https://www.turlock.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R08",
+  "district": "Menifee Union",
+  "county": "Riverside",
+  "siteUrl": "https://www.menifeeusd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R09",
+  "district": "East Side Union High",
+  "county": "Santa Clara",
+  "siteUrl": "https://www.esuhsd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R10",
+  "district": "Imperial County Office of Education",
+  "county": "Imperial",
+  "siteUrl": "https://www.icoe.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R11",
+  "district": "Pasadena Unified",
+  "county": "Los Angeles",
+  "siteUrl": "https://www.pusd.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R12",
+  "district": "Big Valley Joint Unified",
+  "county": "Lassen",
+  "siteUrl": "https://www.bigvalleyschool.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R13",
+  "district": "Rowland Unified",
+  "county": "Los Angeles",
+  "siteUrl": "https://www.rowlandschools.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R14",
+  "district": "Santa Rita Union Elementary",
+  "county": "Monterey",
+  "siteUrl": "https://www.santaritaschools.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R15",
+  "district": "Banning Unified",
+  "county": "Riverside",
+  "siteUrl": "https://www.banning.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R16",
+  "district": "Chowchilla Union High",
+  "county": "Madera",
+  "siteUrl": "https://www.chowchillahigh.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R17",
+  "district": "Le Grand Union High",
+  "county": "Merced",
+  "siteUrl": "https://www.lghs.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R18",
+  "district": "Konocti Unified",
+  "county": "Lake",
+  "siteUrl": "https://www.konoctiusd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R19",
+  "district": "Forestville Union Elementary",
+  "county": "Sonoma",
+  "siteUrl": "https://forestvilleusd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R20",
+  "district": "Dunham Elementary",
+  "county": "Sonoma",
+  "siteUrl": "https://dunhamsd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R21",
+  "district": "Horicon Elementary",
+  "county": "Sonoma",
+  "siteUrl": "https://www.horiconsd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R22",
+  "district": "Lemoore Union High",
+  "county": "Kings",
+  "siteUrl": "https://www.luhsd.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R23",
+  "district": "Alpine County Office of Education",
+  "county": "Alpine",
+  "siteUrl": "https://www.alpinestudents.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R24",
+  "district": "Lemoore Union Elementary",
+  "county": "Kings",
+  "siteUrl": "https://www.luesd.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R25",
+  "district": "Belmont-Redwood Shores Elementary",
+  "county": "San Mateo",
+  "siteUrl": "https://www.brssd.org",
+  "language": "Chinese"
+ },
+ {
+  "id": "R26",
+  "district": "Placentia-Yorba Linda Unified",
+  "county": "Orange",
+  "siteUrl": "https://www.pylusd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R27",
+  "district": "Folsom-Cordova Unified",
+  "county": "Sacramento",
+  "siteUrl": "https://www.fcusd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R28",
+  "district": "Monterey Peninsula Unified",
+  "county": "Monterey",
+  "siteUrl": "https://www.mpusd.net",
+  "language": "Spanish"
+ },
+ {
+  "id": "R29",
+  "district": "El Tejon Unified",
+  "county": "Kern",
+  "siteUrl": "https://www.el-tejon.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R30",
+  "district": "Garden Grove Unified",
+  "county": "Orange",
+  "siteUrl": "https://www.ggusd.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R31",
+  "district": "Sulphur Springs Union",
+  "county": "Los Angeles",
+  "siteUrl": "https://www.sssd.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R32",
+  "district": "SBE - Olive Grove Charter - Orcutt/Santa Maria",
+  "county": "Santa Barbara",
+  "siteUrl": "https://www.olivegrovecharter.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R33",
+  "district": "Anderson Union High",
+  "county": "Shasta",
+  "siteUrl": "https://www.auhsd.net",
+  "language": "Spanish"
+ },
+ {
+  "id": "R34",
+  "district": "Lake Elsinore Unified",
+  "county": "Riverside",
+  "siteUrl": "https://www.leusd.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R35",
+  "district": "Petaluma City Elementary",
+  "county": "Sonoma",
+  "siteUrl": "https://www.petalumacityschools.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R36",
+  "district": "Central Union High",
+  "county": "Imperial",
+  "siteUrl": "https://www.cuhsd.net",
+  "language": "Spanish"
+ },
+ {
+  "id": "R37",
+  "district": "Irvine Unified",
+  "county": "Orange",
+  "siteUrl": "https://iusd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R38",
+  "district": "East Side Union High",
+  "county": "Santa Clara",
+  "siteUrl": "https://www.esuhsd.org",
+  "language": "Vietnamese"
+ },
+ {
+  "id": "R39",
+  "district": "Oakland Unified",
+  "county": "Alameda",
+  "siteUrl": "https://www.ousd.org",
+  "language": "Arabic"
+ },
+ {
+  "id": "R40",
+  "district": "Irvine Unified",
+  "county": "Orange",
+  "siteUrl": "https://iusd.org",
+  "language": "Chinese"
+ },
+ {
+  "id": "R41",
+  "district": "Berkeley Unified",
+  "county": "Alameda",
+  "siteUrl": "https://www.berkeleyschools.net",
+  "language": "Spanish"
+ },
+ {
+  "id": "R42",
+  "district": "Santa Cruz County Office of Education",
+  "county": "Santa Cruz",
+  "siteUrl": "https://santacruzcoe.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R43",
+  "district": "Big Oak Flat-Groveland Unified",
+  "county": "Tuolumne",
+  "siteUrl": "https://www.bofg.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R44",
+  "district": "Stanislaus County Office of Education",
+  "county": "Stanislaus",
+  "siteUrl": "https://www.stancoe.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R45",
+  "district": "Chatom Union",
+  "county": "Stanislaus",
+  "siteUrl": "https://chatom.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R46",
+  "district": "Los Angeles County Office of Education",
+  "county": "Los Angeles",
+  "siteUrl": "https://www.lacoe.edu",
+  "language": "Hebrew"
+ },
+ {
+  "id": "R47",
+  "district": "Los Angeles County Office of Education",
+  "county": "Los Angeles",
+  "siteUrl": "https://www.lacoe.edu",
+  "language": "Spanish"
+ },
+ {
+  "id": "R48",
+  "district": "South Bay Union",
+  "county": "San Diego",
+  "siteUrl": "https://www.sbusd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R49",
+  "district": "Alameda County Office of Education",
+  "county": "Alameda",
+  "siteUrl": "https://www.acoe.org",
+  "language": "Chinese"
+ },
+ {
+  "id": "R50",
+  "district": "SBE - Olive Grove Charter - Lompoc",
+  "county": "Santa Barbara",
+  "siteUrl": "https://www.olivegrovecharter.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R51",
+  "district": "Carlsbad Unified",
+  "county": "San Diego",
+  "siteUrl": "https://www.carlsbadusd.net",
+  "language": "Spanish"
+ },
+ {
+  "id": "R52",
+  "district": "Carpinteria Unified",
+  "county": "Santa Barbara",
+  "siteUrl": "https://www.cusd.net",
+  "language": "Spanish"
+ },
+ {
+  "id": "R53",
+  "district": "Temecula Valley Unified",
+  "county": "Riverside",
+  "siteUrl": "https://www.tvusd.k12.ca.us",
+  "language": "Spanish"
+ },
+ {
+  "id": "R54",
+  "district": "Hacienda la Puente Unified",
+  "county": "Los Angeles",
+  "siteUrl": "https://www.hlpschools.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R55",
+  "district": "Pleasant Valley",
+  "county": "Ventura",
+  "siteUrl": "https://www.pleasantvalleysd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R56",
+  "district": "Manteca Unified",
+  "county": "San Joaquin",
+  "siteUrl": "https://www.mantecausd.net",
+  "language": "Spanish"
+ },
+ {
+  "id": "R57",
+  "district": "Woodville Union Elementary",
+  "county": "Tulare",
+  "siteUrl": "https://home.woodvilleschools.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R58",
+  "district": "McFarland Unified",
+  "county": "Kern",
+  "siteUrl": "https://www.mcfarlandusd.com",
+  "language": "Spanish"
+ },
+ {
+  "id": "R59",
+  "district": "Visalia Unified",
+  "county": "Tulare",
+  "siteUrl": "https://www.vusd.org",
+  "language": "Spanish"
+ },
+ {
+  "id": "R60",
+  "district": "SBE - Watsonville Prep",
+  "county": "Santa Cruz",
+  "siteUrl": "https://www.navigatorschools.org",
+  "language": "Spanish"
+ }
+]
