@@ -1,76 +1,122 @@
-# Fair Notice re-check, Dec 25, 2026: PARTIAL, do not quote as final
+# Fair Notice re-check, Dec 25, 2026: final
 
-**Stopped at 92 of 120 blind checks** (2:36 PM PT). Free disk went under this job's 8 GB floor twice: once on the MacBook at 72 checks,
-once on the Mac mini at 92. Every checker is an AI (Claude). No person checked anything here. Nothing on the site was changed.
+**2 of the 20 live "Not found online" answers are wrong** (10%, 95% range 3% to 30%): Saugus Union (Spanish) and Los Angeles County Office
+of Education (Spanish). The checkers looked for the other 18 and did not find them.
 
-**The 20 live "Not found online" answers so far:** 12 confirmed by two checkers. 2 may be wrong (R06, R47), still open.
-5 have one checker saying "not there". 1 was not opened. So the final count of wrong ones is **not known yet**.
+**The answer key was made by AI checkers (Claude). No person checked anything here.** Two checkers per pair worked without seeing the app's
+answer or each other's, and a third settled disagreements. Everything was opened on Dec 25, 2026. Nothing on the site was changed.
 
-## Where each group stands
-| Fair Notice says | Pairs | Both say posted | Both say not there | Both can't settle | One checker only | Not opened | Disagree |
+**Would a chatbot with web search do as well?** This test does not settle it. On the 53 pairs with a clear key, Fair Notice was right on 37 and
+the chatbot on 28. That gap could be luck (p = 0.14). They are good at different things:
+- **Saying "it is not there":** Fair Notice was right on 18 of the 20. The chatbot was right on 4, wrong on 1, and said "can't tell" on 15.
+- **Where Fair Notice says "Can't tell":** 8 of those 20 are posted, and the chatbot said "posted" for all 8. Two of those yeses rest on very old copies.
+- **The two misses:** the chatbot said "posted" for both. It gave the right files for Saugus. For Los Angeles County the newest Spanish copy it had was from 2023-24.
+
+## The score
+The 60 pairs are 20 of each Fair Notice answer, picked that way on purpose. So the "All" rows describe this mix, not all 803 live answers.
+7 pairs are left out because the key could not settle them. Ranges are 95% (Wilson).
+
+| Pairs | Who | Right | Wrong | Can't tell |
+|---|---|---|---|---|
+| All, 53 settled | Fair Notice | 37 = 70% (56% to 80%) | 2 = 4% (1% to 13%) | 14 = 26% (16% to 40%) |
+| | Chatbot | 28 = 53% (40% to 66%) | 2 = 4% (1% to 13%) | 23 = 43% (31% to 57%) |
+| "Not found online", 20 settled | Fair Notice | 18 = 90% (70% to 97%) | 2 = 10% (3% to 30%) | 0 |
+| | Chatbot | 4 = 20% (8% to 42%) | 1 = 5% (1% to 24%) | 15 |
+| "Found", 19 settled | Fair Notice | 19 = 100% (83% to 100%) | 0 = 0% (0% to 17%) | 0 |
+| | Chatbot | 16 = 84% (62% to 94%) | 0 = 0% (0% to 17%) | 3 |
+| "Can't tell", 14 settled | Fair Notice | 0 | 0 | 14 |
+| | Chatbot | 8 = 57% (33% to 79%) | 1 = 7% (1% to 31%) | 5 |
+
+When they do give an answer: Fair Notice was right 37 of 39 times = 95% (83% to 99%), the chatbot 28 of 30 = 93% (79% to 98%).
+
+**Links.** A "right" link opens the notice, or a page that lists it, in that language for 2025-26 or 2026-27.
+
+| | "Posted" answers | With at least one right link | All links given | Right | Wrong | Dead | Blocked by robots.txt |
 |---|---|---|---|---|---|---|---|
-| Not found online | 20 | 0 | 12 | 0 | 6 (1 posted, 5 not there) | 1 | 1 (R06) |
-| Found | 20 | 13 | 0 | 0 | 3 (2 posted, 1 can't settle) | 4 | 0 |
-| Can't tell | 20 | 5 | 3 | 4 | 7 (2 posted, 3 not there, 2 can't settle) | 1 | 0 |
+| Fair Notice | 20 | 16 = 80% (58% to 92%) | 25 | 19 | 1 | 0 | 5 |
+| Chatbot | 33 | 20 = 61% (44% to 75%) | 192, over all 60 answers | 24 | 146 | 20 | 2 |
 
-No percentages or ranges: which pairs finished depends on where the run stopped, and SCORING.md needs every pair settled first.
+Read the 146 with care: the chatbot lists general pages as sources, and many of those were never claimed to be the notice.
+
+## If the rules were different
+| Rule | Not right, of the 20 | Fair Notice right | Chatbot right |
+|---|---|---|---|
+| The main score above | 2 | 37 of 53 | 28 of 53 |
+| Only 2026-27 counts as current | 1 (Saugus) | 35 of 53 | 23 of 53 |
+| Only files a checker really opened count | 2 | 34 of 53 | 23 of 53 |
+| A chatbot yes whose newest copy is from 2023-24 or older counts as "can't tell" (7 answers) | 2 | 37 of 53 | 24 of 53 |
+
+The second and third rules are strict: a notice that was only listed, or is from 2025-26, then counts as not posted. That is not proof it is missing.
+I made the last row after seeing the scores, so do not lead with it.
 
 ## All 20 "Not found online" answers
-| Pair | District | Language | Checker a | Checker b | State |
-|---|---|---|---|---|---|
-| R01 | Orchard Elementary | Spanish | not there | - | needs b |
-| R02 | Olive Grove Charter, Santa Barbara | Spanish | not there | not there | confirmed |
-| R06 | Saugus Union | Spanish | can't settle | **posted, opened** | **may be wrong**, needs a third checker |
-| R16 | Chowchilla Union High | Spanish | not there | not there | confirmed |
-| R20 | Dunham Elementary | Spanish | not there | not there | confirmed |
-| R23 | Alpine County Office of Education | Spanish | not there | not there | confirmed |
-| R25 | Belmont-Redwood Shores Elementary | Chinese | not there | not there | confirmed |
-| R29 | El Tejon Unified | Spanish | not there | not there | confirmed |
-| R32 | Olive Grove Charter, Orcutt/Santa Maria | Spanish | not there | not there | confirmed |
-| R33 | Anderson Union High | Spanish | not there | not there | confirmed |
-| R37 | Irvine Unified | Spanish | not there | not there | confirmed |
-| R40 | Irvine Unified | Chinese | not there | - | needs b |
-| R42 | Santa Cruz County Office of Education | Spanish | - | - | not opened |
-| R43 | Big Oak Flat-Groveland Unified | Spanish | not there | not there | confirmed |
-| R46 | Los Angeles County Office of Education | Hebrew | not there | not there | confirmed |
-| R47 | Los Angeles County Office of Education | Spanish | - | **posted, opened** | **may be wrong**, needs a |
-| R49 | Alameda County Office of Education | Chinese | not there | - | needs b |
-| R50 | Olive Grove Charter, Lompoc | Spanish | not there | - | needs b |
-| R57 | Woodville Union Elementary | Spanish | - | not there | needs a |
-| R60 | Watsonville Prep | Spanish | not there | not there | confirmed |
+| Pair | District | Language | Fair Notice is | What is posted | Page | Chatbot |
+|---|---|---|---|---|---|---|
+| R01 | Orchard Elementary | Spanish | right | English only: 2026-27 notice and 2025-26 handbook | [open](https://www.orchardsd.org/page/parents) | can't tell |
+| R02 | Olive Grove Charter - Santa Barbara | Spanish | right | English only: 2026-27 handbook with the notices | [open](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf) | can't tell |
+| R06 | Saugus Union | Spanish | **WRONG** | **Posted, 2026-27**, inside two schools' Spanish handbooks | [open](https://cedarcreek.saugususd.org/) | says posted (right) |
+| R16 | Chowchilla Union High | Spanish | right | The page says "Parent/Student Handbook - SPAN", with no year and no link behind the words | [open](https://www.chowchillahigh.org/apps/pages/index.jsp?uREC_ID=1052943&type=d&pREC_ID=1350168) | can't tell |
+| R20 | Dunham Elementary | Spanish | right | English only: 2026-27 notice | [open](https://dunhamsd.org/aboutus-des/document-repository/) | can't tell |
+| R23 | Alpine County Office of Education | Spanish | right | English only: 2025-26 notice | [open](https://www.alpinestudents.org/District/62-Untitled.html) | can't tell |
+| R25 | Belmont-Redwood Shores Elementary | Chinese | right | English and Spanish only: 2026-27 notice | [open](https://www.brssd.org/s/BRSSD-Annual-Notification-2026-27-English.pdf) | says not posted (right) |
+| R29 | El Tejon Unified | Spanish | right | The Spanish copy is from 2023-24. The 2026-27 notice is in English | [open](https://www.el-tejon.k12.ca.us/education-services) | says posted (wrong) |
+| R32 | Olive Grove Charter - Orcutt/Santa Maria | Spanish | right | Same website and handbook as R02 | [open](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf) | can't tell |
+| R33 | Anderson Union High | Spanish | right | English only: 2026-27 handbook | [open](https://docs.google.com/document/d/1dQWGWnyx0oaWZHalHcGKxFo3R1qcNRLD0w02UymvE54/edit?usp=sharing) | can't tell |
+| R37 | Irvine Unified | Spanish | right | English only: 2026-27 notice | [open](https://iusd.org/about/departments/education-services/student-support-services/student-services/annual-notification) | can't tell |
+| R40 | Irvine Unified | Chinese | right | Same page as R37, English only | [open](https://iusd.org/about/departments/education-services/student-support-services/student-services/annual-notification) | can't tell |
+| R42 | Santa Cruz County Office of Education | Spanish | right | English only: 2025-26 handbook. **Weaker:** the 2026-27 one is on a site robots.txt blocks, so nobody read inside it | [open](https://santacruzcoe.org/wp-content/uploads/2026/01/2025-2026-Alternative-Education-Family-and-Student-Handbook.pdf) | can't tell |
+| R43 | Big Oak Flat-Groveland Unified | Spanish | right | English only: 2026-27 notice | [open](https://www.bofg.org/student-parents/) | can't tell |
+| R46 | Los Angeles County Office of Education | Hebrew | right | English (2026-27) and Spanish (2025-26) only | [open](https://www.lacoe.edu/education/lacoe-schools) | can't tell |
+| R47 | Los Angeles County Office of Education | Spanish | **WRONG** | **Posted, 2025-26.** The 2026-27 one is in English only | [open](https://www.lacoe.edu/education/lacoe-schools) | says posted (right) |
+| R49 | Alameda County Office of Education | Chinese | right | English and Spanish only: 2026-27 notice on Google Drive. **Weaker:** only the first pages of each could be read | [open](https://drive.google.com/file/d/1DhOSbPu61nfZEp9QFPz1LpsCfnUFZtRd/view) | says not posted (right) |
+| R50 | Olive Grove Charter - Lompoc | Spanish | right | Same website and handbook as R02 | [open](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf) | can't tell |
+| R57 | Woodville Union Elementary | Spanish | right | English only: 2025-26 handbook. The newest Spanish one is from 2022-23 | [open](https://home.woodvilleschools.org/uploads/1/1/2/5/11259260/student_handbook_25-26_edition-updated.pdf) | can't tell |
+| R60 | Watsonville Prep | Spanish | right | English only: 2025-26 handbook. It names an "Annual Notification Guide" that neither checker found | [open](https://www.navigatorschools.org/compliance) | can't tell |
 
-"Not there" means the checker looked in several places within 20 pages and did not find it. It is not proof that no file exists.
+"Right" means the checkers did not find it within 20 pages each. It is not proof that no file exists: on Dec 17 two AI checkers said Saugus was not
+there, and it was. Posting online is also not the only way a district can send a notice.
 
-## The two that may be wrong
-The fresh second look at these links was **not done**, so do not change either row yet.
+## The two that would change
+A fresh checker opened all three files again, live, and confirmed them.
 
-**R06 Saugus Union, Spanish** (`findings.json` row: districtCds 19649980000000, Spanish)
-- Link: https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf
-- Listed on: https://cedarcreek.saugususd.org/
-- Line: "El Manual y la Notificación Anual de SUSD para el año escolar 2026-2027 tiene como"
-- What it is: one school's file with the district's own 2026-27 Spanish notice inside. The checker saw only English on the main district pages.
-- The other checker could not settle it. It saw a second one: Rio Vista Elementary's page (https://riovista.saugususd.org/) lists
-  "School Site Handbook and Annual Notifications - Spanish", no year shown, and its 20 pages ran out before it could open the file.
-- Likely reason it was missed (my reading, not traced): it sits on a school's page, not the main district site.
+### Saugus Union, Spanish (R06)
+- **Files:** [Cedarcreek](https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf), listed on https://cedarcreek.saugususd.org/, and [Rio Vista](https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/134/Rio-Vista-Handbook-and-Annual-Notifications-Spanish.pdf), listed on https://riovista.saugususd.org/
+- **What it says:** "El Manual y la Notificación Anual de SUSD para el año escolar 2026-2027 tiene como". Each school's file holds the district's whole Spanish notice.
+- **Why the crawler missed it: a handbook on a school's own site** (very likely). The crawler follows a link to a different site name only if its words look like
+  a notice or a menu page. I ran its scoring on "Cedarcreek Elementary School" and "Rio Vista Elementary School": both got 0. The page store left on this Mac
+  has a folder for the district site and none for either school. The full crawl log is gone, so this is not proven.
+- **Not new since December.** The server dates both files Sept 25, 2026 (Pacific: the evening of Sept 24).
+- **For the planner to decide:** two schools post it. The main district site has English only, so the wording should say where it is.
+- **Row:** `public-data/live/findings.json`, `districtCds` 19649980000000, `language` Spanish: `verdict` "Not found online" → "Found", with a new `reason` and `evidence`.
 
-**R47 Los Angeles County Office of Education, Spanish** (row: districtCds 19101990000000, Spanish)
-- Link: https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf
-- Listed on: https://www.lacoe.edu/education/lacoe-schools
-- Line: "conformidad con el Código de Educación del Estado de California (CE) Artículo (§) 48980."
-- What it is: last year's (2025-26) notice. The same page has 2026-27 in English only, so under a "2026-27 only" rule it is not a miss.
-- Known reason: bench/notfound-causes.md, cause E (F62 LACOE): the page that links the file was never visited.
+### Los Angeles County Office of Education, Spanish (R47)
+- **File:** [2025-26 Spanish notice](https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf), 72 pages, listed on https://www.lacoe.edu/education/lacoe-schools
+- **What it says:** "conformidad con el Código de Educación del Estado de California (CE) Artículo (§) 48980."
+- **Why the crawler missed it: the page draws its list with JavaScript,** which the plain crawler cannot see (docs/ACCURACY.md). bench/notfound-causes.md also says the
+  page was never visited. I did not trace this again.
+- **This one was known.** The Dec 17 check found the same file (F62), and the live answer was never changed.
+- **Row:** `public-data/live/findings.json`, `districtCds` 19101990000000, `language` Spanish: `verdict` "Not found online" → "Found", school year 2025-26, with a new `reason` and `evidence`.
+  It would stay as it is only if the site stops counting 2025-26 as current.
 
-## Plain chatbot
-All 60 answers are saved in chatbot/ (Claude Opus 5.6, web search only, one try each). **They are not scored**: there is no finished key.
-The saved `webSearches` field is not a reliable count of searches.
+If both change, the live counts go from 20 to 18 "Not found online" and from 227 to 229 "Found". "Can't tell" stays 556.
 
-## To finish
-1. `todo.py` lists the 28 blind checks left. Do the 8 for the 20 first: R01 b, R40 b, R42 a, R42 b, R47 a, R49 b, R50 b, R57 a.
-   Give each to a fresh subagent with CHECKER-RULES.md. Saved answers are never redone.
-2. Third checker for R06 and any other disagreement (THIRD-CHECKER-RULES.md).
-3. Link check: links-input.json has 215 links (25 cited by Fair Notice, 192 given by the chatbot, 2 by both). Save links-checked.json
-   as a list of {pair, link, result, and for a RIGHT one: year, evidence}.
-4. A fresh subagent reads the 60 chatbot answers and saves chatbot-read.json as a list of {pair, says: posted | not posted | can't tell}.
-5. A fresh second look at R06, R47 and any new "posted" answer, saved in second-look.json as {pair, confirmed}.
-6. `score.py` prints every table. score.json now holds an unfinished run: do not quote it. Then replace this file.
-Run 4 checkers at a time and check free disk before each batch. `.venv` and `_state` (saved pages, on the Mac mini) are kept for this.
+## "Can't tell" answers that are posted
+8 of the 20: Desert Sands, Santa Rita, Lemoore Union Elementary, Sulphur Springs, Stanislaus County Office of Education, Pleasant Valley, Manteca
+and McFarland, all Spanish. A fresh checker opened files for 6 of them again. For Santa Rita and Sulphur Springs robots.txt blocks the file, but the
+district's page lists it by name and year. Links: link-check/L14.json and L14-result.json.
+
+## Limits
+- **Same maker.** The checkers, the chatbot and Fair Notice's own language labels are all Claude models, so they can share blind spots.
+- **This is not a fresh test.** All 20 pairs were in earlier checks (12 on Dec 14, 8 on Dec 17, all 20 on Dec 19). Do not say the error "fell from 10 of 31 to
+  2 of 20" as if both were random samples. This is a count of the 20 that are live now.
+- **Three rows are nearly one.** The Olive Grove rows (R02, R32, R50) share one website and one handbook.
+- **My page opener had a fault.** It could not read files that start a download, which touched 13 of the 60 pairs. I fixed it, gave the 4 of those pairs without a
+  "posted" key (R01, R33, R39, R59) to new checkers, and checked 9 links again.
+- **One "Found" rests on one checker.** For R59 (Visalia) the new checkers said "not there" and "can't settle". The third opened a second handbook file and found
+  Spanish from about page 87. A separate link checker read the same file the same way. Without R59, "Found" is 18 of 18.
+- **One rule came late.** The second look threw out two chatbot links (R09 and R38 share one, R22 has the other), and I decided how to count that after seeing it.
+  Those three pairs are "Can't tell" rows. SCORING.md has every rule and when it was written.
+- **One question each.** The chatbot was Claude Opus 5.6 with web search, asked once per pair in plain words. It often said it had not opened the file.
+
+Files: answers/ (131 checks), chatbot/ (60 answers), links-checked.json (215 links), second-look.json (18), score.json. `score.py` prints the scores
+above; `make_result.py` prints the 20-row table.

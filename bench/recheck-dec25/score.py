@@ -4,12 +4,15 @@ Needs: answers/ (a, b, and c when they disagree), chatbot-read.json, links-check
 """
 import json
 from collections import Counter
-from math import sqrt
+from math import comb, sqrt
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GROUPS = ["Not found online", "Found", "Can't tell"]
 CLAIM = {"Found": "posted", "Not found online": "not posted", "Can't tell": "can't tell"}
+
+
+OLD_YEAR = {"R03", "R09", "R19", "R24", "R38", "R47", "R58"}  # chatbot answers that say yes, but the newest yearly notice they could name is 2023-24 or older (SCORING.md)
 
 
 def load(name, default):
@@ -71,7 +74,12 @@ def main():
     said = {r["pair"]: r["says"] for r in load("chatbot-read.json", [])}
     checked = load("links-checked.json", [])  # pair, link, result, and for a RIGHT one: year, evidence (opened = the document itself, listed = a page that lists it)
     links = {(r["pair"], r["link"]): r["result"] for r in checked}
-    source, second = load("links-source.json", {}), {r["pair"]: r["confirmed"] for r in load("second-look.json", [])}
+    looks = load("second-look.json", [])
+    for r in looks:  # a link the second look found WRONG no longer counts for anyone
+        if r["kept"] and r["result"] == "WRONG":
+            links[(r["pair"], r["link"])] = "WRONG"
+    checked = [r for r in checked if links[(r["pair"], r["link"])] == r["result"]]
+    source, second = load("links-source.json", {}), {r["pair"]: r["confirmed"] for r in looks}
     rows = []
     for item in items:
         pair = item["id"]
@@ -83,7 +91,8 @@ def main():
             final = "CANT_CHECK"
         proofs = [x for x in basis if x["answer"] == "YES"] + [r for r in checked if r["pair"] == pair and r["result"] == "RIGHT"]
         rows.append({"pair": pair, "district": item["district"], "language": item["language"], "fairNotice": item["verdict"],
-                     "ours": CLAIM[item["verdict"]], "chat": said.get(pair, "?"), "blind": key, "final": final, "changedByLink": helped,
+                     "ours": CLAIM[item["verdict"]], "chat": said.get(pair, "?"),
+                     "chatStrict": "can't tell" if pair in OLD_YEAR else said.get(pair, "?"), "blind": key, "final": final, "changedByLink": helped,
                      "only2627": stricter(final, proofs, lambda x: x["year"] == "2026-27"),
                      "onlyOpened": stricter(final, proofs, lambda x: x["evidence"] == "opened"),
                      "chatLinks": dict(Counter(links.get((pair, u), "NOT CHECKED") for u in given["chatbot"])),
@@ -99,6 +108,13 @@ def main():
     for key in ("blind", "final", "only2627", "onlyOpened"):
         table(f"Fair Notice, key = {key}", rows, "ours", key)
         table(f"Chatbot, key = {key}", rows, "chat", key)
+    table("Chatbot, key = final, an old-year yes counted as can't tell", rows, "chatStrict", "final")
+    settled = [r for r in rows if r["final"] in ("YES", "NO")]
+    for field in ("chat", "chatStrict"):
+        ours, chat = ({r["pair"] for r in settled if mark(r[k], r["final"]) == "right"} for k in ("ours", field))
+        a, b = len(ours - chat), len(chat - ours)
+        p = min(1, 2 * sum(comb(a + b, i) for i in range(min(a, b) + 1)) / 2 ** (a + b))
+        print(f"same pairs, {field}: only Fair Notice right {a} | only the chatbot right {b} | both {len(ours & chat)} | exact sign test p = {p:.3f}")
     for who, claim, field in (("Fair Notice", "ours", "ourLinks"), ("Chatbot", "chat", "chatLinks")):
         posted = [r for r in rows if r[claim] == "posted"]
         print(f"\n{who} says posted: {len(posted)} | with a RIGHT link {wilson(sum('RIGHT' in r[field] for r in posted), len(posted))}"

@@ -1,0 +1,74 @@
+[
+ {
+  "n": 13,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "sobre sus derechos y responsabilidades de conformidad con el Código de Educación 48980.",
+  "why": "Pasadena Unified's 2026-27 parent and student handbook in Spanish, with the yearly rights notice (EC 48980) inside it."
+ },
+ {
+  "n": 47,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "Adjunto encontrarán el Manual de Información Anual del Distrito para el año escolar 2026-2027,",
+  "why": "Hacienda La Puente's 2026-2027 yearly information handbook in Spanish, with the rights notices and EC 48980 sections inside it."
+ },
+ {
+  "n": 69,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "TUSD 2026–27 • Aviso de derechos y responsabilidades a los padres",
+  "why": "Turlock Unified's 2026-27 yearly parents' rights notice in Spanish."
+ },
+ {
+  "n": 105,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Spencer Valley's 2026-2027 parent-student handbook in Spanish, but the yearly notice is not inside it: it has a short parents' rights list and the complaint procedure, never cites 48980, and says the Notificación Anual is on the website."
+ },
+ {
+  "n": 113,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "derechos y responsabilidades, de conformidad con el Código de Educación de California (CE) 48980.",
+  "why": "Spencer Valley's yearly notice in Spanish, marked 2026-2027 School Year on page 1."
+ },
+ {
+  "n": 116,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "opened",
+  "proof": "AVISO A LOS PADRES DE SUS DERECHOS Y RESPONSABILIDADES",
+  "why": "Stanislaus County Office of Education's yearly parents' rights notice in Spanish; the year 2025-2026 shows only in the file name, not in the text."
+ },
+ {
+  "n": 184,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "opened",
+  "proof": "Notificación Anual Sobre los Derechos de los Padres, Tutores y Estudiantes",
+  "why": "Lake Elsinore Unified's 2025-26 yearly parents' rights notice in Spanish."
+ },
+ {
+  "n": 187,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "Manual de derechos y responsabilidades de los padres y Código de conducta del",
+  "why": "Folsom Cordova's 2026-2027 parents' rights handbook in Spanish, which says it is the yearly notice under EC 48980."
+ },
+ {
+  "n": 205,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "opened",
+  "proof": "Código de Conducta Estudiantil 2025-2026",
+  "why": "Folsom Cordova's 2025-2026 parents' rights handbook in Spanish, which says it is the yearly notice under EC 48980."
+ }
+]
