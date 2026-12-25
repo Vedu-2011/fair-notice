@@ -1,0 +1,202 @@
+[
+ {
+  "n": 1,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page covers special programs and language access; it does not list the yearly rights notice in Arabic.",
+  "pair": "R39",
+  "link": "https://www.ousd.org/familycentral/access-to-special-programs"
+ },
+ {
+  "n": 2,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The server answers 404 page not found.",
+  "pair": "R16",
+  "link": "https://www.cuhsd.net/documents/2024-25-Annual-Parent-Notifications-SPANISH.docx"
+ },
+ {
+  "n": 3,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the Spanish yearly notice, but for 2023-2024, which is too old.",
+  "pair": "R47",
+  "link": "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/2023-24%20Annual%20Notification%20Report%20_%20Spanish.pdf"
+ },
+ {
+  "n": 4,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "A general documents page that links one Parent/Student Handbook with no Spanish version and no year shown.",
+  "pair": "R33",
+  "link": "https://www.auhsd.net/documents"
+ },
+ {
+  "n": 5,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "A Spanish yearly notice, but for 2024-2025 and hosted on Porterville's site, with no mention of Woodville in the file.",
+  "pair": "R57",
+  "link": "https://portervilleschools.org/pdf/parent_forms/2024-2025_Annual_Notification_SPANISH_FINAL_July-12-2024_attachments_v6.pdf"
+ },
+ {
+  "n": 6,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page says 404 - Page Not Found.",
+  "pair": "R03",
+  "link": "https://www.svesd.net/parents/annual_notification_to_parents_and_guardians"
+ },
+ {
+  "n": 7,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The 2025-26 handbook is in English; only one line is Spanish, saying a Spanish copy can be requested from the school.",
+  "pair": "R24",
+  "link": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/430/LUESD/3326204/Final_2025-2026_Parent-Student_Handbook__English_.pdf"
+ },
+ {
+  "n": 8,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Spanish (opens in new window) -> https://docs.google.com/document/d/1SaZ7fqOuvGugl9DCeNA0X_lzuhLKjvxD4WWYMP3MdeQ/edit?usp=sharing",
+  "why": "The district's annual notification page lists the Spanish file; the page shows no year, but that file (number 9 in this batch) says 2026-2027.",
+  "pair": "R53",
+  "link": "https://www.tvusd.k12.ca.us/parents/annual-notifications-parental-rights"
+ },
+ {
+  "n": 9,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "La ley de California requiere que los distritos escolares notifiquen anualmente a los padres y tutores sobre sus derechos y responsabilidades en relación con la educación de sus hijos.",
+  "why": "The document is the district's full yearly notice in Spanish, titled Notificación Anual 2026-2027.",
+  "pair": "R53",
+  "link": "https://docs.google.com/document/d/1SaZ7fqOuvGugl9DCeNA0X_lzuhLKjvxD4WWYMP3MdeQ/edit"
+ },
+ {
+  "n": 10,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "This is the Uniform Complaint Procedures page; its Spanish 2026-27 notice covers only that one topic, not the yearly parents' rights notice.",
+  "pair": "R48",
+  "link": "https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2158973&type=d&pREC_ID=2177922"
+ },
+ {
+  "n": 11,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The 2025-26 handbook with annual notices is in English; no Spanish was found in the whole file.",
+  "pair": "R01",
+  "link": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/5376/OSD/5919486/2025-2026_Orchard_Handbook___Annual_Notices.pdf"
+ },
+ {
+  "n": 12,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Annual Parent Notifications (Spanish)",
+  "why": "The district page lists the Spanish file under the heading 2026-2027 Annual Parent Notifications; the file itself was not opened.",
+  "pair": "R07",
+  "link": "https://www.turlock.k12.ca.us/student-services/student-services/annual-parent-notifications"
+ },
+ {
+  "n": 13,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It would not load on two tries: the link starts a file download that browse.py cannot open, so the content was never seen and the link may work for a person.",
+  "pair": "R11",
+  "link": "https://www.pusd.us/fs/resource-manager/view/9b28ef1e-aba1-4f87-a17c-9c1c489f486a"
+ },
+ {
+  "n": 14,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow it, so it was not opened.",
+  "pair": "R30",
+  "link": "https://www.ggusd.us/media/13166/parentstudenthandbooks.pdf"
+ },
+ {
+  "n": 15,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the Spanish handbook with parents' rights, but for 2020-2021, which is too old.",
+  "pair": "R05",
+  "link": "https://cdnsm5-ss18.sharpschool.com/UserFiles/Servers/Server_24405182/File/Schools/Handbook-Span_20-21.pdf"
+ },
+ {
+  "n": 16,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page links the Student/Parent/Guardian Handbook with annual notices, but lists no Spanish version of it.",
+  "pair": "R32",
+  "link": "https://www.olivegrovecharter.org/parent-family-engagement-policies/"
+ },
+ {
+  "n": 17,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The district page lists a Spanish Parent Handbook but shows no school year for it, so it is undated here; the linked file was not opened and could be current.",
+  "pair": "R56",
+  "link": "https://www.mantecausd.net/families/parent-rights-responsibilities"
+ },
+ {
+  "n": 18,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow it, so it was not opened.",
+  "pair": "R26",
+  "link": "https://4.files.edl.io/725b/08/07/26/190456-f8309dda-67f4-4fc4-9cde-98fee7a204ec.pdf"
+ },
+ {
+  "n": 19,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page says Error: 404, page not found.",
+  "pair": "R01",
+  "link": "https://www.orchardsd.org/Programs/index.html"
+ },
+ {
+  "n": 20,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "La sección 48980 del Código de Educación de California requiere que se envíe al principio del primer semestre o trimestre del término regular de escuela un aviso a los",
+  "why": "The document is the district's yearly parents' notice in Spanish, marked 2026-2027.",
+  "pair": "R41",
+  "link": "http://www.berkeleyschools.net/wp-content/uploads/2026/06/2026-2027-Annual-Parent-Notice-Spanish-revision-2.pdf"
+ }
+]
