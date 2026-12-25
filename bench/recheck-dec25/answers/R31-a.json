@@ -1,0 +1,13 @@
+{
+ "pair": "R31",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://files.smartsites.parentsquare.com/8476/25_26_notificacio%CC%81n_anual_para_padres_o_tutores_respecto_a_sus_derechos.pdf",
+ "listedOn": "https://www.sssd.k12.ca.us/243810_2",
+ "year": "2025-26",
+ "evidence": "listed",
+ "proof": "25_26 Notificación Anual Para Padres o Tutores Respecto A Sus Derechos",
+ "proofFrom": "text",
+ "notes": "The district's annual notification page lists a Spanish 25_26 notice next to the English one. The PDF is on files.smartsites.parentsquare.com, where robots.txt blocks opening it, so the document itself was not read. The Parent Handbook page (https://www.sssd.k12.ca.us/parent-handbook) also lists a '2025-2026 Manual de Padres', which was blocked the same way.",
+ "pagesOpened": 5
+}
