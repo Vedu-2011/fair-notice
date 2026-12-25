@@ -1,24 +1,42 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SampleBanner } from "@/components/site/sample-banner";
 import { getData } from "@/lib/data/load";
 import type { Locale } from "@/lib/i18n/locale";
+import { SITE_URL } from "@/lib/site";
 import { getMessages } from "@/messages";
 import "@/app/globals.css";
 
 // Body: Atkinson Hyperlegible Next, made by the Braille Institute so letters like I, l and 1 never look alike (an accessibility choice).
 // Headlines: Source Serif 4, a plain newspaper serif.
-// Spanish letters like ñ and á are in the "latin" files, so only those are preloaded. next/font still writes a rule for every other
-// alphabet (latin-ext, Vietnamese, Cyrillic, Greek) and the browser fetches one only on a page that uses its letters. Declaring the
-// font a second time to "turn off" preloading made the browser download the same files twice, so there is one declaration.
-const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], axes: ["opsz"] });
+// Privacy: only the two "latin" files are here (Spanish letters like ñ and á are in them), and every page loads both. With the
+// other alphabets as separate files, the browser asked for one the moment its letters appeared, so typing in the search box or
+// picking a letter's language told the host which alphabet. Other alphabets now use the device's own fonts.
+const sans = localFont({
+  src: "../../assets/fonts/web/atkinson-hyperlegible-next-latin.woff2",
+  weight: "200 800",
+  variable: "--font-sans",
+  fallback: ["sans-serif"],
+  adjustFontFallback: false,
+});
+const serif = localFont({
+  src: "../../assets/fonts/web/source-serif-4-latin.woff2",
+  weight: "200 900",
+  variable: "--font-serif",
+  adjustFontFallback: "Times New Roman",
+});
 
 export function shellMetadata(locale: Locale): Metadata {
   const m = getMessages(locale).common;
-  return { title: { default: m.siteName, template: `%s · ${m.siteName}` }, description: m.description };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: m.siteName, template: `%s · ${m.siteName}` },
+    description: m.description,
+    // Next fills in each page's own title and description; "./" is the page's own address.
+    openGraph: { type: "website", siteName: m.siteName, locale: locale === "es" ? "es_US" : "en_US", url: "./" },
+  };
 }
 
 /** The <html> frame for one site language: lang attribute, skip link, header, sample banner, main and footer. */

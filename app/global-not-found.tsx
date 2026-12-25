@@ -3,7 +3,7 @@ import { PageShell } from "@/components/site/page-shell";
 import { NotFoundBody } from "@/components/site/not-found-body";
 import { getMessages } from "@/messages";
 
-export const metadata: Metadata = { title: getMessages("en").common.notFound.title };
+export const metadata: Metadata = { robots: { index: false }, title: getMessages("en").common.notFound.title };
 
 /** Any address that matches no page. It cannot know the reader's language, so it says it in both. */
 export default function GlobalNotFound() {

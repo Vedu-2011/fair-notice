@@ -19,7 +19,7 @@ export function districtPrintMetadata(locale: Locale, cds: string): Metadata {
   const t = getMessages(locale).print;
   return {
     title: d ? t.metaTitle(d.name) : t.metaNotFound,
-    alternates: alternatesFor(locale, `/district/${cds}/print`),
+    ...(d ? { alternates: alternatesFor(locale, `/district/${cds}/print`) } : {}),
     // A handout, not a page to find in a search engine: the full district page is the one to index.
     robots: { index: false },
   };

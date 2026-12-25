@@ -307,6 +307,17 @@ export function letterLangFor(language: string): string | null {
   return REQUEST_LETTERS.find((l) => l.matches.some((m) => name.includes(m)))?.lang ?? null;
 }
 
+/** The id a link to one letter jumps to, and what the letter box reads from the address (#letter-hmn). */
+export const LETTER_ID = "letter-";
+
+/**
+ * A link to one language's letter on the same page. The language sits after the #, the part of an address a browser
+ * never sends, so the host does not learn which language a parent asked for.
+ */
+export function letterHref(lang: string | null): string {
+  return lang ? `#${LETTER_ID}${lang}` : "#do-heading";
+}
+
 /**
  * Letters for one district: required languages first, in the order given (the page lists the missing ones first, so
  * the letter box opens on a language the parent could not find), then English and Spanish, then the rest.

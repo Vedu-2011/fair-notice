@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { fillLetter, type RequestLetter } from "@/lib/content/request-letters";
+import { fillLetter, LETTER_ID, type RequestLetter } from "@/lib/content/request-letters";
 import type { Locale } from "@/lib/i18n/locale";
 import { district as en } from "@/messages/en/district";
 import { district as es } from "@/messages/es/district";
@@ -31,16 +31,28 @@ export function RequestBox({ districtName, required, other, missing, locale = "e
   const selectId = useId();
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  // "Go to the request" on a language card links here with ?lang=<code>, so the box opens on that language's letter.
+  // "Go to the request" on a language card links to #letter-<code>, so the box opens on that language's letter.
+  // Older links said ?lang=<code>; they still work.
   useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get("lang");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only known in the browser, after hydration
-    if (asked && [...required, ...other].some((l) => l.lang === asked)) setLang(asked);
+    const openAsked = () => {
+      const { hash, search } = window.location;
+      const asked = hash.startsWith(`#${LETTER_ID}`) ? hash.slice(LETTER_ID.length + 1) : new URLSearchParams(search).get("lang");
+      if (asked && [...required, ...other].some((l) => l.lang === asked)) setLang(asked);
+    };
+    openAsked();
+    window.addEventListener("hashchange", openAsked);
+    return () => window.removeEventListener("hashchange", openAsked);
   }, [required, other]);
   const letter = all.find((l) => l.lang === lang) ?? all[0];
   if (!letter) return null;
   const text = `${letter.subject}\n\n${fillLetter(letter, districtName)}`;
   const note = translationNote(letter, t);
+
+  function pick(next: string) {
+    setLang(next);
+    // The address no longer matches the letter, so drop its language: the same "Go to the request" link then works again.
+    if (window.location.hash.startsWith(`#${LETTER_ID}`)) window.history.replaceState(null, "", "#do-heading");
+  }
 
   async function copy() {
     try {
@@ -60,7 +72,7 @@ export function RequestBox({ districtName, required, other, missing, locale = "e
         <select
           id={selectId}
           value={letter.lang}
-          onChange={(e) => setLang(e.target.value)}
+          onChange={(e) => pick(e.target.value)}
           className="w-full rounded-md border-2 border-input bg-card px-4 py-3 text-lg sm:w-auto"
         >
           {required.length > 0 ? (

@@ -14,7 +14,7 @@ import { formatNumber, formatPercent } from "@/lib/content/format";
 import { HearIt } from "@/components/district/hear-it";
 import { hearItPair } from "@/lib/data/hear-it";
 import { RequestBox } from "@/components/district/request-box";
-import { letterLangFor, lettersFor } from "@/lib/content/request-letters";
+import { LETTER_ID, letterHref, letterLangFor, lettersFor } from "@/lib/content/request-letters";
 import { readingLine } from "@/lib/content/readability";
 import { CCR_11316, EC_48985 } from "@/lib/content/law";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
@@ -37,7 +37,7 @@ export function districtMetadata(locale: Locale, cds: string): Metadata {
   const d = getData().districts.find((x) => x.cds === cds);
   return {
     title: d ? getMessages(locale).district.metaTitle(d.name, d.county) : getMessages(locale).district.metaNotFound,
-    alternates: alternatesFor(locale, `/district/${cds}`),
+    ...(d ? { alternates: alternatesFor(locale, `/district/${cds}`) } : {}),
   };
 }
 
@@ -50,11 +50,8 @@ const isLinkOnly = (r: RequiredLanguage) => r.finding?.verdict === "Found" && r.
 /** Every file behind this Found (link only) is a family handbook, not the yearly notice itself. */
 const linksOnlyHandbooks = (r: RequiredLanguage) => isLinkOnly(r) && r.notices.length > 0 && r.notices.every((n) => n.kind === "handbook");
 
-/** "Go to the request" for one language: the letter box opens on that language's letter (?lang=zh). */
-function requestHref(language: string): string {
-  const code = letterLangFor(language);
-  return code ? `?lang=${code}#do-heading` : "#do-heading";
-}
+/** "Go to the request" for one language: the letter box opens on that language's letter. */
+const requestHref = (language: string) => letterHref(letterLangFor(language));
 
 const BUTTON_LINK =
   "inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:opacity-90 focus-visible:outline-3";
@@ -446,7 +443,10 @@ export function DistrictPage({ locale, cds }: { locale: Locale; cds: string }) {
       {pair ? <HearIt pair={pair} locale={locale} /> : null}
 
       <section aria-labelledby="do-heading" className="space-y-4 rounded-lg bg-accent p-6 sm:p-8">
-        <h2 id="do-heading" className="text-3xl sm:text-4xl">{t.request.heading}</h2>
+        <h2 id="do-heading" className="text-3xl sm:text-4xl">
+          {letters.required.map((l) => <span key={l.lang} id={`${LETTER_ID}${l.lang}`} />)}
+          {t.request.heading}
+        </h2>
         <p className="max-w-[65ch]">
           {t.request.intro(
             <a href={EC_48985.url} className="text-primary underline" rel="noopener noreferrer">{t.request.ecCite}</a>,

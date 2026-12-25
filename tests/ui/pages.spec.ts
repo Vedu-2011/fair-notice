@@ -100,7 +100,10 @@ test("what you can do: request in required languages, lang attribute, copy", asy
   await expect(page.getByText("Machine-translated. Code checked")).toBeVisible();
   await page.getByRole("button", { name: "Copy the request" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  // The site forbids scripts from reading the clipboard, so paste with the keyboard, like a person would.
+  await page.evaluate(() => document.body.prepend(Object.assign(document.createElement("textarea"), { id: "paste-here" })));
+  await page.locator("#paste-here").press("ControlOrMeta+v");
+  const copied = await page.locator("#paste-here").inputValue();
   expect(copied).toContain("48985");
   await expect(page.getByRole("button", { name: "Print the letter" })).toBeVisible();
 });
@@ -164,10 +167,10 @@ test("Can't tell says why and what a parent can do", async ({ page }) => {
   await expect(card).toContainText("Why I can't tell:");
   await expect(card).toContainText("Ask the school office for this year's notice in Hmong.");
   const go = card.getByRole("link", { name: "Get the letter" });
-  await expect(go).toHaveAttribute("href", "?lang=hmn#do-heading");
+  await expect(go).toHaveAttribute("href", "#letter-hmn");
   // Following it opens the request box on the Hmong letter, not the first one in the list.
   await go.click();
-  await expect(page).toHaveURL(/\?lang=hmn#do-heading$/);
+  await expect(page).toHaveURL(/#letter-hmn$/);
   await expect(page.locator("#do-heading ~ * select, section:has(#do-heading) select").first()).toHaveValue("hmn");
 });
 

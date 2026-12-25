@@ -107,7 +107,8 @@ export function DistrictSearch({ example, locale = "en" }: { example?: string; l
         <ul className="space-y-2">
           {shown.map((i) => (
             <li key={`${i.kind}-${i.href}-${i.name}`}>
-              <Link href={i.href} className="block rounded-md bg-card px-4 py-3 text-lg hover:bg-background">
+              {/* No prefetch: fetching each match early would tell the host what was searched. */}
+              <Link href={i.href} prefetch={false} className="block rounded-md bg-card px-4 py-3 text-lg hover:bg-background">
                 <span className="font-semibold underline">{i.name}</span>
                 <span className="block text-muted-foreground">
                   {i.kind === "district" ? m.schoolDistrict : m.schoolIn(i.districtName)}

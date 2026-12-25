@@ -1,5 +1,5 @@
-Fonts used only to draw the link-preview picture (components/og/share-image.tsx). The pages load the same two families
-through next/font. Both are free under the SIL Open Font License 1.1 (https://openfontlicense.org):
+The .ttf files only draw the link-preview picture (components/og/share-image.tsx). The pages load the two files in web/: the
+"latin" files Google Fonts serves for the same two families, and no other alphabets (why: components/site/page-shell.tsx). Both are free under the SIL Open Font License 1.1 (https://openfontlicense.org):
 
 - Source Serif 4 Bold, by Adobe (Frank Grießhammer).
 - Atkinson Hyperlegible Next Regular and Bold, by the Braille Institute of America.

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { StatusMark } from "@/components/site/status-mark";
 import type { RequiredLanguage } from "@/lib/data/derive";
-import { letterLangFor } from "@/lib/content/request-letters";
+import { letterHref, letterLangFor } from "@/lib/content/request-letters";
 import type { Locale } from "@/lib/i18n/locale";
 import { THRESHOLD_PERCENT, type Notice } from "@/lib/schema";
 import { getMessages } from "@/messages";
@@ -239,7 +239,7 @@ export function ParentView({
           {missing ? (
             <p>
               <a
-                href={code ? `?lang=${code}#do-heading` : "#do-heading"}
+                href={letterHref(code)}
                 className="inline-block rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground no-underline hover:opacity-90"
               >
                 {p.askFor(inSentence)}

@@ -133,6 +133,10 @@
   html {
     @apply font-sans;
   }
+  /* Vietnamese needs letters the site's font files leave out: one device font for the whole letter, not a mix. */
+  :lang(vi) {
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  }
   h1, h2, h3 {
     font-family: var(--font-serif), Georgia, "Times New Roman", serif;
     letter-spacing: -0.01em;
