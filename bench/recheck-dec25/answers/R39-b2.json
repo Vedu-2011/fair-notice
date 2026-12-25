@@ -1,0 +1,13 @@
+{
+ "pair": "R39",
+ "checker": "b2",
+ "answer": "CANT_CHECK",
+ "link": null,
+ "listedOn": "https://www.ousd.org/about-us/studentfamilyhandbook",
+ "year": null,
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "The 2026-27 Student & Family Handbook page lists 'Annual Notice to Parents including Know Your Rights' Part 1 and Part 2 with English titles only, and no Arabic version is listed there. The two notice posts themselves (under /about-us/studentfamilyhandbook/student-handbook-preview/) are blocked by robots.txt, so I could not see whether they hold or link an Arabic version. No Arabic notice was found on the home, students and families, enrollment, FAQ, translation unit, ombudsperson, ELLMA, family engagement or Arab/Asian/Pacific Islander pages; the only Arabic files seen were a family engagement standards leaflet and state immigration leaflets, which do not count.",
+ "pagesOpened": 18
+}

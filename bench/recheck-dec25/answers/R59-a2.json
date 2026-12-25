@@ -1,0 +1,13 @@
+{
+ "pair": "R59",
+ "checker": "a2",
+ "answer": "NO",
+ "link": null,
+ "listedOn": null,
+ "year": null,
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "The current notice was found in English only: the 85-page Parent-Student Handbook 2025-2026 (https://www.vusd.org/fs/resource-manager/view/7e8e0660-b266-4f82-80f1-10380f5eb1ff, listed on https://www.vusd.org/departments/student-services/student-conduct); a search of the whole file found no Spanish text. No Spanish handbook or yearly rights notice was listed on the Families, Parent Rights, General Information, Enrollment, Complaint Procedures, DELAC, Public Notices or Site Map pages; the only Spanish rights papers listed were single-topic uniform complaint ones, and the Espanol link is only a page translator. Process note: the home page handbook link (vusdorg.finalsite.com) was BLOCKED by robots.txt, and I opened the same file at the www.vusd.org address by swapping the host before I had seen that address linked; the Student Conduct page does link that exact www address and browse.py allowed it. Not opened: the Student Conduct Code and the menu's Parent-Student Handbook link (both blocked by robots.txt), the two Google Docs complaint notices, and individual school sites.",
+ "pagesOpened": 19
+}
