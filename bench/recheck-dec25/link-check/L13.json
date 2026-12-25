@@ -1,0 +1,26 @@
+[
+ {
+  "pair": "R06",
+  "district": "Saugus Union",
+  "language": "Spanish",
+  "link": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf",
+  "listedOn": "https://cedarcreek.saugususd.org/",
+  "n": 1
+ },
+ {
+  "pair": "R06",
+  "district": "Saugus Union",
+  "language": "Spanish",
+  "link": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/134/Rio-Vista-Handbook-and-Annual-Notifications-Spanish.pdf",
+  "listedOn": "https://riovista.saugususd.org/",
+  "n": 2
+ },
+ {
+  "pair": "R47",
+  "district": "Los Angeles County Office of Education",
+  "language": "Spanish",
+  "link": "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf",
+  "listedOn": "https://www.lacoe.edu/education/lacoe-schools",
+  "n": 3
+ }
+]
