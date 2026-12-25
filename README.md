@@ -231,7 +231,8 @@ Every source, with the exact quotes used, is in [docs/SOURCES.md](docs/SOURCES.m
 - **robots.txt is honored.** If robots.txt says a file may not be fetched, it is not opened, not sent to the AI, and its verdict
   can't come from its contents. If a site's robots.txt can't be read at all, nothing on that site is fetched (RFC 9309).
 - Only public bodies are named (districts and schools, from CDE and their own sites). No private person's name, email or phone is
-  stored or shown; staff names on PDFs are not kept. The site collects nothing from its visitors.
+  stored or shown; staff names on PDFs are not kept. The site's own
+  code collects nothing from its visitors; its host, Vercel, gets the usual visit details (see `/privacy` on the site).
 - No secrets are in this repo. The site needs none to run.
 
 ## Built with

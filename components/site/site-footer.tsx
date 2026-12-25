@@ -1,6 +1,7 @@
+import Link from "next/link";
 import type { Manifest } from "@/lib/schema";
 import { formatDate } from "@/lib/content/format";
-import type { Locale } from "@/lib/i18n/locale";
+import { localePath, type Locale } from "@/lib/i18n/locale";
 import { getMessages } from "@/messages";
 
 /** "December 12, 2026 to December 13, 2026", or one date when the crawl took a single day. */
@@ -26,6 +27,7 @@ export function SiteFooter({ manifest, locale }: { manifest: Manifest; locale: L
           <dd>{formatDate(manifest.publishedAt, locale)}</dd>
         </dl>
         <p><a href="/data/findings.csv" download className="text-primary underline">{m.footer.download}</a></p>
+        <p><Link href={localePath(locale, "/privacy")} className="text-primary underline">{m.footer.privacy}</Link></p>
         {manifest.madeUp ? <p className="font-semibold">{m.footer.madeUp}</p> : null}
         {m.footer.translationNote ? <p className="max-w-[65ch]">{m.footer.translationNote}</p> : null}
       </div>

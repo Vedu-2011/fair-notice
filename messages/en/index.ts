@@ -6,6 +6,7 @@ import { method } from "./method";
 import { district } from "./district";
 import { research } from "./research";
 import { print } from "./print";
+import { privacy } from "./privacy";
 
 
-export const en = { common, words, home, languages, method, district, research, print };
+export const en = { common, words, home, languages, method, district, research, print, privacy };

@@ -23,6 +23,7 @@ export const common: Messages["common"] = {
     notLoaded: "Todavía no se ha cargado",
     websitesChecked: "Sitios web de los distritos revisados",
     download: "Descargar los datos (CSV)",
+    privacy: "Privacidad",
     published: "Datos publicados",
     dateRange: (from, to) => `del ${from} al ${to}`,
     madeUp: "Estos son datos de ejemplo inventados.",

@@ -27,6 +27,7 @@ export const common = {
     websitesChecked: "District websites checked",
     published: "Data published",
     download: "Download the data (CSV)",
+    privacy: "Privacy",
     /** "December 12, 2026 to December 13, 2026" */
     dateRange: (from: string, to: string) => `${from} to ${to}`,
     madeUp: "This is made-up sample data.",
