@@ -1,0 +1,13 @@
+{
+ "pair": "R06",
+ "checker": "a",
+ "answer": "CANT_CHECK",
+ "link": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/134/Rio-Vista-Handbook-and-Annual-Notifications-Spanish.pdf",
+ "listedOn": "https://riovista.saugususd.org/",
+ "year": null,
+ "evidence": "listed",
+ "proof": "School Site Handbook and Annual Notifications - Spanish",
+ "proofFrom": "text",
+ "notes": "Rio Vista Elementary's home page lists its own 'School Site Handbook and Annual Notifications - Spanish', but the file was never opened: I found it on page load 20 of 20 and the budget ran out (five loads were lost to HTTP 403 errors on helpful-links and the Rio Vista, Cedarcreek, Rosedell and Skyblue Mesa school sites). The title shows no school year, so its year and its language inside are unconfirmed; this is a page-limit stop, not a robots.txt block. At district level I found only the 2026-27 Annual Notification and Handbook in English (https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Annual-Notification-and-Handbook.pdf, 193 pages, no Spanish section), and Highlands Elementary's handbook is also English only.",
+ "pagesOpened": 20
+}

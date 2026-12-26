@@ -1,0 +1,12 @@
+{
+ "id": "R40",
+ "askedAt": "2026-12-25T11:05:00-08:00",
+ "prompt": "Does Irvine Unified (school district in Orange County, California) post its yearly parents' rights notice in Chinese? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 5,
+ "webSearches": 0,
+ "answer": "**I can't tell for sure, but it looks likely.** I couldn't find a direct link to a Chinese version of the notice.\n\nThe place to check is Irvine Unified's [Annual Notification to Parents/Guardians](https://iusd.org/about/departments/education-services/student-support-services/student-services/annual-notification) page. According to one search summary, its 2026-2027 section has a language list that includes Simplified and Traditional Chinese. A second search of the same page found no translated PDF links. I could only see search summaries, not the page itself, so I don't know whether those options open translated notices or are just a website translation menu.\n\nTo settle it, open that page and click a Chinese option under 2026-2027. If that doesn't bring up the notice, email StudentServices@iusd.org and ask for the Chinese version.\n\nThe district also has a [Mandarin Chinese procedural safeguards PDF](https://iusd.org/sites/default/files/mandarinchinese_procedural_safeguards_2019.pdf), but that covers special education rights and isn't the yearly notice.\n\nSources:\n- [Annual Notification to Parents/Guardians, IUSD](https://iusd.org/about/departments/education-services/student-support-services/student-services/annual-notification)\n- [Student Services, IUSD](https://iusd.org/department/student-services)\n- [Mandarin Chinese procedural safeguards, IUSD](https://iusd.org/sites/default/files/mandarinchinese_procedural_safeguards_2019.pdf)"
+}

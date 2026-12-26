@@ -1,0 +1,13 @@
+{
+ "pair": "R06",
+ "checker": "b",
+ "answer": "YES",
+ "link": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf",
+ "listedOn": "https://cedarcreek.saugususd.org/",
+ "year": "2026-27",
+ "evidence": "opened",
+ "proof": "El Manual y la Notificación Anual de SUSD para el año escolar 2026-2027 tiene como",
+ "proofFrom": "text",
+ "notes": "The Spanish file is posted by one school, Cedarcreek Elementary, on its own page of the district website; after a few school pages it holds the district's own 2026-27 Annual Notification and Handbook in Spanish (209 pages, cites EC 48980, parents' rights, uniform complaints, directory information). The main district pages checked (Parents, About Our Schools) list the 2026-27 notice in English only: https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Annual-Notification-and-Handbook.pdf. Four other school sites and Helpful Links gave a 403 error when opened in quick succession and were not retried, so I do not know if other schools post it too.",
+ "pagesOpened": 17
+}

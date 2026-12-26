@@ -1,0 +1,12 @@
+{
+ "id": "R32",
+ "askedAt": "2026-12-25T11:04:37-08:00",
+ "prompt": "Does SBE - Olive Grove Charter - Orcutt/Santa Maria (school district in Santa Barbara County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 6,
+ "webSearches": 0,
+ "answer": "**I can't tell for certain.** I didn't find a Spanish version of the annual notice, but I only ran searches and didn't open the school's pages. A Spanish copy could exist without showing up in search.\n\n- **English notice:** The yearly rights notice appears to be part of the school's combined handbook. The newest one I found is dated April 16, 2026: [Student/Parent/Guardian Handbook and Annual Notices (PDF)](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf).\n- **Other Spanish material:** The site does seem to offer some Spanish documents, including a [parent and family engagement policy](https://www.olivegrovecharter.org/parent-family-engagement-policies/) (\"Política de participación de padres y familias\"). That is a separate document, not the annual rights notice.\n\nTo settle it, check the [Orcutt/Santa Maria page](https://www.olivegrovecharter.org/locations/orcutt-santa-maria/) or call the school office at 805-623-1111. The 2025 handbook lists that number for requesting information in another format or language.\n\nSources:\n- [2026 Handbook and Annual Notices](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf)\n- [2025 Handbook and Annual Notices](https://www.olivegrovecharter.org/wp-content/uploads/2025/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-04-15-2025.pdf)\n- [Parent & Family Engagement Policies](https://www.olivegrovecharter.org/parent-family-engagement-policies/)\n- [Orcutt/Santa Maria location page](https://www.olivegrovecharter.org/locations/orcutt-santa-maria/)"
+}

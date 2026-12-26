@@ -1,0 +1,12 @@
+{
+ "id": "R48",
+ "askedAt": "2026-12-25T11:05:49-08:00",
+ "prompt": "Does South Bay Union (school district in San Diego County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 7,
+ "webSearches": 0,
+ "answer": "**I can't tell for sure.** I couldn't find a current Spanish copy of the notice, but I only had search results and couldn't open the pages. The district may well post one.\n\n- **Where it would be:** The district's [Family Resources](https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2158092&type=d&pREC_ID=2171399) page has a \"Parent Annual Notifications\" link, and [Educational Services](https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2157988&type=d&pREC_ID=2171285) has a similar one. I couldn't see where either link leads or whether there is a Spanish file.\n- **Possible older copy:** A [Google Drive folder called \"Annual Notifications\"](https://drive.google.com/drive/folders/1ZKm5L6OASpiCCkpltmOD8Yy-W6EPtVEU) lists \"2023–2024 Annual Parent Notification - Spanish.pdf\". I couldn't confirm that the folder belongs to South Bay Union, so don't rely on it unless the district's own page links to it.\n- **A different notice that is in Spanish:** The district's [Uniform Complaint Procedures](https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2158973&type=d&pREC_ID=2177922) page lists a 2025–26 annual notice in Spanish. It covers only the complaint process, not the full parents' rights notice.\n\nTo settle it, open \"Parent Annual Notifications\" on the Family Resources page. If there's no Spanish file, call the district office at (619) 628-1600, a number that came from a search summary of its 2025–26 notice.\n\nSources:\n- [Family Resources, South Bay Union School District](https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2158092&type=d&pREC_ID=2171399)\n- [Educational Services, South Bay Union School District](https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2157988&type=d&pREC_ID=2171285)\n- [Uniform Complaint Procedures, South Bay Union School District](https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2158973&type=d&pREC_ID=2177922)\n- [Annual Notifications, Google Drive folder (owner unconfirmed)](https://drive.google.com/drive/folders/1ZKm5L6OASpiCCkpltmOD8Yy-W6EPtVEU)"
+}

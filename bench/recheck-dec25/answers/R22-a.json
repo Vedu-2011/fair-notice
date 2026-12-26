@@ -1,0 +1,13 @@
+{
+ "pair": "R22",
+ "checker": "a",
+ "answer": "NO",
+ "link": null,
+ "listedOn": null,
+ "year": null,
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "No current Spanish notice or handbook is listed on the district site or its high school sites. Lemoore High's Parent Resources page (https://lemoorehigh.luhsd.k12.ca.us/apps/pages/index.jsp?uREC_ID=2143531&type=d&pREC_ID=2164655) lists 'LHS Student_Parent Handbook 2026-2027' with an English title, and the only Spanish one is '2023-24 SPANISH HANDBOOK', which is too old (https://4.files.edl.io/05e8/01/18/24/221844-367fef96-f467-4de1-a54c-c3480b275504.pdf). The handbook files are on 4.files.edl.io, which robots.txt blocks, so I judged by the page listings and could not check whether the current English-titled handbooks have Spanish pages inside.",
+ "pagesOpened": 20
+}

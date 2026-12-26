@@ -1,0 +1,12 @@
+{
+ "id": "R59",
+ "askedAt": "2026-12-25T11:06:29-08:00",
+ "prompt": "Does Visalia Unified (school district in Tulare County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 7,
+ "webSearches": 0,
+ "answer": "**Yes, almost certainly.** Visalia Unified includes its annual parents' rights notice in its Parent-Student Handbook, and several of its sites list that handbook in Spanish.\n\n**Best link:** [Green Acres Middle School handbook page](https://greenacres.vusd.org/about-our-school/student-handbook). It says the 2025-26 download includes both the English and Spanish versions in one file.\n\n**Other district pages listing a Spanish version:**\n- [Visalia Adult School policies](https://vas.vusd.org/students/vas-vusd-policies) has a link labeled \"VUSD Parent Student Handbook - Spanish\".\n- [Mt. Whitney High School](https://mtwhitney.vusd.org/behavior-expectations-and-supervision/parent-student-handbook) has one labeled \"Manual para padres y alumnos - Espanol\".\n\n**What I couldn't confirm:**\n- **The Spanish text itself:** I only saw search results and couldn't open the files. The [English 2025-26 handbook](https://resources.finalsite.net/images/v1754322610/vusdorg/atc6zkihodazyo597prd/Parent-Student-Handbook-2025-2026.pdf) contains the rights notice, so I'm inferring that the Spanish version does too.\n- **This year's edition:** I didn't find a Spanish version clearly marked 2026-27. The [district Families page](https://www.vusd.org/families) is the best place to check for one.\n\nThe Spanish \"UCP Annual Notice\" on the district's [Complaint Procedures page](https://www.vusd.org/families/complaint-procedures) is a different document. It covers only the complaint process, not the full parents' rights notice."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "R52",
+ "askedAt": "2026-12-25T11:06:03-08:00",
+ "prompt": "Does Carpinteria Unified (school district in Santa Barbara County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 7,
+ "webSearches": 0,
+ "answer": "**Yes, it appears so.** Carpinteria Unified's parent resources page lists a \"Student/Parent Handbook - Rights and Responsibilities Eng & Spa\":\n\n**https://www.cusd.net/parents**\n\nThat title is how California districts commonly label the yearly parents' rights notice, but the match is my inference. I only saw the listing through search results, and I couldn't open the page or the file. That means I can't confirm:\n- the direct link to the Spanish document\n- which school year the posted version covers\n- that the handbook is the complete annual notice required by Education Code 48980\n\nIf the Spanish link is missing or out of date, ask the district office for the current \"annual notification of parents' rights\" in Spanish.\n\nThe district also lists a Spanish [special education rights document](https://www.cusd.net/departments/pupil-services-special-education), revised October 2023. That is a separate document, not the general yearly notice.\n\nSources:\n- [Carpinteria Unified School District - Resources](https://www.cusd.net/parents)\n- [Carpinteria Unified School District - Special Education](https://www.cusd.net/departments/pupil-services-special-education)"
+}

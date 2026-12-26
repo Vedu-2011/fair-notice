@@ -1,0 +1,13 @@
+{
+ "pair": "R11",
+ "checker": "b",
+ "answer": "YES",
+ "link": "https://www.pusd.us/fs/resource-manager/view/9b28ef1e-aba1-4f87-a17c-9c1c489f486a",
+ "listedOn": "https://www.pusd.us/families/parentstudent-handbooks",
+ "year": "2026-27",
+ "evidence": "listed",
+ "proof": "2026-27 Parent Student/Handbook",
+ "proofFrom": "text",
+ "notes": "The handbooks page has the heading '2026-27 Parent Student/Handbook' with two links under it, 'English' and 'Spanish'; the page says the handbook is an annual publication that includes student and parent rights and responsibilities. The Spanish file was not read: the link starts a download that the browse command could not open, and the same path tried on pusdus.finalsite.com was blocked by robots.txt. So the language, year and contents come from the listing only, not from the document.",
+ "pagesOpened": 4
+}

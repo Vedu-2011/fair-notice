@@ -1,0 +1,12 @@
+{
+ "id": "R50",
+ "askedAt": "2026-12-25T11:05:47-08:00",
+ "prompt": "Does SBE - Olive Grove Charter - Lompoc (school district in Santa Barbara County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 6,
+ "webSearches": 0,
+ "answer": "**I can't tell for certain.** I found the school's annual notice in English but no Spanish version. I could only search, not open the school's web pages or PDFs, so I may have missed a Spanish link or a Spanish section inside the PDF.\n\n- **Annual notice (English):** The parents' rights notice is part of the [Student/Parent/Guardian Handbook and Annual Notices, dated April 16, 2026](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf). Olive Grove Charter Schools, Inc. publishes it, and I found no separate Lompoc edition.\n- **Spanish material:** The [school's website](https://www.olivegrovecharter.org/) lists a Spanish resource on immigration enforcement and students' educational rights (\"Control de Inmigración y Derechos de Los Estudiantes\"). That is not the annual notice.\n\nTo settle it, check the school's [Information page](https://www.olivegrovecharter.org/information/) or call the office at 805-623-1111. According to the search summary, the handbook gives that number for requesting information in another language.\n\nSources:\n- [2026 Handbook and Annual Notices (PDF)](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf)\n- [2025 Handbook and Annual Notices (PDF)](https://www.olivegrovecharter.org/wp-content/uploads/2025/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-04-15-2025.pdf)\n- [Olive Grove Charter School home page](https://www.olivegrovecharter.org/)\n- [Olive Grove Charter School Information page](https://www.olivegrovecharter.org/information/)"
+}

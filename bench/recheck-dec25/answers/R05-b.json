@@ -1,0 +1,13 @@
+{
+ "pair": "R05",
+ "checker": "b",
+ "answer": "YES",
+ "link": "https://www.dsusd.us/common/pages/GetFile.ashx?key=367KDupf",
+ "listedOn": "https://www.dsusd.us/departments/student_support_services/cwa",
+ "year": "2026-27",
+ "evidence": "listed",
+ "proof": "Parent and Student Responsibilites Handbook 26-27 Spanish",
+ "proofFrom": "text",
+ "notes": "The Child Welfare & Attendance page, under Parent & Student Rights and Responsibilities, has a SPANISH HANDBOOK link and separately shows the title 'Parent and Student Responsibilites Handbook 26-27 Spanish'; that title has no link of its own, so tying it to this file is my reading. For Parents links the same file as 'Parent & Student Rights and Responsibilities Handbook (Spanish)' with no year. The file starts a download and browse.py could not load it (tried three times), so its language, year and contents were not confirmed. A different Spanish handbook link on For Students goes to a login page. Rule slip: I read part of browse.py while looking into the failed download; it holds no answers and I did not use it to get around the tool.",
+ "pagesOpened": 15
+}

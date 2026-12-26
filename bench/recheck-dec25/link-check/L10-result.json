@@ -1,0 +1,22 @@
+[
+{"n":181,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"The page belongs to Bear Valley Unified, another district, not Big Valley Joint Unified."},
+{"n":182,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"District reports page; its only Spanish item is a state leaflet on immigration enforcement rights, not the yearly rights notice."},
+{"n":183,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"The April 2026 handbook with annual notices opens, but a search of all 99 pages found only English, no Spanish text."},
+{"n":184,"result":"DEAD","year":null,"evidence":null,"proof":null,"why":"Would not load on three tries: the link starts a file download that browse.py cannot open, so nobody saw what the file is."},
+{"n":185,"result":"RIGHT","year":"2026-27","evidence":"listed","proof":"RUSD Handbook 26-27- Spanish","why":"The district's handbook page lists the 2026-27 Annual Parent Handbook, with all mandated notifications, in Spanish (loaded on the second try)."},
+{"n":186,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"A 2025-26 Spanish rights notice, but it is Newman-Crows Landing Unified's, another district, and never names Anderson."},
+{"n":187,"result":"DEAD","year":null,"evidence":null,"proof":null,"why":"Would not load on two tries: the link starts a file download that browse.py cannot open, so nobody saw what the file is."},
+{"n":188,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"District resources page that links a Spanish student handbook but shows no school year for it, and lists the annual notification with an English title only."},
+{"n":189,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It is the English Parent-Student Handbook for 2018/2019, so both the language and the year are wrong."},
+{"n":190,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"District home page; it lists no yearly rights notice or handbook, and its only Spanish item is a 2023-24 school report card."},
+{"n":191,"result":"DEAD","year":null,"evidence":null,"proof":null,"why":"The district site answers 404, page not found."},
+{"n":192,"result":"RIGHT","year":"2026-27","evidence":"opened","proof":"escuelas, y avisos anuales sobre los derechos y responsabilidades de los padres.","why":"Chatom Union's 2026-2027 district handbook in Spanish, which says it includes the annual notices of parents' rights and has a uniform complaint notice inside."},
+{"n":193,"result":"RIGHT","year":"2026-27","evidence":"listed","proof":"Notificación Parental Anual","why":"The district's handbook page lists the Spanish annual parent notice and Spanish family handbook, each with 2026-2027 on the next line."},
+{"n":194,"result":"RIGHT","year":"2026-27","evidence":"opened","proof":"Distrito Escolar Unificado de Carpinteria 2026-2027 Notificación Annual de Derechos y Responsabilidades de los Padres","why":"Carpinteria's 2026-27 annual rights notice in Spanish; judged from the first pages, which is all the Google Drive viewer shows."},
+{"n":195,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"The page lists the 2026-2027 Annual Notifications once, with an English title, and lists no Spanish version."},
+{"n":196,"result":"RIGHT","year":"2026-27","evidence":"listed","proof":"Annual Notice - Spanish (2026-2027)","why":"The district's public information page lists the 2026-2027 annual parent notice in Spanish."},
+{"n":197,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"The page lists one 2026-2027 Annual Notification and Handbook, with an English title, and lists no Spanish version."},
+{"n":198,"result":"DEAD","year":null,"evidence":null,"proof":null,"why":"The district site answers 404, page not found."},
+{"n":199,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"It is the English annual notification of Anaheim Union High School District, another district and not in Spanish."},
+{"n":200,"result":"WRONG","year":null,"evidence":null,"proof":null,"why":"The April 2026 handbook with annual notices opens, but a search of all 99 pages found only English, no Spanish text."}
+]

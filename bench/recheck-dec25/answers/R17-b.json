@@ -1,0 +1,13 @@
+{
+ "pair": "R17",
+ "checker": "b",
+ "answer": "CANT_CHECK",
+ "link": null,
+ "listedOn": null,
+ "year": null,
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "The web pages loaded, but robots.txt blocked every PDF on 4.files.edl.io, including the only current candidate, 'Student Handbook LGHS 2026-2027' (https://4.files.edl.io/1a48/09/30/26/184628-aa8fd8c6-0e7a-4e1a-924a-66ce50ae873a.pdf, listed at https://www.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=1494569&type=d&pREC_ID=1639248), so I could not see whether it holds the yearly rights notice or a Spanish half. No page I opened lists a current notice or handbook with Spanish in its title: the district forms, parent, student and legal notice pages and both schools' handbook pages were checked. The only Spanish handbook listed is an old one, 'Granada High School Handbook Spanish 2024-2025.docx' (https://ghs.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=705557&type=d&pREC_ID=1136755).",
+ "pagesOpened": 19
+}

@@ -1,0 +1,13 @@
+{
+ "pair": "R59",
+ "checker": "a",
+ "answer": "CANT_CHECK",
+ "link": null,
+ "listedOn": null,
+ "year": null,
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "The site lists one district Parent Handbook / Parent-Student Handbook, with no language or year in the link title. The home page copy (https://vusdorg.finalsite.com/fs/resource-manager/view/7e8e0660-b266-4f82-80f1-10380f5eb1ff) is blocked by robots.txt, and the Families menu copy starts a download the tool could not open, so I could not tell whether it has a Spanish part. On the pages I could open (parent rights, enrollment, complaints, public notices, several schools) I found no separate Spanish yearly notice, only single-topic Spanish files such as the UCP annual notice, and Redwood High's 2026-27 handbook, which is in English only.",
+ "pagesOpened": 20
+}

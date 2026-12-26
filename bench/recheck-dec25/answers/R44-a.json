@@ -1,0 +1,13 @@
+{
+ "pair": "R44",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://www.stancoe.org/fs/resource-manager/view/71f72dba-dc9f-41af-b40f-f4cc33f2dafb#file.pdf",
+ "listedOn": "https://www.stancoe.org/divisions/special-education",
+ "year": "2025-26",
+ "evidence": "opened",
+ "proof": "AVISO A LOS PADRES DE SUS DERECHOS Y RESPONSABILIDADES",
+ "proofFrom": "text",
+ "notes": "The Special Education page lists 'Parent Notice of Rights and Responsibilities - Spanish' under Parent Notices & Information; it is a 76-page Spanish PDF that cites 48980 throughout. The year comes from the file name it opens to, 2025-2026SPANISHParentMandatoryNotice-ADA.pdf, and dates of 7/1/2025 inside. The plain link failed in browse.py with 'Download is starting', so I added #file.pdf to the same link; the Educational Options page also lists a 2026-2027 Spanish Student Handbook, which I did not read.",
+ "pagesOpened": 13
+}

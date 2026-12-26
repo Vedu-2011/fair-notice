@@ -1,0 +1,12 @@
+{
+ "id": "R15",
+ "askedAt": "2026-12-25T11:03:11-08:00",
+ "prompt": "Does Banning Unified (school district in Riverside County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 5,
+ "webSearches": 0,
+ "answer": "**Yes, the district lists one in Spanish, but I can't tell whether it's the current year's version.** Its site has an item called \"Parents Rights Notification Spanish\" next to the English version, under \"Resources N to Z\":\n\nhttps://www.banning.k12.ca.us/Parent-Resources/Parent-Notifications/\n\n- **No direct link:** I only saw search results, not the page itself. I couldn't get the document's own URL or check that it still opens.\n- **Year unknown:** Nothing I found shows which school year it covers. This page may also be from an older version of the district's site, since its web addresses follow a different pattern from the pages with 2026–27 material.\n\nIf the link is dead or the notice is out of date, ask the district office for the 2026–27 \"Notificación anual de derechos de los padres.\"\n\nThe district's [Special Education page](https://www.banning.k12.ca.us/administration-services/special-education) also has a Spanish \"Procedural Safeguards\" PDF. That covers special education rights and isn't the general yearly notice.\n\nSources:\n- [Banning Unified: Parent Notifications](https://www.banning.k12.ca.us/Parent-Resources/Parent-Notifications/)\n- [Banning Unified: Parent Resources](http://www.banning.k12.ca.us/Parent-Resources/)\n- [Banning Unified: Special Education](https://www.banning.k12.ca.us/administration-services/special-education)"
+}

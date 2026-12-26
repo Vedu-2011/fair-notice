@@ -1,0 +1,162 @@
+[
+ {
+  "n": 21,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "This is the state's (CDE) data profile of the district, not a notice or a district page that lists one."
+ },
+ {
+  "n": 22,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the English 2020-2021 student and parent handbook: an older year and not in Spanish."
+ },
+ {
+  "n": 23,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the district's Parent Resources page; it lists no yearly rights notice or handbook in Spanish."
+ },
+ {
+  "n": 24,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page returns 404 Page Not Found."
+ },
+ {
+  "n": 25,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the Family Resources page; it only links on to a Parent Annual Notifications page and does not itself list a Spanish notice with a year."
+ },
+ {
+  "n": 26,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2025-2026 yearly rights notice in English; the only Spanish is a short line saying a Spanish copy is available elsewhere."
+ },
+ {
+  "n": 27,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the district home page; it links to a Parent & Student Handbook page but lists no Spanish file or year for it."
+ },
+ {
+  "n": 28,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN PARENTAL ANUAL",
+  "why": "The link opens the district's 35-page 2026-2027 annual parent notice in Spanish, citing section 48980."
+ },
+ {
+  "n": 29,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "2026-27 Annual Parent Notifications SPANISH",
+  "why": "The district's Parent-Guardian Rights page lists the 2026-27 annual parent notification as a Spanish PDF."
+ },
+ {
+  "n": 30,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the charter's student-parent handbook and annual notices in English only; no Spanish text was found in its 79 pages."
+ },
+ {
+  "n": 31,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "opened",
+  "proof": "Documentos de respaldo para 2025-26",
+  "why": "The Google Doc is South Bay Union's 2025-26 Notificación Anual de los Derechos y Responsabilidades, in Spanish."
+ },
+ {
+  "n": 32,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The Parent Resources page names a Spanish parent/student handbook but shows no school year for it, so it is undated."
+ },
+ {
+  "n": 33,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN PARENTAL ANUAL",
+  "why": "The link opens the district's 35-page 2026-2027 annual parent notice in Spanish, citing section 48980."
+ },
+ {
+  "n": 34,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2020-2021 student and parent handbook, an older year, and it is almost all in English with only a stray Vietnamese passage."
+ },
+ {
+  "n": 35,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "listed",
+  "proof": "Visite el enlace a continuación para revisar el Manual para padres 25-26.",
+  "why": "This page of a district high school lists the district's 25-26 parent handbook and says it is available in Spanish; the handbook itself was not opened."
+ },
+ {
+  "n": 36,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists the 2026-27 handbook and annual notifications through a Google Form link but does not say it is in Spanish."
+ },
+ {
+  "n": 37,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The Opportunity Academy page has an Annual Notice of Parent Rights heading, but no Chinese version is listed anywhere on the page."
+ },
+ {
+  "n": 38,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "2026-27 Parent Student/Handbook",
+  "why": "The district's handbook page lists the 2026-27 handbook, described as covering rights and responsibilities, with a Spanish link under it."
+ },
+ {
+  "n": 39,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page only links the Attorney General's immigration rights leaflet in Spanish, a single-topic leaflet and not the yearly notice."
+ },
+ {
+  "n": 40,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the charter's student-parent handbook and annual notices in English only; no Spanish text was found in its 79 pages."
+ }
+]

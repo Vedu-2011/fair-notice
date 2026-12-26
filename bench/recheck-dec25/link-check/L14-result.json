@@ -1,0 +1,133 @@
+[
+ {
+  "n": 1,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "2026-2027  Grados K - 12",
+  "why": "The file is Desert Sands' 100-page Spanish 'Derechos y Responsabilidades 2026-2027' parent handbook and cites EC 48980 and the uniform complaint process.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 2,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "2026-2027  Grados K - 12",
+  "why": "The file is Desert Sands' 100-page Spanish 'Derechos y Responsabilidades 2026-2027' parent handbook and cites EC 48980 and the uniform complaint process. The listing page was not opened because the page budget ran out.",
+  "listedOnShowsLink": null
+ },
+ {
+  "n": 3,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow the file on two tries, so it was not opened; the district's page does list this exact link as '2026 2027 Annual Parent Notice Spanish'.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 4,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "De conformidad con EDC 48980, cada distrito escolar debe notificar a los padres y guardianes de sus derechos",
+  "why": "The file name says 2024-2025, but the cover says 2026-2027 and it is Lemoore Union Elementary's Spanish parent and student handbook with the rights notice inside.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 5,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow the file, so it was not opened; the district's page does list this exact link as '25_26 Notificación Anual Para Padres o Tutores Respecto A Sus Derechos'.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 6,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "opened",
+  "proof": "AVISO A LOS PADRES DE SUS DERECHOS Y RESPONSABILIDADES",
+  "why": "It is the county office's 76-page Spanish parent rights notice; the year comes from the file name (2025-2026) and pages dated 7/1/2025, not from the cover.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 7,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "AVISO A LOS PADRES DE SUS DERECHOS Y RESPONSABILIDADES",
+  "why": "It is the county office's Spanish Educational Options handbook for 2026-2027, with the full parent rights notice starting on page 16; the listing page shows it as a book picture link.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 8,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN AL COMIENZO DEL CURSO DE LOS DERECHOS Y RESPONSABILIDADES;",
+  "why": "It is Pleasant Valley's 71-page Spanish annual notice for 2026-2027; the home page does not link the file itself, only the 'Annual Parent Notices' page that opens it."
+ },
+ {
+  "n": 9,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN AL COMIENZO DEL CURSO DE LOS DERECHOS Y RESPONSABILIDADES;",
+  "why": "The address opened straight to Pleasant Valley's 71-page Spanish annual notice for 2026-2027.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 10,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN A LOS PADRES O TUTORES SOBRE DERECHOS Y RESPONSABILIDADES / GUÍA INFORMATIVA",
+  "why": "It is Manteca Unified's 47-page Spanish annual rights notice, dated April 23, 2026, with 2027 in the file name and a line about school year 2026/2027.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 11,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN A LOS PADRES O TUTORES SOBRE DERECHOS Y RESPONSABILIDADES / GUÍA INFORMATIVA",
+  "why": "It is Manteca Unified's 47-page Spanish annual rights notice, dated April 23, 2026, with 2027 in the file name and a line about school year 2026/2027.",
+  "listedOnShowsLink": true
+ },
+ {
+  "n": 12,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "EN RELACIÓN CON SUS DERECHOS Y RESPONSABILIDADES",
+  "why": "It is McFarland's 26-page Spanish 2026-27 handbook with the rights sections and the 'Aviso Anual para Padres/Tutores' page, which summarizes them and points to a separate full version; the listing page was not opened because the page budget ran out.",
+  "listedOnShowsLink": null
+ },
+ {
+  "n": 13,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page is a school's parents page: it says 25-26 parent handbooks in English, Spanish and Vietnamese are 'available via the link', but it links only to a general district handbook page, lists no Spanish file, and does not show that the yearly rights notice is inside."
+ },
+ {
+  "n": 14,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page is a school's parents page: it says 25-26 parent handbooks in English, Spanish and Vietnamese are 'available via the link', but it links only to a general district handbook page, lists no Vietnamese file, and does not show that the yearly rights notice is inside."
+ },
+ {
+  "n": 15,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Another district: the page belongs to Liberty Union High School District, not Lemoore Union High, though it does list 'Notificacion Anual a Padres 2026-27'."
+ }
+]

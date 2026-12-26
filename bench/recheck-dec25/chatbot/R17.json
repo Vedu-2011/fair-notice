@@ -1,0 +1,12 @@
+{
+ "id": "R17",
+ "askedAt": "2026-12-25T11:03:30-08:00",
+ "prompt": "Does Le Grand Union High (school district in Merced County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 7,
+ "webSearches": 0,
+ "answer": "I can't tell. I found no Spanish version of Le Grand Union High School District's annual parents' rights notice, and no English version I could tie to the district either. That doesn't mean it isn't posted: I could only search, not open the site's pages or menus, and PDFs on school sites are often poorly indexed.\n\nThe closest district pages that came up were:\n- [Parent Registration](https://www.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=704085&type=d&pREC_ID=2479366): the search summary says it includes Spanish text, but nothing showed the rights notice there. I'd check this page first, since annual notices are often part of registration.\n- [Parent Liaison](https://www.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=1495552&type=d&pREC_ID=2630794): a likely contact for asking about a Spanish copy.\n\nThe searches also returned several \"Annual Notice to Parents\" files, but they either belonged to other districts or didn't identify Le Grand, so don't take those as this district's notice.\n\nTo settle it, call Le Grand High School at (209) 389-9400 (number from search results) and ask for the \"annual notice to parents\" (Education Code 48980) in Spanish. The notice may also be inside the Aeries Parent Portal, which requires a login.\n\nSources:\n- [Parent Registration, Le Grand Union High School District](https://www.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=704085&type=d&pREC_ID=2479366)\n- [Parent Liaison, Le Grand Union High School District](https://www.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=1495552&type=d&pREC_ID=2630794)\n- [Le Grand High School](https://lghs.lghs.k12.ca.us/)"
+}

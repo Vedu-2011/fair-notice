@@ -1,0 +1,12 @@
+{
+ "id": "R24",
+ "askedAt": "2026-12-25T11:04:07-08:00",
+ "prompt": "Does Lemoore Union Elementary (school district in Kings County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 7,
+ "webSearches": 0,
+ "answer": "**Yes for 2020-21, but I can't tell for the current year.**\n\n- **Spanish version found:** the district's [Documents page](https://www.luesd.k12.ca.us/o/luesd/browse/18989) lists a PDF called \"2020-2021 Elementary Handbook Spanish\". I didn't find a direct link to the file, and I haven't seen its contents.\n- **Why the handbook matters:** Lemoore seems to deliver the yearly rights notice through its parent handbook, not as a separate document. Its older English handbooks cite Education Code 48980, the state law requiring the notice. I'm inferring that the Spanish handbook includes it too.\n- **More recent years:** I found the [2025-26 handbook in English](https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/430/LUESD/3326204/Final_2025-2026_Parent-Student_Handbook__English_.pdf). It says a Spanish version is available by contacting your child's school. I found no posted Spanish PDF for 2025-26 and no 2026-27 parent handbook in either language.\n\nI only had search results to go on and couldn't open the site itself, so a newer Spanish copy could be posted there. To check, look under Families > Parent & Student Handbook on the [district site](https://www.luesd.k12.ca.us/), or call the district at (559) 924-6800.\n\nSources:\n- [LUESD Documents page](https://www.luesd.k12.ca.us/o/luesd/browse/18989)\n- [2025-26 Parent/Guardian & Student Handbook (English)](https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/430/LUESD/3326204/Final_2025-2026_Parent-Student_Handbook__English_.pdf)\n- [2018-19 Liberty Middle School Handbook](https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/191319/2018-2019_LMS_Handbook.pdf)\n- [2020-21 University Charter School Handbook](https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/994945/2020-2021_UCS_Handbook_-_FINAL_071720.pdf)\n- [LUESD home page](https://www.luesd.k12.ca.us/)"
+}

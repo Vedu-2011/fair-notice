@@ -1,0 +1,13 @@
+{
+ "pair": "R34",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://www.leusd.k12.ca.us/fs/resource-manager/view/0ac0b124-1b5e-4408-9d1c-57ed99d3a30a#file.pdf",
+ "listedOn": "https://www.leusd.k12.ca.us/our-district/handbooks",
+ "year": "2025-26",
+ "evidence": "opened",
+ "proof": "Notificación Anual Sobre los Derechos de los Padres, Tutores y Estudiantes",
+ "proofFrom": "text",
+ "notes": "The district's Annual Notification page links a 54-page Spanish PDF titled Annual Notification (Parents and Guardians) 2025-26 FINAL SPANISH. The text is in Spanish, says 2025-2026 on its pages and cites EC 48980. No 2026-27 notice is listed on that page in any language. The site's own link has no #file.pdf ending; I added it because the tool could not open the download without it.",
+ "pagesOpened": 3
+}

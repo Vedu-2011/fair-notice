@@ -1,0 +1,539 @@
+{
+ "R01": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.orchardsd.org/District/Plans--Info/index.html",
+   "https://www.orchardsd.org/Programs/index.html",
+   "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/5376/OSD/5919486/2025-2026_Orchard_Handbook___Annual_Notices.pdf"
+  ]
+ },
+ "R02": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf",
+   "https://www.olivegrovecharter.org/information/",
+   "https://www.olivegrovecharter.org/public-random-drawing-information/",
+   "https://www.olivegrovecharter.org/wp-content/uploads/2025/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-04-15-2025.pdf"
+  ]
+ },
+ "R03": {
+  "fairNotice": [
+   "https://www.svesd.net/fs/resource-manager/view/a39c6178-ea99-4822-aa83-3d7f5041d458",
+   "https://www.svesd.net/fs/resource-manager/view/b5aae601-44a7-4e8e-9c64-0c120ff95961"
+  ],
+  "chatbot": [
+   "https://www.svesd.net/parents/annual_notification_to_parents_and_guardians",
+   "https://cdnsm5-ss13.sharpschool.com/UserFiles/Servers/Server_258162/File/parents/Annual%20Notification/21-22%20Annual%20Notification%20Final%20SPAN.pdf",
+   "https://cdnsm5-ss13.sharpschool.com/UserFiles/Servers/Server_258162/File/parents/Annual%20Notification/SV%20Annual%20Notification%202024-2025%20Eng.pdf",
+   "https://www.svesd.net/enrollment/parent-handbook",
+   "https://www.cde.ca.gov/sdprofile/details.aspx?cds=37684036040554"
+  ]
+ },
+ "R04": {
+  "fairNotice": [
+   "https://drive.google.com/file/d/1nbu7njQD9ADwMBMa41yuguZN_T0FJx6s/view"
+  ],
+  "chatbot": [
+   "https://hopeschooldistrict.org/parents",
+   "https://www.hopeschooldistrict.org/district-information"
+  ]
+ },
+ "R05": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.dsusd.us/for_parents",
+   "https://cdnsm5-ss18.sharpschool.com/UserFiles/Servers/Server_24405182/File/Schools/Handbook-Span_20-21.pdf",
+   "https://www.dsusd.us/departments/student_support_services/cwa"
+  ]
+ },
+ "R06": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/134/Rio-Vista-Handbook-and-Annual-Notifications-Spanish.pdf",
+   "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf",
+   "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/109/Annual-Notification-and-Handbook.pdf",
+   "https://www.saugususd.org/about-our-schools",
+   "https://riovista.saugususd.org/"
+  ]
+ },
+ "R07": {
+  "fairNotice": [
+   "https://www.turlock.k12.ca.us/fs/resource-manager/view/090b4cd4-d2b8-4b8e-afb2-208615eff0be"
+  ],
+  "chatbot": [
+   "https://www.turlock.k12.ca.us/student-services/student-services/annual-parent-notifications",
+   "https://www.tusd.org/families/annual-notification-of-parents-rights"
+  ]
+ },
+ "R08": {
+  "fairNotice": [
+   "https://drive.google.com/file/d/12lPJwxFosj7wLmnWySJnOXHoAtHOUfsQ/view"
+  ],
+  "chatbot": [
+   "https://www.menifeeusd.org/District/Department/141-Student-Success-Services",
+   "https://www.menifeeusd.org/files/user/3/file/MUSD-EL-MASTER-PLAN-20_21.docx.pdf",
+   "https://www.menifeeusd.org/District/208-Local-Control-Accountability-Plan-LCAP.html"
+  ]
+ },
+ "R09": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.esuhsd.org/Students--Parents/Resources/Student--Parent-Handbook/index.html",
+   "https://mtpleasant.esuhsd.org/documents/Parent%20Resources/23-24-ESUHSD-HANDBOOK-Spanish-9.29.23.pdf",
+   "https://esuhsd.org/documents/Students%20-%20Parents/Resources/Parent%20Resources/HANDBOOK/22-23-ESUHSD-HANDBOOK-SPANISH-REV1.pdf",
+   "https://evergreenvalleyhigh.esuhsd.org/parents",
+   "https://yerbabuena.esuhsd.org/documents/2020-21%20ESUHSD%20HANDBOOK.pdf"
+  ]
+ },
+ "R10": {
+  "fairNotice": [
+   "https://drive.google.com/file/d/11nReWox6bffwnOpBGGpWzXhxkUn_ynXJ/view"
+  ],
+  "chatbot": [
+   "https://www.icoe.org/services/student-services/special-education/resources/resources-parents"
+  ]
+ },
+ "R11": {
+  "fairNotice": [
+   "https://www.pusd.us/fs/resource-manager/view/9b28ef1e-aba1-4f87-a17c-9c1c489f486a"
+  ],
+  "chatbot": [
+   "https://www.pusd.us/families/parentstudent-handbooks",
+   "https://www.pusd.us/departments/communications/back-to-school",
+   "https://resources.finalsite.net/images/v1783630397/pusdus/coby3slg4fxzo3ls7lzc/2026-27-FINAL-English-ParentStudent-Handbook1.pdf"
+  ]
+ },
+ "R12": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.bigvalleyschool.org",
+   "https://www.bigvalleyschool.org/documents/Public%20Documents/2019-2020/BVES_Title1_SchoolCompact.pdf",
+   "https://www.bigvalleyschool.org/documents/Public%20Documents/2019-2020/BVES_Family_Engagement_Policy.pdf",
+   "https://d16k74nzx9emoe.cloudfront.net/643a10e6-dbe5-4270-95ef-5716e0e97960/2023-2024_Middle-High_Shcool_Student_Handbook.pdf",
+   "https://www.bearvalleyusd.org/parent-notifications"
+  ]
+ },
+ "R13": {
+  "fairNotice": [
+   "https://4.files.edl.io/f3d6/12/01/26/171858-1d00cbf9-ca9c-4796-846b-2435adf7f470.pdf"
+  ],
+  "chatbot": [
+   "https://www.rowlandschools.org/apps/pages/index.jsp?uREC_ID=29813&type=d&pREC_ID=25120"
+  ]
+ },
+ "R14": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://santaritaschools.org/155891_2"
+  ]
+ },
+ "R15": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.banning.k12.ca.us/Parent-Resources/Parent-Notifications/",
+   "https://www.banning.k12.ca.us/administration-services/special-education",
+   "http://www.banning.k12.ca.us/Parent-Resources/"
+  ]
+ },
+ "R16": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.chowchillahigh.org/apps/pages/index.jsp?uREC_ID=1052943&type=d&pREC_ID=1350168",
+   "https://www.chowchillahigh.org/apps/pages/index.jsp?uREC_ID=1040684&type=d&pREC_ID=1341472",
+   "https://www.cuhsd.net/documents/2024-25-Annual-Parent-Notifications-SPANISH.docx"
+  ]
+ },
+ "R17": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=704085&type=d&pREC_ID=2479366",
+   "https://www.lghs.k12.ca.us/apps/pages/index.jsp?uREC_ID=1495552&type=d&pREC_ID=2630794",
+   "https://lghs.lghs.k12.ca.us/"
+  ]
+ },
+ "R18": {
+  "fairNotice": [
+   "https://campussuite-storage.s3.amazonaws.com/prod/1559195/c6dbd4d4-7f1c-11ee-aacd-0a58a9feac02/3120958/7ef843f2-7a44-11f1-bad5-0a58a9feac02/file/2026-2027%20Annual%20Parent%20Notice%20-%20Spanish.pdf",
+   "https://www.konoctiusd.org/district/public-information/files/documents/Annual%20Parent%20Notices/2026-2027%20Annual%20Parent%20Notice%20-%20Spanish.pdf"
+  ],
+  "chatbot": [
+   "https://www.konoctiusd.org/district/public-information/index"
+  ]
+ },
+ "R19": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://forestvilleusd.org/about-us/document-repository/",
+   "https://forestvilleusd.org/about-us/fusd-policies-procedures/apn/",
+   "https://forestvilleusd.org/wp-content/uploads/2023/10/FUSD-Annual-Notice-to-Parents23-24-Eng.pdf",
+   "https://forestvilleusd.org/wp-content/uploads/2024/10/FUSD-2024-2025-ParentGuardianHndbk.pdf"
+  ]
+ },
+ "R20": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://dunhamsd.org/aboutus-des/document-repository/",
+   "https://dunhamsd.org/wp-content/uploads/2022/02/Parent-Handbook-DES.pdf"
+  ]
+ },
+ "R21": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.horiconsd.org/documents",
+   "https://www.horiconsd.org/",
+   "https://www.horiconsd.org/live-feed",
+   "https://www.cde.ca.gov/sdprofile/details.aspx?cds=49707636051809"
+  ]
+ },
+ "R22": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://lemoorehigh.luhsd.k12.ca.us/apps/pages/index.jsp?uREC_ID=2143531&type=d&pREC_ID=2164655",
+   "https://www.luhsd.k12.ca.us/apps/pages/index.jsp?uREC_ID=2141930&type=d&pREC_ID=2164133",
+   "https://www.luhsd.k12.ca.us/apps/pages/index.jsp?uREC_ID=2141937&type=d&pREC_ID=2164141",
+   "https://www.luhsd.net/parent-info/annual-notification-to-parents"
+  ]
+ },
+ "R23": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.alpinecoe.k12.ca.us/District/62-Untitled.html",
+   "https://www.ed-data.org/district/alpine/alpine-county-unified"
+  ]
+ },
+ "R24": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.luesd.k12.ca.us/o/luesd/browse/18989",
+   "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/430/LUESD/3326204/Final_2025-2026_Parent-Student_Handbook__English_.pdf",
+   "https://www.luesd.k12.ca.us/",
+   "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/191319/2018-2019_LMS_Handbook.pdf",
+   "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/994945/2020-2021_UCS_Handbook_-_FINAL_071720.pdf"
+  ]
+ },
+ "R25": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.brssd.org/annual-notification",
+   "https://www.brssd.org/special-programs"
+  ]
+ },
+ "R26": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://4.files.edl.io/725b/08/07/26/190456-f8309dda-67f4-4fc4-9cde-98fee7a204ec.pdf",
+   "https://www.pylusd.org/apps/pages/index.jsp?uREC_ID=282444&type=d&pREC_ID=644573"
+  ]
+ },
+ "R27": {
+  "fairNotice": [
+   "https://www.fcusd.org/fs/resource-manager/view/d8d18c52-b640-431b-814a-adb35b70b55d",
+   "https://www.fcusd.org/fs/resource-manager/view/e110e75e-dd37-435a-964e-34732c20fb16"
+  ],
+  "chatbot": [
+   "https://www.fcusd.org/family-community/rights-and-responsibilities"
+  ]
+ },
+ "R28": {
+  "fairNotice": [
+   "https://files.smartsites.parentsquare.com/11593/antp_2026spanpdf_secured.pdf"
+  ],
+  "chatbot": [
+   "https://www.mpusd.net/parent-guardian-student-handbook",
+   "https://montereyhigh.mpusd.net/apps/news/article/1783809"
+  ]
+ },
+ "R29": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.el-tejon.k12.ca.us/education-services",
+   "https://www.el-tejon.k12.ca.us/wp-content/uploads/sites/55/2026/08/Annual-Notice-to-Parent-Guardians.pdf"
+  ]
+ },
+ "R30": {
+  "fairNotice": [
+   "https://www.ggusd.us/media/13166/parentstudenthandbooks.pdf",
+   "https://ggusd.us/media/13166/parentstudenthandbooks.pdf"
+  ],
+  "chatbot": [
+   "https://ggusd.us/assets/files/departments/PIO/Parent-Student-Handbook-Spanish.pdf",
+   "https://ggusd.us/parents/parent-student-handbook",
+   "http://www2.ggusd.us/parentresources/Parentsresource_search.asp?func=quicksearch&lang=2&selectCate=2",
+   "https://www.ggusd.us/assets/files/departments/pio/parent-student-handbook-english.pdf",
+   "https://ggusd.us/assets/files/departments/SpecialEducation/Procedural-Safeguards-Spanish.pdf"
+  ]
+ },
+ "R31": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.sssd.k12.ca.us/243810_2",
+   "https://www.sssd.k12.ca.us/cms/lib/CA02205826/Centricity/Domain/18/ANTP%2024-25_Spanish.pdf",
+   "https://www.sssd.k12.ca.us/cms/lib/CA02205826/Centricity/Domain/18/SSUSD_ANTP%2023-24_Spanish.pdf",
+   "https://www.sssd.k12.ca.us/cms/lib/CA02205826/Centricity/Domain/18/ANTP%2022-23_Spanish.pdf"
+  ]
+ },
+ "R32": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf",
+   "https://www.olivegrovecharter.org/parent-family-engagement-policies/",
+   "https://www.olivegrovecharter.org/locations/orcutt-santa-maria/",
+   "https://www.olivegrovecharter.org/wp-content/uploads/2025/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-04-15-2025.pdf"
+  ]
+ },
+ "R33": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.auhsd.net/page/know-your-rights",
+   "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/365276/2025-2026_Annual_Mandatory_Parent_Notice_SPANISH.pdf",
+   "https://www.auhsd.net/documents",
+   "https://andersoncubs.auhsd.net/o/anderson/page/parents-students",
+   "https://www.auhsd.us/District/Department/14207-District/80484-Annual-Notification-English.html"
+  ]
+ },
+ "R34": {
+  "fairNotice": [
+   "https://www.leusd.k12.ca.us/fs/resource-manager/view/0ac0b124-1b5e-4408-9d1c-57ed99d3a30a"
+  ],
+  "chatbot": [
+   "https://www.leusd.k12.ca.us/our-district/handbooks"
+  ]
+ },
+ "R35": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://petalumacityschools.org/departments/special-services",
+   "https://petalumacityschools.org/our-district/your-rights",
+   "https://petalumacityschools.org/petalumahigh/students-families/student-parent-handbook",
+   "https://petalumacityschools.org/students-families/aeries-student-portal"
+  ]
+ },
+ "R36": {
+  "fairNotice": [
+   "https://files.smartsites.parentsquare.com/5520/2026-27_annual_parent_notifications_spanishdocx.pdf"
+  ],
+  "chatbot": [
+   "https://www.cuhsd.net/parent-guardian-rights",
+   "https://d16k74nzx9emoe.cloudfront.net/a8a98b01-d623-448d-b408-318651ab14f1/2025-2026%20Annual%20Parent%20Notification%20-Spanish.pdf",
+   "https://www.cuhsd.net/documents/2024-25-Annual-Parent-Notifications-SPANISH.docx",
+   "https://cuhsd.net/documents/Parents/Guardian%20Rights/2022-2023/2022-23-Parent-Notifications-SPANISH.docx.pdf"
+  ]
+ },
+ "R37": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://iusd.org/about/departments/education-services/student-support-services/student-services/annual-notification",
+   "https://iusd.org/sites/default/files/documents/2022-23_antp_iusd.pdf",
+   "https://iusd.org/sites/default/files/documents/2025-2026%20Annual%20Notice%20to%20Parents_0.pdf",
+   "https://iusd.org/sites/default/files/spanish_procedural_safeguards_2019.pdf"
+  ]
+ },
+ "R38": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.esuhsd.org/documents/Students%20-%20Parents/Resources/Parent%20Resources/HANDBOOK/22-23-ESUHSD-HANDBOOK-VIETNAMESE.pdf",
+   "https://www.esuhsd.org/Students--Parents/Resources/Student--Parent-Handbook/index.html",
+   "https://evergreenvalleyhigh.esuhsd.org/parents",
+   "https://www.esuhsd.org/Students--Parents/Instruction/Special-Services/Parents-Rights/index.html",
+   "https://www.esuhsd.org/documents/Students%20-%20Parents/Resources/Parent%20Resources/HANDBOOK/2020-21%20ESUHSD%20HANDBOOK%20FINAL%20rev2.pdf"
+  ]
+ },
+ "R39": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.ousd.org/about-us/studentfamilyhandbook",
+   "https://www.ousd.org/familycentral/access-to-special-programs",
+   "https://www.ousd.org/equity/interpretation-and-translation-unit"
+  ]
+ },
+ "R40": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://iusd.org/about/departments/education-services/student-support-services/student-services/annual-notification",
+   "https://iusd.org/sites/default/files/mandarinchinese_procedural_safeguards_2019.pdf",
+   "https://iusd.org/department/student-services"
+  ]
+ },
+ "R41": {
+  "fairNotice": [
+   "http://www.berkeleyschools.net/wp-content/uploads/2026/06/2026-2027-Annual-Parent-Notice-Spanish-revision-2.pdf"
+  ],
+  "chatbot": [
+   "https://www.berkeleyschools.net/wp-content/uploads/2026/06/2026-2027-Annual-Parent-Notice-Spanish-revision-2.pdf",
+   "https://www.berkeleyschools.net/handbook/"
+  ]
+ },
+ "R42": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://santacruzcoe.org/wp-content/uploads/2026/03/Comprehensive-School-Safety-Plan-Part-1-Public-Components-including-Signed-Cover-and-Appendix-a-1.pdf",
+   "https://santacruzcoe.org/wp-content/uploads/2021/09/BP-5020.pdf",
+   "https://santacruzcoe.org/wp-content/uploads/2021/07/parent_handbook_special_education_sp.pdf",
+   "https://www.sccs.net/families"
+  ]
+ },
+ "R43": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.bofg.org/wp-content/uploads/ANTP_2026.pdf",
+   "https://www.bofg.org/student-parents/",
+   "https://www.bofg.org/district/reports-notices/"
+  ]
+ },
+ "R44": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.stancoe.org/fs/resource-manager/view/71f72dba-dc9f-41af-b40f-f4cc33f2dafb",
+   "https://mla.stancoe.org/for-parents/public-notices",
+   "https://www.stancoe.org/communities/public-notices"
+  ]
+ },
+ "R45": {
+  "fairNotice": [
+   "https://chatom.k12.ca.us/wp-content/uploads/2026/10/DBC-2026-2027-V2-SP.pdf",
+   "https://chatom.k12.ca.us/wp-content/uploads/2026/07/SPANISH2026-2027-Annual-Mandatory-Parent-Notice.pdf"
+  ],
+  "chatbot": [
+   "https://chatom.k12.ca.us/wp-content/uploads/2026/07/SPANISH2026-2027-Annual-Mandatory-Parent-Notice.pdf",
+   "https://chatom.k12.ca.us/wp-content/uploads/2026/07/2026-2027-Annual-Mandatory-Parent-Notice.pdf",
+   "https://www.chatom.k12.ca.us/wp-content/uploads/2018/08/2018-2019-SPANISH-Parent-Mandatory-Notice.pdf"
+  ]
+ },
+ "R46": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.English.2025-2026.Updated_08132025%20(1).pdf",
+   "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.English%20and%20Spanish.2022-2023.pdf",
+   "https://www.lacoe.edu/content/dam/lacoeedu/bulletin/7138.pdf"
+  ]
+ },
+ "R47": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/2023-24%20Annual%20Notification%20Report%20_%20Spanish.pdf",
+   "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.English.2025-2026.Updated_08132025%20(1).pdf",
+   "https://www.lacoe.edu/content/dam/lacoeedu/bulletin/7138.pdf"
+  ]
+ },
+ "R48": {
+  "fairNotice": [
+   "https://docs.google.com/document/d/1eRewu1JWI7nAEvBLGpOpuG_IaDuqGLig/edit"
+  ],
+  "chatbot": [
+   "https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2158092&type=d&pREC_ID=2171399",
+   "https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2157988&type=d&pREC_ID=2171285",
+   "https://drive.google.com/drive/folders/1ZKm5L6OASpiCCkpltmOD8Yy-W6EPtVEU",
+   "https://www.sbusd.org/apps/pages/index.jsp?uREC_ID=2158973&type=d&pREC_ID=2177922"
+  ]
+ },
+ "R49": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://acoe.org/58772_3",
+   "https://acoe.org/opportunity",
+   "https://acoe.org/65461_2",
+   "https://www.acoe.org/48394_2"
+  ]
+ },
+ "R50": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf",
+   "https://www.olivegrovecharter.org/",
+   "https://www.olivegrovecharter.org/information/",
+   "https://www.olivegrovecharter.org/wp-content/uploads/2025/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-04-15-2025.pdf"
+  ]
+ },
+ "R51": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://carlsbadusd.net/notification-of-rights",
+   "https://carlsbadusd.net/9204_3"
+  ]
+ },
+ "R52": {
+  "fairNotice": [
+   "https://drive.google.com/file/d/1ftkkltn7nJB1VMjHvPyHvXvabIz12Mts/view"
+  ],
+  "chatbot": [
+   "https://www.cusd.net/parents",
+   "https://www.cusd.net/departments/pupil-services-special-education"
+  ]
+ },
+ "R53": {
+  "fairNotice": [
+   "https://docs.google.com/document/d/1SaZ7fqOuvGugl9DCeNA0X_lzuhLKjvxD4WWYMP3MdeQ/edit"
+  ],
+  "chatbot": [
+   "https://www.tvusd.k12.ca.us/parents/annual-notifications-parental-rights",
+   "https://www.tvusd.k12.ca.us/domain/9887",
+   "https://tvusdboardwatch.substack.com/p/parents-rightsand-opportunities"
+  ]
+ },
+ "R54": {
+  "fairNotice": [
+   "https://www.hlpschools.org/fs/resource-manager/view/45cad66e-f5e1-472e-8fd6-dabc2b1a29b4"
+  ],
+  "chatbot": [
+   "https://www.hlpschools.org/family/policies-and-handbooks",
+   "https://www.hlpschools.org/family/forms-enrollment",
+   "https://www.hlpschools.org/district/education-services-division/special-education-selpa/parents-rights-and-procedural-safeguards",
+   "https://resources.finalsite.net/images/v1684877147/hlpschoolsorg/hd62hn2vvmyr46um3cva/5079035912109696816.pdf"
+  ]
+ },
+ "R55": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.pleasantvalleysd.org/about-pvsd/annual-parent-notices",
+   "https://www.pleasantvalleysd.org/parents/parents-rights-district-policies",
+   "https://resources.finalsite.net/images/v1753750108/pleasantvalleysdorg/gb1yzwmkrldhham5ee1g/2025-2026FinalEnglish5PMon7-28-25docx.pdf",
+   "https://resources.finalsite.net/images/v1721404250/pleasantvalleysdorg/dkqaxdkrahdeehyjl86d/ParentsRights2024-2025FormattedRevised.pdf"
+  ]
+ },
+ "R56": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.mantecausd.net/families/parent-rights-responsibilities",
+   "https://www.mantecausd.net/our-district/registration/registration/returning-to-musd-including-tk-utk-and-sped-preschool-2526"
+  ]
+ },
+ "R57": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://home.woodvilleschools.org/parents.html",
+   "https://home.woodvilleschools.org/bulletin/annual-notification-to-parentsguardians2021-2022",
+   "https://home.woodvilleschools.org/public-notice.html",
+   "https://www.cde.ca.gov/sdprofile/details.aspx?cds=54722980000000",
+   "https://portervilleschools.org/pdf/parent_forms/2024-2025_Annual_Notification_SPANISH_FINAL_July-12-2024_attachments_v6.pdf"
+  ]
+ },
+ "R58": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.mcfarlandusd.com/files/news/150049/5AVISO_A_LOS_PADRES_CON_RESPECTO_A_CIERTOS_DERECHOS.doc",
+   "https://www.mcfarlandusd.com/files/news/150049/6Sp_Anual_Notification_Cover_Page.doc"
+  ]
+ },
+ "R59": {
+  "fairNotice": [
+   "https://resources.finalsite.net/images/v1754322610/vusdorg/atc6zkihodazyo597prd/Parent-Student-Handbook-2025-2026.pdf"
+  ],
+  "chatbot": [
+   "https://greenacres.vusd.org/about-our-school/student-handbook",
+   "https://vas.vusd.org/students/vas-vusd-policies",
+   "https://mtwhitney.vusd.org/behavior-expectations-and-supervision/parent-student-handbook",
+   "https://resources.finalsite.net/images/v1754322610/vusdorg/atc6zkihodazyo597prd/Parent-Student-Handbook-2025-2026.pdf",
+   "https://www.vusd.org/families",
+   "https://www.vusd.org/families/complaint-procedures"
+  ]
+ },
+ "R60": {
+  "fairNotice": [],
+  "chatbot": [
+   "https://www.navigatorschools.org/compliance",
+   "https://static1.squarespace.com/static/65a0abaefd47e671ee1fd526/t/69aa13bc2d60867cd775179d/1772753872453/Parent+Student+Handbook+25-26.pdf",
+   "https://www.navigatorschools.org/watsonville-prep-parent-resources",
+   "https://www.pvusd.net/documents/2024-25-ANTP-ENGLISH-2.pdf"
+  ]
+ }
+}

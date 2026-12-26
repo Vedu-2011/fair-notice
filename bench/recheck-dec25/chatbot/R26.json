@@ -1,0 +1,12 @@
+{
+ "id": "R26",
+ "askedAt": "2026-12-25T11:04:12-08:00",
+ "prompt": "Does Placentia-Yorba Linda Unified (school district in Orange County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 6,
+ "webSearches": 0,
+ "answer": "**Probably yes, but I can't confirm the Spanish file is actually posted.** I only saw search results and couldn't open the pages, and no direct link to a Spanish copy turned up.\n\n- **Where the notice is:** Placentia-Yorba Linda Unified includes its yearly notice in its Parent Information Handbook. The [2026-27 English PDF](https://4.files.edl.io/725b/08/07/26/190456-f8309dda-67f4-4fc4-9cde-98fee7a204ec.pdf) has a section titled \"Notification of Parents' Rights and Responsibilities\" that cites Education Code 48980, the state's annual notice law.\n- **Evidence for Spanish:** The district's site said the 2026-27 handbook \"will be available to review in English and Spanish on 8/1/26.\" The search results showed a listing for the English PDF, but not a Spanish one.\n\n**Best link to check:** [the district's handbook page](https://www.pylusd.org/apps/pages/index.jsp?uREC_ID=282444&type=d&pREC_ID=644573). Look for a Spanish version next to \"2026-27 Parent Information Handbook - ENGLISH.\" If it isn't there, ask the district or your school's office for the Spanish handbook.\n\nSources:\n- [PYLUSD handbook page](https://www.pylusd.org/apps/pages/index.jsp?uREC_ID=282444&type=d&pREC_ID=644573)\n- [2026-2027 Parent Information Handbook, English PDF](https://4.files.edl.io/725b/08/07/26/190456-f8309dda-67f4-4fc4-9cde-98fee7a204ec.pdf)"
+}

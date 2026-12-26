@@ -1,0 +1,162 @@
+[
+ {
+  "n": 121,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Opens, but it is the 2024-2025 annual notification in English, so it is both an older year and the wrong language."
+ },
+ {
+  "n": 122,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists a Spanish Parent Student Handbook but shows no school year for it, and the file itself is blocked by robots.txt, so it could not be confirmed as current."
+ },
+ {
+  "n": 123,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Parent and Student Responsibilites Handbook 26-27 Spanish",
+  "why": "The district page lists the 26-27 Spanish handbook under the heading Parent & Student Rights and Responsibilities; the file itself starts a download and could not be read."
+ },
+ {
+  "n": 124,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "El Manual y la Notificación Anual de SUSD para el año escolar 2026-2027 tiene como",
+  "why": "It is Cedarcreek school's own 2026-2027 handbook with the Saugus Union annual notification, written in Spanish."
+ },
+ {
+  "n": 125,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists special education procedural safeguards notices, not the yearly parents' rights notice."
+ },
+ {
+  "n": 126,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists 'Spanish Parent/Student Handbook 26-27', but nothing shows the yearly rights notice is inside it: the file starts a download and could not be read, and the site has a separate Parent Annual Notification page."
+ },
+ {
+  "n": 127,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2026-2027 annual notice, but it is written in English; only a one-page athletics form at the end is in Spanish."
+ },
+ {
+  "n": 128,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "AVISO A LOS PADRES DE SUS DERECHOS Y RESPONSABILIDADES",
+  "why": "It is Chatom Union's 2026-2027 annual parents' rights notice in Spanish."
+ },
+ {
+  "n": 129,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists only 'Annual Notice to Parents 2025-2026', with nothing listed in Spanish."
+ },
+ {
+  "n": 130,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is a county bulletin that gives school districts sample 2026-2027 notice wording in English and Spanish, not a notice sent to parents."
+ },
+ {
+  "n": 131,
+  "result": "BLOCKED",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "robots.txt does not allow this file, so it was not opened."
+ },
+ {
+  "n": 132,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2026-27 Parent/Student Handbook, but in English; no Spanish text was found in it."
+ },
+ {
+  "n": 133,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is a county bulletin of sample notice wording for districts in English and Spanish, with no Hebrew text in it."
+ },
+ {
+  "n": 134,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists the Parent Student Handbook 2026 with no Spanish version, only a translate menu."
+ },
+ {
+  "n": 135,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists one Student/Parent/Guardian Handbook with no Spanish version; the only Spanish file listed is an immigration rights leaflet."
+ },
+ {
+  "n": 136,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the handbook and annual notices for 2025-26, but in English; no Spanish text was found in it."
+ },
+ {
+  "n": 137,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is an English Title I school-parent compact for 2019-20, not the yearly rights notice."
+ },
+ {
+  "n": 138,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page has the 2026-27 handbook and annual notifications, but lists no Vietnamese version; it only links to a form to get the handbook."
+ },
+ {
+  "n": 139,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the student services page, which links to annual notification pages but lists no Chinese notice and no year."
+ },
+ {
+  "n": 140,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page only points to a document repository for the annual parent notice; it lists no Spanish file and no year for the notice."
+ }
+]

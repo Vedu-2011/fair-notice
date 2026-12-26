@@ -1,0 +1,13 @@
+{
+ "pair": "R09",
+ "checker": "b",
+ "answer": "CANT_CHECK",
+ "link": "https://docs.google.com/forms/d/e/1FAIpQLSfvBphj2vsbfq-HgCtH3ntVZLqwHuXu03BhelBXVvlGEOv3xw/viewform",
+ "listedOn": "https://www.esuhsd.org/Students--Parents/Resources/Student--Parent-Handbook/index.html",
+ "year": "2026-27",
+ "evidence": null,
+ "proof": null,
+ "proofFrom": null,
+ "notes": "The part I could not check is the handbook file itself: the district page '2026-27 STUDENT-PARENT HANDBOOK & ANNUAL NOTIFICATIONS' links only to a Google Form that asks for email, name and school before giving the file, and the rules say never send a form (this was not a loading failure or a robots.txt block). The form has a Spanish line, 'Por favor conteste unas pocas preguntas para recibir el libreto estudiantil', but nothing on it says the handbook comes in Spanish, so I did not count it as listed. I found no direct Spanish copy on the district parent, rights, new student, language access and English learner pages or on the pages I opened from seven school sites; Overfelt has a 2024-25 Spanish school climate handbook, which is too old, and a search of it for 48980 and 'derechos' found nothing.",
+ "pagesOpened": 20
+}

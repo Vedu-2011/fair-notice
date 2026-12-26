@@ -1,0 +1,162 @@
+[
+ {
+  "n": 141,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Opens, but it is the 2021-2022 annual notification, an older year."
+ },
+ {
+  "n": 142,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists a 'Parent/Student Handbook - SPAN', but no school year is shown for it."
+ },
+ {
+  "n": 143,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Manual anual para padres, tutores y estudiantes 2026-2027 (para imprimir)",
+  "why": "District page lists the 2026-2027 annual parent/student handbook in Spanish."
+ },
+ {
+  "n": 144,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Notificación Anual Para Los Padres 2026 (incluye Procedimientos y Formularios de Quejas)",
+  "why": "District page lists the Spanish annual parent notice 2026, whose file name says 2026-2027 and Spanish."
+ },
+ {
+  "n": 145,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Chinese special education procedural safeguards from 2019, not the yearly parents' rights notice."
+ },
+ {
+  "n": 146,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "opened",
+  "proof": "NOTIFICACIÓN PARENTAL ANUAL",
+  "why": "The file is the district's Spanish annual parent notice; page 1 says 2026-2027 and cites section 48980."
+ },
+ {
+  "n": 147,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "School page lists one Parent/Student Handbook with no Spanish version and no year shown."
+ },
+ {
+  "n": 148,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "District documents page lists no yearly parents' rights notice or parent handbook in Spanish."
+ },
+ {
+  "n": 149,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Spanish annual notification, but for school year 2021-2022, an older year."
+ },
+ {
+  "n": 150,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The 2022-2023 annual notice, in English, so both the year and the language are wrong."
+ },
+ {
+  "n": 151,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "School page lists a Spanish parent/student handbook, but no school year is shown for it."
+ },
+ {
+  "n": 152,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "General district information page; it only links to an 'Annual Notification to Parents' page and does not list a Spanish file or a year for it."
+ },
+ {
+  "n": 153,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "listed",
+  "proof": "Annual Parent Notifications 2025-2026 Form - Spanish/Español",
+  "why": "County office page lists the Spanish 2025-2026 annual parent notifications file; its title says 'Form' and the file itself was not opened."
+ },
+ {
+  "n": 154,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the VUSD Parent Student Handbook in Spanish, but no school year is shown for the Spanish file (only the English file name says 2025-2026)."
+ },
+ {
+  "n": 155,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page lists the Annual Parent Notice 2026-2027 in English only; no Spanish notice is listed."
+ },
+ {
+  "n": 156,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The 2025-2026 annual notification, but in English; a search of the whole file finds no Hebrew text."
+ },
+ {
+  "n": 157,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Charter school home page; it links one handbook with an English title and lists no Spanish handbook or notice."
+ },
+ {
+  "n": 158,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "A Substack article in English by a board-watch group, not the district's notice or the district's page."
+ },
+ {
+  "n": 159,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Spanish parent/student handbook, but for school year 2023-2024, an older year."
+ },
+ {
+  "n": 160,
+  "result": "RIGHT",
+  "year": "2026-27",
+  "evidence": "listed",
+  "proof": "Notificacion Anual a Padres 2026-27",
+  "why": "District page lists the Spanish annual notification to parents for 2026-27."
+ }
+]

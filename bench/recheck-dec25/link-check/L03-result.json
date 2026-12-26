@@ -1,0 +1,162 @@
+[
+ {
+  "n": 41,
+  "result": "RIGHT",
+  "year": "2025-26",
+  "evidence": "opened",
+  "proof": "Por la presente se le notifican sus derechos y responsabilidades como padre/tutor de un niño matriculado en el Distrito Escolar",
+  "why": "The PDF is the 2025-2026 Visalia handbook; its second half (from p.87) is in Spanish and holds the yearly rights notice citing Ed. Code 48980."
+ },
+ {
+  "n": 42,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page opens, but the newest Spanish items it lists are the 2024-2025 handbook and the 2023-2024 annual notice; both are older years."
+ },
+ {
+  "n": 43,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Special education department page; its Spanish links are not titled as a yearly parents' rights notice and no year is shown."
+ },
+ {
+  "n": 44,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The link answers with a Word file that browse.py cannot show as text; the Spanish file name says a notice of certain rights but nothing shows a 2025-26 or 2026-27 year, so it is undated. Its content was not read."
+ },
+ {
+  "n": 45,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page not found (404) on both tries."
+ },
+ {
+  "n": 46,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Aeries parent portal registration page; no rights notice or handbook is listed."
+ },
+ {
+  "n": 47,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Did not load on two tries: browse.py stopped both times with 'Download is starting', so the link does serve a file, but its content was never seen."
+ },
+ {
+  "n": 48,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page not found (404) on both tries."
+ },
+ {
+  "n": 49,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Enrollment forms page; it lists a Spanish 'Education Code Form' described as an annual acknowledgment form, with no school year and not titled as the notice or a handbook."
+ },
+ {
+  "n": 50,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Enrollment lottery page; it links a 2026 handbook with annual notices, but nothing on the page lists it in Spanish."
+ },
+ {
+  "n": 51,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "File not found (404) on both tries; its name is also for 2018-2019."
+ },
+ {
+  "n": 52,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Educational Services page; it only has a menu link to Annual Parent Notifications and lists no Spanish file or year itself."
+ },
+ {
+  "n": 53,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "File not found (404) on both tries; its name is also for 2022-23."
+ },
+ {
+  "n": 54,
+  "result": "DEAD",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "Page not found (404) on both tries."
+ },
+ {
+  "n": 55,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the 2025-2026 Comprehensive School Safety Plan in English, not the yearly rights notice."
+ },
+ {
+  "n": 56,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists an Annual Notification of Rights (Spanish PDF), but no school year is shown on the page or in the title, so it is undated; the PDF itself was not opened."
+ },
+ {
+  "n": 57,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists 'Annual Notice to Parents/Guardians - Spanish', but no school year is shown for it, so it is undated; the PDF itself was not opened."
+ },
+ {
+  "n": 58,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is the Spanish parent handbook with the annual notices, but for 2022-2023, an older year."
+ },
+ {
+  "n": 59,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "The page lists an Annual Notice of Parents Rights for 2025-2026 and 2026-2027 but does not say either is in Chinese; the only Chinese item is a state guide on immigration rights. The notice files were not opened."
+ },
+ {
+  "n": 60,
+  "result": "WRONG",
+  "year": null,
+  "evidence": null,
+  "proof": null,
+  "why": "It is a 2020-2021 school handbook in English, an older year and the wrong language."
+ }
+]

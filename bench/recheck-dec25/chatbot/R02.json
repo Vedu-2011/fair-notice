@@ -1,0 +1,12 @@
+{
+ "id": "R02",
+ "askedAt": "2026-12-25T11:02:23-08:00",
+ "prompt": "Does SBE - Olive Grove Charter - Santa Barbara (school district in Santa Barbara County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 5,
+ "webSearches": 0,
+ "answer": "**I can't tell for certain.** I found the notice in English but no Spanish version. I only had web search, so I couldn't open the school's site and check every link or look for a translate option.\n\n- **English notice:** The school publishes its yearly notice as a combined handbook, the [Student/Parent/Guardian Handbook and Annual Notices](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf). The latest version I found is dated April 16, 2026.\n- **Spanish material:** The site does have some, but it isn't the annual notice. The [Information page](https://www.olivegrovecharter.org/information/) links to \"Control de Inmigración y Derechos de Los Estudiantes\" (immigration enforcement and student rights). The [Public Random Drawing page](https://www.olivegrovecharter.org/public-random-drawing-information/) also has Spanish text about enrollment.\n\nTo settle it, check the handbook links on the Information page, or ask the school for the \"Manual y notificaciones anuales\" in Spanish. The phone number listed in its 2025 handbook is 805-623-1111.\n\nSources:\n- [2026 Handbook and Annual Notices (English)](https://www.olivegrovecharter.org/wp-content/uploads/2026/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-4-16-2026.pdf)\n- [2025 Handbook and Annual Notices (English)](https://www.olivegrovecharter.org/wp-content/uploads/2025/04/OGCS-Inc.-Student-Parent-Handbook-and-Annual-Notices-04-15-2025.pdf)\n- [Information page](https://www.olivegrovecharter.org/information/)\n- [Public Random Drawing Information](https://www.olivegrovecharter.org/public-random-drawing-information/)"
+}

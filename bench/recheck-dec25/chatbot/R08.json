@@ -1,0 +1,12 @@
+{
+ "id": "R08",
+ "askedAt": "2026-12-25T11:02:44-08:00",
+ "prompt": "Does Menifee Union (school district in Riverside County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 5,
+ "webSearches": 0,
+ "answer": "I can't tell. I found where Menifee Union posts the notice, but I couldn't confirm a Spanish version. I only had search results to work from and couldn't open the page or follow its links.\n\n**Where to look:** the district's [Student Success Services page](https://www.menifeeusd.org/District/Department/141-Student-Success-Services) has an \"Annual Parent Notification & Handbook, 2026–2027 School Year\" section with a link. The search results didn't show where that link goes or what language the document is in.\n\n**Signs that a Spanish version may exist, though not proof:**\n- The district's [English Learner Master Plan](https://www.menifeeusd.org/files/user/3/file/MUSD-EL-MASTER-PLAN-20_21.docx.pdf) (2020–21) says notices go out in English and the family's primary language when the law requires it. That covers sending them, not necessarily posting them online.\n- The district posts some other documents in Spanish, including its 2026–2027 [Local Control Accountability Plan (LCAP)](https://www.menifeeusd.org/District/208-Local-Control-Accountability-Plan-LCAP.html).\n\nTo settle it, open the link in that section and check for a Spanish or \"Español\" version. If there isn't one, ask the district office for a copy.\n\nSources:\n- [Student Success Services, Menifee Union School District](https://www.menifeeusd.org/District/Department/141-Student-Success-Services)\n- [English Learner Master Plan, 2020–21](https://www.menifeeusd.org/files/user/3/file/MUSD-EL-MASTER-PLAN-20_21.docx.pdf)\n- [LCAP page, Menifee Union School District](https://www.menifeeusd.org/District/208-Local-Control-Accountability-Plan-LCAP.html)"
+}

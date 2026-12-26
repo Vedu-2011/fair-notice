@@ -1,0 +1,13 @@
+{
+ "pair": "R56",
+ "checker": "a",
+ "answer": "YES",
+ "link": "https://www.mantecausd.net/fs/resource-manager/view/85d83e33-57eb-4939-afaf-94490a861659?file=handbook.pdf",
+ "listedOn": "https://www.mantecausd.net/families/parent-rights-responsibilities",
+ "year": "2026-27",
+ "evidence": "opened",
+ "proof": "NOTIFICACIÓN A LOS PADRES O TUTORES SOBRE DERECHOS Y RESPONSABILIDADES / GUÍA INFORMATIVA",
+ "proofFrom": "text",
+ "notes": "The Parent Handbook page links a 47-page Spanish PDF that cites EC 48980 throughout. It is dated 23 de abril de 2026, the file is named 2027_RightsofParents-SpanishFINAL, and page 17 refers to the 2026/2027 school year. The site's own link has no ?file=handbook.pdf; the checker added that because the plain link starts a download that browse.py could not load, and it redirects to the same file on resources.finalsite.net.",
+ "pagesOpened": 3
+}

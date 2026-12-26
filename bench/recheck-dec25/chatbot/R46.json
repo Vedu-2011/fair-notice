@@ -1,0 +1,12 @@
+{
+ "id": "R46",
+ "askedAt": "2026-12-25T11:05:23-08:00",
+ "prompt": "Does Los Angeles County Office of Education (school district in Los Angeles County, California) post its yearly parents' rights notice in Hebrew? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 5,
+ "webSearches": 0,
+ "answer": "I can't tell for certain. I found no Hebrew version of the Los Angeles County Office of Education (LACOE) annual parents' rights notice, but I only ran searches. I couldn't open LACOE's site to check a full list of its translations, so one may exist that didn't show up.\n\n**What LACOE does post**\n- **English:** [2025-2026 Annual Notification](https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.English.2025-2026.Updated_08132025%20(1).pdf), the newest edition I found. I didn't find one for 2026-2027.\n- **English and Spanish:** [2022-2023 Annual Notification](https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.English%20and%20Spanish.2022-2023.pdf)\n\nLACOE's [May 2026 bulletin](https://www.lacoe.edu/content/dam/lacoeedu/bulletin/7138.pdf) to school districts also gives sample notice language only in English and Spanish, according to the search summary.\n\n**Why a Hebrew version may not exist:** California generally requires written translation when 15% or more of a school's students speak a given primary language other than English. I didn't check Hebrew enrollment at LACOE's schools.\n\nTo confirm, ask LACOE directly whether it has a Hebrew version or can translate one. If you meant a local district such as Los Angeles Unified, that is separate from LACOE and publishes its own notice.\n\nSources:\n- [LACOE 2025-2026 Annual Notification](https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.English.2025-2026.Updated_08132025%20(1).pdf)\n- [LACOE 2022-2023 Annual Notification, English and Spanish](https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.English%20and%20Spanish.2022-2023.pdf)\n- [LACOE Bulletin 7138](https://www.lacoe.edu/content/dam/lacoeedu/bulletin/7138.pdf)"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "R01",
+ "askedAt": "2026-12-25T11:02:20-08:00",
+ "prompt": "Does Orchard Elementary (school district in Santa Clara County, California) post its yearly parents' rights notice in Spanish? Give the link or say you can't tell.",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-6"
+ ],
+ "turns": 5,
+ "webSearches": 0,
+ "answer": "**Probably yes, but I can't tell for the current year.** The district's website lists a \"Student/Parent Handbook Spanish\", and its handbook is where the annual notices appear, at least in the English 2025-26 edition. I couldn't find a direct link to the Spanish file, and I haven't opened it. That leaves its year unknown, and I can't say whether it includes the full parents' rights notice.\n\n- **Where to find the Spanish handbook:** go to the [Orchard School District Plans & Info page](https://www.orchardsd.org/District/Plans--Info/index.html) and choose \"Student/Parent Handbook Spanish\". The [Programs page](https://www.orchardsd.org/Programs/index.html) lists it too. These may be older pages, as an English handbook listed on the site is labeled 2023-24.\n- **Most recent notice I found (English):** [2025-2026 Student-Parent Handbook & Annual Notices (PDF)](https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/5376/OSD/5919486/2025-2026_Orchard_Handbook___Annual_Notices.pdf). I found no Spanish version of this file, and no 2026-27 edition in either language.\n\nIf the Spanish link is broken or out of date, ask the district office at 921 Fox Lane, San Jose, for the current Spanish annual notice.\n\nSources:\n- [Orchard School District: Plans & Info](https://www.orchardsd.org/District/Plans--Info/index.html)\n- [Orchard School District: Programs](https://www.orchardsd.org/Programs/index.html)\n- [2025-2026 Orchard Handbook & Annual Notices](https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/5376/OSD/5919486/2025-2026_Orchard_Handbook___Annual_Notices.pdf)"
+}
