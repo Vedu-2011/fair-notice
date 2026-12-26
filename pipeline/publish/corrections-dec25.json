@@ -1,0 +1,84 @@
+{
+ "about": "Two answers put right on December 25, 2026. AI checkers looked again at all 20 \"Not found online\" answers and found these two wrong (bench/recheck-dec25/RESULT.md). Each file was then opened once more and checked with this repo's own PDF code. No person checked them.",
+ "correctedAt": "2026-12-25",
+ "source": {
+  "name": "Two answers corrected after a second look by AI checkers",
+  "file": "corrections-dec25.json (2026-12-25)",
+  "year": "2025-26"
+ },
+ "answers": [
+  {
+   "districtCds": "19101990000000",
+   "language": "Spanish",
+   "was": "Not found online"
+  },
+  {
+   "districtCds": "19649980000000",
+   "language": "Spanish",
+   "was": "Not found online",
+   "reason": "A Spanish copy of the annual parent rights notice is posted on the websites of two of its schools, Cedarcreek and Rio Vista. I did not find one on the district's own website."
+  }
+ ],
+ "notices": [
+  {
+   "listedOn": "https://www.lacoe.edu/education/lacoe-schools",
+   "linkText": "2025-26 Annual Notification Report, Español/Spanish",
+   "yearText": "2025-2026 on the cover",
+   "sha256": "17e844bc11af3fcae15e8732c51267b9ddd32a2f24770d62dd49672b1c9fc033",
+   "notice": {
+    "districtCds": "19101990000000",
+    "kind": "annual-parent-rights",
+    "languageClaimed": "Spanish",
+    "languageDetected": "Spanish",
+    "schoolYear": "2025-26",
+    "url": "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf",
+    "format": "pdf",
+    "foundVia": "district-page",
+    "checkedAt": "2026-12-25T16:48:00-08:00",
+    "pdf": { "tagged": false, "hasText": true, "langSet": true, "titleSet": true, "pages": 72 },
+    "readability": { "pages": 72, "words": 39890, "fkGrade": null, "fhScore": 47.1, "longSentencePct": 58.3, "method": "textstat-0.7.13 fernandez_huerta" },
+    "containsNotice": true
+   }
+  },
+  {
+   "listedOn": "https://cedarcreek.saugususd.org/",
+   "linkText": "School Site Handbook and Annual Notifications - Spanish",
+   "yearText": "El Manual y la Notificación Anual de SUSD para el año escolar 2026-2027 (the crawler's own year rule reads only the first pages and finds no year in this file)",
+   "sha256": "d70f7f27b67ff053aef0a6a9cbc8379937e8eed9f3d6510e41516210cff71f4a",
+   "notice": {
+    "districtCds": "19649980000000",
+    "kind": "handbook",
+    "languageClaimed": "Spanish",
+    "languageDetected": "Spanish",
+    "schoolYear": "2026-27",
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf",
+    "format": "pdf",
+    "foundVia": "school-page",
+    "checkedAt": "2026-12-25T16:48:00-08:00",
+    "pdf": { "tagged": true, "hasText": true, "langSet": false, "titleSet": false, "pages": 209 },
+    "readability": { "pages": 209, "words": 70553, "fkGrade": null, "fhScore": 57.3, "longSentencePct": 35.0, "method": "textstat-0.7.13 fernandez_huerta" },
+    "containsNotice": true
+   }
+  },
+  {
+   "listedOn": "https://riovista.saugususd.org/",
+   "linkText": "School Site Handbook and Annual Notifications - Spanish",
+   "yearText": "El Manual y la Notificación Anual de SUSD para el año escolar 2026-2027",
+   "sha256": "760e1ed7484d3ace0a0c77ea353b22a2f6b30c3f99dc7ac63bc722ec6f241c70",
+   "notice": {
+    "districtCds": "19649980000000",
+    "kind": "handbook",
+    "languageClaimed": "Spanish",
+    "languageDetected": "Spanish",
+    "schoolYear": "2026-27",
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/134/Rio-Vista-Handbook-and-Annual-Notifications-Spanish.pdf",
+    "format": "pdf",
+    "foundVia": "school-page",
+    "checkedAt": "2026-12-25T16:48:00-08:00",
+    "pdf": { "tagged": false, "hasText": true, "langSet": false, "titleSet": false, "pages": 206 },
+    "readability": { "pages": 206, "words": 69603, "fkGrade": null, "fhScore": 57.1, "longSentencePct": 35.5, "method": "textstat-0.7.13 fernandez_huerta" },
+    "containsNotice": true
+   }
+  }
+ ]
+}

@@ -25,10 +25,10 @@ Verdicts:
 
 ## Size of this release
 
-- 803 rows in `findings.csv` and `findings.json` (227 Found, 20 Not found online, 556 Can't tell).
+- 803 rows in `findings.csv` and `findings.json` (229 Found, 18 Not found online, 556 Can't tell).
 - 966 rows in `districts.csv`.
-- 5,052 rows in `notices.csv`.
-- Published 2026-12-18T06:36:39-08:00.
+- 5,055 rows in `notices.csv`.
+- Published 2026-12-25T16:56:15-08:00.
 
 ## File format
 

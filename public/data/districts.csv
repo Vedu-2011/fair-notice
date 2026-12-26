@@ -247,7 +247,7 @@ district_cds,district_name,county,enrollment,enrollment_year,languages_owed_coun
 18641960000000,Susanville Elementary,Lassen,1168,2024-25,0,,0,0,0,false,0
 18642040000000,Westwood Unified,Lassen,163,2024-25,0,,0,0,0,false,0
 18750360000000,Fort Sage Unified,Lassen,488,2024-25,0,,0,0,0,false,0
-19101990000000,Los Angeles County Office of Education,Los Angeles,9166,2024-25,2,Hebrew;Spanish,0,2,0,true,5
+19101990000000,Los Angeles County Office of Education,Los Angeles,9166,2024-25,2,Hebrew;Spanish,1,1,0,true,6
 19642120000000,ABC Unified,Los Angeles,17300,2024-25,1,Spanish,0,0,1,false,8
 19642460000000,Antelope Valley Union High,Los Angeles,21578,2024-25,1,Spanish,1,0,0,false,1
 19642610000000,Arcadia Unified,Los Angeles,9095,2024-25,1,Chinese,0,0,1,false,0
@@ -304,7 +304,7 @@ district_cds,district_name,county,enrollment,enrollment_year,languages_owed_coun
 19649310000000,Rosemead Elementary,Los Angeles,2251,2024-25,3,Chinese;Spanish;Vietnamese,0,0,3,false,0
 19649640000000,San Marino Unified,Los Angeles,3265,2024-25,1,Chinese,0,0,1,true,6
 19649800000000,Santa Monica-Malibu Unified,Los Angeles,8526,2024-25,1,Spanish,1,0,0,true,10
-19649980000000,Saugus Union,Los Angeles,9113,2024-25,1,Spanish,0,1,0,true,6
+19649980000000,Saugus Union,Los Angeles,9113,2024-25,1,Spanish,1,0,0,true,8
 19650290000000,South Pasadena Unified,Los Angeles,4679,2024-25,0,,0,0,0,false,2
 19650370000000,South Whittier Elementary,Los Angeles,2214,2024-25,1,Spanish,0,0,1,false,4
 19650450000000,Sulphur Springs Union,Los Angeles,5170,2024-25,1,Spanish,0,0,1,false,12

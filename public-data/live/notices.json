@@ -39181,6 +39181,34 @@
   "containsNotice": false
  },
  {
+  "id": "e612eff369548509",
+  "districtCds": "19101990000000",
+  "kind": "annual-parent-rights",
+  "languageClaimed": "Spanish",
+  "languageDetected": "Spanish",
+  "schoolYear": "2025-26",
+  "url": "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf",
+  "format": "pdf",
+  "foundVia": "district-page",
+  "checkedAt": "2026-12-25T16:48:00-08:00",
+  "pdf": {
+   "tagged": false,
+   "hasText": true,
+   "langSet": true,
+   "titleSet": true,
+   "pages": 72
+  },
+  "readability": {
+   "pages": 72,
+   "words": 39890,
+   "fkGrade": null,
+   "fhScore": 47.1,
+   "longSentencePct": 58.3,
+   "method": "textstat-0.7.13 fernandez_huerta"
+  },
+  "containsNotice": true
+ },
+ {
   "id": "333c3852e996256c",
   "districtCds": "19649980000000",
   "kind": "handbook",
@@ -39377,6 +39405,62 @@
    "method": "textstat-0.7.13 flesch_kincaid_grade"
   },
   "containsNotice": false
+ },
+ {
+  "id": "339d0aab75495133",
+  "districtCds": "19649980000000",
+  "kind": "handbook",
+  "languageClaimed": "Spanish",
+  "languageDetected": "Spanish",
+  "schoolYear": "2026-27",
+  "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf",
+  "format": "pdf",
+  "foundVia": "school-page",
+  "checkedAt": "2026-12-25T16:48:00-08:00",
+  "pdf": {
+   "tagged": true,
+   "hasText": true,
+   "langSet": false,
+   "titleSet": false,
+   "pages": 209
+  },
+  "readability": {
+   "pages": 209,
+   "words": 70553,
+   "fkGrade": null,
+   "fhScore": 57.3,
+   "longSentencePct": 35.0,
+   "method": "textstat-0.7.13 fernandez_huerta"
+  },
+  "containsNotice": true
+ },
+ {
+  "id": "b36d4e0bffdd2485",
+  "districtCds": "19649980000000",
+  "kind": "handbook",
+  "languageClaimed": "Spanish",
+  "languageDetected": "Spanish",
+  "schoolYear": "2026-27",
+  "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/134/Rio-Vista-Handbook-and-Annual-Notifications-Spanish.pdf",
+  "format": "pdf",
+  "foundVia": "school-page",
+  "checkedAt": "2026-12-25T16:48:00-08:00",
+  "pdf": {
+   "tagged": false,
+   "hasText": true,
+   "langSet": false,
+   "titleSet": false,
+   "pages": 206
+  },
+  "readability": {
+   "pages": 206,
+   "words": 69603,
+   "fkGrade": null,
+   "fhScore": 57.1,
+   "longSentencePct": 35.5,
+   "method": "textstat-0.7.13 fernandez_huerta"
+  },
+  "containsNotice": true
  },
  {
   "id": "448333c426c47159",

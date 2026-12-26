@@ -2443,13 +2443,15 @@
  {
   "districtCds": "19101990000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.lacoe.edu",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "e612eff369548509",
+    "url": "https://www.lacoe.edu/content/dam/lacoeedu/documents/educationalprograms/lacoe-schools/resources/Annual%20Notification.Report.Spanish.2025-2026.pdf",
+    "text": "Spanish notice, school year 2025-26"
    }
   ],
   "aiDependent": false
@@ -3407,13 +3409,21 @@
  {
   "districtCds": "19649980000000",
   "language": "Spanish",
-  "verdict": "Not found online",
-  "reason": "A current English notice was found on the district site, but none in Spanish.",
+  "verdict": "Found",
+  "evidenceBasis": "opened",
+  "reason": "A Spanish copy of the annual parent rights notice is posted on the websites of two of its schools, Cedarcreek and Rio Vista. I did not find one on the district's own website.",
   "evidence": [
    {
-    "kind": "page-checked",
-    "url": "https://www.saugususd.org",
-    "text": "District website checked by the crawler."
+    "kind": "notice",
+    "noticeId": "339d0aab75495133",
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/122/Cedarcreek-Handbook-and-Annual-Notifications-Spanish.pdf",
+    "text": "Spanish notice, school year 2026-27"
+   },
+   {
+    "kind": "notice",
+    "noticeId": "b36d4e0bffdd2485",
+    "url": "https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/134/Rio-Vista-Handbook-and-Annual-Notifications-Spanish.pdf",
+    "text": "Spanish notice, school year 2026-27"
    }
   ],
   "aiDependent": false

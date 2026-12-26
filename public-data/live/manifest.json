@@ -2,7 +2,7 @@
  "version": 1,
  "set": "live",
  "madeUp": false,
- "publishedAt": "2026-12-18T06:36:39-08:00",
+ "publishedAt": "2026-12-25T16:56:15-08:00",
  "languageDataYear": "2025-26",
  "checkedFrom": "2026-12-12T16:50:46-08:00",
  "checkedTo": "2026-12-18T06:27:36-08:00",
@@ -31,6 +31,11 @@
    "name": "CDE FEP students by school",
    "file": "fepsch25.txt (2026-12-14)",
    "year": "2025-26"
+  },
+  {
+   "name": "Two answers corrected after a second look by AI checkers",
+   "file": "corrections-dec25.json (2026-12-25)",
+   "year": "2025-26"
   }
  ],
  "mode": "FULL",
@@ -43,13 +48,13 @@
  "summary": {
   "districtsCrawled": 966,
   "districtsWithCurrentNotice": 265,
-  "pdfsChecked": 2179,
-  "pdfsTagged": 1543,
+  "pdfsChecked": 2182,
+  "pdfsTagged": 1544,
   "pdfsTaggedPercent": 70.8,
   "pdfUaPass": 6,
   "pdfUaChecked": 1954,
   "pdfChecksDroppedForRobots": 0,
-  "heroPdfsChecked": 504,
+  "heroPdfsChecked": 505,
   "heroPdfsTagged": 323,
   "heroPdfUaTested": 455,
   "heroPdfUaPassed": 1,
@@ -74,10 +79,10 @@
   "spotlightPages": 80,
   "spotlightFailedRules": 15,
   "pairsRequired": 803,
-  "found": 227,
-  "foundOpened": 140,
+  "found": 229,
+  "foundOpened": 142,
   "foundLinkOnly": 87,
-  "notFoundOnline": 20,
+  "notFoundOnline": 18,
   "cantTell": 556,
   "aiDependent": 6,
   "aiDependentFound": 3,
@@ -113,30 +118,30 @@
   "byLanguage.Russian.Found": 2,
   "byLanguage.Somali.Can't tell": 2,
   "byLanguage.Spanish.Can't tell": 463,
-  "byLanguage.Spanish.Found": 198,
-  "byLanguage.Spanish.Not found online": 16,
+  "byLanguage.Spanish.Found": 200,
+  "byLanguage.Spanish.Not found online": 14,
   "byLanguage.Telugu.Can't tell": 3,
   "byLanguage.Turkish.Can't tell": 1,
   "byLanguage.Ukrainian.Can't tell": 1,
   "byLanguage.Vietnamese.Can't tell": 9,
   "byLanguage.Vietnamese.Found": 7,
   "foundRateNonSpanishPercent": 23.0,
-  "foundRateSpanishPercent": 29.2,
+  "foundRateSpanishPercent": 29.5,
   "schoolLanguageRowsWithSuppressedCounts": 0,
   "districtsOwingALanguage": 692,
   "schoolLanguagePairs": 6511,
   "schoolsAt15Percent": 6346,
   "spotlightChineseSchools": 20,
-  "studentsInFoundPairs": 532036,
-  "studentsInNotFoundPairs": 11236,
+  "studentsInFoundPairs": 536315,
+  "studentsInNotFoundPairs": 6957,
   "studentsInCantTellPairs": 937593,
   "studentsInRequiredPairs": 1480865,
   "schoolPairsStatewide": 6535,
   "districtsStatewide": 713,
   "schoolPairsInUncrawledDistricts": 24,
   "districtsNotCrawled": 21,
-  "heroPdfsTitled": 257,
-  "heroPdfsLangSet": 294,
+  "heroPdfsTitled": 258,
+  "heroPdfsLangSet": 295,
   "heroPdfsThreeChecks": 160
  },
  "summarySources": {
@@ -149,12 +154,12 @@
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "pdfsChecked": {
-   "value": 2179,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 2182,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "pdfsTagged": {
-   "value": 1543,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 1544,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "pdfsTaggedPercent": {
    "value": 70.8,
@@ -173,8 +178,8 @@
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "heroPdfsChecked": {
-   "value": 504,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 505,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "heroPdfsTagged": {
    "value": 323,
@@ -273,20 +278,20 @@
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "found": {
-   "value": 227,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 229,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "foundOpened": {
-   "value": 140,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 142,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "foundLinkOnly": {
    "value": 87,
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "notFoundOnline": {
-   "value": 20,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 18,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "cantTell": {
    "value": 556,
@@ -379,8 +384,8 @@
     },
     "Spanish": {
      "Can't tell": 463,
-     "Found": 198,
-     "Not found online": 16
+     "Found": 200,
+     "Not found online": 14
     },
     "Telugu": {
      "Can't tell": 3
@@ -396,15 +401,15 @@
      "Found": 7
     }
    },
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "foundRateNonSpanishPercent": {
    "value": 23.0,
    "source": "out-honor/notices.jsonl (2026-12-18)"
   },
   "foundRateSpanishPercent": {
-   "value": 29.2,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 29.5,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "schoolLanguageRowsWithSuppressedCounts": {
    "value": 0,
@@ -427,12 +432,12 @@
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "studentsInFoundPairs": {
-   "value": 532036,
-   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+   "value": 536315,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt + corrections-dec25.json (2026-12-25)"
   },
   "studentsInNotFoundPairs": {
-   "value": 11236,
-   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
+   "value": 6957,
+   "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt + corrections-dec25.json (2026-12-25)"
   },
   "studentsInCantTellPairs": {
    "value": 937593,
@@ -459,12 +464,12 @@
    "source": "elsch25.txt + fepsch25.txt + cdenroll2526.txt"
   },
   "heroPdfsTitled": {
-   "value": 257,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 258,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "heroPdfsLangSet": {
-   "value": 294,
-   "source": "out-honor/notices.jsonl (2026-12-18)"
+   "value": 295,
+   "source": "out-honor/notices.jsonl (2026-12-18) + corrections-dec25.json (2026-12-25)"
   },
   "heroPdfsThreeChecks": {
    "value": 160,

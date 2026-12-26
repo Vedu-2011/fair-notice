@@ -25,6 +25,12 @@ const RULES: Rule[] = [
     es: (m, lang) => [`Está publicada una copia en ${lang(m[1])} del aviso anual de los derechos de los padres.`],
   },
   {
+    re: /^An? (.+) copy of the annual parent rights notice is posted on the websites of two of its schools, (.+) and (.+)\. I did not find one on the district's own website\.$/,
+    es: (m, lang) => [
+      `Está publicada una copia en ${lang(m[1])} del aviso anual de los derechos de los padres en los sitios web de dos de sus escuelas, ${m[2]} y ${m[3]}. No encontré una en el sitio web del propio distrito.`,
+    ],
+  },
+  {
     re: /^A link on the district's own page names an? (.+) copy for the current school year\. I did not open the file, so this rests on the link\.$/,
     es: (m, lang) => [
       `Un enlace en la propia página del distrito nombra una copia en ${lang(m[1])} para este año escolar. No abrí el archivo, así que esto se basa solo en el enlace.`,
