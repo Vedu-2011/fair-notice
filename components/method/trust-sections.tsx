@@ -8,6 +8,9 @@ import { getMessages } from "@/messages";
 
 /** Dec 15 counts, before the crawler fixes (docs/ACCURACY.md, table "Before (Dec 15)"). They are not in the manifest. */
 const BEFORE_FIXES = { found: 158, notFound: 82, cantTell: 563 } as const;
+/** The counts published December 18, before the December 25 correction (docs/ACCURACY.md, "Statewide"). The newest row
+ *  below reads the manifest; when a newer row is added, freeze that row's counts here too, so history never moves. */
+const AFTER_CRAWL = { found: 227, notFound: 20, cantTell: 556 } as const;
 
 const summaryNumber = (manifest: Manifest, key: string): number | null => {
   const v = manifest.summary?.[key];
@@ -68,7 +71,7 @@ export function CorrectionsSection({ manifest, acc, follow, aiCheck, locale }: C
       ? [{
           date: t.crawler.date,
           found: t.crawler.found,
-          changed: t.crawler.changed(line(found, notFound, cantTell), line(BEFORE_FIXES.found, BEFORE_FIXES.notFound, BEFORE_FIXES.cantTell)),
+          changed: t.crawler.changed(line(AFTER_CRAWL.found, AFTER_CRAWL.notFound, AFTER_CRAWL.cantTell), line(BEFORE_FIXES.found, BEFORE_FIXES.notFound, BEFORE_FIXES.cantTell)),
         }]
       : []),
     ...(fresh
@@ -79,6 +82,13 @@ export function CorrectionsSection({ manifest, acc, follow, aiCheck, locale }: C
           date: t.ai.date,
           found: t.ai.found(n(dependent), n(pairs), n(aiCheck.changedMarked), aiCheck.changedUnmarked),
           changed: t.ai.changed(n(dependent), messages.district.aiDependent.lead.replace(/\s*—$/, "")),
+        }]
+      : []),
+    ...(found !== null && notFound !== null && cantTell !== null
+      ? [{
+          date: t.secondLook.date,
+          found: t.secondLook.found(n(AFTER_CRAWL.notFound)),
+          changed: t.secondLook.changed(line(found, notFound, cantTell), line(AFTER_CRAWL.found, AFTER_CRAWL.notFound, AFTER_CRAWL.cantTell)),
         }]
       : []),
   ];

@@ -58,9 +58,10 @@ export const district = {
     ),
     plainSummary: (all: number, pdfs: number): string =>
       `${all} of ${pdfs} ${pdfs === 1 ? "PDF" : "PDFs"} below ${all === 1 ? "passes" : "pass"} all 3 plain checks a screen reader needs: tags for reading order, a title, and its language.`,
-    rowsIntro: (named: number): ReactNode => (
+    /** `schoolSites`: at least one of the files listed is on a school's own website, not the district's. */
+    rowsIntro: (named: number, schoolSites: boolean): ReactNode => (
       <>
-        Yearly parent rights notice for 2026-27 or 2025-26, found on this district&apos;s website{named > 0 ? ` in ${plural(named, "language", "languages")}` : ""}:
+        Yearly parent rights notice for 2026-27 or 2025-26, found on this district&apos;s website{schoolSites ? " or its schools' websites" : ""}{named > 0 ? ` in ${plural(named, "language", "languages")}` : ""}:
       </>
     ),
     notOpened: (count: number): ReactNode => (
@@ -319,7 +320,7 @@ export const district = {
     partly: "A screen reader can read it in order, but it does not pass the full PDF/UA test, or I did not run that test on it.",
     notReadable: "The pages are pictures, or the file has no tags, so a screen reader has to guess.",
     notChecked: "I did not open the file, or could not.",
-    found: "A 2026-27 or 2025-26 notice in that language is posted on the district's website. The year is shown next to it.",
+    found: "A 2026-27 or 2025-26 notice in that language is posted on the district's website or a school's website. The year is shown next to it.",
     foundLinkOnly:
       "I could not open the file, but a link on the district's own page names the language and a 2026-27 or 2025-26 year. This is weaker proof than a file I opened.",
     notFound: "I looked on the pages listed and did not find one. It may still be sent home on paper or by app.",

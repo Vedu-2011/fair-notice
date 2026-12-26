@@ -399,6 +399,13 @@ export const method: Messages["method"] = {
       ),
       changed: (dependent, mark) => <>Cada una de las {dependent} está marcada en la página de su distrito: «{mark}».</>,
     },
+    secondLook: {
+      date: "25 de diciembre de 2026",
+      found: (checked) => (
+        <>Revisores de IA volvieron a mirar las {checked} respuestas «No encontrado en internet», y dos estaban equivocadas. El aviso en español de Saugus Union está en los sitios web de dos de sus escuelas. El aviso en español de Los Angeles County Office of Education está en su página de escuelas. Mi revisión del 17 de diciembre ya había detectado ese segundo error, y yo no lo había corregido. Ninguna persona ha revisado estas dos.</>
+      ),
+      changed: (now, before) => <>Las dos respuestas ahora dicen Encontrado, con enlaces a los archivos. Los números ahora son: {now} (antes: {before}).</>,
+    },
   },
 
   data: {

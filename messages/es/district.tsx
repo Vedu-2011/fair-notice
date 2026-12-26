@@ -67,9 +67,9 @@ export const district: Messages["district"] = {
     ),
     plainSummary: (all, pdfs) =>
       `${all} de ${pdfs} ${pdfs === 1 ? "archivo PDF" : "archivos PDF"} de abajo ${all === 1 ? "pasa" : "pasan"} las 3 pruebas sencillas que necesita un lector de pantalla: etiquetas de orden de lectura, un título y el idioma.`,
-    rowsIntro: (named) => (
+    rowsIntro: (named, schoolSites) => (
       <>
-        Aviso anual de los derechos de los padres para 2026-27 o 2025-26 que encontré en el sitio web de este distrito
+        Aviso anual de los derechos de los padres para 2026-27 o 2025-26 que encontré en el sitio web de este distrito{schoolSites ? " o en los de sus escuelas" : ""}
         {named > 0 ? ` en ${plural(named, "idioma", "idiomas", "es")}` : ""}:
       </>
     ),
@@ -328,7 +328,7 @@ export const district: Messages["district"] = {
     partly: "Un lector de pantalla lo puede leer en orden, pero no pasa la prueba completa PDF/UA, o no hice esa prueba con este archivo.",
     notReadable: "Las páginas son imágenes, o el archivo no tiene etiquetas, así que un lector de pantalla tiene que adivinar.",
     notChecked: "No abrí el archivo, o no pude abrirlo.",
-    found: "Hay un aviso de 2026-27 o 2025-26 en ese idioma publicado en el sitio web del distrito. El año aparece al lado.",
+    found: "Hay un aviso de 2026-27 o 2025-26 en ese idioma publicado en el sitio web del distrito o de una escuela. El año aparece al lado.",
     foundLinkOnly:
       "No pude abrir el archivo, pero un enlace en la propia página del distrito dice el idioma y el año 2026-27 o 2025-26. Esta evidencia es más débil que la de un archivo que abrí.",
     notFound: "Busqué en las páginas que revisé y no encontré el aviso. Es posible que lo envíen a casa en papel o por una aplicación.",

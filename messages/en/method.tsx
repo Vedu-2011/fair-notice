@@ -331,6 +331,13 @@ export const method = {
       ),
       changed: (dependent: string, mark: string): ReactNode => <>Each of the {dependent} is marked on its district page: &quot;{mark}&quot;.</>,
     },
+    secondLook: {
+      date: "December 25, 2026",
+      found: (checked: string): ReactNode => (
+        <>AI checkers looked again at all {checked} &quot;Not found online&quot; answers, and two were wrong. Saugus Union&apos;s Spanish notice is on two of its schools&apos; own websites. The Los Angeles County Office of Education&apos;s Spanish notice is on its schools page. My December 17 check had already caught that second one, and I had not fixed it. No person has checked these two.</>
+      ),
+      changed: (now: string, before: string): ReactNode => <>Both answers now say Found, with links to the files. The counts are now: {now} (before: {before}).</>,
+    },
   },
 
   /** The download block (files live in public/data, rebuilt on every build). */

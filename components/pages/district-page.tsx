@@ -323,7 +323,7 @@ function AnswerBox({ notices, required, pending, year, why, thumbs, locale, stat
         <>
           {plain.pdfs > 0 ? <p id="plain-summary" className="text-lg font-semibold">{t.plainSummary(plain.all, plain.pdfs)}</p> : null}
           <p className="text-xl">
-            {t.rowsIntro(namedLanguages)}
+            {t.rowsIntro(namedLanguages, rows.some((r) => r.notice.foundVia === "school-page"))}
           </p>
           <ul className="space-y-3">
             {rows.map((r) => (

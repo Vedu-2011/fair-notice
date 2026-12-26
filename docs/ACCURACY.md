@@ -321,4 +321,15 @@ blocked by robots.txt, and 3 because an older copy exists. 20 old Can't tell pai
 ### What to say
 "After the fixes, on the same two samples, 1 of the 19 settled Not found online pairs I checked was wrong (a page that draws its list
 with JavaScript), and Not found online is now 20 pairs instead of 75, because the rest are Can't tell with a reason or Found."
-Do not call this a new test. The statewide 227 / 20 / 556 are the published counts.
+Do not call this a new test. The statewide 227 / 20 / 556 were the published counts until December 25, 2026.
+
+### Correction, December 25, 2026
+AI checkers looked again at all 20 published "Not found online" answers (bench/recheck-dec25/RESULT.md). Two were wrong, and both
+are now Found:
+- Los Angeles County Office of Education, Spanish (F62 above): the 2025-26 Spanish notice on its schools page.
+- Saugus Union, Spanish: 2026-27 Spanish handbooks with the annual notice, on the websites of two of its schools (Cedarcreek and
+  Rio Vista). I did not find one on the district's own website.
+
+The published counts are now 229 Found (87 link only), 18 Not found online and 556 Can't tell. The three files were opened once more
+and checked with the same PDF code as the rest, but not with veraPDF. No person has checked these two answers. The crawler itself was
+not changed, so a full new crawl would miss both again unless `pipeline/publish/correct_rows.py` is run after it.
