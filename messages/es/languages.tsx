@@ -9,7 +9,7 @@ export const languages: Messages["languages"] = {
     <>
       A un distrito se le exige un idioma cuando por lo menos una de sus escuelas tiene el {pct}% o más de estudiantes que hablan ese idioma
       {year ? ` (conteos del estado de ${year})` : ""}. Para cada idioma: a cuántos distritos se les exige, y en cuántos encontré el
-      aviso anual de los derechos de los padres en ese idioma en el sitio web del distrito.
+      aviso anual de los derechos de los padres en ese idioma en el sitio web del distrito o de una de sus escuelas.
     </>
   ),
   eachHeading: "Cada idioma",

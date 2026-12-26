@@ -8,14 +8,14 @@ Download the files from `/data/`: `findings.csv`, `findings.json`, `districts.cs
 
 - **License note:** Data from the California Department of Education (CDE) and from district websites. Public records; reuse freely, and say where it came from.
 - **Who owes which language:** CDE school files for 2025-26 (Census Day enrollment, English learners by school, fluent English proficient students by school). A language counts for a school when 15% or more of its students speak it. This is California Education Code 48985.
-- **What districts posted:** my crawler read each district's own website between 2026-12-12T16:50:46-08:00 and 2026-12-18T06:27:36-08:00 (Pacific time). It followed each site's robots.txt. 2420 documents were not opened because robots.txt asked robots not to.
+- **What districts posted:** my crawler read each district's own website between 2026-12-12T16:50:46-08:00 and 2026-12-18T06:27:36-08:00 (Pacific time). It followed each site's robots.txt. 2420 documents were not opened because robots.txt asked robots not to. Answers I corrected after that date are listed on the `/method` page.
 - **District list:** NCES district list and the crawl's districts table.
 - **AI labels:** an AI model (claude-haiku) proposed language, school-year and notice-type labels for 745 documents where code could not settle it. Code applies the same rules to every verdict, but a few answers would come out differently with no AI label (6 of 803). Those rows have `ai_dependent` set to true; notices touched by an AI label list the fields in `ai_labeled_fields`.
 - **Not in these files:** no PDF text, no staff names, no email addresses, no phone numbers.
 
 ## Read this before you use it
 
-A verdict only says whether a copy is posted on the district's website. Posting online is not the only way a district can send notices, so Not found online and Can't tell are not findings that a district broke the law.
+A verdict only says whether a copy is posted on the district's website or one of its schools' websites. Posting online is not the only way a district can send notices, so Not found online and Can't tell are not findings that a district broke the law.
 
 Verdicts:
 

@@ -317,7 +317,7 @@ export const method = {
     crawler: {
       date: "December 17, 2026",
       found: "After those fixes, a code review showed the crawler was lending a heading's words to unrelated links, like a brochure under \"Annual Notices\".",
-      changed: (now: string, before: string): ReactNode => <>Headings now lend only their school year. I crawled again and republished. With both rounds of fixes, from December 15 to December 17: {now} (before: {before}).</>,
+      changed: (now: string, before: string): ReactNode => <>Headings now lend only their school year. I crawled again and republished. With both rounds of fixes, from December 15 to December 18: {now} (before: {before}).</>,
     },
     fresh: {
       date: "December 17, 2026",

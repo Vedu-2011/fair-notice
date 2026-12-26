@@ -336,5 +336,5 @@ export const district: Messages["district"] = {
       "No pude revisarlo con seguridad. El sitio web bloqueó las descargas, un archivo no decía el año escolar, solo había un aviso anterior, o no encontré el aviso. Cada idioma dice cuál fue el caso.",
   },
 
-  closing: " Un distrito puede entregar los avisos en mano, enviarlos por correo o por una aplicación. Esta página solo muestra lo que está publicado en su sitio web.",
+  closing: " Un distrito puede entregar los avisos en mano, enviarlos por correo o por una aplicación. Esta página solo muestra lo que está publicado en su sitio web o en los de sus escuelas.",
 };

@@ -56,6 +56,7 @@ def recount(manifest, notices, findings, data_dir, added=""):
 def correct(corrections, data_dir, now=None):
     manifest, notices, findings = (read(data_dir, n) for n in ("manifest", "notices", "findings"))
     ids = {n["id"] for n in notices}
+    mine = {notice_id(r["notice"]["districtCds"], r["notice"]["url"]) for r in corrections["notices"]}
     for row in corrections["notices"]:
         n = {"id": notice_id(row["notice"]["districtCds"], row["notice"]["url"]), **row["notice"]}
         if n["id"] in ids:
@@ -70,7 +71,12 @@ def correct(corrections, data_dir, now=None):
         f = make_finding(a["districtCds"], a["language"], None, [n for n in notices if n["districtCds"] == a["districtCds"]])
         if f["verdict"] != "Found":
             raise ValueError(f"{a['districtCds']} {a['language']} did not come out as Found")
-        findings[i] = {**f, "reason": a.get("reason", f["reason"]), "aiDependent": False}
+        # The hand-written reason is only true while these files are the only proof. If a later crawl found its own copy,
+        # keep the reason made from the files, and leave the AI mark that crawl gave the answer.
+        if {e.get("noticeId") for e in f["evidence"]} <= mine:
+            findings[i] = {**f, "reason": a.get("reason", f["reason"]), "aiDependent": False}
+        else:
+            findings[i] = {**f, "aiDependent": findings[i].get("aiDependent", False)}
     if corrections["source"] not in manifest["sources"]:
         manifest["sources"].append(corrections["source"])
         manifest["publishedAt"] = now or datetime.now().astimezone().isoformat(timespec="seconds")

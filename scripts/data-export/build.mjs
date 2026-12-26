@@ -7,7 +7,7 @@ import { DISTRICTS_COLUMNS, FILE_ABOUT, FINDINGS_COLUMNS, NOTICES_COLUMNS } from
 export const FOUND_SCHOOL_YEARS = ["2026-27", "2025-26"];
 export const LICENSE_NOTE = "Data from the California Department of Education (CDE) and from district websites. Public records; reuse freely, and say where it came from.";
 export const SAFETY_NOTE =
-  "A verdict only says whether a copy is posted on the district's website. Posting online is not the only way a district can send notices, so Not found online and Can't tell are not findings that a district broke the law.";
+  "A verdict only says whether a copy is posted on the district's website or one of its schools' websites. Posting online is not the only way a district can send notices, so Not found online and Can't tell are not findings that a district broke the law.";
 
 export function readLive(dir) {
   const read = (f) => JSON.parse(readFileSync(join(dir, f), "utf8"));
@@ -194,7 +194,7 @@ Download the files from \`/data/\`: \`findings.csv\`, \`findings.json\`, \`distr
 
 - **License note:** ${LICENSE_NOTE}
 - **Who owes which language:** CDE school files for ${about.languageDataYear} (Census Day enrollment, English learners by school, fluent English proficient students by school). A language counts for a school when 15% or more of its students speak it. This is California Education Code 48985.
-- **What districts posted:** my crawler read each district's own website between ${about.checked_from} and ${about.checked_to} (Pacific time). It followed each site's robots.txt. ${s.documentsNotOpenedForRobots ?? "Some"} documents were not opened because robots.txt asked robots not to.
+- **What districts posted:** my crawler read each district's own website between ${about.checked_from} and ${about.checked_to} (Pacific time). It followed each site's robots.txt. ${s.documentsNotOpenedForRobots ?? "Some"} documents were not opened because robots.txt asked robots not to. Answers I corrected after that date are listed on the \`/method\` page.
 - **District list:** NCES district list and the crawl's districts table.
 - **AI labels:** an AI model (${(data.manifest.ai?.model ?? "Claude Haiku").replace(/\s*\(headless, subscription\)$/, "")}) proposed language, school-year and notice-type labels for ${data.manifest.ai?.labeled ?? "some"} documents where code could not settle it. Code applies the same rules to every verdict, but a few answers would come out differently with no AI label (${data.manifest.summary?.aiDependent ?? "some"} of ${data.manifest.summary?.pairsRequired ?? "all"}). Those rows have \`ai_dependent\` set to true; notices touched by an AI label list the fields in \`ai_labeled_fields\`.
 - **Not in these files:** no PDF text, no staff names, no email addresses, no phone numbers.

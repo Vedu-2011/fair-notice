@@ -51,3 +51,19 @@ def test_second_run_changes_nothing(tmp_path):
     first = {n: (d / f"{n}.json").read_bytes() for n in FILES}
     cr.correct(CORRECTIONS, d)
     assert first == {n: (d / f"{n}.json").read_bytes() for n in FILES}
+
+
+def test_a_copy_found_by_a_later_crawl_drops_the_hand_written_reason(tmp_path):
+    d = before(tmp_path)
+    cds, own = "19649980000000", "https://www.example.org/spanish-notice.pdf"
+    row = next(r["notice"] for r in CORRECTIONS["notices"] if r["notice"]["districtCds"] == cds)
+    cr.write(d, "notices", [*cr.read(d, "notices"), {"id": cr.notice_id(cds, own), **row, "url": own, "foundVia": "district-page"}])
+    findings = cr.read(d, "findings")
+    old = next(f for f in findings if (f["districtCds"], f["language"]) == (cds, "Spanish"))
+    old.update(verdict="Found", aiDependent=True)
+    cr.write(d, "findings", findings)
+    cr.correct(CORRECTIONS, d)
+    new = next(f for f in cr.read(d, "findings") if (f["districtCds"], f["language"]) == (cds, "Spanish"))
+    assert own in [e["url"] for e in new["evidence"]]
+    assert "own website" not in new["reason"]
+    assert new["aiDependent"] is True

@@ -10,7 +10,7 @@ export const languages = {
     <>
       A district owes a language when at least one of its schools has {pct}% or more students who speak it
       {year ? ` (state counts for ${year})` : ""}. For each language: how many
-      districts owe it, and in how many I found the yearly parent rights notice in that language on the district&apos;s website.
+      districts owe it, and in how many I found the yearly parent rights notice in that language on the website of the district or one of its schools.
     </>
   ),
   eachHeading: "Each language",

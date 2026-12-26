@@ -385,7 +385,7 @@ export const method: Messages["method"] = {
     crawler: {
       date: "17 de diciembre de 2026",
       found: "Después de esos arreglos, una revisión del código mostró que la herramienta de búsqueda le prestaba las palabras de un encabezado a enlaces que no tenían nada que ver, como un folleto bajo «Avisos anuales».",
-      changed: (now, before) => <>Ahora los encabezados prestan solo su año escolar. Volví a revisar y a publicar. Con las dos rondas de arreglos, del 15 al 17 de diciembre: {now} (antes: {before}).</>,
+      changed: (now, before) => <>Ahora los encabezados prestan solo su año escolar. Volví a revisar y a publicar. Con las dos rondas de arreglos, del 15 al 18 de diciembre: {now} (antes: {before}).</>,
     },
     fresh: {
       date: "17 de diciembre de 2026",

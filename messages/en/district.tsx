@@ -329,5 +329,5 @@ export const district = {
   },
 
   /** After "Posting online is not the only way…" (common.notTheWholeStory). Starts with a space. */
-  closing: " A district may hand out or mail notices, or send them by app. This page only shows what is posted on its website.",
+  closing: " A district may hand out or mail notices, or send them by app. This page only shows what is posted on its website or its schools' websites.",
 };
